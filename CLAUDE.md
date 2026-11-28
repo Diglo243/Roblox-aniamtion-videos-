@@ -14,14 +14,15 @@
   - sous-titres de 1 à 3 mots au rythme de la voix (`scripts/captions.py`) ;
   - vols de caméra plutôt que coupes ;
   - gros chiffres jaunes, pilules, annotations, icônes, infographies blueprint ;
-  - appel « NE BOUGE PAS… S'abonner » vers 65 % ;
-  - fin « tu savais… ? » ;
   - musique douce continue.
+- **Jamais d'ajout imaginaire :** à l'écran, uniquement ce que dit la voix off. Pas d'écran
+  « NE BOUGE PAS / S'abonner », pas de « Tu savais… ? », pas de chiffre ni de nom que la voix ne prononce pas.
+- **Chaque phrase dite est animée** (au moins un mouvement ou un élément visuel) et reçoit **un seul bruitage doux**.
 
 ## Son : agréable, jamais agaçant
 - La voix off est toujours au premier plan et parfaitement intelligible.
 - Volume final normalisé pour les réseaux : `loudnorm` à **-14 LUFS**, crête max **-1 dBTP**.
-- Bruitages environ **12 à 15 dB sous la voix**, jamais deux à moins de ~1,2 s, aucun son aigu ou strident
+- Bruitages présents mais **environ 15 à 18 dB sous la voix** (mesuré : stem bruitages vs voix), jamais deux à moins de ~1,2 s, aucun son aigu ou strident
   répété ; musique de fond éventuelle à environ -24 dB sous la voix, avec ducking pendant la parole.
 - Pas de bruitage sur chaque élément : seulement les transitions et les moments clés.
 

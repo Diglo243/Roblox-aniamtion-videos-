@@ -53,13 +53,15 @@ la caméra **vole** d'un endroit à l'autre au lieu de couper.
   bonshommes en grille, hémicycles, chiffres.
 - **Zone mise en évidence** par un rectangle ou un polygone coloré avec chiffre dedans (Wyoming : **1**).
 
-## 5. Milieu de vidéo (40–65 %) : relance + appel à s'abonner
+## 5. Milieu de vidéo (40–65 %) : relance
+> ⚠️ Consigne du propriétaire : **pas** d'écran « NE BOUGE PAS / S'abonner » ni de « Tu savais… ? » ajoutés.
+> On n'affiche que ce que dit la voix off. Les points ci-dessous servent seulement si la voix off les contient.
 - Une **boucle ouverte** : « Mais il y a un problème… », « Et c'est là que tout bascule ».
 - Un **appel à s'abonner intégré** à l'histoire, vers 65–70 % : écran sombre, « **NE BOUGE PAS…** »
   avec un bouton rouge **S'abonner** cliqué par un curseur, puis on revient tout de suite au récit.
 - Changement de style visuel (carte → blueprint → carte, ou vue sous-marine en coupe).
 
-## 6. Fin : la réponse + une ouverture
+## 6. Fin : la réponse (seulement si la voix off le dit)
 - La réponse à la question du début arrive **seulement à la fin**.
 - Dernière séquence « **tu savais… ?** » avec une anecdote bonus (Bermudes : 1609 → *La Tempête* de
   Shakespeare). Elle donne envie de revoir ou de commenter.
