@@ -646,7 +646,9 @@
   };
 
   E.image = (ctx, e, L) => {
-    const [x, y] = P(ctx, e.at || e), w = e.w || 400, h = e.h || 300;
+    let [x, y] = P(ctx, e.at || e); const w = e.w || 400, h = e.h || 300;
+    if (e.drift) { x += e.drift[0] * L.age; y += e.drift[1] * L.age; }   // déplacement lent (px/s) : bateau, avion…
+    if (e.bob) y += Math.sin(L.age * 2.4) * e.bob;                        // léger flottement
     const border = e.border === false ? '' : `<rect x="${-w / 2 - 10}" y="${-h / 2 - 10}" width="${w + 20}" height="${h + 20}" fill="#fff"/>`;
     const slideX = e.slideFrom ? lerp(e.slideFrom[0], 0, L.ease) : 0, slideY = e.slideFrom ? lerp(e.slideFrom[1], 0, L.ease) : 0;
     const k = e.slideFrom ? 1 : L.pop;
@@ -732,6 +734,16 @@
     }
     const view = makeView(spec, stage, cam);
     const ctx = { W: spec.width, H: spec.height, view, map: isMap, spec, id: 0 };
+    // flou : flou de mouvement pendant les vols de caméra (spec.motionBlur) + flou d'entrée/sortie de plan (blurIn/blurOut)
+    let blur = 0;
+    if (isMap && spec.motionBlur && tl > 0) {
+      const c2 = camAt(shot, Math.max(0, tl - 1 / 30), stage, spec, prev);
+      const px = Math.hypot(cam.cx - c2.cx, cam.cy - c2.cy) * spec.width / cam.w, zm = Math.abs(Math.log(cam.w / c2.w)) * spec.width * 0.5;
+      blur = Math.min(spec.motionBlurMax || 10, (px + zm) * spec.motionBlur * 0.12);
+    }
+    if (shot.blurIn) blur = Math.max(blur, (1 - clamp(tl / shot.blurIn)) * (shot.blurPx || 14));
+    if (shot.blurOut) blur = Math.max(blur, (1 - clamp((shot.end - t) / shot.blurOut)) * (shot.blurPx || 14));
+    els.base.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : '';
     els.base.style.display = isMap ? '' : 'none';
     for (const [id, g] of Object.entries(els.stages)) g.style.display = id === sid ? '' : 'none';
     els.ocean.style.display = sid === 'world' ? '' : 'none';

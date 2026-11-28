@@ -92,3 +92,16 @@ Icons: `person lock clock check cross question flag star pin dot house plane shi
 | `outline` | yellow 4.5 px outline only | boundaries, "this line" moments |
 
 Borders data: `countries` (world, name e.g. "Canada", "United States of America"), `states` (US, 1:10m), `provinces` (Natural Earth admin-1 for USA, CAN, AUS, BRA, CHN, IND, IDN, RUS, ZAF; `properties.country` is the ISO3 code; `code` is ISO 3166-2).
+
+## Ajouts (flou, PNG animés, mixage)
+- Scène : `"motionBlur": 1.0` (flou de mouvement pendant les vols de caméra, proportionnel à la vitesse), `"motionBlurMax": 9` (px).
+- Plan : `"blurIn": 0.35` / `"blurOut": 0.35` (secondes de flou à l'entrée / la sortie, pour les coupes), `"blurPx": 14`.
+  Le flou ne touche que la carte : textes, chiffres et sous-titres restent nets.
+- `image` : `"drift": [dx, dy]` (déplacement en px/s : bateau, avion), `"bob": 6` (léger flottement en px).
+- Icônes 3D prêtes : `assets/png/*.png` (Fluent Emoji, MIT) — horloges, réveil, globe, drapeaux FR/RU/US, île, palmier,
+  pingouin, navire, voilier, boussole, personnage qui dort / réfléchit, lit, baguette, croix, point d'interrogation…
+  Copier le dossier `png/` à côté de la scène et utiliser `{"type":"image","src":"png/reveil.png","w":150,"h":150,"border":false}`.
+- Sous-titres mot à mot : `python3 scripts/captions.py words.json scene.json --keywords a,b`.
+- Musique douce libre de droits : `python3 scripts/make_music.py <durée>` → `music.wav` (+ `"music": "music.wav"` dans la scène).
+- Mixage final : `node scripts/mix.mjs scene.json align.json video_muette.mp4 sortie.mp4 --sfx-gain 0.055`
+  → un bruitage doux par phrase (~16 dB sous la voix), musique avec ducking, -14 LUFS.

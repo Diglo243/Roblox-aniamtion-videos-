@@ -1,0 +1,3 @@
+assets/png/ : icônes 3D tirées de Microsoft Fluent Emoji (paquet npm @lobehub/fluent-emoji-3d 1.1.0),
+converties de WebP en PNG. Licence MIT — Copyright (c) Microsoft Corporation.
+https://github.com/microsoft/fluentui-emoji
