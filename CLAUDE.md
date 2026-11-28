@@ -4,8 +4,8 @@
 - Toutes les vidéos produites (sous-titres, titres, étiquettes, textes à l'écran) sont **en français**,
   quel que soit le format des photos, images ou fichiers envoyés.
 - À chaque vidéo livrée, donner aussi **un titre** accrocheur (en français) et **4 hashtags** adaptés.
-- Effets sobres : un seul flash (sur la grande révélation), bruitages légers et peu nombreux
-  (transitions et gros chiffres seulement, volume bas).
+- Effets sobres : un seul flash (sur la grande révélation) ; effets visuels et sonores sur chaque phrase,
+  sans en abuser, toujours bien plus bas que la voix off.
 
 ## Style de montage de référence (vidéos virales)
 - **Avant chaque vidéo**, lire et appliquer `.claude/skills/kaz-map-animation/references/viral-style.md`
@@ -24,7 +24,7 @@
 - Volume final normalisé pour les réseaux : `loudnorm` à **-14 LUFS**, crête max **-1 dBTP**.
 - Bruitages présents mais **environ 15 à 18 dB sous la voix** (mesuré : stem bruitages vs voix), jamais deux à moins de ~1,2 s, aucun son aigu ou strident
   répété ; musique de fond éventuelle à environ -24 dB sous la voix, avec ducking pendant la parole.
-- Pas de bruitage sur chaque élément : seulement les transitions et les moments clés.
+- Un bruitage doux **par phrase** (pas un par élément) : transition, surlignage ou chiffre de la phrase.
 
 ## Rétention : garder le spectateur jusqu'à la fin
 - **0–3 s :** accroche immédiate, avec une image forte, une question ou un chiffre surprenant à l'écran
