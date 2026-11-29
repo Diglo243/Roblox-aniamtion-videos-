@@ -117,3 +117,14 @@ Dépendances : Node ≥ 18, Python ≥ 3.10, FFmpeg avec libx264 + libass.
 
 Blender n'est pas utilisé : sans GPU, un rendu Cycles d'une minute de vidéo 1080×1920 prendrait
 des heures ; le moteur Three.js produit la même esthétique « Roblox » en quelques minutes sur CPU.
+
+## Style 2D « cartoon plat » (format « Pourquoi c'est horrible de… »)
+
+Moteur séparé `director/engine2d/` : personnages vectoriels 2D dans le style de la référence
+« naître riche » (grosse tête ronde à oreilles, contours sombres épais, joues roses, ombre douce),
+avec teints (`SKINS`), 15 coiffures, tenues, accessoires, 14 expressions et poses animables.
+
+* Étude complète de la référence et méthode plan par plan : `assets/formats/riche/ANALYSE.md`
+* Personnages clés : `assets/formats/riche/cast.json` → planches `sheet_bande.png`,
+  `sheet_format.png` et fiches `cards/` (`node director/engine2d/sheet.js assets/formats/riche/cast.json`)
+* Clip de test du style : `node director/engine2d/test_clip.js assets/formats/riche/cast.json out.mp4`
