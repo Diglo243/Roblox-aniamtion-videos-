@@ -1,0 +1,231 @@
+// Flat-vector decors and props in the reference style (thick dark outline, pastel flats, one soft shade).
+// World space: the frame is 1080x1920; decors cover x -300..1380, y -300..2220 so the camera can move.
+import { INK, shade, mix } from './character.js';
+
+const f = (n) => (Math.round(n * 10) / 10).toString();
+const SW = 5;
+export const R = (x, y, w, h, fill, o = {}) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${o.r ?? 0}" fill="${fill}"${o.stroke === false ? '' : ` stroke="${o.stroke || INK}" stroke-width="${o.sw ?? SW}"`}${o.op !== undefined ? ` opacity="${o.op}"` : ''}${o.extra || ''}/>`;
+export const Ci = (x, y, r, fill, o = {}) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${fill}"${o.stroke === false ? '' : ` stroke="${o.stroke || INK}" stroke-width="${o.sw ?? SW}"`}${o.op !== undefined ? ` opacity="${o.op}"` : ''}/>`;
+export const El = (x, y, rx, ry, fill, o = {}) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="${fill}"${o.stroke === false ? '' : ` stroke="${o.stroke || INK}" stroke-width="${o.sw ?? SW}"`}${o.op !== undefined ? ` opacity="${o.op}"` : ''}${o.extra || ''}/>`;
+export const Pa = (d, fill, o = {}) => `<path d="${d}" fill="${fill}"${o.stroke === false ? '' : ` stroke="${o.stroke || INK}" stroke-width="${o.sw ?? SW}" stroke-linejoin="round" stroke-linecap="round"`}${o.op !== undefined ? ` opacity="${o.op}"` : ''}${o.extra || ''}/>`;
+export const Li = (d, c = INK, w = SW, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o}/>`;
+export const Tx = (x, y, s, size, fill, o = {}) => `<text x="${f(x)}" y="${f(y)}" font-family="${o.font || 'CAP'}" font-size="${size}" fill="${fill}" text-anchor="${o.anchor || 'middle'}"${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 6}" paint-order="stroke" stroke-linejoin="round"` : ''}${o.extra || ''}>${s}</text>`;
+const g = (tr, s) => `<g transform="${tr}">${s}</g>`;
+
+// ------------------------------------------------------------------ generic room shell
+function room({ wall = '#f4ecdf', wall2 = null, floor = '#e7dccb', floorLine = '#cdbfaa', horizon = 1100, boards = true, skirting = '#d9cbb5', dark = 0 }) {
+  let s = R(-300, -300, 1680, horizon + 300, wall, { stroke: false });
+  if (wall2) s += R(-300, horizon - 420, 1680, 420, wall2, { stroke: false }) + Li(`M-300,${horizon - 420}H1380`, INK, 4);
+  s += R(-300, horizon, 1680, 2400, floor, { stroke: false });
+  if (boards) {
+    for (let i = -14; i <= 14; i++) s += Li(`M${540 + i * 72},${horizon}L${540 + i * 280},${horizon + 1300}`, floorLine, 3);
+    for (const y of [120, 280, 520, 860]) s += Li(`M-300,${horizon + y}H1380`, mix(floor, floorLine, 0.5), 2);
+  }
+  s += R(-300, horizon - 22, 1680, 26, skirting);
+  if (dark) s += R(-300, -300, 1680, 2600, '#1b1440', { stroke: false, op: dark });
+  return s;
+}
+function windowFrame(x, y, w, h, sky, inside = '', curtains = null) {
+  let s = R(x, y, w, h, sky, { r: 8 });
+  s += `<clipPath id="wc${x}${y}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#wc${x}${y})">${inside}</g>`;
+  s += R(x, y, w, h, 'none', { r: 8, sw: 7 }) + Li(`M${x + w / 2},${y}V${y + h}`, INK, 6) + R(x - 20, y + h - 6, w + 40, 26, '#ffffff', { r: 6 });
+  if (curtains) for (const [cx, sg] of [[x - 30, 1], [x + w + 30, -1]]) s += Pa(`M${cx},${y - 30}Q${cx + sg * 70},${y + h * 0.5} ${cx + sg * 10},${y + h + 40}L${cx + sg * 120},${y + h + 40}Q${cx + sg * 140},${y + h * 0.5} ${cx + sg * 115},${y - 30}Z`, curtains);
+  if (curtains) s += R(x - 70, y - 48, w + 140, 22, '#d8b27a', { r: 11 });
+  return s;
+}
+const frame = (x, y, w, h, inner) => R(x, y, w, h, '#d8b27a', { r: 4 }) + R(x + 12, y + 12, w - 24, h - 24, inner, { sw: 3 });
+const plant = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, [[-40, -150, -0.5], [0, -190, 0], [40, -150, 0.5], [-20, -120, -0.3], [25, -125, 0.3]].map(([dx, dy, a]) => Pa(`M0,-40Q${dx * 0.3},${dy * 0.6} ${dx},${dy}Q${dx * 0.9 + 12},${dy * 0.5} 0,-40Z`, '#4caf6a', { sw: 4 })).join('') + Pa('M-45,-50H45L35,40H-35Z', '#e07a4f', { sw: 5 }));
+
+// ------------------------------------------------------------------ props
+export function phone(o = {}) { // centred, ~70x130 at scale 1; o.screen: svg drawn inside (0..60, 0..110)
+  const sc = o.color || '#1d1a26';
+  return R(-36, -66, 72, 132, sc, { r: 12, sw: 4 }) + R(-29, -56, 58, 108, o.screenColor || '#8fd8ff', { r: 5, sw: 2.5 }) + (o.screen ? g('translate(-29,-56)', o.screen) : '') + Ci(0, 58, 3.5, '#555', { stroke: false }) + (o.rec ? Ci(18, -45, 6, '#ff3b3b', { sw: 2 }) : '');
+}
+export function selfieStick(len = 200, o = {}) { return Li(`M0,0L0,${-len}`, INK, 9) + Li(`M0,0L0,${-len}`, '#8a8f99', 5) + g(`translate(0,${-len - 50})`, phone(o)); }
+export function ringLight(x, y, h = 520, k = 1, on = 1) {
+  let s = Li(`M${x},${y}V${y - h}`, INK, 12) + Li(`M${x},${y}V${y - h}`, '#9aa3b5', 6);
+  s += Li(`M${x - 70},${y}L${x},${y - 90}L${x + 70},${y}`, INK, 8);
+  s += Ci(x, y - h - 90 * k, 95 * k, 'none', { sw: 30 * k, stroke: INK }) + Ci(x, y - h - 90 * k, 95 * k, 'none', { sw: 20 * k, stroke: on ? '#fffbe6' : '#8a8f99' });
+  if (on) s += Ci(x, y - h - 90 * k, 150 * k, '#fff7c2', { stroke: false, op: 0.22 });
+  s += g(`translate(${x},${y - h - 90 * k}) scale(${0.7 * k})`, phone({ rec: true }));
+  return s;
+}
+export function tripodCam(x, y, k = 1, rec = true, t = 0) {
+  let s = Li(`M${x},${y - 260 * k}L${x - 90 * k},${y}M${x},${y - 260 * k}L${x + 90 * k},${y}M${x},${y - 260 * k}L${x},${y}`, INK, 9 * k) + Li(`M${x},${y - 260 * k}L${x - 90 * k},${y}M${x},${y - 260 * k}L${x + 90 * k},${y}`, '#6b7080', 4 * k);
+  s += R(x - 85 * k, y - 360 * k, 170 * k, 110 * k, '#2b2f3a', { r: 14 * k }) + El(x + 105 * k, y - 305 * k, 36 * k, 42 * k, '#3a3f4d') + El(x + 112 * k, y - 305 * k, 20 * k, 26 * k, '#7fd3ff', { sw: 3 });
+  s += R(x - 60 * k, y - 385 * k, 70 * k, 28 * k, '#3a3f4d', { r: 6 });
+  if (rec && (t * 2) % 2 < 1.4) s += Ci(x - 55 * k, y - 330 * k, 11 * k, '#ff3b3b', { sw: 3 }) + Tx(x - 10 * k, y - 318 * k, 'REC', 30 * k, '#ff3b3b', { font: 'CAP' });
+  return s;
+}
+export function clap(x, y, k = 1, label = 'PRISE 7', open = 0) {
+  let s = R(x - 130 * k, y - 120 * k, 260 * k, 200 * k, '#1d1a26', { r: 6 }) + Tx(x, y + 10 * k, label, 52 * k, '#ffffff') + Li(`M${x - 110 * k},${y - 40 * k}H${x + 110 * k}`, '#ffffff', 3);
+  const top = `${R(-130 * k, -48 * k, 260 * k, 44 * k, '#1d1a26', { r: 4 })}${[0, 1, 2, 3, 4].map(i => Pa(`M${f(-110 * k + i * 55 * k)},${f(-48 * k)}l${f(30 * k)},0l${f(-20 * k)},${f(44 * k)}l${f(-30 * k)},0Z`, '#ffffff', { stroke: false })).join('')}`;
+  s += g(`translate(${x - 0},${y - 120 * k}) rotate(${-open * 25},${-130 * k},0)`, top);
+  return s;
+}
+export function cake(x, y, k = 1, candlesLit = true, t = 0) {
+  let s = El(x, y, 230 * k, 40 * k, '#ffffff') + R(x - 190 * k, y - 170 * k, 380 * k, 170 * k, '#f7a8c4', { r: 18 }) + R(x - 140 * k, y - 300 * k, 280 * k, 135 * k, '#ffe08a', { r: 16 }) + R(x - 90 * k, y - 400 * k, 180 * k, 105 * k, '#a5dff5', { r: 14 });
+  for (const [yy, w] of [[-170, 190], [-300, 140], [-400, 90]]) { let d = `M${f(x - w * k)},${f(y + yy * k + 8)}`; for (let i = 0; i <= 8; i++) d += `Q${f(x - w * k + (i + 0.5) * w * k / 4)},${f(y + (yy + 38) * k)} ${f(x - w * k + (i + 1) * w * k / 4)},${f(y + yy * k + 8)}`; s += Pa(d.split('Q').slice(0, 9).join('Q'), '#ffffff', { sw: 4 }); }
+  for (const dx of [-60, -20, 20, 60]) { s += R(x + dx * k - 7 * k, y - 470 * k, 14 * k, 70 * k, dx % 40 ? '#ff6b9a' : '#7b3fe4', { sw: 3, r: 4 }); if (candlesLit) s += Pa(`M${f(x + dx * k)},${f(y - 470 * k)}q-10,-14 0,-${f(30 + Math.sin(t * 20 + dx) * 4)}q10,16 0,${f(30)}Z`, '#ffb020', { sw: 3 }); }
+  for (let i = 0; i < 10; i++) s += Ci(x - 160 * k + i * 36 * k, y - 80 * k, 7 * k, ['#7b3fe4', '#ff7a1a', '#3dc9a5'][i % 3], { sw: 2 });
+  return s;
+}
+export function likeHeart(x, y, k = 1, op = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, `<g opacity="${op}">${Ci(0, 0, 34, '#ff3b5c', { sw: 4 })}${Pa('M0,14C-22,0 -14,-18 0,-7C14,-18 22,0 0,14Z', '#ffffff', { stroke: false })}</g>`); }
+export function realHeart(x, y, k = 1, op = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, `<g opacity="${op}">${Pa('M0,24C-38,0 -22,-30 0,-12C22,-30 38,0 0,24Z', '#ff6b9a', { sw: 4.5 })}${El(-12, -10, 6, 4, '#ffffff', { stroke: false, op: 0.7 })}</g>`); }
+export function counterBubble(x, y, value, k = 1, label = '') {
+  const txt = typeof value === 'number' ? value.toLocaleString('fr-FR').replace(/ | /g, ' ') : value;
+  const w = Math.max(260, 150 + (txt + (label ? ' ' + label : '')).length * 37);
+  return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-w / 2, -60, w, 120, '#ffffff', { r: 60, sw: 6 }) + Pa('M-20,58L0,95L20,58Z', '#ffffff', { sw: 6 }) + R(-18, 50, 36, 14, '#ffffff', { stroke: false }) + likeHeart(-w / 2 + 62, 0, 1.05) + Tx(-w / 2 + 112, 22, txt + (label ? ' ' + label : ''), 64, '#1d1a26', { anchor: 'start' }));
+}
+export function liveBadge(x, y, k = 1, t = 0) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-95, -38, 190, 76, '#ff2d55', { r: 16, sw: 5 }) + Ci(-55, 0, 12, (t * 2) % 2 < 1.2 ? '#ffffff' : '#ffb3c1', { stroke: false }) + Tx(18, 20, 'LIVE', 50, '#ffffff')); }
+export function wifiIcon(x, y, k = 1, barred = false) {
+  let s = [90, 62, 34].map(r => Li(`M${-r},${-r * 0.2}A${r},${r} 0 0 1 ${r},${-r * 0.2}`, '#ffffff', 16)).join('') + Ci(0, 22, 13, '#ffffff', { stroke: false });
+  s = [90, 62, 34].map(r => Li(`M${-r},${-r * 0.2}A${r},${r} 0 0 1 ${r},${-r * 0.2}`, INK, 26)).join('') + Ci(0, 22, 19, INK, { stroke: false }) + s;
+  return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Ci(0, -10, 150, '#3d8bff', { sw: 7 }) + g('translate(0,-10)', s) + (barred ? Li('M-105,-115L105,95', INK, 30) + Li('M-105,-115L105,95', '#ff2d55', 18) : ''));
+}
+export function signalIcon(x, y, k = 1, barred = false) {
+  let s = [0, 1, 2, 3].map(i => R(-78 + i * 42, 40 - i * 34, 30, 30 + i * 34, '#ffffff', { r: 6, sw: 6 })).join('');
+  return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Ci(0, -10, 150, '#22b07d', { sw: 7 }) + g('translate(0,-20)', s) + (barred ? Li('M-105,-115L105,95', INK, 30) + Li('M-105,-115L105,95', '#ff2d55', 18) : ''));
+}
+export function liveIcon(x, y, k = 1, barred = false) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Ci(0, -10, 150, '#ff2d55', { sw: 7 }) + R(-95, -48, 190, 76, '#ffffff', { r: 16, sw: 5 }) + Tx(0, 2, 'LIVE', 52, '#ff2d55') + (barred ? Li('M-105,-115L105,95', INK, 30) + Li('M-105,-115L105,95', '#1d1a26', 18) : '')); }
+export function boardGame(x, y, k = 1, t = 0) {
+  let s = R(-150, -100, 300, 200, '#c0392b', { r: 10, sw: 6 }) + R(-150, -100, 300, 200, '#ffffff', { r: 10, stroke: false, op: 0.0 }) + R(-120, -70, 240, 140, '#f3d27a', { r: 8, sw: 4 });
+  s += Tx(0, -5, 'JEU DE', 40, '#c0392b') + Tx(0, 45, 'L\'OIE', 56, '#7b3fe4');
+  for (let i = 0; i < 4; i++) s += El(-110 + i * 70, -80, 26, 6, '#e8e1d5', { stroke: false, op: 0.7 });
+  return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s);
+}
+export function dust(x, y, t, n = 10, spread = 160) { let s = ''; for (let i = 0; i < n; i++) { const a = (t * 0.6 + i / n) % 1; s += Ci(x + Math.sin(i * 7.1) * spread * (0.4 + a), y - a * 160 - (i % 3) * 20, 7 + (i % 3) * 3, '#e8dcc6', { sw: 2.5, op: 1 - a }); } return s; }
+export function candle(x, y, k = 1, t = 0) {
+  const fl = 1 + Math.sin(t * 17) * 0.08 + Math.sin(t * 7) * 0.05;
+  return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Ci(0, -150, 140 * fl, '#ffcf66', { stroke: false, op: 0.18 }) + Ci(0, -150, 70 * fl, '#ffd98a', { stroke: false, op: 0.3 }) + El(0, 0, 50, 14, '#d0b48c') + R(-22, -110, 44, 110, '#fff4dc', { r: 6, sw: 4 }) + Pa(`M0,-112q-18,-22 0,-${f(52 * fl)}q18,24 0,${f(52 * fl)}Z`, '#ffb020', { sw: 4 }) + Pa(`M0,-115q-7,-10 0,-24q7,10 0,24Z`, '#fff1b0', { stroke: false }));
+}
+export function plate(x, y, k = 1, pasta = true) {
+  let s = El(0, 0, 110, 34, '#ffffff', { sw: 4 }) + El(0, -3, 76, 22, '#f4efe6', { sw: 2 });
+  if (pasta) { s += El(0, -16, 62, 22, '#ffd27a', { sw: 3 }); for (let i = 0; i < 5; i++) s += Li(`M${-45 + i * 20},${-22 + (i % 2) * 6}q10,-10 20,0`, '#e5a83a', 3); s += Ci(-10, -30, 12, '#e0533a', { sw: 2 }); }
+  return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s);
+}
+export function catCushion(x, y, k = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, El(0, 0, 170, 52, '#7b3fe4') + El(0, -10, 130, 30, '#9b6bf0', { stroke: false })); }
+export function thermometer(x, y, k = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)}) rotate(-35)`, R(-9, -70, 18, 90, '#ffffff', { r: 9, sw: 4 }) + Ci(0, 26, 15, '#ff3b3b', { sw: 4 }) + R(-4, -30, 8, 50, '#ff3b3b', { stroke: false })); }
+export function storyRing(x, y, r, k = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Ci(0, 0, r, 'none', { sw: r * 0.16, stroke: '#ff7a1a' }) + Ci(0, 0, r, 'none', { sw: r * 0.08, stroke: '#e5368a' })); }
+export function tear(x, y, k = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Pa('M0,-20Q14,0 0,12Q-14,0 0,-20Z', '#6ec6ff', { sw: 3 })); }
+export function lightning(x, y, k = 1) { return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Pa('M0,0L-60,160H-10L-50,330L70,120H15L50,0Z', '#fff36b', { sw: 6 })); }
+export function rain(t, dark = false, n = 90) { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 137) % 1500 - 200, y = ((t * 1900 + i * 263) % 2400) - 300; s += Li(`M${x},${y}l-14,60`, dark ? '#9fb4ff' : '#bcd6ff', 4, ' opacity="0.65"'); } return s; }
+export function flowers(x, y) { return [-24, 0, 24].map((dx, i) => Li(`M${x + dx * 0.3},${y}L${x + dx},${y - 50}`, '#3c9a52', 5) + Ci(x + dx, y - 58, 16, ['#ff6b9a', '#ffd23f', '#ff7a1a'][i], { sw: 3.5 })).join(''); }
+
+// ------------------------------------------------------------------ decors
+export const DECORS = {
+  // maternity: pastel blue room, bed with flowers, window on the city
+  maternite(t) {
+    let s = room({ wall: '#dff0f5', wall2: '#cbe6ee', floor: '#e9e4ef', floorLine: '#d3cbe0' });
+    s += windowFrame(120, 230, 560, 520, '#bfe6ff', [0, 1, 2, 3].map(i => R(150 + i * 130, 480 - i * 40, 100, 400, ['#9fb4d6', '#b8c6e6', '#8ea5cc', '#a9b9db'][i], { sw: 4 })).join(''), '#f7d6e3');
+    s += frame(780, 330, 200, 160, '#ffe7a8') + realHeart(880, 410, 1.2);
+    s += R(820, 620, 200, 240, '#ffffff', { r: 12 }) + R(840, 650, 160, 70, '#e3f2ff', { sw: 3 }) + Ci(920, 780, 18, '#7fd3ff', { sw: 3 });
+    s += Li('M60,1100V820', INK, 8) + Ci(60, 800, 26, '#ffffff', { sw: 4 });
+    s += El(540, 1700, 640, 120, '#ffffff', { op: 0.0, stroke: false });
+    return s;
+  },
+  bed() { // foreground hospital bed (drawn over the room)
+    return R(-120, 1080, 900, 300, '#ffffff', { r: 30 }) + R(-120, 1050, 900, 90, '#a5dff5', { r: 30 }) + R(-150, 860, 70, 560, '#cfd8e3', { r: 18 }) + R(-60, 980, 260, 110, '#ffffff', { r: 50, sw: 4 }) + R(-120, 1360, 40, 120, '#9aa3b5') + R(700, 1360, 40, 120, '#9aa3b5');
+  },
+  crib(t) {
+    let s = R(-300, -300, 1680, 2600, '#fde9f1', { stroke: false });
+    for (let i = 0; i < 9; i++) s += Ci(-200 + i * 180, 160 + (i % 2) * 120, 26, '#ffd0e2', { stroke: false });
+    s += R(-300, 1250, 1680, 1200, '#f7c6d8', { stroke: false }) + Li('M-300,1250H1380', INK, 4);
+    // mobile
+    s += Li('M540,-300V160', INK, 5) + Li('M380,170H700', INK, 5) + [[380, '#ffd23f'], [540, '#7fd3ff'], [700, '#ff9ab8']].map(([x, c]) => Li(`M${x},170V${240}`, INK, 3) + `<path d="${starD(x, 280, 38, 16)}" fill="${c}" stroke="${INK}" stroke-width="4"/>`).join('');
+    return s;
+  },
+  cribFront() { let s = R(110, 1180, 860, 50, '#ffffff', { r: 20 }) + R(110, 1500, 860, 60, '#ffffff', { r: 20 }); for (let i = 0; i < 12; i++) s += R(140 + i * 70, 1220, 26, 290, '#ffffff', { r: 12, sw: 4 }); return s + R(70, 1140, 60, 560, '#ffffff', { r: 20 }) + R(950, 1140, 60, 560, '#ffffff', { r: 20 }); },
+  // living room turned into a studio (sponsor banner, softbox)
+  salon_studio(t) {
+    let s = room({ wall: '#fff1e0', wall2: '#ffe0c2', floor: '#e2cfb7', floorLine: '#c9b296' });
+    s += R(160, 240, 760, 300, '#ffffff', { r: 20, sw: 6 }) + Tx(540, 360, 'COUCHES', 110, '#3d8bff', { stroke: INK, sw: 10 }) + Tx(540, 480, 'DOUDOU®', 90, '#ff7a1a', { stroke: INK, sw: 9 });
+    for (let i = 0; i < 5; i++) s += Ci(220 + i * 160, 600, 30, ['#ffd23f', '#7fd3ff', '#ff9ab8'][i % 3], { sw: 4 });
+    s += plant(-60, 1080, 1.4) + plant(1140, 1080, 1.4);
+    s += El(540, 1400, 640, 150, '#cfe8ff', { sw: 5 }) + El(540, 1400, 540, 110, 'none', { stroke: '#b4d8fb', sw: 6 });
+    return s;
+  },
+  // party room (birthday): bunting, balloons, gift pile
+  fete(t, o = {}) {
+    let s = room({ wall: o.wall || '#ffe9f2', wall2: o.wall2 || '#ffd6e6', floor: '#eedcc8', floorLine: '#d6c0a4' });
+    let b = 'M-300,180'; for (let i = 0; i < 12; i++) b += `Q${-230 + i * 140},250 ${-160 + i * 140},180`;
+    s += Li(b, INK, 4);
+    for (let i = 0; i < 12; i++) s += Pa(`M${-280 + i * 140},${195}l50,0l-25,70Z`, ['#ffd23f', '#3dc9a5', '#7b3fe4', '#ff7a1a', '#ff6b9a'][i % 5], { sw: 3.5 });
+    s += R(260, 330, 560, 150, '#ffffff', { r: 20, sw: 6 }) + Tx(540, 430, o.banner || 'JOYEUX ANNIV', 72, o.bannerColor || '#ff6b9a', { stroke: INK, sw: 7 });
+    for (const [x, y, c] of [[60, 520, '#ff9ab8'], [140, 640, '#7fd3ff'], [-10, 700, '#ffd23f'], [1000, 560, '#3dc9a5'], [940, 690, '#ff7a1a']]) s += Li(`M${x},${y + 60}L${x + 15},1000`, INK, 2.5) + El(x, y, 52, 62, c, { sw: 4.5 }) + El(x - 16, y - 20, 10, 16, '#ffffff', { stroke: false, op: 0.5 });
+    return s;
+  },
+  table(y = 1250, w = 900, col = '#ffffff') { return R(540 - w / 2, y, w, 60, col, { r: 14 }) + R(540 - w / 2 + 20, y + 50, w - 40, 260, mix(col, '#ff9ab8', 0.25), { r: 4 }) + Li(`M${540 - w / 2 + 40},${y + 60}v240M${540 + w / 2 - 40},${y + 60}v240`, INK, 4); },
+  // school yard with building and windows
+  cour(t) {
+    let s = R(-300, -300, 1680, 2600, '#bfe6ff', { stroke: false });
+    s += R(-300, 250, 1680, 760, '#e8704a') + R(-300, 230, 1680, 40, '#b95634');
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) s += R(-230 + i * 180, 330 + r * 260, 120, 160, '#fff3c4', { r: 6 }) + Li(`M${-170 + i * 180},${330 + r * 260}v160`, INK, 4);
+    s += R(380, 760, 320, 250, '#2e4a7a', { r: 8 }) + Li('M540,760V1010', INK, 5) + R(400, 690, 280, 70, '#1f2a52', { r: 8 }) + Tx(540, 742, 'ÉCOLE', 54, '#ffffff');
+    s += Ci(540, 170, 50, '#ffffff', { sw: 6 }) + Li('M540,170V138M540,170H566', INK, 5);
+    s += R(-300, 1010, 1680, 1400, '#c9b79c', { stroke: false }) + Li('M-300,1010H1380', INK, 5);
+    s += El(540, 1500, 380, 90, 'none', { stroke: '#ffffff', sw: 7, op: 0.8 }) + Li('M-300,1300H1380', '#ffffff', 7, ' opacity="0.7"');
+    return s;
+  },
+  // pastel bedroom
+  chambre(t, o = {}) {
+    let s = room({ wall: '#e8f3e4', wall2: '#d3ead0', floor: '#e6d3bd', floorLine: '#ccb393', dark: o.dark || 0 });
+    s += windowFrame(560, 250, 420, 440, o.night ? '#2a2f6b' : '#bfe6ff', o.night ? [0, 1, 2, 3, 4].map(i => Ci(600 + i * 80, 320 + (i % 2) * 120, 5, '#fff7c2', { stroke: false })).join('') : Ci(660, 330, 50, '#fff3a0', { sw: 4 }), '#9fd3a8');
+    s += frame(130, 300, 220, 170, '#ffd6a8') + `<path d="${starD(240, 385, 50, 22)}" fill="#ffd23f" stroke="${INK}" stroke-width="4"/>` + frame(170, 520, 150, 120, '#c9e7ff');
+    s += R(-200, 820, 560, 320, '#7b3fe4', { r: 20 }) + R(-200, 780, 560, 90, '#ffffff', { r: 20 }) + R(-230, 700, 60, 460, '#a07850', { r: 10 });
+    s += El(560, 1450, 560, 130, '#ffd27a', { sw: 5 });
+    return s;
+  },
+  // modern living room (sofa + lamp)
+  salon(t, o = {}) {
+    let s = room({ wall: o.wall || '#f3e6ff', wall2: o.wall2 || '#e6d3fb', floor: '#e2cfb7', floorLine: '#c9b296', dark: o.dark || 0 });
+    s += frame(140, 280, 240, 190, '#ffd6e6') + realHeart(260, 375, 1.3) + frame(440, 240, 200, 260, '#c9f0e4') + frame(700, 300, 240, 180, '#ffe7a8');
+    s += R(60, 760, 960, 260, o.sofa || '#5b6ee1', { r: 50 }) + R(10, 860, 140, 280, o.sofa || '#5b6ee1', { r: 40 }) + R(930, 860, 140, 280, o.sofa || '#5b6ee1', { r: 40 }) + R(120, 960, 840, 160, shade(o.sofa || '#5b6ee1', 1.12), { r: 26 });
+    s += Li('M1150,1100V560', INK, 8) + Pa('M1080,560L1220,560L1190,440L1110,440Z', o.lampOn === false ? '#9aa3b5' : '#ffd27a');
+    if (o.dark && o.lampOn !== false) s += Ci(1150, 520, 200, '#ffd98a', { stroke: false, op: 0.15 });
+    return s;
+  },
+  // city park (trees, benches) for the girlfriend scene
+  parc(t) {
+    let s = R(-300, -300, 1680, 2600, '#ffe7d1', { stroke: false });
+    for (let i = 0; i < 9; i++) s += R(-260 + i * 190, 280 - (i % 3) * 60, 160, 600, ['#efd9b8', '#e8cfa8', '#f3e0c4'][i % 3], { sw: 4 }) + [0, 1, 2, 3, 4].map(r => R(-235 + i * 190, 320 - (i % 3) * 60 + r * 100, 40, 60, '#9fc4e8', { sw: 2.5 }) + R(-165 + i * 190, 320 - (i % 3) * 60 + r * 100, 40, 60, '#9fc4e8', { sw: 2.5 })).join('');
+    for (let i = 0; i < 8; i++) s += Ci(-240 + i * 220, 860, 120, ['#7fcf8a', '#69c07a', '#8bd696'][i % 3], { sw: 5 });
+    s += R(-300, 900, 1680, 1500, '#9fdc8f', { stroke: false }) + Li('M-300,900H1380', INK, 5);
+    s += Pa('M300,900L780,900L1180,2300L-100,2300Z', '#f0dcb4', { sw: 5 });
+    s += R(780, 960, 260, 26, '#a0703f', { r: 8 }) + R(780, 1000, 260, 26, '#a0703f', { r: 8 }) + Li('M800,1030v60M1020,1030v60', INK, 6);
+    return s;
+  },
+  // night street under a storm (house windows switch off at t_off)
+  rue_nuit(t, o = {}) {
+    let s = R(-300, -300, 1680, 2600, '#1f1d4a', { stroke: false });
+    for (let i = 0; i < 8; i++) Ci(0, 0, 0, '');
+    s += Pa('M-300,300Q100,180 400,260T1380,220V-300H-300Z', '#2c2a63', { stroke: false });
+    for (const [x, y, r] of [[200, 200, 120], [700, 140, 160], [1000, 260, 110]]) s += El(x, y, r * 1.4, r * 0.6, '#3e3c7a', { sw: 5 });
+    const off = o.off !== undefined && t > o.off;
+    for (let i = 0; i < 5; i++) {
+      const x = -260 + i * 330, h = 420 + (i % 2) * 120, y = 1000 - h;
+      s += R(x, y, 280, h, ['#5a5f8f', '#6b5f9a', '#4f6a8f'][i % 3]) + Pa(`M${x - 20},${y}L${x + 140},${y - 110}L${x + 300},${y}Z`, '#3a3566');
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { const lit = !off || ((i + r + c) % 7 === 9); s += R(x + 40 + c * 120, y + 60 + r * 150, 80, 100, lit ? '#ffd27a' : '#20224a', { sw: 4 }); if (lit) s += R(x + 20 + c * 120, y + 40 + r * 150, 120, 140, '#ffd27a', { stroke: false, op: 0.12 }); }
+    }
+    s += R(-300, 1000, 1680, 1400, '#2b2d4f', { stroke: false }) + Li('M-300,1000H1380', INK, 5) + R(-300, 1000, 1680, 90, '#4a4c70') + [0, 1, 2, 3, 4, 5].map(i => R(-250 + i * 280, 1500, 160, 22, '#ffd27a', { stroke: false, op: 0.6 })).join('');
+    for (const x of [100, 900]) s += Li(`M${x},1000V560`, INK, 12) + Li(`M${x},1000V560`, '#555a7a', 6) + R(x - 30, 520, 60, 50, off ? '#3a3d5f' : '#fff1b0', { r: 8 });
+    return s;
+  },
+  // warm kitchen at night, lit by a candle
+  cuisine(t) {
+    let s = room({ wall: '#f6e3c8', wall2: '#ecd0a8', floor: '#d9bfa0', floorLine: '#bf9f7d' });
+    s += R(-300, 260, 1680, 70, '#b2794a') + [0, 1, 2, 3].map(i => R(-200 + i * 400, 380, 300, 300, '#e9b97f', { r: 10 }) + Ci(-50 + i * 400, 640, 10, INK, { stroke: false })).join('');
+    s += windowFrame(400, 330, 280, 300, '#2a2f6b', [0, 1, 2].map(i => Ci(440 + i * 90, 380 + (i % 2) * 80, 5, '#fff7c2', { stroke: false })).join(''), null);
+    s += R(-300, -300, 1680, 2600, '#2a1838', { stroke: false, op: 0.38 });
+    return s;
+  },
+  kitchenTable() { return El(540, 1330, 640, 120, '#c98b55') + El(540, 1320, 600, 100, '#d99a62', { stroke: false }) + R(140, 1380, 50, 500, '#9a6a3d', { r: 8 }) + R(890, 1380, 50, 500, '#9a6a3d', { r: 8 }); },
+  // phone screen UI filling the frame (inner scene drawn by caller)
+  phoneUI(t, o = {}) {
+    let s = R(-300, -300, 1680, 2600, '#2b2340', { stroke: false });
+    s += R(110, 160, 860, 1600, '#1d1a26', { r: 90, sw: 8 }) + R(140, 200, 800, 1520, '#fde9f1', { r: 60, sw: 4 });
+    s += R(440, 190, 200, 40, '#1d1a26', { r: 20, stroke: false });
+    return s;
+  },
+};
+export function starD(cx, cy, R0, r0) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r0 : R0; d += (i ? 'L' : 'M') + f(cx + Math.cos(a) * rr) + ',' + f(cy + Math.sin(a) * rr); } return d + 'Z'; }

@@ -443,11 +443,11 @@ function arm(p, app, side, ang, opts = {}) {
   if (bend) {
     const l1 = len * 0.5, l2 = len * 0.52;
     g += cel(rrect(-p.armW / 2, -p.armW * 0.3, p.armW, l1 + p.armW * 0.5, p.armW / 2), sleeveCol, p.armW * 0.12, p.armW, { k: 0.86 });
-    g += `<g transform="translate(0,${f(l1)}) rotate(${f(bend * side)})">` + cel(rrect(-p.armW / 2, -p.armW * 0.45, p.armW, l2, p.armW / 2), shortSleeve ? app.skin : sleeveCol, p.armW * 0.12, p.armW, { k: 0.86 }) + C(0, l2 - 2, p.hand, app.skin) + (opts.hold || '') + '</g>';
+    g += `<g transform="translate(0,${f(l1)}) rotate(${f(bend * side)})">` + cel(rrect(-p.armW / 2, -p.armW * 0.45, p.armW, l2, p.armW / 2), shortSleeve ? app.skin : sleeveCol, p.armW * 0.12, p.armW, { k: 0.86 }) + C(0, l2 - 2, p.hand, app.skin) + (opts.hold ? `<g transform="translate(0,${f(l2 - 2)}) rotate(${f((ang - bend) * side)})">${opts.hold}</g>` : '') + '</g>';
   } else {
     g += cel(rrect(-p.armW / 2, -p.armW * 0.3, p.armW, len, p.armW / 2), shortSleeve ? app.skin : sleeveCol, p.armW * 0.12, p.armW, { k: 0.86 });
     if (shortSleeve) g += cel(rrect(-p.armW * 0.62, -p.armW * 0.4, p.armW * 1.24, len * 0.38, p.armW * 0.45), sleeveCol, p.armW * 0.12, p.armW, { k: 0.86 });
-    g += C(0, len - 1, p.hand, app.skin) + (opts.hold ? `<g transform="translate(0,${f(len)})">${opts.hold}</g>` : '');
+    g += C(0, len - 1, p.hand, app.skin) + (opts.hold ? `<g transform="translate(0,${f(len)}) rotate(${f(ang * side)})">${opts.hold}</g>` : '');
   }
   return `<g transform="translate(${f(sx)},${f(sy)}) rotate(${f(-ang * side)})">${g}</g>`;
 }
@@ -467,6 +467,11 @@ export function poseArms(pose, t = 0) {
     case 'phone': return { L: 6, R: -12, bendR: 120 };
     case 'hold': return { L: -8, R: -8, bendL: 70, bendR: 70 };
     case 'sit': return { L: -6, R: -6, bendL: 50, bendR: 50 };
+    case 'selfie': return { L: 6, R: 150, bendR: 30 };
+    case 'hug': return { L: 40, R: 40, bendL: 110, bendR: 110 };
+    case 'hold_up': return { L: 150, R: 150 };
+    case 'present': return { L: 50, R: 50, bendL: 70, bendR: 70 };
+    case 'reach': return { L: 6, R: 70 };
     case 'cry': return { L: 4, R: 4 };
     case 'run': return { L: 25 + s(t * 12) * 30, R: 25 - s(t * 12) * 30, bendL: 60, bendR: 60 };
     default: return { L: 6 + s(t * 2) * 1.5, R: 6 + s(t * 2 + 1) * 1.5 };
