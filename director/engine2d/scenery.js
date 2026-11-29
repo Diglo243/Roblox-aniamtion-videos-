@@ -313,3 +313,83 @@ Object.assign(DECORS, {
   },
 });
 const TOPS2 = ['#ff6b6b', '#3dc9a5', '#ffd23f', '#5b6ee1', '#ff9ab8', '#ff7a1a'];
+
+// ------------------------------------------------------------------ props & decors (petit dernier)
+export function bush(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, [[-80, -40, 70], [0, -70, 85], [80, -40, 70], [-40, -10, 60], [40, -10, 60]].map(([dx, dy, r]) => Ci(dx, dy, r, '#4caf6a', { sw: 5 })).join('') + Ci(-20, -60, 10, '#ff6b6b', { stroke: false }) + Ci(50, -30, 8, '#ff6b6b', { stroke: false })); }
+export function bike(x, y, k = 1, rot = 0) {
+  const rust = '#b5651d';
+  return G(`translate(${f(x)},${f(y)}) rotate(${rot}) scale(${f(k)})`, Ci(-110, 0, 70, 'none', { sw: 10 }) + Ci(110, 0, 70, 'none', { sw: 10 }) + Ci(-110, 0, 70, 'none', { sw: 4, stroke: '#9aa3b5' }) + Ci(110, 0, 70, 'none', { sw: 4, stroke: '#9aa3b5' }) +
+    Li('M-110,0L-20,-90L80,-90L110,0M-20,-90L0,0L80,-90M0,0L-110,0', INK, 14) + Li('M-110,0L-20,-90L80,-90L110,0M-20,-90L0,0L80,-90M0,0L-110,0', rust, 8) +
+    R(-50, -120, 70, 18, '#2b2421', { r: 8, stroke: false }) + Li('M80,-90L70,-150L40,-160', INK, 8) + [[-60, -60, '#ff6b9a'], [30, -70, '#3dc9a5'], [50, -40, '#ffd23f']].map(([a, b, c]) => R(a, b, 34, 20, c, { r: 4, sw: 2.5 })).join(''));
+}
+export function crack(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Li('M0,0L-60,-80L-90,-200M0,0L80,-60L200,-90M0,0L30,90L10,220M0,0L-90,40L-230,70M-60,-80L-130,-60M80,-60L100,-150M30,90L110,140', '#ffffff', 9) + Li('M0,0L-60,-80L-90,-200M0,0L80,-60L200,-90M0,0L30,90L10,220M0,0L-90,40L-230,70M-60,-80L-130,-60M80,-60L100,-150M30,90L110,140', INK, 3)); }
+export function vaseBroken(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Pa('M-70,0L-50,-50L-10,-40L-30,0Z', '#3d8bff', { sw: 4 }) + Pa('M10,0L20,-70L60,-30L50,0Z', '#3d8bff', { sw: 4 }) + Pa('M-120,0L-100,-25L-80,0Z', '#3d8bff', { sw: 3 }) + Pa('M80,0L95,-20L120,0Z', '#3d8bff', { sw: 3 }) + flowers(-5, 0)); }
+export function suitcase(x, y, k = 1, col = '#7b3fe4') { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-110, -230, 220, 230, col, { r: 20, sw: 6 }) + R(-40, -270, 80, 46, 'none', { r: 12, sw: 10 }) + Li('M-60,-230V0M60,-230V0', shade(col, 0.75), 6) + Ci(-80, 8, 14, '#2b2421', { sw: 3 }) + Ci(80, 8, 14, '#2b2421', { sw: 3 }) + R(-30, -150, 60, 40, '#ffd23f', { r: 6, sw: 3 })); }
+export function snow(t, n = 40) { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 211) % 1400 - 160, y = ((t * 260 + i * 331) % 2300) - 250; s += Tx(x, y, '❄', 46, '#ffffff', { font: 'sans-serif', stroke: '#7fb6ff', sw: 3 }); } return s; }
+export function postcard(x, y, k = 1, inner = '', txt = 'Bisous de la colo !') { return G(`translate(${f(x)},${f(y)}) scale(${f(k)}) rotate(-5)`, R(-260, -170, 520, 340, '#fffaf0', { r: 10, sw: 6 }) + `<clipPath id="pcl"><rect x="-240" y="-150" width="280" height="300" rx="6"/></clipPath><rect x="-240" y="-150" width="280" height="300" rx="6" fill="#bfe6ff" stroke="${INK}" stroke-width="3"/><g clip-path="url(#pcl)">${inner}</g>` + Tx(150, -40, txt.split(' ').slice(0, 2).join(' '), 34, '#e5368a', { font: 'LG' }) + Tx(150, 10, txt.split(' ').slice(2).join(' '), 34, '#e5368a', { font: 'LG' }) + R(160, -150, 70, 80, '#ff6b6b', { r: 4, sw: 3 }) + Li('M70,60H230M70,100H230', '#9aa3b5', 3)); }
+export function tag(x, y, txt, k = 1, crossed = true, col = '#ffffff') { const w = txt.length * 30 + 60; return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-w / 2, -40, w, 80, col, { r: 14, sw: 5 }) + Tx(0, 18, txt, 48, INK) + (crossed ? Li(`M${-w / 2 - 10},10L${w / 2 + 10},-10`, '#ff3b3b', 9) : '')); }
+export function clockFace(x, y, r, t, speed = 1) { const a = t * speed * 6.283, b = a / 12; return Ci(x, y, r, '#ffffff', { sw: 6 }) + Li(`M${x},${y}L${f(x + Math.sin(a) * r * 0.8)},${f(y - Math.cos(a) * r * 0.8)}`, INK, 5) + Li(`M${x},${y}L${f(x + Math.sin(b) * r * 0.5)},${f(y - Math.cos(b) * r * 0.5)}`, INK, 8) + Ci(x, y, 7, INK, { stroke: false }); }
+
+Object.assign(DECORS, {
+  aire(t) {
+    let s = R(-300, -300, 1680, 2600, '#bfe6ff', { stroke: false });
+    for (const [x, w] of [[-100, 380], [500, 460], [1050, 380]]) s += El(x, 230, w * 0.5, 60, '#ffffff', { sw: 5 });
+    s += Pa('M-300,820Q100,700 500,780T1380,760V980H-300Z', '#8bd696', { sw: 5 });
+    s += R(-300, 960, 1680, 300, '#6b7080', { stroke: false }) + Li('M-300,960H1380', INK, 5) + [0, 1, 2, 3, 4, 5].map(i => R(-260 + i * 300, 1100, 160, 18, '#ffffff', { stroke: false })).join('');
+    s += R(-300, 1260, 1680, 1200, '#d9d2c6', { stroke: false }) + Li('M-300,1260H1380', INK, 5);
+    s += Li('M920,1260V700', INK, 12) + Li('M920,1260V700', '#9aa3b5', 6) + R(780, 560, 280, 160, '#2e7d4f', { r: 14, sw: 6 }) + Tx(920, 660, 'AIRE', 72, '#ffffff');
+    s += R(60, 1000, 220, 200, '#ffffff', { r: 8 }) + R(60, 980, 220, 50, '#ff6b6b', { r: 8 }) + Tx(170, 1130, 'WC', 60, '#3d8bff');
+    return s;
+  },
+  autoroute(t) {
+    let s = R(-300, -300, 1680, 2600, '#bfe6ff', { stroke: false });
+    s += Pa('M-300,900Q200,760 600,840T1380,800V1100H-300Z', '#8bd696', { sw: 5 });
+    s += Pa('M440,1000L640,1000L1300,2300L-220,2300Z', '#6b7080', { sw: 5 });
+    for (let i = 0; i < 6; i++) { const a = ((t * 1.5 + i / 6) % 1); const y = 1000 + a * a * 1300, w = 6 + a * 30; s += R(540 - w / 2, y, w, 40 + a * 160, '#ffffff', { stroke: false }); }
+    s += Li('M180,1100V620', INK, 12) + R(20, 480, 320, 170, '#3d6fb0', { r: 14, sw: 6 }) + Tx(180, 555, 'PARIS', 56, '#ffffff') + Tx(180, 620, '300 km', 50, '#ffffff');
+    return s;
+  },
+  carInside(t) { // front view through the windshield
+    let s = R(-300, -300, 1680, 2600, '#bfe6ff', { stroke: false }) + R(-300, 900, 1680, 300, '#8bd696', { stroke: false }) + Pa('M440,900L640,900L1000,1400L80,1400Z', '#6b7080', { stroke: false });
+    s += Pa('M-300,-300H1380V2300H-300Z M60,380Q540,280 1020,380L1080,1180H0Z', '#4a5068', { extra: ' fill-rule="evenodd"' });
+    return s;
+  },
+  dashboard() { return R(-300, 1180, 1680, 1200, '#3a3f52') + R(-300, 1150, 1680, 60, '#2b2f3a') + Ci(300, 1350, 150, '#2b2f3a', { sw: 8 }) + Ci(300, 1350, 120, 'none', { sw: 14, stroke: '#1d1a26' }) + R(620, 1260, 260, 120, '#1d1a26', { r: 16, sw: 4 }) + Tx(750, 1340, '0 km/h', 44, '#7fd3ff'); },
+  gare(t) {
+    let s = R(-300, -300, 1680, 2600, '#e9e4d8', { stroke: false });
+    for (let i = 0; i < 7; i++) s += Pa(`M${-300 + i * 260},-300L${-170 + i * 260},250L${-40 + i * 260},-300Z`, '#d6cfbf', { stroke: false });
+    s += Li('M-300,250H1380', INK, 5) + R(-300, 250, 1680, 40, '#b0a798');
+    // train
+    s += R(-300, 420, 1680, 520, '#3d6fb0', { r: 30 }) + R(-300, 820, 1680, 60, '#ffd23f', { stroke: false }) + [...Array(6)].map((_, i) => R(-240 + i * 280, 500, 200, 200, '#bfe6ff', { r: 20, sw: 5 })).join('') + R(1000, 500, 140, 380, '#2e4a7a', { r: 10, sw: 5 });
+    s += R(-300, 940, 1680, 60, '#555a70') + R(-300, 1000, 1680, 1400, '#c9c2b4', { stroke: false }) + Li('M-300,1000H1380', INK, 5) + R(-300, 1030, 1680, 30, '#ffd23f', { stroke: false });
+    s += Li('M120,250V120', INK, 8) + clockFace(120, 120, 60, 0.35, 0) + R(700, 300, 260, 100, '#1f2a52', { r: 12, sw: 5 }) + Tx(830, 368, 'QUAI 3', 50, '#ffffff');
+    return s;
+  },
+  couloir(t) {
+    let s = room({ wall: '#e6f0ff', wall2: '#d3e2fb', floor: '#e2cfb7', floorLine: '#c9b296' });
+    s += R(700, 360, 300, 740, '#f4efe6', { r: 8, sw: 6 }) + Ci(730, 760, 14, '#ffd23f', { sw: 3 }) + R(740, 420, 220, 90, '#3d8bff', { r: 12, sw: 4 }) + Tx(850, 482, 'SDB', 56, '#ffffff');
+    s += frame(120, 330, 220, 170, '#ffd6e6') + realHeart(230, 415, 1.2);
+    return s;
+  },
+  douche(t) {
+    let s = R(-300, -300, 1680, 2600, '#cfe8ff', { stroke: false });
+    for (let r = 0; r < 14; r++) for (let c = 0; c < 10; c++) s += R(-300 + c * 170, -300 + r * 170, 170, 170, 'none', { sw: 3, stroke: '#a9cdee' });
+    s += Li('M540,-300V200', INK, 12) + Li('M540,-300V200', '#c8ccd6', 6) + Pa('M440,200H640L600,260H480Z', '#c8ccd6', { sw: 5 });
+    s += R(-300, 1300, 1680, 1100, '#e8f2fb', { stroke: false }) + Li('M-300,1300H1380', INK, 5);
+    return s;
+  },
+});
+
+// photo album: pages with a grid of photos; photos[i] = { svg, blur } drawn in 200x150 slots
+export function album(x, y, k = 1, photos = [], o = {}) {
+  let s = R(-500, -340, 1000, 680, '#7b3fe4', { r: 24, sw: 7 }) + R(-470, -310, 460, 620, '#fffaf0', { r: 10, sw: 4 }) + R(10, -310, 460, 620, '#fffaf0', { r: 10, sw: 4 }) + Li('M0,-330V330', INK, 6);
+  const slots = []; for (const px of [-470, 10]) for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) slots.push([px + 20 + c * 220, -290 + r * 200]);
+  slots.forEach(([sx, sy], i) => {
+    const ph = photos[i]; if (!ph) return;
+    const id = `alb${i}${o.id || ''}`;
+    s += `<clipPath id="${id}c"><rect x="${sx}" y="${sy}" width="200" height="160" rx="6"/></clipPath>` + R(sx - 8, sy - 8, 216, 176, '#ffffff', { r: 6, sw: 3 }) +
+      (ph.blur ? `<filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f(ph.blur)}"/></filter>` : '') +
+      `<g clip-path="url(#${id}c)"><rect x="${sx}" y="${sy}" width="200" height="160" fill="${ph.bg || '#bfe6ff'}"/><g${ph.blur ? ` filter="url(#${id}f)"` : ''} transform="translate(${sx},${sy})">${ph.svg || ''}</g></g>` + R(sx, sy, 200, 160, 'none', { r: 6, sw: 3 });
+  });
+  return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s);
+}
