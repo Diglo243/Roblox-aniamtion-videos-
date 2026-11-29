@@ -229,3 +229,87 @@ export const DECORS = {
   },
 };
 export function starD(cx, cy, R0, r0) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r0 : R0; d += (i ? 'L' : 'M') + f(cx + Math.cos(a) * rr) + ',' + f(cy + Math.sin(a) * rr); } return d + 'Z'; }
+
+// ------------------------------------------------------------------ props (twin video)
+export function guitar(x, y, k = 1, rot = -25) {
+  const body = Pa('M-40,-60C-90,-70 -100,0 -70,20C-110,50 -90,120 -20,110C40,105 60,60 30,30C60,0 40,-60 -40,-60Z', '#d9822b', { sw: 5 });
+  return G(`translate(${f(x)},${f(y)}) rotate(${rot}) scale(${f(k)})`, body + Ci(-25, 20, 22, '#5a3218', { sw: 4 }) + R(-10, -230, 22, 190, '#7a4a26', { r: 4, sw: 4 }) + R(-18, -270, 38, 50, '#5a3218', { r: 8, sw: 4 }) + R(-45, 70, 50, 12, '#5a3218', { r: 3, sw: 3 }) + Li('M-5,-225V80M5,-225V80', '#f4efe6', 1.5));
+}
+const G = (tr, s) => `<g transform="${tr}">${s}</g>`;
+export function mic(k = 1) { return G(`scale(${k})`, R(-8, -10, 16, 70, '#2b2f3a', { r: 6, sw: 3 }) + Ci(0, -24, 20, '#9aa3b5', { sw: 4 }) + Li('M-12,-30h24M-12,-20h24', '#5a6070', 2)); }
+export function trophy(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Pa('M-70,-160H70Q70,-60 0,-40Q-70,-60 -70,-160Z', '#ffcf33', { sw: 6 }) + Li('M-70,-140Q-120,-140 -100,-95Q-90,-75 -55,-75M70,-140Q120,-140 100,-95Q90,-75 55,-75', INK, 14) + Li('M-70,-140Q-120,-140 -100,-95Q-90,-75 -55,-75M70,-140Q120,-140 100,-95Q90,-75 55,-75', '#ffcf33', 7) + R(-14, -42, 28, 50, '#e0a81e', { sw: 5 }) + R(-55, 6, 110, 34, '#7a4a26', { r: 6, sw: 5 }) + `<path d="${starD(0, -110, 26, 11)}" fill="#fff3a0" stroke="${INK}" stroke-width="3"/>`); }
+export function medal(x, y, k = 1, label = '') { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Pa('M-30,-110L-10,-20H10L30,-110Z', '#3d8bff', { sw: 4 }) + Ci(0, 10, 38, '#c8ccd6', { sw: 5 }) + Ci(0, 10, 24, 'none', { sw: 3, stroke: '#9aa3b5' }) + (label ? Tx(0, 22, label, 30, INK, { font: 'CAP' }) : '')); }
+export function paper(x, y, k = 1, lines = [], o = {}) { // sheet of paper with handwritten lines (array of [text,size,color])
+  let s = R(-150, -200, 300, 400, o.color || '#ffffff', { r: 6, sw: 5 }) + (o.ruled ? [0, 1, 2, 3, 4, 5, 6].map(i => Li(`M-120,${-120 + i * 45}H120`, '#bcd6ff', 2)).join('') : '');
+  lines.forEach(([t, sz, c, yy], i) => { s += Tx(0, yy ?? (-130 + i * 70), t, sz || 40, c || INK, { font: o.font || 'CAP' }); });
+  if (o.draw) s += o.draw;
+  return G(`translate(${f(x)},${f(y)}) rotate(${o.rot || 0}) scale(${f(k)})`, s);
+}
+export const castleDrawing = `<path d="M-90,120V-10H-60V-40H-30V-10H30V-40H60V-10H90V120Z" fill="#c9b8ff" stroke="#7b3fe4" stroke-width="5"/><path d="M-20,120V60Q0,40 20,60V120Z" fill="#7b3fe4"/><path d="M-75,-40L-45,-90L-15,-40Z" fill="#ff6b9a" stroke="#c0392b" stroke-width="4"/><path d="M45,-40L75,-90L105,-40Z" fill="#ff6b9a" stroke="#c0392b" stroke-width="4"/><circle cx="90" cy="-150" r="28" fill="#ffd23f"/>`;
+export const stickDrawing = `<circle cx="0" cy="-60" r="34" fill="none" stroke="#555" stroke-width="5"/><path d="M0,-26V60M0,60L-40,130M0,60L40,130M0,0L-55,20M0,0L50,-30" fill="none" stroke="#555" stroke-width="5" stroke-linecap="round"/><circle cx="-12" cy="-66" r="4" fill="#555"/><circle cx="12" cy="-66" r="4" fill="#555"/>`;
+export function fridge(x, y, k = 1, inner = '') { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-170, -720, 340, 720, '#eef3f7', { r: 26, sw: 6 }) + Li('M-170,-470H170', INK, 5) + R(130, -640, 16, 110, '#9aa3b5', { r: 8, sw: 3 }) + R(130, -400, 16, 160, '#9aa3b5', { r: 8, sw: 3 }) + inner); }
+export function bin(x, y, k = 1, inner = '') { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, inner + Pa('M-110,-230H110L90,0H-90Z', '#7a8394', { sw: 6 }) + R(-125, -250, 250, 30, '#5e6676', { r: 10, sw: 5 }) + Li('M-50,-200L-40,-20M0,-200V-20M50,-200L40,-20', '#5e6676', 5)); }
+export function speech(x, y, txt, k = 1, o = {}) { const w = Math.max(200, txt.length * (o.size || 54) * 0.62 + 80), h = (o.size || 54) * 1.9; return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-w / 2, -h / 2, w, h, o.fill || '#ffffff', { r: h / 2, sw: 6 }) + Pa(`M${o.tail ?? -30},${h / 2 - 4}L${(o.tail ?? -30) - 30},${h / 2 + 45}L${(o.tail ?? -30) + 30},${h / 2 - 4}Z`, o.fill || '#ffffff', { sw: 6 }) + R((o.tail ?? -30) - 26, h / 2 - 12, 60, 14, o.fill || '#ffffff', { stroke: false }) + Tx(0, (o.size || 54) * 0.36, txt, o.size || 54, o.color || INK)); }
+export function halo(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, El(0, 0, 60, 16, 'none', { sw: 14, stroke: INK }) + El(0, 0, 60, 16, 'none', { sw: 8, stroke: '#ffe066' })); }
+export function sparkles(x, y, t, n = 6, r = 140, c = '#ffd23f') { let s = ''; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + t * 0.8, sc = 0.6 + 0.5 * Math.abs(Math.sin(t * 4 + i)); s += `<path d="${starD(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.7, 18 * sc, 7 * sc)}" fill="${c}" stroke="${INK}" stroke-width="3"/>`; } return s; }
+export function notes(x, y, t, n = 5) { let s = ''; for (let i = 0; i < n; i++) { const a = (t * 0.5 + i / n) % 1; s += Tx(x + Math.sin(a * 6 + i) * 60 + (i % 2) * 40, y - a * 380, i % 2 ? '♪' : '♫', 80, ['#7b3fe4', '#ff7a1a', '#3dc9a5'][i % 3], { font: 'sans-serif', stroke: INK, sw: 5, extra: ` opacity="${(1 - a).toFixed(2)}"` }); } return s; }
+export function confetti(t, n = 70, area = [-100, 1180]) { let s = ''; for (let i = 0; i < n; i++) { const x = area[0] + ((i * 151) % (area[1] - area[0])), y = ((t * 520 + i * 197) % 2100) - 200, r = (t * 4 + i) % 6.28; s += `<rect x="${f(x)}" y="${f(y)}" width="22" height="12" rx="3" fill="${['#ffd23f', '#ff6b9a', '#3dc9a5', '#7b3fe4', '#ff7a1a', '#3d8bff'][i % 6]}" transform="rotate(${f(r * 57)},${f(x)},${f(y)})"/>`; } return s; }
+export function spotlight(x, topY, botY, w, op = 0.35) { return Pa(`M${x - 40},${topY}L${x + 40},${topY}L${x + w},${botY}L${x - w},${botY}Z`, '#fff6c8', { stroke: false, op }) + El(x, botY, w, w * 0.18, '#fff6c8', { stroke: false, op: op * 0.9 }); }
+export function car(x, y, k = 1, o = {}) { // side view, facing left
+  const c = o.color || '#e53950';
+  return G(`translate(${f(x)},${f(y)}) scale(${f(k * (o.flip ? -1 : 1))},${f(k)})`, Pa('M-300,-60Q-300,-130 -230,-140L-150,-150Q-100,-250 0,-250H120Q190,-250 230,-150L290,-140Q320,-130 320,-60V-20H-300Z', c, { sw: 6 }) + Pa('M-120,-155Q-80,-230 -5,-230V-155Z', '#bfe6ff', { sw: 5 }) + Pa('M20,-230H110Q160,-230 190,-155H20Z', '#bfe6ff', { sw: 5 }) + (o.inside || '') + Ci(-170, -20, 62, '#2b2f3a', { sw: 6 }) + Ci(-170, -20, 26, '#9aa3b5', { sw: 4 }) + Ci(190, -20, 62, '#2b2f3a', { sw: 6 }) + Ci(190, -20, 26, '#9aa3b5', { sw: 4 }) + R(-310, -90, 40, 26, '#fff3a0', { r: 8, sw: 4 }) + R(290, -90, 34, 26, '#ff6b6b', { r: 8, sw: 4 }));
+}
+export function ball(x, y, k = 1, rot = 0) { return G(`translate(${f(x)},${f(y)}) rotate(${rot}) scale(${f(k)})`, Ci(0, 0, 44, '#ffffff', { sw: 5 }) + `<path d="${starD(0, 0, 18, 14).replace(/L/g, 'L')}" fill="#2b2421"/>` + Li('M-30,-30L-14,-10M30,-30L14,-10M0,44V20M-42,10L-18,6M42,10L18,6', INK, 3)); }
+
+// ------------------------------------------------------------------ decors (twin video)
+Object.assign(DECORS, {
+  classe(t) {
+    let s = room({ wall: '#fff4d6', wall2: '#ffe7b0', floor: '#e6d3bd', floorLine: '#ccb393' });
+    s += R(160, 220, 760, 420, '#2e6b4f', { r: 10, sw: 8 }) + R(140, 640, 800, 24, '#a0703f', { r: 6 }) + Tx(540, 380, '2 + 2 = 4', 80, '#ffffff', { font: 'LG' }) + Tx(540, 520, 'Bonjour !', 60, '#ffffff', { font: 'LG' });
+    let b = 'M-300,150'; for (let i = 0; i < 12; i++) b += `Q${-230 + i * 140},210 ${-160 + i * 140},150`;
+    s += Li(b, INK, 4) + [...Array(12)].map((_, i) => Pa(`M${-280 + i * 140},162l50,0l-25,60Z`, ['#ffd23f', '#3dc9a5', '#7b3fe4', '#ff7a1a', '#ff6b9a'][i % 5], { sw: 3 })).join('');
+    s += Ci(1010, 300, 60, '#ffffff', { sw: 6 }) + Li('M1010,300V262M1010,300H1036', INK, 5);
+    return s;
+  },
+  desk(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-170, -20, 340, 36, '#f0c060', { r: 6 }) + R(-150, 14, 300, 120, '#e0a840', { r: 4, sw: 4 }) + Li('M-140,130v140M140,130v140', INK, 8)); },
+  foot(t) {
+    let s = R(-300, -300, 1680, 2600, '#bfe6ff', { stroke: false });
+    for (const [x, w] of [[-200, 420], [300, 520], [880, 460]]) s += El(x, 240, w * 0.5, 70, '#ffffff', { sw: 5 });
+    s += R(-300, 640, 1680, 330, '#9aa3b5') + [0, 1, 2, 3].map(r => [...Array(14)].map((_, i) => Ci(-260 + i * 120 + (r % 2) * 60, 690 + r * 70, 22, TOPS2[(i + r) % 6], { sw: 3 })).join('')).join('');
+    s += R(-300, 960, 1680, 1500, '#5cc46b', { stroke: false }) + Li('M-300,960H1380', INK, 5);
+    for (let i = 0; i < 6; i++) s += R(-300, 1060 + i * 220, 1680, 110, '#52b862', { stroke: false });
+    s += Li('M-300,1500H1380', '#ffffff', 8, ' opacity="0.85"') + El(540, 1500, 260, 70, 'none', { stroke: '#ffffff', sw: 8, op: 0.85 });
+    return s;
+  },
+  goal(x, y, k = 1) { let s = R(-300, -320, 600, 320, 'none', { sw: 0, stroke: false }); for (let i = 0; i <= 12; i++) s += Li(`M${-280 + i * 46.6},-300V0`, '#ffffff', 2.5, ' opacity="0.8"'); for (let j = 0; j <= 6; j++) s += Li(`M-280,${-300 + j * 50}H280`, '#ffffff', 2.5, ' opacity="0.8"'); s += Li('M-300,0V-320H300V0', INK, 22) + Li('M-300,0V-320H300V0', '#ffffff', 14); return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s); },
+  garage(t, o = {}) {
+    let s = R(-300, -300, 1680, 2600, '#d9d2c6', { stroke: false });
+    s += R(-300, 1180, 1680, 1300, '#a9a39a', { stroke: false }) + Li('M-300,1180H1380', INK, 5);
+    s += R(-160, 160, 320, 160, '#c7bfb2', { sw: 4 }) + R(860, 300, 360, 700, '#b0a798', { sw: 4 });
+    for (let i = 0; i < 6; i++) s += R(900, 340 + i * 110, 280, 14, '#8d7b62', { sw: 3 });
+    s += Li('M-300,1180L-60,700H1140L1380,1180', '#bdb4a6', 0);
+    // garage door at left (closed, panels)
+    s += R(-300, 380, 260, 800, '#e7e1d6', { sw: 6 }) + [0, 1, 2, 3, 4, 5].map(i => Li(`M-300,${510 + i * 120}H-40`, '#bdb4a6', 4)).join('');
+    if (o.dent) s += Pa('M-40,780L-90,830L-50,880L-100,930L-40,980', 'none', { sw: 6 });
+    s += Ci(540, 120, 40, '#fff3a0', { sw: 5 }) + Li('M540,-300V80', INK, 4);
+    return s;
+  },
+  scene(t, o = {}) { // party hall with a stage
+    let s = R(-300, -300, 1680, 2600, '#3b2a5c', { stroke: false });
+    s += R(-300, 120, 1680, 60, '#8e2f3f') + [...Array(10)].map((_, i) => Pa(`M${-300 + i * 180},180Q${-210 + i * 180},420 ${-120 + i * 180},180Z`, '#a73a4f', { sw: 4 })).join('');
+    s += Pa('M-300,180Q-120,700 -200,1000H-300Z', '#b23b52', { sw: 5 }) + Pa('M1380,180Q1200,700 1280,1000H1380Z', '#b23b52', { sw: 5 });
+    s += R(140, 230, 800, 140, '#ffffff', { r: 30, sw: 6 }) + Tx(540, 330, o.banner || 'JOYEUX 18 ANS', 80, '#ff7a1a', { stroke: INK, sw: 8 });
+    s += [...Array(14)].map((_, i) => Ci(-220 + i * 120, 420 + (i % 2) * 30, 14, ['#ffd23f', '#ff6b9a', '#3dc9a5'][i % 3], { sw: 3 })).join('');
+    s += R(-300, 900, 1680, 110, '#7a4a26') + R(-300, 880, 1680, 40, '#a0703f');
+    s += R(-300, 1010, 1680, 1400, '#4a3570', { stroke: false });
+    return s;
+  },
+  creche(t) {
+    let s = room({ wall: '#e9f7ff', wall2: '#cdeefe', floor: '#d6f0c8', floorLine: '#b8dca6', boards: false });
+    for (let i = 0; i < 6; i++) s += Ci(-100 + i * 240, 300, 70, ['#ffd23f', '#ff6b9a', '#3dc9a5', '#7b3fe4', '#ff7a1a', '#3d8bff'][i], { sw: 5 }) + Tx(-100 + i * 240, 330, 'ABCDEF'[i], 80, '#ffffff', { font: 'LG' });
+    s += R(700, 700, 360, 380, '#ffd27a', { r: 10 }) + Li('M700,890H1060', INK, 5) + Ci(780, 820, 30, '#ff6b6b', { sw: 4 }) + R(860, 790, 70, 70, '#3d8bff', { r: 8, sw: 4 }) + Ci(990, 820, 26, '#3dc9a5', { sw: 4 });
+    for (const [x, y, c] of [[150, 1380, '#ff6b6b'], [300, 1450, '#3d8bff'], [880, 1420, '#ffd23f']]) s += R(x - 30, y - 60, 60, 60, c, { r: 8, sw: 4 }) + Tx(x, y - 15, 'A', 40, '#ffffff', { font: 'LG' });
+    return s;
+  },
+});
+const TOPS2 = ['#ff6b6b', '#3dc9a5', '#ffd23f', '#5b6ee1', '#ff9ab8', '#ff7a1a'];
