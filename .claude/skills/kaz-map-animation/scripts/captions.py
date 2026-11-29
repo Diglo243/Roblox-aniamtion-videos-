@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sous-titres « mot à mot » (style viral) : timings de mots → overlays Kaz de 1 à 3 mots.
 
-Usage : python3 captions.py words.json scene.json [--max 3] [--y 1340] [--size 46] [--keywords mot1,mot2]
+Usage : python3 captions.py words.json scene.json [--karaoke] [--max 3] [--y 1340] [--size 46] [--keywords mot1,mot2]
 - words.json : soit {"words":[{"word","start","end"}]} (timestamps.py),
   soit la sortie de director/audio_align.py ({"words":[{"word","punct","start","end"}]}).
 - Remplace les overlays de type caption de scene.json et retire les captions des plans.
@@ -34,6 +34,15 @@ def main():
         return f'*{t}*' if bare in kws or re.search(r'\d', bare) else t
 
     caps = []
+    if '--karaoke' in a:   # style viral : le mot prononcé passe en jaune, mot par mot
+        for i, c in enumerate(chunks):
+            end = chunks[i + 1][0]['start'] if i + 1 < len(chunks) else c[-1]['end'] + 0.4
+            for j, w in enumerate(c):
+                ws = w['start'] if j else c[0]['start']
+                we = c[j + 1]['start'] if j + 1 < len(c) else end
+                txt = ' '.join((f'*{x["word"]}{(x.get("punct") or "").strip()}*' if k == j else x['word'] + (x.get('punct') or '').strip()) for k, x in enumerate(c))
+                caps.append({"type": "caption", "text": txt, "from": round(ws, 2), "to": round(we, 2), "y": y, "size": size, "dur": 0.0, "outDur": 0.0})
+        chunks = []
     for i, c in enumerate(chunks):
         start = c[0]['start']
         end = chunks[i + 1][0]['start'] if i + 1 < len(chunks) else c[-1]['end'] + 0.4

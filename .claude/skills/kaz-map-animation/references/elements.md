@@ -105,3 +105,13 @@ Borders data: `countries` (world, name e.g. "Canada", "United States of America"
 - Musique douce libre de droits : `python3 scripts/make_music.py <durée>` → `music.wav` (+ `"music": "music.wav"` dans la scène).
 - Mixage final : `node scripts/mix.mjs scene.json align.json video_muette.mp4 sortie.mp4 --sfx-gain 0.055`
   → un bruitage doux par phrase (~16 dB sous la voix), musique avec ducking, -14 LUFS.
+
+## Pays remplis par leur drapeau (style « classement de pays »)
+- `region` : `"flag": "file:///chemin/absolu/xx.svg"` remplit le pays avec l'image du drapeau ; `"flagBox": [lon0,lat0,lon1,lat1]`
+  cadre le drapeau sur le territoire principal (sinon l'outre-mer étire l'image) ; `"flagFit": "xMidYMid slice"` par défaut.
+  Exemple : `{"type":"region","set":"countries","names":["Germany"],"style":"solid","opacity":1,"outline":"#fff","outlineWidth":3.2,"flag":"file://…/de.svg","flagBox":[5.8,47.2,15.1,55.1],"reveal":"pop","dur":0.28,"glow":true,"glowSize":10}`
+- Drapeaux plats : `assets/flags/<code ISO-2>.svg` (flag-icons, MIT). Suisse carrée : `ch_1x1.svg`.
+- `label` : `"drift": [dx, dy]` (px/s) pour un texte qui traverse l'écran (accroche défilante).
+- Sous-titres karaoké (mot prononcé en jaune) : `python3 scripts/captions.py align.json scene.json --karaoke --max 3`.
+- Fond satellite réaliste : `"basemap": {"images": [{"src": "earth.jpg", "bounds": [-180,-90,180,90]}]}` + `"borders": {"countries": false}`.
+  Texture Blue Marble (NASA, domaine public) : paquet npm `three-globe`, fichier `example/img/earth-blue-marble.jpg` (4096×2048).

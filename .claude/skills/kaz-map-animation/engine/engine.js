@@ -415,7 +415,16 @@
       defs += glowF(id + 'g', (e.glowSize || 16) / ctx.view.s);
       g += `<path d="${d}" fill="${c}" opacity="${Math.min(1, op * 1.1)}" filter="url(#${id}g)"/>`;
     }
-    g += `<path d="${d}" fill="${c}" fill-opacity="${op}" stroke="${col(e.outline)}" stroke-opacity="${lineOp}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+    let fillRef = c;
+    if (e.flag) { // pays rempli par son drapeau (image) : flagBox [lon0,lat0,lon1,lat1] limite le cadrage au territoire principal
+      let [fx0, fy0, fx1, fy1] = box;
+      if (e.flagBox) {
+        const s0 = st.project(e.flagBox[0], e.flagBox[1]), s1 = st.project(e.flagBox[2], e.flagBox[3]);
+        fx0 = Math.min(s0[0], s1[0]); fx1 = Math.max(s0[0], s1[0]); fy0 = Math.min(s0[1], s1[1]); fy1 = Math.max(s0[1], s1[1]); }
+      defs += `<pattern id="${id}f" patternUnits="userSpaceOnUse" x="${fx0}" y="${fy0}" width="${fx1 - fx0}" height="${fy1 - fy0}"><image href="${esc(e.flag)}" x="0" y="0" width="${fx1 - fx0}" height="${fy1 - fy0}" preserveAspectRatio="${e.flagFit || 'xMidYMid slice'}"/></pattern>`;
+      fillRef = `url(#${id}f)`;
+    }
+    g += `<path d="${d}" fill="${fillRef}" fill-opacity="${op}" stroke="${col(e.outline)}" stroke-opacity="${lineOp}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
     if (e.glow) g += `<path d="${d}" fill="#fff2b0" fill-opacity="${0.25 * op}"/>`;
     let screen = '';
     if (e.label) {
@@ -499,7 +508,7 @@
     return `<g ${popT(x, y, k, o.rotate || 0)} opacity="${op}"><text text-anchor="${o.anchor || 'middle'}" font-family="${fam}" font-weight="${o.weight || 700}" font-size="${size}" fill="${c}" ${stroke} ${o.italic ? 'font-style="italic"' : ''} letter-spacing="${o.spacing || 0}">${lines.map((l, i) => `<tspan x="0" dy="${i ? size * 1.15 : size * 0.35}">${richText(l, T.yellow)}</tspan>`).join('')}</text></g>`;
   }
 
-  E.label = (ctx, e, L) => { const [x, y] = P(ctx, e.at || e); return textEl(x + (e.dx || 0), y + (e.dy || 0), e.text, e, e.pop === false ? 1 : L.pop, L.out * (e.pop === false ? L.ease : 1)); };
+  E.label = (ctx, e, L) => { let [x, y] = P(ctx, e.at || e); if (e.drift) { x += e.drift[0] * L.age; y += e.drift[1] * L.age; } return textEl(x + (e.dx || 0), y + (e.dy || 0), e.text, e, e.pop === false ? 1 : L.pop, L.out * (e.pop === false ? L.ease : 1)); };
 
   E.number = (ctx, e, L) => {
     const [x, y] = P(ctx, e.at || e);
