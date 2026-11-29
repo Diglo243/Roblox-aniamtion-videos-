@@ -117,6 +117,30 @@ def alarm(d=2.0, seed=9):
     return _norm(_lp(x, 0.2) * _env(len(t), 0.05, 0.3))
 
 
+
+def alarmclock(d=1.3, seed=23):
+    """classic mechanical twin-bell alarm clock: a hammer striking two bells ~22 times per second"""
+    rng = np.random.default_rng(seed)
+    n = int(SR * d)
+    x = np.zeros(n)
+    tb = _t(0.35)
+    bells = []
+    for f0 in (1870.0, 2340.0):
+        b = sum(a * np.sin(2 * np.pi * f0 * r * tb + rng.uniform(0, 6.28)) for r, a in ((1, 1.0), (2.32, 0.55), (4.25, 0.3), (6.63, 0.18), (8.9, 0.08)))
+        bells.append(b * np.exp(-tb * 22))
+    click = rng.standard_normal(int(0.004 * SR)) * np.linspace(1, 0, int(0.004 * SR))
+    k, t0 = 0, 0.0
+    while t0 < d - 0.02:
+        o = int(t0 * SR)
+        b = bells[k % 2] * (0.85 + 0.15 * rng.random())
+        L = min(len(b), n - o)
+        x[o:o + L] += b[:L]
+        x[o:o + len(click)] += click[: max(0, min(len(click), n - o))] * 0.35
+        k += 1
+        t0 += 1 / 22.0 + rng.uniform(-0.002, 0.002)
+    x *= 1 + 0.12 * np.sin(2 * np.pi * 5.5 * _t(d))  # the clock rattles on the table
+    return _norm(x * _env(n, 0.005, 0.12))
+
 def engine(d=2.5, seed=10):
     t = _t(d)
     x = np.sign(np.sin(2 * np.pi * 42 * t)) + 0.5 * np.sin(2 * np.pi * 84 * t)
@@ -231,7 +255,7 @@ def knock(d=1.2, seed=22):
 
 
 LIBRARY = {"pad": pad, "hum": hum, "steps": steps, "creak": creak, "birds": birds, "waves": waves, "knock": knock,"whoosh": whoosh, "boom": boom, "rumble": rumble, "crack": crack, "ding": ding, "cash": cash, "pop": pop,
-           "sparkle": sparkle, "alarm": alarm, "engine": engine, "wind": wind, "shutter": shutter, "heartbeat": heartbeat,
+           "sparkle": sparkle, "alarm": alarm, "alarmclock": alarmclock, "engine": engine, "wind": wind, "shutter": shutter, "heartbeat": heartbeat,
            "riser": riser, "cheer": cheer}
 
 

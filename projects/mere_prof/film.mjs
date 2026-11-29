@@ -261,10 +261,9 @@ export default {
   captionY: 1460,
   shots,
   sfx: [
-    { shot: 1, name: 'alarm', at: 0.05, gain: -36 },
     { shot: 2, name: 'pop', at: 'corrigent', gain: -30 },
     { shot: 3, name: 'waves', at: 0, gain: -36 }, { shot: 3, name: 'pop', at: 'Le premier juillet', gain: -26 },
-    { shot: 4, name: 'alarm', at: 0, gain: -28 },
+    { shot: 4, name: 'alarmclock', at: 0, gain: -10, dur: 1.3 },
     { shot: 5, name: 'boom', at: 'dictionnaire', gain: -28 }, { shot: 6, name: 'pop', at: 'gratitude', gain: -26 },
     { shot: 8, name: 'whoosh', at: 'dictée', gain: -26 }, { shot: 8, name: 'steps', at: 'dictée', gain: -30 },
     { shot: 9, name: 'creak', at: 0.3, gain: -32 }, { shot: 10, name: 'boom', at: 0.05, gain: -24 },
