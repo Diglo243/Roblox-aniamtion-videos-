@@ -98,7 +98,7 @@ def main(asr_p, voice, script_p, out):
         if words[i - 1]["punct"]:
             cand = [(p0, p1) for p0, p1 in fine if abs(p1 - starts[i]) < 0.7]
             if cand:
-                starts[i] = max(cand, key=lambda p: p[1] - p[0])[1]; anchor[i] = True
+                starts[i] = max(cand, key=lambda p: (p[1] - p[0]) - 0.3 * abs(p[1] - starts[i]))[1]; anchor[i] = True
     # matched words must stay after the anchors before them
     for i in range(1, len(starts)):
         if anchor[i] and starts[i] <= starts[i - 1]:
