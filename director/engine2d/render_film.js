@@ -25,7 +25,15 @@ if (!fs.existsSync(alignP) || fs.statSync(alignP).mtimeMs < fs.statSync(voice).m
   const py = `import sys,json;sys.path.insert(0,${JSON.stringify(path.join(ROOT, 'director'))});import audio_align as a;r=a.analyze(${JSON.stringify(voice)},open(${JSON.stringify(scriptTxt)},encoding='utf-8').read());json.dump(r,open(${JSON.stringify(alignP)},'w'),ensure_ascii=False)`;
   const r = spawnSync('python3', ['-c', py], { stdio: 'inherit' }); if (r.status) process.exit(1);
 }
+// real French ASR (sherpa-onnx) when its model is installed: exact word timings, no drift
+const ASR_MODEL = process.env.ASR_FR_MODEL || path.join(require('os').homedir(), '.cache/asr/fr-zipformer');
+if (fs.existsSync(ASR_MODEL) && !JSON.parse(fs.readFileSync(alignP, 'utf8')).method.startsWith('asr')) {
+  const asrP = path.join(work, 'asr.json');
+  if (!fs.existsSync(asrP)) spawnSync('python3', [path.join(ROOT, 'director/asr/transcribe_fr.py'), ASR_MODEL, voice, asrP], { stdio: 'inherit' });
+  spawnSync('python3', [path.join(ROOT, 'director/asr/align_asr.py'), asrP, voice, scriptTxt, alignP], { stdio: 'inherit' });
+}
 const AL = JSON.parse(fs.readFileSync(alignP, 'utf8'));
+console.log('[align]', AL.method);
 const WORDS = AL.words; const DUR = AL.duration;
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9']/g, '');
 

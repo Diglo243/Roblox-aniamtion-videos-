@@ -16,4 +16,7 @@ f = TTFont("node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-n
 f.save("assets/fonts/LuckiestGuy-Regular.ttf")
 print("font ok")
 PY
+# French ASR (exact word timings for captions): sherpa-onnx + streaming zipformer model (~400 MB)
+pip3 install --quiet sherpa-onnx
+if [ ! -d "$HOME/.cache/asr/fr-zipformer" ]; then mkdir -p "$HOME/.cache/asr" && curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-fr-2023-04-14.tar.bz2 | tar xj -C "$HOME/.cache/asr" && mv "$HOME/.cache/asr/sherpa-onnx-streaming-zipformer-fr-2023-04-14" "$HOME/.cache/asr/fr-zipformer"; fi
 echo "Setup done. Run: python3 director/run.py projects/<name>"
