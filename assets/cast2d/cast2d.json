@@ -1,0 +1,49 @@
+{
+  "_note": "Original 2D flat cast (psycho-facts style). Rendered by director/flat2d/render_cast2d.js",
+  "characters": {
+    "lea": {
+      "name": "Léa", "role": "Narratrice · 15 ans", "bg": "#CFEFE9",
+      "skin": "#F3C9A8", "eyes": "#3A2214",
+      "hair": { "style": "long_side", "color": "#8A3B22" }, "clip": "#FFD23F",
+      "outfit": { "type": "hoodie", "color": "#3FB8AF", "strings": "#FFFFFF" },
+      "pants": { "color": "#3D5A99" }, "shoes": { "color": "#FF7A6B" }
+    },
+    "yanis": {
+      "name": "Yanis", "role": "Ado · 16 ans", "bg": "#FDECC8",
+      "skin": "#A8693F", "eyes": "#22140C",
+      "hair": { "style": "curly", "color": "#1F1A1E" },
+      "outfit": { "type": "hoodie", "color": "#F2A93B", "strings": "#FFFFFF" },
+      "pants": { "color": "#2B2B33" }, "shoes": { "color": "#E5484D" }
+    },
+    "nadia": {
+      "name": "Maman Nadia", "role": "La mère", "bg": "#FBD9D3",
+      "skin": "#D59A6C", "eyes": "#2B1B12",
+      "hair": { "style": "bun", "color": "#3B2418", "tie": "#F27C6B" }, "earrings": "#E8B730",
+      "outfit": { "type": "dress", "color": "#2FA889", "collar": "#FFFFFF" },
+      "pants": { "color": "#D59A6C" }, "shoes": { "color": "#F27C6B" }
+    },
+    "karim": {
+      "name": "Papa Karim", "role": "Le père", "bg": "#D6E4F7",
+      "skin": "#C98B5E", "eyes": "#2B1B12",
+      "hair": { "style": "short_dad", "color": "#26201E", "sides": "#9AA3A8" },
+      "beard": "#3A2C26", "glasses": "rect",
+      "outfit": { "type": "sweater", "color": "#3E5C9A", "collar": "#FFFFFF" },
+      "pants": { "color": "#6B6F7A" }, "shoes": { "color": "#6B4228", "sole": "#3A2416" }
+    },
+    "noe": {
+      "name": "Noé", "role": "Petit frère · 8 ans", "bg": "#E3F5D4", "scale": 0.8,
+      "skin": "#F6D0B1", "eyes": "#2B1B12",
+      "hair": { "style": "messy", "color": "#F2C14E" },
+      "outfit": { "type": "tee", "color": "#5BBF6A", "sleeves": "short", "logo": "star", "logoColor": "#FFD23F" },
+      "pants": { "color": "#3D5A99", "short": true }, "shoes": { "color": "#7B5CD6" }
+    },
+    "iris": {
+      "name": "Dr Iris", "role": "La chercheuse", "bg": "#E6E1F7",
+      "skin": "#F5D3B8", "eyes": "#2B1B12",
+      "hair": { "style": "bun", "color": "#D2532A", "tie": "#7B5CD6" }, "glasses": "round",
+      "outfit": { "type": "labcoat", "inner": "#7B5CD6" },
+      "pants": { "color": "#2F3A5A" }, "shoes": { "color": "#2B2B33" }
+    }
+  },
+  "mascot": { "name": "Neuro", "role": "Le cerveau · mascotte", "bg": "#FBE0EC", "color": "#F7A6C1" }
+}
