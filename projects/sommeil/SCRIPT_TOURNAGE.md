@@ -31,6 +31,6 @@ Musique : nappe douce et nocturne en continu, bas volume.
 **Pictos à créer :** horloge, réveil, goutte de mélatonine, batterie, « +2 H », bandeau « BROWN UNIVERSITY », graphique en barres, téléphone.
 
 ## Sources (vérifiées)
-- Décalage de la mélatonine à la puberté : travaux de Mary A. Carskadon (Brown University), p. ex. Carskadon et al., *Sleep*, 1997 ; Crowley, Acebo & Carskadon, *Sleep Medicine*, 2007.
+- Décalage de la mélatonine à la puberté : travaux de Mary A. Carskadon (Brown University), p. ex. Carskadon, Vieira & Acebo, *Sleep*, 1993 ; Crowley, Acebo & Carskadon, *Sleep Medicine*, 2007.
 - Besoin de 8 à 10 h de sommeil pour les 13–18 ans : recommandation de l'American Academy of Sleep Medicine (Paruthi et al., 2016).
 - La lumière des écrans le soir retarde la mélatonine : p. ex. Chang et al., *PNAS*, 2015.
