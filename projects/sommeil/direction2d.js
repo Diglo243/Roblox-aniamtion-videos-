@@ -3,7 +3,8 @@
 module.exports = ({ S, cast, mascot, at }) => {
   const { lea, nadia, karim, noe, iris } = cast;
   const shots = [], sfx = [];
-  const fx = (name, t, gain = -20, dur) => sfx.push({ name, t, gain, ...(dur ? { dur } : {}) });
+  const SFX_LOW = -10; // all effects pushed well under the voice-over
+  const fx = (name, t, gain = -20, dur) => sfx.push({ name, t, gain: gain + SFX_LOW, ...(dur ? { dur } : {}) });
   const shot = (t0, draw, cam) => shots.push({ t0, draw, cam });
   const MEL = '#9B6BE0';
   const melLabel = (x, y) => S.txt(x, y, 'mélatonine', 50, '#FFFFFF');
@@ -220,7 +221,6 @@ module.exports = ({ S, cast, mascot, at }) => {
   }
   return {
     shots, sfx,
-    music: { name: 'lullaby', gain: -29 },
     keywords: ['matin', 'paresse', 'vingt-deux', 'pleine', 'mélatonine', 'adolescence', 'deux', 'Brown', 'décale', 'sept', 'huit',
       'écrans', 'flemmard', 'vidéo'],
   };

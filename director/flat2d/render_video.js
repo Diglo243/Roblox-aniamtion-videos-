@@ -96,7 +96,8 @@ ev=json.load(open(sys.argv[1])); sfx.render_bed(ev, float(sys.argv[2]), sys.argv
   const final = path.join(out, 'final_tiktok_video.mp4');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(fdir, 'f_%05d.jpg'),
     '-i', path.join(PROJ, 'input', voice), '-i', bed,
-    '-filter_complex', '[1:a]aresample=48000,aformat=channel_layouts=stereo[vo];[vo][2:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]',
+    '-filter_complex', '[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[vo][key];[2:a]aformat=channel_layouts=stereo[fx];' +
+      '[fx][key]sidechaincompress=threshold=0.02:ratio=6:attack=5:release=250[fxd];[vo][fxd]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]',
     '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(align.duration), final]);
   fs.mkdirSync(path.join(ROOT, 'output', path.basename(PROJ)), { recursive: true });
