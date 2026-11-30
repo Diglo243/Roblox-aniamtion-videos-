@@ -18,7 +18,7 @@ Musique : nappe douce et nocturne en continu, bas volume.
 | 10 | 23,0–25,5 | parfois jusqu'à **deux heures** plus tard. | Grand pictogramme « **+2 H** » jaune au centre | Pop 200 % → 100 % + tremblement | impact |
 | 11 | 25,5–29,5 | La chercheuse Mary Carskadon, de l'université **Brown**, l'a montré : | Labo (étagère de fioles, écran courbe). Dr Iris pose « montre », bandeau rouge « **BROWN UNIVERSITY** » | Bandeau en pop (style « STANFORD » de la référence) | pop + ding |
 | 12 | 29,5–32,5 | l'horloge interne des ados **se décale** vraiment. | Fond clair + grand cercle. Deux horloges : « enfant » et « ado », celle de l'ado glisse vers la droite avec une flèche | Glissement horizontal | glissando descendant |
-| 13 | 32,5–35,0 | Résultat : Léa s'endort tard, | Léa endort à 1 h, « Zz » ; horloge **01:00** | Fondu sombre rapide | bâillement |
+| 13 | 32,5–35,0 | Résultat : Léa s'endort tard, | Léa s'endort enfin, « Zz » ; horloge **01:00** | Fondu sombre rapide | bâillement |
 | 14 | 35,0–37,5 | mais le réveil sonne toujours à **sept heures**. | Gros plan réveil qui saute **07:00**, Léa expression choc, cheveux en bataille | Crash-zoom + tremblement | **alarme** forte |
 | 15 | 37,5–41,0 | Alors qu'un ado a besoin de **huit à dix heures** de sommeil. | Graphique en barres : « besoin 8–10 h » vs « réel 6 h » (barre courte rouge) | Barres qui montent | « ding » ascendants |
 | 16 | 41,0–44,5 | Et les **écrans** le soir n'arrangent rien : | Léa sous la couette, visage éclairé en bleu par son téléphone | Lueur bleue qui pulse | notif « bzz » |
