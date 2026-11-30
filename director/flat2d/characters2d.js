@@ -51,6 +51,10 @@ function face(c, emo, onlyBrows = false) {
   const pr = emo === 'shock' ? 6 : emo === 'angry' ? 9 : 11;
   const lookY = emo === 'sad' || emo === 'cry' ? 3 : 0;
   for (const x of ex) {
+    if (emo === 'sleep' || c._blink) { // closed eyes
+      s += `<path d="M${x - 18} ${eyeY + 2} Q${x} ${eyeY + 14} ${x + 18} ${eyeY + 2}" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`;
+      continue;
+    }
     s += C('#fff', x, eyeY, 22, 'stroke-width="5.5"');
     s += `<circle cx="${x + 2}" cy="${eyeY + 2 + lookY}" r="${pr}" fill="${pupil}"/>`;
     s += `<circle cx="${x + 5}" cy="${eyeY - 3 + lookY}" r="${pr > 7 ? 3.8 : 2.2}" fill="#fff"/>`;
@@ -70,6 +74,7 @@ function face(c, emo, onlyBrows = false) {
     shock:   ['M140 124 Q158 112 176 120', 'M224 120 Q242 112 260 124'],
     anxious: ['M140 136 Q160 134 176 124', 'M224 124 Q240 134 260 136'],
     bored:   ['M140 138 Q158 134 176 138', 'M224 138 Q242 134 260 138'],
+    sleep:   ['M140 134 Q158 130 176 134', 'M224 134 Q242 130 260 134'],
   }[emo] || [];
   const browSvg = c.browColor === null ? '' : brows.map(d => `<path d="${d}" ${bw} stroke="${c.browColor || OL}"/>`).join('');
   if (onlyBrows) return browSvg + extras(emo);
@@ -86,6 +91,7 @@ function face(c, emo, onlyBrows = false) {
     shock:   P('#8E2C3A', 'M200 202 C214 202 216 232 200 232 C184 232 186 202 200 202 Z', 'stroke-width="6"'),
     anxious: `<path d="M182 216 L189 210 L196 216 L203 210 L210 216 L217 210" ${bw} stroke-width="5"/>`,
     bored:   `<path d="M188 215 L212 215" ${bw} stroke-width="6"/>`,
+    sleep:   P('#8E2C3A', 'M193 212 C193 204 207 204 207 212 C207 220 193 220 193 212 Z', 'stroke-width="5"'),
   };
   s += M[emo] || M.neutral;
   // extras (cry tears stay on the face; marks drawn above the hair via extras())
@@ -245,4 +251,4 @@ function brain(emo = 'happy', color = '#F7A6C1') {
   return s;
 }
 
-module.exports = { body, head, brain, face, OL, shade };
+module.exports = { body, head, brain, face, OL, shade, ARMS, P, C, tube };

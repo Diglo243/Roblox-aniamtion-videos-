@@ -235,6 +235,85 @@ LIBRARY = {"pad": pad, "hum": hum, "steps": steps, "creak": creak, "birds": bird
            "riser": riser, "cheer": cheer}
 
 
+# ---- cartoon set (2D "psycho-facts" style) ------------------------------------------------
+def tick(d=1.0, seed=23):
+    """clock tick-tock (2 ticks/s)"""
+    x = np.zeros(int(SR * d))
+    for k in range(int(d / 0.5) + 1):
+        i = int(k * 0.5 * SR); L = int(0.03 * SR); tt = np.arange(L) / SR
+        if i + L > len(x): break
+        f = 2600 if k % 2 == 0 else 2100
+        x[i:i + L] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 260)
+    return _norm(x)
+
+
+def slide_up(d=0.45, seed=24):
+    t = _t(d); f = 380 * 2 ** (2.2 * t / d)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + 0.15 * np.sin(2 * np.pi * 9 * t))
+    return _norm(x * _env(len(t), 0.02, 0.08, 1.0))
+
+
+def slide_down(d=0.5, seed=25):
+    t = _t(d); f = 1500 * 2 ** (-2.0 * t / d)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + 0.15 * np.sin(2 * np.pi * 9 * t))
+    return _norm(x * _env(len(t), 0.02, 0.1, 1.0))
+
+
+def boing(d=0.5, seed=26):
+    t = _t(d); f = 160 + 140 * np.exp(-t * 6) * np.sin(2 * np.pi * 14 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    return _norm(x * np.exp(-t * 6))
+
+
+def zap(d=0.45, seed=27):
+    t = _t(d); f = 900 + 600 * np.sin(2 * np.pi * 37 * t)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + _noise(len(t), seed) * 0.3
+    return _norm(_lp(x, 0.4) * _env(len(t), 0.005, 0.2, 1.5))
+
+
+def buzz(d=0.6, seed=28):
+    t = _t(d); x = np.sign(np.sin(2 * np.pi * 150 * t)) * (np.sin(2 * np.pi * 12 * t) > -0.2)
+    return _norm(_lp(x, 0.2) * _env(len(t), 0.01, 0.05, 1.0))
+
+
+def crickets(d=2.5, seed=29):
+    t = _t(d); x = np.sin(2 * np.pi * 4400 * t) * (np.sin(2 * np.pi * 30 * t) > 0.3) * (np.sin(2 * np.pi * 1.6 * t) > 0)
+    return _norm(_lp(x, 0.6) * _env(len(t), 0.2, 0.4, 1.0))
+
+
+def impact(d=0.5, seed=30):
+    t = _t(d); f = 120 * np.exp(-t * 5) + 45
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9) + _lp(_noise(len(t), seed), 0.3) * np.exp(-t * 40)
+    return _norm(x)
+
+
+def snore(d=1.4, seed=31):
+    t = _t(d); x = _lp(_noise(len(t), seed), 0.05) * np.sin(np.pi * t / d) ** 2 * (1 + np.sin(2 * np.pi * 70 * t))
+    return _norm(_lp(x, 0.1))
+
+
+def lullaby(d=60.0, seed=32):
+    """soft plucked music-box loop (C-Am-F-G, 96 bpm) - background music bed"""
+    n = int(SR * d); x = np.zeros(n); beat = 60 / 96
+    prog = [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66)]
+    k = 0; tpos = 0.0
+    while tpos < d:
+        ch = prog[(k // 8) % 4]; f = ch[[0, 1, 2, 1][k % 4]] * (2 if k % 8 >= 4 else 1)
+        i = int(tpos * SR); L = min(int(beat * 2 * SR), n - i)
+        if L <= 0: break
+        tt = np.arange(L) / SR
+        x[i:i + L] += (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 3.5) * 0.6
+        if k % 8 == 0:  # soft bass
+            L2 = min(int(beat * 8 * SR), n - i); t2 = np.arange(L2) / SR
+            x[i:i + L2] += np.sin(2 * np.pi * ch[0] / 2 * t2) * np.exp(-t2 * 0.6) * 0.5
+        k += 1; tpos += beat / 2
+    return _norm(x * _env(n, 0.8, 1.5, 1.0))
+
+
+LIBRARY.update({"tick": tick, "slide_up": slide_up, "slide_down": slide_down, "boing": boing, "zap": zap,
+                "buzz": buzz, "crickets": crickets, "impact": impact, "snore": snore, "lullaby": lullaby})
+
+
 def write_wav(path, x):
     x = np.clip(x, -1, 1)
     st = np.stack([x, x], axis=1)
