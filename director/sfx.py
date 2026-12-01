@@ -141,6 +141,18 @@ def alarmclock(d=1.3, seed=23):
     x *= 1 + 0.12 * np.sin(2 * np.pi * 5.5 * _t(d))  # the clock rattles on the table
     return _norm(x * _env(n, 0.005, 0.12))
 
+
+def horn(d=0.9, seed=24):
+    """minibus horn: two short honks, two detuned buzzy tones (~420 / 530 Hz)"""
+    t = _t(d)
+    x = np.zeros(len(t))
+    for a, b in ((0.0, 0.32), (0.42, 0.88)):
+        m = (t >= a) & (t < b)
+        tt = t[m] - a
+        tone = sum(np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + np.sin(2 * np.pi * f * tt) for f in (420, 528))
+        x[m] = tone * np.minimum(1, tt / 0.01) * np.minimum(1, (b - a - tt) / 0.03)
+    return _norm(_lp(x, 0.35))
+
 def engine(d=2.5, seed=10):
     t = _t(d)
     x = np.sign(np.sin(2 * np.pi * 42 * t)) + 0.5 * np.sin(2 * np.pi * 84 * t)
@@ -255,7 +267,7 @@ def knock(d=1.2, seed=22):
 
 
 LIBRARY = {"pad": pad, "hum": hum, "steps": steps, "creak": creak, "birds": birds, "waves": waves, "knock": knock,"whoosh": whoosh, "boom": boom, "rumble": rumble, "crack": crack, "ding": ding, "cash": cash, "pop": pop,
-           "sparkle": sparkle, "alarm": alarm, "alarmclock": alarmclock, "engine": engine, "wind": wind, "shutter": shutter, "heartbeat": heartbeat,
+           "sparkle": sparkle, "alarm": alarm, "alarmclock": alarmclock, "horn": horn, "engine": engine, "wind": wind, "shutter": shutter, "heartbeat": heartbeat,
            "riser": riser, "cheer": cheer}
 
 
