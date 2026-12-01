@@ -8,3 +8,7 @@
 - Chaque script est livré en deux versions : le **script annoté** (🎬 image / effet vidéo + 🔊 effet sonore par réplique,
   fichier script_annote.md) et le **texte à lire** seul pour la voix off (input/script.txt). Les effets annotés sont ensuite
   réalisés dans la vidéo.
+- Vidéos « Pourquoi c'est horrible de naître <pays> » : au plan d'introduction (et chaque fois qu'un personnage
+  « représente » le pays), il porte un **t-shirt aux couleurs du drapeau** de son pays (top.flag = code) et un **short aux
+  couleurs du pays**, il a **le teint de son pays**, et le **drapeau est accroché au mur juste derrière lui**
+  (S.wallFlag). Codes, teints et couleurs : assets/formats/pays/pays.json ; drapeaux : director/engine2d/flags.js.

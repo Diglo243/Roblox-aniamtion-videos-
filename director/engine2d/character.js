@@ -6,6 +6,7 @@
 //          bottom:{type,color}, shoes, accessory, crown, partyHat, bow, beard, hat, hatColor }
 //   opts : { view:'front'|'back', expr, pose, t (seconds, for idle bob/blink/talk), talk, armL, armR, scale }
 
+import { flagSVG } from './flags.js';
 export const INK = '#2b2421';
 export const SKINS = {
   porcelain: '#fde3d1', light: '#f7d2b6', peach: '#f2c09c', olive: '#d9a878', tan: '#c98d5e',
@@ -401,6 +402,10 @@ function torso(p, app) {
       if (top.stripes) for (let i = 0; i < 4; i++) deco += `<rect x="${f(-w)}" y="${f(y + h * 0.18 + i * h * 0.2)}" width="${f(w * 2)}" height="${f(h * 0.08)}" fill="${top.stripes}" clip-path="url(#${clip})"/>`;
       if (top.type !== 'dress') deco += P(`M${f(-w * 0.22)},${f(y + 1)}Q0,${f(y + h * 0.14)} ${f(w * 0.22)},${f(y + 1)}`, 'none', { sw: 2.2 });
       break;
+  }
+  if (top.flag) { // t-shirt in the colours of a national flag (country videos)
+    deco = `<g clip-path="url(#${clip})">${flagSVG(top.flag, -wb * 0.6, y - 2, wb * 1.2, h + 4)}<rect x="${f(w * 0.18)}" y="${f(y - 10)}" width="${f(w)}" height="${f(h + 20)}" fill="#000" opacity="0.10"/></g>` +
+      P(`M${f(-w * 0.22)},${f(y + 1)}Q0,${f(y + h * 0.14)} ${f(w * 0.22)},${f(y + 1)}`, 'none', { sw: 2.2 }) + P(d, 'none');
   }
   return `<clipPath id="${clip}"><path d="${d}"/></clipPath>` + s + deco;
 }

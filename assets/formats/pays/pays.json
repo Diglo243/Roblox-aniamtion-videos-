@@ -1,0 +1,13 @@
+{
+ "_info": "Vidéos « Pourquoi c'est horrible de naître <pays> » : au plan d'introduction, chaque personnage porte un t-shirt (top.flag = code) et un short aux couleurs du drapeau de son pays, a le teint de son pays, et le drapeau est accroché au mur juste derrière lui (S.wallFlag). Teints = nuances de la palette SKINS du moteur 2D, variées dans la famille.",
+ "cd": {"pays": "République démocratique du Congo", "gentile": "Congolais", "flag": "cd", "short": "#ce1021", "short_trim": "#f7d618", "teints": ["#5e3620", "#46281a", "#8a5232", "#6b3d22"]},
+ "cg": {"pays": "Congo-Brazzaville", "gentile": "Congolais", "flag": "cg", "short": "#009543", "teints": ["#5e3620", "#46281a", "#8a5232"]},
+ "ci": {"pays": "Côte d'Ivoire", "gentile": "Ivoirien", "flag": "ci", "short": "#009e60", "teints": ["#5e3620", "#8a5232", "#46281a"]},
+ "cm": {"pays": "Cameroun", "gentile": "Camerounais", "flag": "cm", "short": "#007a5e", "teints": ["#5e3620", "#8a5232", "#46281a"]},
+ "sn": {"pays": "Sénégal", "gentile": "Sénégalais", "flag": "sn", "short": "#00853f", "teints": ["#46281a", "#5e3620", "#3a2016"]},
+ "gn": {"pays": "Guinée", "gentile": "Guinéen", "flag": "gn", "short": "#009460", "teints": ["#46281a", "#5e3620", "#8a5232"]},
+ "ml": {"pays": "Mali", "gentile": "Malien", "flag": "ml", "short": "#ce1126", "teints": ["#5e3620", "#46281a", "#8a5232"]},
+ "bf": {"pays": "Burkina Faso", "gentile": "Burkinabè", "flag": "bf", "short": "#009e49", "teints": ["#5e3620", "#46281a", "#8a5232"]},
+ "bj": {"pays": "Bénin", "gentile": "Béninois", "flag": "bj", "short": "#008751", "teints": ["#5e3620", "#46281a", "#8a5232"]},
+ "tg": {"pays": "Togo", "gentile": "Togolais", "flag": "tg", "short": "#006a4e", "teints": ["#5e3620", "#46281a", "#8a5232"]}
+}

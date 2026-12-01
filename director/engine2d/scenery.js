@@ -393,3 +393,13 @@ export function album(x, y, k = 1, photos = [], o = {}) {
   });
   return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s);
 }
+
+// ------------------------------------------------------------------ national flag pinned on the wall (country videos)
+import { flagSVG, FLAGS } from './flags.js';
+export { FLAGS };
+export function wallFlag(x, y, w, code, t = 0) {
+  const h = w * 0.66, id = 'wf' + code + Math.round(x) + Math.round(y);
+  let wave = ''; for (let i = 0; i < 6; i++) wave += `<rect x="${f(x + i * w / 6)}" y="${f(y)}" width="${f(w / 6 + 1)}" height="${f(h)}" fill="#000" opacity="${(0.06 + 0.06 * Math.sin(i * 1.3 + t * 2)).toFixed(3)}"/>`;
+  return `<clipPath id="${id}"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="6"/></clipPath>` + R(x + 10, y + 12, w, h, '#000', { stroke: false, op: 0.15, r: 6 }) +
+    `<g clip-path="url(#${id})">${flagSVG(code, x, y, w, h)}${wave}</g>` + R(x, y, w, h, 'none', { r: 6, sw: 6 }) + Ci(x + 14, y + 14, 9, '#c8ccd6', { sw: 3 }) + Ci(x + w - 14, y + 14, 9, '#c8ccd6', { sw: 3 });
+}
