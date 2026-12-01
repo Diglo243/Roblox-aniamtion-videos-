@@ -1,6 +1,6 @@
 # « Pourquoi tu fais des bêtises quand tes potes regardent » — 50 s
 
-Voix off : 121 mots → ~50 s avec la voix ElevenLabs utilisée pour « Sommeil » (143 mots = 58,5 s).
+Voix off : 118 mots → ~50 s avec la voix ElevenLabs utilisée pour « Sommeil » (143 mots = 58,5 s).
 Sous-titres : 2 mots, casse d'origine, sans ponctuation, blanc contour sombre ; **mots en jaune** = en gras ci-dessous.
 Son : pas de musique de fond ; effets sonores bas, sous la voix off.
 
