@@ -20,3 +20,5 @@ projects/escaliers/input/*.mp3
 output/escaliers/
 projects/sommeil/input/*.mp3
 output/sommeil/
+projects/potes/input/*.mp3
+output/potes/
