@@ -403,3 +403,23 @@ export function wallFlag(x, y, w, code, t = 0) {
   return `<clipPath id="${id}"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="6"/></clipPath>` + R(x + 10, y + 12, w, h, '#000', { stroke: false, op: 0.15, r: 6 }) +
     `<g clip-path="url(#${id})">${flagSVG(code, x, y, w, h)}${wave}</g>` + R(x, y, w, h, 'none', { r: 6, sw: 6 }) + Ci(x + 14, y + 14, 9, '#c8ccd6', { sw: 3 }) + Ci(x + w - 14, y + 14, 9, '#c8ccd6', { sw: 3 });
 }
+
+// ------------------------------------------------------------------ props & decors (naître Congolais)
+export function speaker(x, y, k = 1, t = 0) { const b = 1 + 0.05 * Math.abs(Math.sin(t * 12)); return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, R(-120, -380, 240, 380, '#2b2f3a', { r: 18, sw: 6 }) + Ci(0, -270, 62 * b, '#4a5068', { sw: 5 }) + Ci(0, -270, 26, '#1d1a26', { stroke: false }) + Ci(0, -110, 88 * b, '#4a5068', { sw: 5 }) + Ci(0, -110, 36, '#1d1a26', { stroke: false }) + Ci(80, -350, 8, '#3dc9a5', { stroke: false })); }
+export function fufu(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, El(0, 0, 110, 32, '#ffffff', { sw: 4 }) + El(-30, -26, 46, 34, '#f4efe6', { sw: 4 }) + El(30, -22, 42, 30, '#fbf7ee', { sw: 4 })); }
+export function pondu(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, Pa('M-100,-30H100Q90,40 0,44Q-90,40 -100,-30Z', '#c0392b', { sw: 5 }) + El(0, -30, 100, 24, '#3c7a2e', { sw: 4 }) + Li('M-60,-34q10,-8 20,0M0,-30q10,-8 20,0M40,-36q10,-8 20,0', '#5fa64a', 4)); }
+export function fish(x, y, k = 1) { return G(`translate(${f(x)},${f(y)}) scale(${f(k)})`, El(0, 0, 110, 30, '#ffffff', { sw: 4 }) + Pa('M-70,-14Q-10,-50 50,-14Q-10,22 -70,-14Z', '#c98b55', { sw: 4 }) + Pa('M50,-14L85,-36V8Z', '#c98b55', { sw: 4 }) + Ci(-50, -18, 4, INK, { stroke: false })); }
+export function globe(x, y, r, t = 0) { const id = 'gl' + Math.round(x); let s = `<clipPath id="${id}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/></clipPath>` + Ci(x, y, r, '#4fb3e8', { sw: 6 }) + `<g clip-path="url(#${id})">`; for (let i = -2; i < 4; i++) { const cx = x + (((t * 0.25 + i * 0.45) % 1.8) - 0.9) * r * 2.2; s += El(cx, y - r * 0.2 + (i % 2) * r * 0.5, r * 0.32, r * 0.42, '#5cc46b', { sw: 4 }); } s += `</g>` + Li(`M${f(x)},${f(y + r)}V${f(y + r + 60)}M${f(x - 70)},${f(y + r + 60)}H${f(x + 70)}`, INK, 10); return s; }
+export function plane(x, y, k = 1, rot = 0) { return G(`translate(${f(x)},${f(y)}) rotate(${rot}) scale(${f(k)})`, Pa('M-90,-12H70Q100,-12 100,0Q100,12 70,12H-90Z', '#ffffff', { sw: 5 }) + Pa('M-10,-10L-50,-70H-20L30,-10Z', '#3d8bff', { sw: 4 }) + Pa('M-10,10L-50,70H-20L30,10Z', '#3d8bff', { sw: 4 }) + Pa('M-80,-10L-100,-40H-80L-60,-10Z', '#3d8bff', { sw: 4 })); }
+export function bunting(y, colors, t = 0) { let b = `M-300,${y}`; for (let i = 0; i < 12; i++) b += `Q${-230 + i * 140},${y + 70} ${-160 + i * 140},${y}`; let s = Li(b, INK, 4); for (let i = 0; i < 12; i++) s += Pa(`M${-280 + i * 140},${y + 15}l50,0l-25,${f(64 + Math.sin(t * 3 + i) * 4)}Z`, colors[i % colors.length], { sw: 3.5 }); return s; }
+Object.assign(DECORS, {
+  aeroport(t) {
+    let s = R(-300, -300, 1680, 2600, '#e9eef5', { stroke: false });
+    s += R(-300, 120, 1680, 620, '#bfe6ff', { sw: 5 }) + [...Array(8)].map((_, i) => Li(`M${-300 + i * 240},120V740`, '#9aa3b5', 8)).join('') + Li('M-300,430H1380', '#9aa3b5', 6);
+    s += plane(820, 300, 1.4, -8);
+    s += R(140, 790, 800, 230, '#1d1a26', { r: 16, sw: 6 }) + Tx(540, 850, 'DÉPARTS', 44, '#ffd23f');
+    [['PARIS', '14:30'], ['MONTRÉAL', '15:10'], ['BRUXELLES', '16:05']].forEach(([c, h], i) => { s += Tx(260, 905 + i * 44, c, 34, '#ffffff', { anchor: 'start' }) + Tx(820, 905 + i * 44, h, 34, '#3dc9a5', { anchor: 'end' }); });
+    s += R(-300, 1080, 1680, 1400, '#d9dde6', { stroke: false }) + Li('M-300,1080H1380', INK, 5) + [...Array(10)].map((_, i) => Li(`M${540 + (i - 5) * 80},1080L${540 + (i - 5) * 320},2300`, '#c5cad6', 3)).join('');
+    return s;
+  },
+});
