@@ -277,10 +277,73 @@ function captionSvg(groups, t, { y = 1238, size = 78 } = {}) {
     `<text x="${W / 2}" y="${y}" text-anchor="middle" font-family="P" font-weight="800" font-size="${size}" stroke="${OL}" stroke-width="${size * 0.2}" stroke-linejoin="round" paint-order="stroke" fill="${col}">${g.text}</text></g>`;
 }
 
+
+// ------------------------------------------------------------------ kit 2 (street, game, MRI, building site…)
+function street(t, { day = true } = {}) {
+  let s = rect(day ? '#BFE6F7' : '#2A2350', 0, 0, W, 1250);
+  // buildings
+  [[60, 520, 260, '#F2A93B'], [330, 380, 230, '#E5867A'], [570, 600, 220, '#7FB4E8'], [800, 450, 260, '#9C88D6']].forEach(([x, y, w, c]) => {
+    s += P(c, `M${x} ${y} H${x + w} V1250 H${x} Z`, 'stroke-width="7"');
+    for (let yy = y + 50; yy < 1180; yy += 120) for (let xx = x + 35; xx < x + w - 50; xx += 80)
+      s += `<rect x="${xx}" y="${yy}" width="44" height="60" rx="6" fill="${day ? '#E8F6FF' : '#FFE98A'}" stroke="${OL}" stroke-width="4"/>`;
+  });
+  if (day) s += G(880, 200, 1, 0, `<circle r="70" fill="#FFE066"/>`) + G(260, 200, 1, 0, P('#fff', 'M-90 20 q10 -50 60 -35 q20 -40 70 -15 q50 -5 50 50 Z', 'stroke-width="6"'));
+  s += rect('#D8D2C4', 0, 1250, W, 230) + `<path d="M0 1250 H${W}" stroke="${OL}" stroke-width="8"/>`;
+  s += rect('#55565E', 0, 1480, W, H - 1480) + `<path d="M0 1480 H${W}" stroke="${OL}" stroke-width="8"/>`;
+  for (let x = 30; x < W; x += 140) s += `<rect x="${x}" y="1560" width="90" height="300" fill="#F4F1EA"/>`;
+  return s;
+}
+function trafficLight(state = 'red', s_ = 1) {
+  const on = { red: '#FF4D4D', orange: '#FFA62B', green: '#3DDC84' }, off = '#3A3A44';
+  return `<g transform="scale(${s_})">` + P('#2B2B33', 'M-14 120 H14 V560 H-14 Z', 'stroke-width="6"') +
+    P('#2B2B33', 'M-70 -160 Q-70 -190 -40 -190 H40 Q70 -190 70 -160 V120 Q70 150 40 150 H-40 Q-70 150 -70 120 Z') +
+    ['red', 'orange', 'green'].map((k, i) => C(state === k ? on[k] : off, 0, -110 + i * 105, 40, 'stroke-width="6"') +
+      (state === k ? `<circle cx="0" cy="${-110 + i * 105}" r="70" fill="${on[k]}" opacity=".25"/>` : '')).join('') + '</g>';
+}
+function gauge(level, label = 'RISQUE') { // vertical gauge, level 0..1 (green -> red)
+  const h = 520, f = clamp(level);
+  const col = f < .5 ? '#3DDC84' : f < .75 ? '#FFA62B' : '#FF4D4D';
+  return P('#FFFFFF', `M-60 ${-h / 2} Q-60 ${-h / 2 - 60} 0 ${-h / 2 - 60} Q60 ${-h / 2 - 60} 60 ${-h / 2} V${h / 2} Q60 ${h / 2 + 60} 0 ${h / 2 + 60} Q-60 ${h / 2 + 60} -60 ${h / 2} Z`, 'stroke-width="10"') +
+    `<rect x="-40" y="${h / 2 + 40 - (h + 80) * f}" width="80" height="${(h + 80) * f}" rx="36" fill="${col}"/>` +
+    txt(0, h / 2 + 140, label, 46, '#FFFFFF');
+}
+function gameScreen(t) { // arcade driving game on a TV
+  let s = P('#2B2B33', 'M-330 -230 H330 V230 H-330 Z', 'stroke-width="10"') + `<rect x="-300" y="-200" width="600" height="400" fill="#9FD8F5"/>`;
+  s += `<path d="M-300 200 L-60 -60 H60 L300 200 Z" fill="#55565E"/>`;
+  for (let i = 0; i < 5; i++) { const k = ((t * 1.5 + i / 5) % 1), y = -60 + k * 260, w = 6 + k * 18; s += `<rect x="${-w / 2}" y="${y}" width="${w}" height="${10 + k * 40}" fill="#fff"/>`; }
+  s += `<rect x="-300" y="-200" width="600" height="140" fill="#9FD8F5"/><rect x="-300" y="-70" width="600" height="14" fill="#5BBF6A"/>`;
+  s += G(0, 140, 1, 0, P('#E5484D', 'M-70 0 Q-70 -40 -40 -45 L-25 -75 H25 L40 -45 Q70 -40 70 0 V25 H-70 Z', 'stroke-width="6"') + C(OL, -45, 28, 14, 'stroke-width="2"') + C(OL, 45, 28, 14, 'stroke-width="2"'));
+  return s + P('#2B2B33', 'M-60 230 H60 L80 270 H-80 Z', 'stroke-width="6"');
+}
+function mri(inner = '') { // MRI ring, something lying inside (inner drawn centred)
+  return P('#FFFFFF', 'M-380 120 H380 V170 H-380 Z', 'stroke-width="8"') + P('#BFE6F7', 'M-460 80 H200 V120 H-460 Z', 'stroke-width="7"') + inner +
+    `<circle r="300" fill="none" stroke="${OL}" stroke-width="150"/><circle r="300" fill="none" stroke="#F4F6F8" stroke-width="134"/>` +
+    `<circle r="230" fill="none" stroke="${OL}" stroke-width="8"/>` + `<rect x="-60" y="-372" width="120" height="30" rx="10" fill="#3E7BF2"/>` + txt(0, -349, 'IRM', 24, '#fff', { noStroke: true });
+}
+const coin = () => C('#FFD23F', 0, 0, 30, 'stroke-width="6"') + `<circle r="16" fill="none" stroke="#E8A900" stroke-width="5"/>`;
+const cone = () => P('#FF7A1A', 'M-40 60 L-12 -60 H12 L40 60 Z', 'stroke-width="6"') + `<path d="M-30 20 H30 M-21 -20 H21" stroke="#fff" stroke-width="12"/>` + P('#FF7A1A', 'M-55 60 H55 V78 H-55 Z', 'stroke-width="6"');
+function worksSign(text = 'EN TRAVAUX') {
+  return P('#2B2B33', 'M-80 60 V200 M80 60 V200', 'stroke-width="10"') + P('#FFD23F', 'M-210 -70 H210 V70 H-210 Z', 'stroke-width="9"') +
+    `<path d="M-210 -70 H210 V70 H-210 Z" fill="none" stroke="${OL}" stroke-width="9"/>` + txt(0, 20, text, 62, OL, { noStroke: true });
+}
+const hardHat = () => P('#FFD23F', 'M-120 20 Q-120 -90 0 -90 Q120 -90 120 20 Z', 'stroke-width="8"') + P('#FFD23F', 'M-150 20 H150 V45 H-150 Z', 'stroke-width="8"') + `<path d="M0 -90 V20" stroke="${OL}" stroke-width="6"/>`;
+function loadingBar(f, w = 600) {
+  return P('#FFFFFF', `M${-w / 2} -45 H${w / 2} V45 H${-w / 2} Z`, 'stroke-width="9"') + `<rect x="${-w / 2 + 14}" y="-31" width="${(w - 28) * clamp(f)}" height="62" rx="10" fill="#3DDC84"/>` +
+    txt(0, 120, `${Math.round(clamp(f) * 100)} %`, 60, '#FFFFFF');
+}
+const halo = () => `<ellipse rx="90" ry="26" fill="none" stroke="${OL}" stroke-width="22"/><ellipse rx="90" ry="26" fill="none" stroke="#FFD23F" stroke-width="12"/>`;
+const equals = () => P('#FFFFFF', 'M-90 -55 H90 V-15 H-90 Z M-90 15 H90 V55 H-90 Z', 'stroke-width="8"');
+// accessories drawn in character space (head centre ~ (200,170)) — pass as char({extra})
+const bikeHelmet = (col = '#3E7BF2') => P(col, 'M88 140 Q86 40 200 34 Q314 40 312 140 Q260 118 200 118 Q140 118 88 140 Z', 'stroke-width="7"') +
+  `<path d="M150 60 L170 110 M200 50 V112 M250 60 L230 110" stroke="${shade(col, .35)}" stroke-width="9" stroke-linecap="round"/>`;
+const sunglasses = () => P('#1F1F28', 'M128 150 H190 Q192 196 158 196 Q126 196 128 150 Z M210 150 H272 Q274 196 240 196 Q208 196 210 150 Z', 'stroke-width="6"') +
+  `<path d="M186 160 Q200 152 214 160 M128 154 L98 148 M272 154 L302 148" stroke="${OL}" stroke-width="7" fill="none"/><path d="M140 162 l14 -6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+
 module.exports = {
   W, H, T, G, clamp, lerp, easeOut, easeInOut, popScale, pop, wob, vib, txt,
   char, head, brain, hand, blinkAt,
   rect, bgCircle, sunburst, stripes, windowNight, frame, lamp, bedroom, living, lab,
   wallClock, digitalClock, battery, bolt, zz, drop, badge, bigText, cross, banner, bubble, question, sparkle, phone, arrow,
   bed, lyingInBed, sittingInBed, barChart, camera, captionGroups, captionSvg,
+  street, trafficLight, gauge, gameScreen, mri, coin, cone, worksSign, hardHat, loadingBar, halo, equals, bikeHelmet, sunglasses,
 };
