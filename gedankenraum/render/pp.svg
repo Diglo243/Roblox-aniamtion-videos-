@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#2E2550"/>
+      <stop offset="1" stop-color="#1B1530"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B9A8FF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#B9A8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFD58A" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#FFC46B" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#FFC46B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9BBFF"/>
+      <stop offset="1" stop-color="#9C8BE6"/>
+    </linearGradient>
+    <!-- Head in profile facing right -->
+    <path id="headShape" d="M300 820 C300 760 290 720 262 680 C222 622 205 560 210 490
+      C220 330 345 210 505 205 C660 200 790 300 812 450 C818 492 820 520 842 560
+      C858 590 880 612 868 630 C856 646 832 646 826 662 C820 680 838 694 828 708
+      C818 720 806 722 812 740 C818 760 806 780 770 784 C730 788 700 784 690 820 Z"/>
+    <clipPath id="headClip"><use href="#headShape"/></clipPath>
+    <clipPath id="roomClip"><rect x="330" y="300" width="400" height="330" rx="36"/></clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="530" cy="500" r="430" fill="url(#halo)"/>
+
+  <!-- head silhouette -->
+  <use href="#headShape" fill="url(#head)"/>
+
+  <!-- the room inside the head -->
+  <g clip-path="url(#headClip)">
+    <!-- inner room cutout (a rounded rectangle "room" in the skull area) -->
+    <rect x="330" y="300" width="400" height="330" rx="36" fill="#241C42"/>
+    <!-- floor -->
+    <rect x="330" y="560" width="400" height="70" fill="#2F2557" clip-path="url(#roomClip)"/>
+    <!-- lamp light pool -->
+    <circle cx="630" cy="430" r="190" fill="url(#lampglow)"/>
+    <!-- window -->
+    <rect x="378" y="350" width="140" height="120" rx="10" fill="#14102A" stroke="#6B5BB5" stroke-width="8"/>
+    <line x1="448" y1="350" x2="448" y2="470" stroke="#6B5BB5" stroke-width="6"/>
+    <line x1="378" y1="410" x2="518" y2="410" stroke="#6B5BB5" stroke-width="6"/>
+    <!-- crescent moon -->
+    <circle cx="420" cy="385" r="22" fill="#FFE2A8"/>
+    <circle cx="431" cy="378" r="20" fill="#14102A"/>
+    <circle cx="490" cy="440" r="3" fill="#FFE2A8"/>
+    <circle cx="398" cy="448" r="2.5" fill="#FFE2A8"/>
+    <!-- floor lamp -->
+    <line x1="640" y1="420" x2="640" y2="565" stroke="#4A3F7A" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="640" cy="566" rx="30" ry="7" fill="#4A3F7A"/>
+    <path d="M605 422 L675 422 L660 375 L620 375 Z" fill="#FFC46B"/>
+    <!-- small armchair -->
+    <rect x="520" y="505" width="80" height="45" rx="12" fill="#6B5BB5"/>
+    <rect x="520" y="470" width="20" height="80" rx="10" fill="#7C6CC6"/>
+    <rect x="512" y="548" width="96" height="12" rx="6" fill="#5A4BA0"/>
+  </g>
+
+  <!-- soft rim on head -->
+  <use href="#headShape" fill="none" stroke="#E4DBFF" stroke-opacity="0.35" stroke-width="4"/>
+</svg>
