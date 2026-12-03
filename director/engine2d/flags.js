@@ -13,6 +13,7 @@ export const FLAGS = {
     `<path d="M${f(x)},${f(y + h * 0.88)}L${f(x + w * 0.9)},${f(y)}L${f(x + w)},${f(y)}L${f(x + w)},${f(y + h * 0.12)}L${f(x + w * 0.1)},${f(y + h)}L${f(x)},${f(y + h)}Z" fill="#ce1021"/>` + star(x + w * 0.17, y + h * 0.24, h * 0.17, '#f7d618') },
   // Congo-Brazzaville: green / yellow / red diagonal
   cg: { name: 'Congo', colors: ['#009543', '#fbde4a', '#dc241f'], draw: (x, y, w, h) => rect(x, y, w, h, '#fbde4a') + `<path d="M${f(x)},${f(y)}H${f(x + w * 0.68)}L${f(x)},${f(y + h)}Z" fill="#009543"/><path d="M${f(x + w)},${f(y)}V${f(y + h)}H${f(x + w * 0.32)}Z" fill="#dc241f"/>` },
+  fr: { name: 'France', colors: ['#0055a4', '#ffffff', '#ef4135'], draw: vert(['#0055a4', '#ffffff', '#ef4135']) },
   ci: { name: "Côte d'Ivoire", colors: ['#f77f00', '#ffffff', '#009e60'], draw: vert(['#f77f00', '#ffffff', '#009e60']) },
   cm: { name: 'Cameroun', colors: ['#007a5e', '#ce1126', '#fcd116'], draw: (x, y, w, h) => vert(['#007a5e', '#ce1126', '#fcd116'])(x, y, w, h) + star(x + w / 2, y + h / 2, h * 0.16, '#fcd116') },
   sn: { name: 'Sénégal', colors: ['#00853f', '#fdef42', '#e31b23'], draw: (x, y, w, h) => vert(['#00853f', '#fdef42', '#e31b23'])(x, y, w, h) + star(x + w / 2, y + h / 2, h * 0.16, '#00853f') },
