@@ -117,3 +117,4 @@ Analyse de 4 vidéos de référence (50 à 80 s, 9:16, 30 fps). Tout ce qui suit
 3. **Découpage** : une liste de plans (décor, personnages, éléments graphiques, mots surlignés) calée sur le timing de la voix.
 4. **Rendu** : scènes vectorielles animées, sous-titres mot par mot, lumière et particules, export MP4 1080×1920.
 5. Vérification image par image, puis envoi.
+6. **Pour chaque vidéo** : un titre TikTok en allemand et 4 hashtags, dans `out/<nom_video>.txt`.
