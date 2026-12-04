@@ -22,3 +22,5 @@ projects/sommeil/input/*.mp3
 output/sommeil/
 projects/potes/input/*.mp3
 output/potes/
+projects/likes/input/*.mp3
+output/likes/
