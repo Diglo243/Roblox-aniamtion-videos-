@@ -120,7 +120,7 @@ module.exports = ({ S, cast, mascot, at }) => {
   // 13 — it matures until about 25
   {
     const t = at('il'); const tVin = at('vingt-cinq');
-    shot(t, (T, lt) => S.bgCircle('#2E3A6E', { light: 0.1 }) + S.G(540, 760, 1, 0, S.loadingBar(S.clamp(lt / 3.0) * 0.92)) +
+    shot(t, (T, lt) => S.bgCircle('#2E3A6E', { light: 0.1 }) + S.G(540, 760, 1, 0, S.loadingBar(S.clamp(lt / 2.0) * 0.92)) +
       S.pop(T, tVin, 540, 480, 1, S.badge('25 ANS', { bg: '#F2652B', size: 80 })) +
       S.brain(T, { x: 540, y: 1520, s: 0.7, emo: 'happy', color: mascot.color }));
     fx('slide_up', t, -22); fx('ding', tVin, -18);
