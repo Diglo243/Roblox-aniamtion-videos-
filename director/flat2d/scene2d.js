@@ -339,6 +339,56 @@ const bikeHelmet = (col = '#3E7BF2') => P(col, 'M88 140 Q86 40 200 34 Q314 40 31
 const sunglasses = () => P('#1F1F28', 'M128 150 H190 Q192 196 158 196 Q126 196 128 150 Z M210 150 H272 Q274 196 240 196 Q208 196 210 150 Z', 'stroke-width="6"') +
   `<path d="M186 160 Q200 152 214 160 M128 154 L98 148 M272 154 L302 148" stroke="${OL}" stroke-width="7" fill="none"/><path d="M140 162 l14 -6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
 
+
+// ------------------------------------------------------------------ kit 3 (social media, slot machine…)
+const heart = (col = '#EE4B55', r = 1) => `<g transform="scale(${r})">` + P(col, 'M0 40 C-60 0 -70 -40 -40 -55 C-20 -65 0 -50 0 -35 C0 -50 20 -65 40 -55 C70 -40 60 0 0 40 Z', 'stroke-width="7"') + '</g>';
+function photoCard(count, { w = 300, kind = 'sun', likeCol = '#EE4B55' } = {}) { // invented photo app post
+  const h = w * 1.25;
+  let s = P('#FFFFFF', `M${-w / 2} ${-h / 2} H${w / 2} V${h / 2} H${-w / 2} Z`, 'stroke-width="8"');
+  const ih = h - 90;
+  s += `<rect x="${-w / 2 + 14}" y="${-h / 2 + 14}" width="${w - 28}" height="${ih - 14}" fill="${kind === 'danger' ? '#FFE3A3' : '#BFE6F7'}"/>`;
+  if (kind === 'sun') s += `<circle cx="${w * .2}" cy="${-h * .25}" r="${w * .1}" fill="#FFD23F"/><path d="M${-w / 2 + 14} ${-h / 2 + ih} L${-w * .15} ${-h * .05} L${w * .05} ${h * .1} L${w * .2} 0 L${w / 2 - 14} ${-h / 2 + ih} Z" fill="#5BBF6A"/>`;
+  if (kind === 'danger') s += G(0, -h * .1, w / 300, 0, P('#FFD23F', 'M0 -90 L95 75 H-95 Z', 'stroke-width="9"') + txt(0, 50, '!', 120, OL, { noStroke: true })) + txt(0, h * .2, 'DANGER', w * .14, '#E5484D', { noStroke: true });
+  s += G(-w / 2 + 50, h / 2 - 42, 0.42, 0, heart(likeCol)) + `<text x="${-w / 2 + 84}" y="${h / 2 - 28}" font-family="P" font-weight="800" font-size="${w * .13}" fill="${OL}">${count}</text>`;
+  return s;
+}
+const flash = (k) => `<rect width="${W}" height="${H}" fill="#FFFFFF" opacity="${clamp(k).toFixed(2)}"/>`;
+const chocolate = () => P('#7A4A2A', 'M-110 -150 H110 V150 H-110 Z', 'stroke-width="8"') +
+  [0, 1, 2].map(r => [0, 1].map(c => `<rect x="${-95 + c * 100}" y="${-135 + r * 98}" width="90" height="88" rx="8" fill="#93603A" stroke="${OL}" stroke-width="4"/>`).join('')).join('') +
+  P('#E5484D', 'M-118 40 H118 V150 H-118 Z', 'stroke-width="8"') + txt(0, 112, 'CHOCO', 44, '#FFFFFF', { noStroke: true });
+const bills = () => [2, 1, 0].map(i => G(i * 14, -i * 18, 1, -6 + i * 6, P('#7BCB7B', 'M-140 -75 H140 V75 H-140 Z', 'stroke-width="7"') +
+  C('#A6E0A6', 0, 0, 42, 'stroke-width="5"') + txt(0, 20, '€', 54, '#2F7A3A', { noStroke: true }))).join('');
+const finger = (col = '#F3C9A8') => P(col, 'M-30 160 V0 Q-30 -26 -6 -26 Q18 -26 18 0 V60 Q50 50 60 80 Q80 76 86 104 Q110 100 112 130 V200 Q112 250 60 260 H0 Q-50 250 -60 200 L-90 120 Q-100 95 -75 90 Q-55 88 -30 120 Z', 'stroke-width="8"');
+function slotMachine(t, tStop, symbols = ['❤', '❤', '❤']) {
+  let s = P('#E5484D', 'M-260 -280 Q-260 -330 -210 -330 H210 Q260 -330 260 -280 V280 H-260 Z', 'stroke-width="10"') +
+    P('#FFD23F', 'M-230 -300 H230 V-220 H-230 Z', 'stroke-width="8"') + txt(0, -245, 'JACKPOT', 54, '#E5484D', { noStroke: true }) +
+    P('#2B2B33', 'M-280 280 H280 V340 H-280 Z', 'stroke-width="8"') + P('#3A3A44', 'M260 -60 H300 V40 H260 Z', 'stroke-width="7"') +
+    `<path d="M300 -10 L340 -160" stroke="${OL}" stroke-width="16" stroke-linecap="round"/>` + C('#E5484D', 340, -170, 30);
+  const pool = ['❤', '7', '★', '❤', '🍒'];
+  for (let i = 0; i < 3; i++) {
+    const x = -150 + i * 150, stop = t >= tStop + i * 0.25;
+    s += P('#FFFFFF', `M${x - 62} -170 H${x + 62} V90 H${x - 62} Z`, 'stroke-width="7"');
+    const sym = stop ? symbols[i] : pool[Math.floor(t * 14 + i * 3) % pool.length];
+    const off = stop ? 0 : ((t * 14 + i) % 1) * 60 - 30;
+    s += `<text x="${x}" y="${-15 + off}" text-anchor="middle" font-family="P" font-weight="800" font-size="110" fill="${sym === '❤' ? '#EE4B55' : sym === '7' ? '#3E5C9A' : '#F2A93B'}">${sym === '❤' ? '♥' : sym === '🍒' ? '●' : sym}</text>`;
+  }
+  return s + P('#FFD23F', 'M-120 150 H120 V210 H-120 Z', 'stroke-width="7"');
+}
+function phoneFace(t, emo = 'smug') { // phone character (for the puppet ending)
+  let s = P('#2B2B33', 'M-120 -220 Q-120 -250 -90 -250 H90 Q120 -250 120 -220 V220 Q120 250 90 250 H-90 Q-120 250 -120 220 Z', 'stroke-width="9"') +
+    `<rect x="-98" y="-222" width="196" height="420" rx="12" fill="#8FD8FF"/>`;
+  s += `<circle cx="-40" cy="-40" r="26" fill="#fff" stroke="${OL}" stroke-width="6"/><circle cx="40" cy="-40" r="26" fill="#fff" stroke="${OL}" stroke-width="6"/>` +
+    `<circle cx="-34" cy="-36" r="12" fill="${OL}"/><circle cx="46" cy="-36" r="12" fill="${OL}"/>` +
+    `<path d="M-70 -86 L-14 -70 M70 -86 L14 -70" stroke="${OL}" stroke-width="9" stroke-linecap="round"/>` +
+    `<path d="M-50 40 Q0 70 56 30" fill="none" stroke="${OL}" stroke-width="9" stroke-linecap="round"/>`;
+  return s;
+}
+const puppetCross = () => P('#9C5B33', 'M-180 -18 H180 V18 H-180 Z', 'stroke-width="7"') + P('#9C5B33', 'M-18 -120 H18 V120 H-18 Z', 'stroke-width="7"');
+function thoughtBubble(inner, r = 160) {
+  return C('#FFFFFF', -r * .55, r * 1.25, r * .16, 'stroke-width="6"') + C('#FFFFFF', -r * .85, r * 1.6, r * .09, 'stroke-width="5"') +
+    C('#FFFFFF', 0, 0, r, 'stroke-width="8"') + inner;
+}
+
 module.exports = {
   W, H, T, G, clamp, lerp, easeOut, easeInOut, popScale, pop, wob, vib, txt,
   char, head, brain, hand, blinkAt,
@@ -346,4 +396,5 @@ module.exports = {
   wallClock, digitalClock, battery, bolt, zz, drop, badge, bigText, cross, banner, bubble, question, sparkle, phone, arrow,
   bed, lyingInBed, sittingInBed, barChart, camera, captionGroups, captionSvg,
   street, trafficLight, gauge, gameScreen, mri, coin, cone, worksSign, hardHat, loadingBar, halo, equals, bikeHelmet, sunglasses,
+  heart, photoCard, flash, chocolate, bills, finger, slotMachine, phoneFace, puppetCross, thoughtBubble, P, C,
 };
