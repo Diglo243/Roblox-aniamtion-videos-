@@ -14,6 +14,7 @@ import difflib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -67,6 +68,8 @@ def main():
     ap.add_argument("--y0", type=float, default=0.585)
     ap.add_argument("--y1", type=float, default=0.66)
     a = ap.parse_args()
+    if not shutil.which("tesseract"):
+        sys.exit("caption_timing: tesseract not found (apt-get install tesseract-ocr tesseract-ocr-fra)")
     inp = os.path.join(a.project, "input")
     ref = next(os.path.join(inp, f) for f in sorted(os.listdir(inp)) if f.lower().endswith((".mp4", ".mov", ".webm")))
     tp = os.path.join(a.project, "work", "timing.json")

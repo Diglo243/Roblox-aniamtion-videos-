@@ -16,4 +16,6 @@ f = TTFont("node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-n
 f.save("assets/fonts/LuckiestGuy-Regular.ttf")
 print("font ok")
 PY
+# optional: OCR of the reference's captions (caption_timing.py, projects with "_timing_from_captions")
+command -v tesseract >/dev/null || echo "note: for exact word timing from a reference's captions, install tesseract (apt-get install tesseract-ocr tesseract-ocr-fra)"
 echo "Setup done. Run: python3 director/run.py projects/<name>"

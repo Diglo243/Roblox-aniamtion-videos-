@@ -93,7 +93,8 @@ def main():
         sp_ = os.path.join(proj, "style.json")
         if ref_p and os.path.exists(sp_) and json.load(open(sp_)).get("_timing_from_captions"):
             # the voice-over IS the reference's audio: its burned-in captions give the exact word timing
-            subprocess.run([sys.executable, os.path.join(HERE, "caption_timing.py"), proj], check=True)
+            if subprocess.run([sys.executable, os.path.join(HERE, "caption_timing.py"), proj]).returncode:
+                log("    WARNING: caption timing failed -> keeping the audio alignment")
             timing = json.load(open(timing_p))
         log(f"    duration={timing['duration']:.2f}s words={len(timing['words'])} pauses={len(timing['pauses'])} method={timing['method']}")
     prof = json.load(open(prof_p))
