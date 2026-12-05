@@ -6,7 +6,7 @@
   `setStyle('meme')` dans film.mjs, helpers director/engine2d/meme.js (rays, insert, beams, bunting, title, chat, badge, timer),
   `captionFont: 'LG'`, titre d'ouverture « VOICI <PRÉNOM> » (prénom en jaune). Toujours 2D, pas de Roblox/3D sauf demande contraire.
   L'ancien style classique (peau colorée) reste disponible si on ne fait pas setStyle.
-- Scripts : viser **85 secondes** de voix (≈ 310 mots au débit de la voix off ElevenLabs « Lea », ~3,7 mots/s),
+- Scripts : viser **75 secondes** de voix (≈ 225 mots : le débit réel de Lea est ~3 mots/s, 283 mots = 94 s),
   formule « Pourquoi c'est horrible de… » : accroche + chapitres « À N ans » + boucle finale émotionnelle.
 - Chaque script est livré en deux versions : le **script annoté** (🎬 image / effet vidéo + 🔊 effet sonore par réplique,
   fichier script_annote.md) et le **texte à lire** seul pour la voix off (input/script.txt). Les effets annotés sont ensuite
