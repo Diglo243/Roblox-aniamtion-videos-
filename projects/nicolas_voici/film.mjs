@@ -1,4 +1,4 @@
-// « Voici Nicolas » — satire, style 2 « têtes blanches » (references/style2), ~94 s.
+// « Voici Nicolas » — satire, style 2 « têtes blanches » (references/style2), ~73 s.
 // Faits publics vérifiés uniquement (voir script_annote.md) ; Libye : décision non définitive (cassation).
 // render: node director/engine2d/render_film.js projects/nicolas_voici
 import { drawCharacter as CH, setStyle } from '../../director/engine2d/character.js';
@@ -126,7 +126,6 @@ const shots = [
       if (spray) s += PopAt(u, sh.w('au Kärcher') - 0.05, 780, 620, bubble('Au Kärcher !', 1.0, 58, -60));
       return s; }
     for (let i = 0; i < 3; i++) s += ch(pp(30 + i), { x: 200 + i * 340, y: 1430, scale: 2.1, t: u + i, expr: i === 1 ? 'smug' : 'serious', pose: 'cross', flip: i === 2 });
-    s += PopAt(u, sh.w('une terrasse sale') - 0.15, 540, 520, M.insert(0, 0, 200, G('scale(0.9)', terrace()), { bg: '#c9b49a' }));
     s += PopAt(u, sh.w('moyennement') - 0.1, 540, 220, tag('MOYENNEMENT', '#e8590c', 52));
     return s; } },
   // 5 · 2007 élu, Fouquet's
@@ -155,12 +154,12 @@ const shots = [
     const tn = pop(u, sh.w('plante sa tente') - 0.1);
     let s = garden() + (tn > 0 ? G(`translate(330,1080) scale(${tn})`, tent(0.85)) : '');
     s += ch(A.n, { x: 820, y: 1440, scale: 2.1, t: u, expr: 'happy', pose: 'wave', flip: true });
-    s += PopAt(u, sh.w('il accueille Kadhafi') - 0.1, 540, 260, tag('KADHAFI À PARIS', '#3dc9a5', 52)) + PopAt(u, sh.w('à deux pas') - 0.1, 540, 420, tag("À 2 PAS DE L'ÉLYSÉE", '#1d1a26', 40, '#ffd23f'));
+    s += PopAt(u, sh.w('Kadhafi plante') - 0.1, 540, 260, tag('KADHAFI À PARIS', '#3dc9a5', 52)) + PopAt(u, sh.w('à deux pas') - 0.1, 540, 420, tag("À 2 PAS DE L'ÉLYSÉE", '#1d1a26', 40, '#ffd23f'));
     return s; } },
   // 9 · « Retenez bien ce nom »
   { at: 'Retenez bien ce nom', cam: { from: [430, 900, 1.25], to: [420, 880, 1.55], ease: 'out' }, draw(u, sh) {
     let s = garden() + G('translate(330,1080)', tent(0.85)) + ch(A.n, { x: 820, y: 1440, scale: 2.1, t: u, expr: 'smug', pose: 'idle', flip: true });
-    s += PopAt(u, 0.1, 330, 640, warn(0.7 + 0.06 * sin(u * 12))) + PopAt(u, sh.w('Il va revenir') - 0.1, 400, 1250, tag('IL VA REVENIR…', '#ef4135', 40));
+    s += PopAt(u, 0.1, 330, 640, warn(0.7 + 0.06 * sin(u * 12))) + PopAt(u, sh.w('ce nom') - 0.1, 400, 1000, tag('RETENEZ CE NOM', '#ef4135', 40));
     return s; } },
   // 10 · Salon de l'agriculture : « Casse-toi pov' con »
   { at: 'En 2008', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
@@ -190,8 +189,8 @@ const shots = [
     s += PopAt(u, sh.w('définitivement') - 0.1, 540, 640, stamp('DÉFINITIF', '#ef4135', 84, -10));
     return s; } },
   // 13 · bracelet électronique + Légion d'honneur
-  { at: 'Nicolas porte un bracelet', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.04] }, draw(u, sh) {
-    const med = u > sh.w('Il perd même') - 0.1;
+  { at: 'Bracelet électronique', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.04] }, draw(u, sh) {
+    const med = false;
     let s = S.DECORS.salon(u, { wall: '#eef0ff', wall2: '#dfe3ff', sofa: '#9aa3b5' }) + ch(A.n, { x: 540, y: 1420, scale: 2.3, t: u, expr: med ? 'cry' : 'sad', pose: med ? 'cry' : 'cross' });
     if (!med) { s += PopAt(u, sh.w('électronique') - 0.15, 790, 640, M.insert(0, 0, 190, G('translate(0,20) scale(0.7)', ankle((u * 2) % 1 < 0.5)), { bg: '#dfe3ff' }));
       s += PopAt(u, sh.w('comme un ado') - 0.1, 540, 230, tag('PRIVÉ DE SORTIE', '#e8590c', 52)); return s; }
@@ -202,20 +201,20 @@ const shots = [
   { at: 'Affaire Bygmalion', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
     const fin = u > sh.w('Condamné définitivement') - 0.1;
     let s = room('#fff1d6', '#e8d9b5') + PopAt(u, 0.05, 540, 200, tag('AFFAIRE BYGMALION', '#7b3fe4', 52));
-    const p = clamp((u - sh.w('une campagne') + 0.2) / 2.4) * 1.18;
+    const p = clamp((u - sh.w('campagne hors') + 0.2) / 2.4) * 1.18;
     s += G('translate(700,1380)', gauge(p)) + (p > 0.55 ? M.burstLines(700, 1380 - 900 * Math.min(p, 1.25), 120, 200, 10, u) : '');
     s += ch(A.n, { x: 330, y: 1430, scale: 2.3, t: u, expr: fin ? 'serious' : p > 0.5 ? 'scared' : 'happy', pose: fin ? 'cross' : 'point' });
     if (fin) s += PopAt(u, sh.w('Condamné définitivement') - 0.05, 540, 560, stamp('DÉFINITIF', '#ef4135', 84, 8)) + PopAt(u, sh.w('Encore') - 0.1, 540, 360, tag('ENCORE.', '#1d1a26', 64, '#ffd23f'));
     return s; } },
   // 15 · la Libye revient : prison de la Santé, 20 jours
   { at: 'Et puis', trans: 'flash', cam: { from: [540, 960, 1.1], to: [540, 960, 1.0], dur: 0.6, ease: 'out' }, draw(u, sh) {
-    const pri = u > sh.w('Condamné en première') - 0.1;
+    const pri = u > sh.w('Nicolas passe vingt') - 0.1;
     if (!pri) return M.rays(u * 2, '#ffd8a8', '#ffb877') + PopAt(u, sh.w('la Libye') - 0.15, 540, 820, M.insert(0, 0, 300, G('translate(0,170)', tent(0.75)), { bg: '#bfe6ff' })) + PopAt(u, sh.w('la Libye'), 540, 300, tag('LA LIBYE', '#3dc9a5', 80)) + M.burstLines(540, 820, 340, 440, 14, u);
-    const days = u > sh.w('Il y reste') - 0.1;
+    const days = u > sh.w('vingt jours en prison') - 0.1;
     let s = cell() + ch(A.nPrison, { x: 280, y: 1430, scale: 2.3, t: u, expr: days ? 'sad' : 'shocked', pose: days ? 'cross' : 'hands_face' });
-    s += PopAt(u, sh.w('Condamné en première') - 0.1, 540, 200, tag('1RE INSTANCE', '#1f2a52', 52));
+    s += PopAt(u, sh.w('Nicolas passe vingt') - 0.1, 540, 190, tag('EN PRISON', '#1f2a52', 52));
     s += G('translate(0,0)', bars(480, 1120, 400, 1430, 1));
-    if (days) { const n = Math.min(20, 1 + Math.floor((u - sh.w('Il y reste')) / 0.05)); s += PopAt(u, sh.w('Il y reste') - 0.1, 780, 760, counter(n)); }
+    if (days) { const n = Math.min(20, 1 + Math.floor((u - sh.w('vingt jours en prison')) / 0.05)); s += PopAt(u, sh.w('vingt jours en prison') - 0.1, 780, 760, counter(n)); }
     return s; } },
   // 16 · il en sort avec un livre — 200 pages en 20 jours
   { at: 'Et il en sort', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
@@ -229,10 +228,10 @@ const shots = [
     s += PopAt(u, sh.w('Un rythme') - 0.1, 540, 420, tag('STAGIAIRE MOTIVÉ', '#3dc9a5', 46));
     return s; } },
   // 17 · appel nov. 2026 : 5 ans ferme … libre, cassation, pas définitif
-  { at: 'Fin novembre', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
+  { at: 'En appel', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
     const free = u > sh.w('Mais il reste libre') - 0.1;
     if (!free) { let s = courtroom(ch(A.judge, { x: 540, y: 900, scale: 1.7, t: u, expr: 'serious', pose: 'hold', holdR: gavel(0.5, u), shadow: false })) + ch(A.n, { x: 540, y: 1460, scale: 2.2, t: u, expr: u > sh.w('cinq ans ferme') ? 'shocked' : 'worried', pose: 'idle' });
-      s += PopAt(u, 0.05, 540, 200, M.badge(0, 0, 'APPEL · NOV. 2026', '#1f2a52')) + PopAt(u, sh.w("d'association") - 0.1, 540, 340, tag('ASSOCIATION DE MALFAITEURS', '#7a4a26', 34));
+      s += PopAt(u, 0.05, 540, 200, M.badge(0, 0, 'APPEL · NOV. 2026', '#1f2a52')) + PopAt(u, sh.w('association de') - 0.1, 540, 340, tag('ASSOCIATION DE MALFAITEURS', '#7a4a26', 34));
       s += PopAt(u, sh.w('cinq ans ferme') - 0.1, 540, 640, stamp('5 ANS FERME', '#ef4135', 70, -6)); return s; }
     const x = 120 + clamp((u - sh.w('Mais il reste libre')) / 2.5) * 500;
     let s = R(-300, -300, 1680, 2600, '#bfe6ff', { stroke: false }) + R(-300, 1150, 1680, 1400, '#9fd18a', { stroke: false }) + Li('M-300,1150H1380', INK, 5) + signpost(820, 1170, 'CASSATION', '#1f2a52');
@@ -240,7 +239,7 @@ const shots = [
     s += PopAt(u, sh.w("Rien n'est encore") - 0.1, 540, 480, tag('PAS ENCORE DÉFINITIF', '#ffffff', 44, INK));
     return s; } },
   // 18 · « Je suis innocent » ×3 / la justice répète autre chose
-  { at: 'Depuis des années', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
+  { at: 'Nicolas lui répète', trans: 'white', cam: { from: [540, 960, 1.0], to: [540, 960, 1.05] }, draw(u, sh) {
     const jus = u > sh.w('La justice elle') - 0.1;
     if (!jus) { let s = room('#fff1d6', '#e8d9b5') + ch(A.n, { x: 540, y: 1430, scale: 2.4, t: u, expr: 'serious', pose: 'present', talk: u > sh.w('Je suis innocent') - 0.1 });
       [[280, 430, 1.0], [800, 600, 0.85], [300, 760, 0.7]].forEach(([x, y, k], i) => { s += PopAt(u, sh.w('Je suis innocent') - 0.3 + i * 0.25, x, y, bubble('Je suis innocent !', k, 52, i === 1 ? -80 : 60)); });
@@ -259,7 +258,7 @@ export default {
     { shot: 1, name: 'whoosh', at: 0.02, gain: -26 }, { shot: 1, name: 'pop', at: 0.1, gain: -26 },
     { shot: 2, name: 'sparkle', at: 'un record', gain: -26 },
     { shot: 3, name: 'boom', at: 'dormir en prison', gain: -22 },
-    { shot: 4, name: 'whoosh', at: 0.05, gain: -28 }, { shot: 4, name: 'wind', at: 'au Kärcher', gain: -26 }, { shot: 4, name: 'pop', at: 'une terrasse sale', gain: -26 },
+    { shot: 4, name: 'whoosh', at: 0.05, gain: -28 }, { shot: 4, name: 'wind', at: 'au Kärcher', gain: -26 }, { shot: 4, name: 'pop', at: 'moyennement', gain: -26 },
     { shot: 5, name: 'cheer', at: 'il est élu', gain: -28 }, { shot: 5, name: 'ding', at: "Soirée au Fouquet's", gain: -28 },
     { shot: 6, name: 'waves', at: 0.1, gain: -28 },
     { shot: 7, name: 'cash', at: 'Il a commencé', gain: -24 },
@@ -268,9 +267,9 @@ export default {
     { shot: 10, name: 'knock', at: 'refuse', gain: -28 }, { shot: 10, name: 'horn', at: 'Casse-toi', gain: -28 }, { shot: 10, name: 'ding', at: 'La classe', gain: -28 },
     { shot: 11, name: 'ding', at: 'Si je suis', gain: -28 }, { shot: 11, name: 'boom', at: 'Il est battu', gain: -26 }, { shot: 11, name: 'whoosh', at: 'il revient', gain: -26 },
     { shot: 12, name: 'knock', at: 'Affaire des écoutes', gain: -26 }, { shot: 12, name: 'boom', at: 'définitivement', gain: -24 },
-    { shot: 13, name: 'alarmclock', at: 'électronique', gain: -30 }, { shot: 13, name: 'whoosh', at: 'Il perd même', gain: -26 },
-    { shot: 14, name: 'riser', at: 'une campagne', gain: -28 }, { shot: 14, name: 'boom', at: 'Condamné définitivement', gain: -24 }, { shot: 14, name: 'knock', at: 'Encore', gain: -26 },
-    { shot: 15, name: 'riser', at: 0.0, gain: -28 }, { shot: 15, name: 'boom', at: 'la Libye', gain: -24 }, { shot: 15, name: 'creak', at: 'Condamné en première', gain: -26 },
+    { shot: 13, name: 'alarmclock', at: 'électronique', gain: -30 },
+    { shot: 14, name: 'riser', at: 'campagne hors', gain: -28 }, { shot: 14, name: 'boom', at: 'Condamné définitivement', gain: -24 }, { shot: 14, name: 'knock', at: 'Encore', gain: -26 },
+    { shot: 15, name: 'riser', at: 0.0, gain: -28 }, { shot: 15, name: 'boom', at: 'la Libye', gain: -24 }, { shot: 15, name: 'creak', at: 'Nicolas passe', gain: -26 },
     { shot: 16, name: 'sparkle', at: 'un livre', gain: -26 }, { shot: 16, name: 'pop', at: 'Vingt jours deux', gain: -26 }, { shot: 16, name: 'pop', at: 'deux cents pages', gain: -26 },
     { shot: 17, name: 'knock', at: 0.2, gain: -26 }, { shot: 17, name: 'boom', at: 'cinq ans ferme', gain: -24 }, { shot: 17, name: 'whoosh', at: 'Mais il reste libre', gain: -26 },
     { shot: 18, name: 'pop', at: 'Je suis innocent', gain: -26 }, { shot: 18, name: 'knock', at: 'répète autre', gain: -26 },
