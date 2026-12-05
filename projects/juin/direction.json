@@ -1,0 +1,5847 @@
+{
+ "cast": {
+  "bebe": {
+   "name": "Toi (bébé)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ffd23f",
+    "shirtDesign": "star",
+    "sleeves": "long",
+    "pants": "#ffd23f",
+    "dress": false,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bald",
+     "color": "#1b1b1b"
+    },
+    "accessory": "none",
+    "scale": 0.5,
+    "bow": "#7b3fe4",
+    "pacifier": true
+   }
+  },
+  "enfant": {
+   "name": "Toi (enfant)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ffd23f",
+    "shirtDesign": "heart",
+    "sleeves": "short",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "glasses",
+    "scale": 0.72
+   }
+  },
+  "ado": {
+   "name": "Toi (ado)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#7b3fe4",
+    "shirtDesign": "hoodie",
+    "sleeves": "long",
+    "pants": "#2b3a68",
+    "dress": false,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "glasses",
+    "scale": 0.88
+   }
+  },
+  "lila": {
+   "name": "Toi",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ffd23f",
+    "shirtDesign": "heart",
+    "sleeves": "short",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "glasses",
+    "scale": 1.0
+   }
+  },
+  "maitresse": {
+   "name": "Maîtresse",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#eab98f",
+    "shirt": "#8d6e63",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#4e4e4e",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bun",
+     "color": "#d9d9d9"
+    },
+    "accessory": "glasses",
+    "scale": 1.0
+   }
+  },
+  "amie": {
+   "name": "Meilleure amie",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5cfa9",
+    "shirt": "#f48fb1",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#3949ab",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "buns",
+     "color": "#b33a1a"
+    },
+    "accessory": "none",
+    "scale": 0.88
+   }
+  },
+  "crush": {
+   "name": "Le garçon",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#eab98f",
+    "shirt": "#1e88e5",
+    "shirtDesign": "stripe",
+    "sleeves": "short",
+    "pants": "#2b2b2b",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "cap",
+     "color": "#4a2c17"
+    },
+    "accessory": "none",
+    "scale": 0.92
+   }
+  },
+  "chanteur": {
+   "name": "Chanteur",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#eab98f",
+    "shirt": "#212121",
+    "shirtDesign": "leather",
+    "sleeves": "long",
+    "pants": "#1f3a68",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "side",
+     "color": "#2b1b10"
+    },
+    "accessory": "sunglasses",
+    "scale": 1.0,
+    "trim": "#ffffff"
+   }
+  },
+  "trombone": {
+   "name": "Monsieur au trombone",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f5cfa9",
+    "shirt": "#5d7b9a",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#2b2b2b",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bald",
+     "color": "#d9d9d9"
+    },
+    "accessory": "none",
+    "scale": 1.0,
+    "mustache": true
+   }
+  },
+  "bourre": {
+   "name": "Mec bourré",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#d6995f",
+    "shirt": "#fdd835",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3f51b5",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "cap",
+     "color": "#2b1b10"
+    },
+    "accessory": "none",
+    "scale": 1.0
+   }
+  },
+  "patron": {
+   "name": "Patron",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f5cfa9",
+    "shirt": "#4e5e70",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#2b2b2b",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bald",
+     "color": "#3e2723"
+    },
+    "accessory": "none",
+    "scale": 1.0,
+    "mustache": true
+   }
+  },
+  "client": {
+   "name": "Client",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#eab98f",
+    "shirt": "#e8eef4",
+    "shirtDesign": "stripe",
+    "sleeves": "short",
+    "pants": "#3a4a6a",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "short",
+     "color": "#8a8a8a"
+    },
+    "accessory": "glasses",
+    "scale": 1.0
+   }
+  },
+  "dame": {
+   "name": "Dame de la mairie",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5cfa9",
+    "shirt": "#5e6d7f",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#2b2b2b",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bob",
+     "color": "#b33a1a"
+    },
+    "accessory": "glasses",
+    "scale": 1.0
+   }
+  },
+  "cousin": {
+   "name": "Cousin",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#a86b3f",
+    "shirt": "#ffd23f",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#1f3a68",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "short",
+     "color": "#111111"
+    },
+    "accessory": "none",
+    "scale": 0.85
+   }
+  },
+  "cousine": {
+   "name": "Cousine",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#a86b3f",
+    "shirt": "#7bd389",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3949ab",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "long",
+     "color": "#2b1b10"
+    },
+    "accessory": "none",
+    "scale": 0.85
+   }
+  },
+  "papi": {
+   "name": "Papi",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#c98a5a",
+    "shirt": "#ffffff",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#4e4e4e",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bald",
+     "color": "#d9d9d9"
+    },
+    "accessory": "glasses",
+    "scale": 1.0
+   }
+  },
+  "pote1": {
+   "name": "Pote",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#7a4a2a",
+    "shirt": "#3d7bd9",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#2b2b2b",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "short",
+     "color": "#111111"
+    },
+    "accessory": "none",
+    "scale": 0.88
+   }
+  },
+  "pote2": {
+   "name": "Pote",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5cfa9",
+    "shirt": "#7bd389",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#2b3a68",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "long",
+     "color": "#d8a54a"
+    },
+    "accessory": "none",
+    "scale": 0.88
+   }
+  },
+  "pote3": {
+   "name": "Pote",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#eab98f",
+    "shirt": "#ff9f5a",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#4e4e4e",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "spiky",
+     "color": "#7a4a20"
+    },
+    "accessory": "none",
+    "scale": 0.88
+   }
+  },
+  "enfant1": {
+   "name": "Copain",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#7a4a2a",
+    "shirt": "#3d7bd9",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#2b2b2b",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "short",
+     "color": "#111111"
+    },
+    "accessory": "none",
+    "scale": 0.72
+   }
+  },
+  "enfant2": {
+   "name": "Copine",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5cfa9",
+    "shirt": "#f48fb1",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3949ab",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "buns",
+     "color": "#d8a54a"
+    },
+    "accessory": "none",
+    "scale": 0.72
+   }
+  },
+  "enfant3": {
+   "name": "Copain",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#eab98f",
+    "shirt": "#7bd389",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#4e4e4e",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "spiky",
+     "color": "#7a4a20"
+    },
+    "accessory": "none",
+    "scale": 0.72
+   }
+  },
+  "eleve0": {
+   "name": "Élève",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f2c9a0",
+    "shirt": "#e8433a",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3a4a6a",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "short",
+     "color": "#3b2a1a"
+    },
+    "scale": 0.72
+   }
+  },
+  "eleve1": {
+   "name": "Élève",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#8d5a3b",
+    "shirt": "#3fbf5f",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3a4a6a",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "buns",
+     "color": "#1a1a1a"
+    },
+    "scale": 0.72
+   }
+  },
+  "eleve2": {
+   "name": "Élève",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5cfa9",
+    "shirt": "#3d7bd9",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3a4a6a",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#e0b04a"
+    },
+    "scale": 0.72
+   }
+  },
+  "eleve3": {
+   "name": "Élève",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#c68d62",
+    "shirt": "#f0a03c",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3a4a6a",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "curly",
+     "color": "#2a1a10"
+    },
+    "scale": 0.72
+   }
+  },
+  "eleve4": {
+   "name": "Élève",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f2c9a0",
+    "shirt": "#9b7fd6",
+    "shirtDesign": "none",
+    "sleeves": "short",
+    "pants": "#3a4a6a",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "spiky",
+     "color": "#7a3b1a"
+    },
+    "scale": 0.72
+   }
+  },
+  "accordeon": {
+   "name": "Accordéoniste",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f2c9a0",
+    "shirt": "#2e9e4f",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#3a3a4a",
+    "shoes": "#6d4c41",
+    "hair": {
+     "style": "bun",
+     "color": "#7a4b2a"
+    },
+    "scale": 1
+   }
+  }
+ },
+ "defaults": {
+  "time": "day"
+ },
+ "max_shot": 1.25,
+ "sentences": [
+  [
+   {
+    "env": "maternite",
+    "actors": [
+     {
+      "id": "bebe",
+      "action": "idle",
+      "pos": [
+       -1.5,
+       1.4
+      ],
+      "float": 2.0,
+      "emotion": "sleep",
+      "facing": 0.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -1.5,
+      4.56,
+      10.57
+     ],
+     "to": [
+      -1.5,
+      4.51,
+      9.93
+     ],
+     "look": [
+      -1.5,
+      3.91,
+      1.4
+     ],
+     "fov": 40
+    },
+    "time": "night",
+    "envOpts": {
+     "date": "21 juin"
+    }
+   }
+  ],
+  [
+   {
+    "env": "maternite",
+    "actors": [
+     {
+      "id": "bebe",
+      "action": "idle",
+      "pos": [
+       -1.5,
+       1.4
+      ],
+      "float": 2.0,
+      "emotion": "angry",
+      "facing": 0.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -1.5,
+      4.56,
+      10.57
+     ],
+     "to": [
+      -1.5,
+      4.51,
+      9.93
+     ],
+     "look": [
+      -1.5,
+      3.91,
+      1.4
+     ],
+     "fov": 40
+    },
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "date": "21 juin"
+    }
+   },
+   {
+    "env": "maternite_ext",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9,
+      34
+     ],
+     "to": [
+      0,
+      10,
+      31
+     ],
+     "look": [
+      0,
+      13,
+      -5
+     ],
+     "fov": 50
+    },
+    "cut": "le",
+    "w": 1.6,
+    "time": "night",
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -18,
+       6,
+       18,
+       16
+      ],
+      "n": 130
+     }
+    ],
+    "fx": [
+     "sparkles"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "maternite_ext",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      5,
+      15,
+      16
+     ],
+     "to": [
+      5,
+      15.5,
+      14.5
+     ],
+     "look": [
+      5,
+      16,
+      -5
+     ],
+     "fov": 46
+    },
+    "w": 1.3,
+    "time": "night"
+   },
+   {
+    "env": "maternite_ext",
+    "actors": [
+     {
+      "id": "bourre",
+      "action": "dance",
+      "pos": [
+       1,
+       3
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.5,
+      5.06,
+      23.89
+     ],
+     "to": [
+      2.5,
+      4.96,
+      22.43
+     ],
+     "look": [
+      2.5,
+      3.6,
+      3
+     ],
+     "fov": 46
+    },
+    "cut": "un",
+    "w": 1.2,
+    "time": "night",
+    "worldProps": [
+     {
+      "kind": "speaker",
+      "pos": [
+       4.5,
+       3
+      ],
+      "scale": 1.4
+     }
+    ],
+    "fx": [
+     "shake"
+    ],
+    "sfx": [
+     {
+      "name": "boom",
+      "at": 0,
+      "gain": -30
+     }
+    ]
+   },
+   {
+    "env": "maternite_ext",
+    "actors": [
+     {
+      "id": "bourre",
+      "action": "dance",
+      "pos": [
+       1,
+       3
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.53,
+      3.4,
+      14.15
+     ],
+     "to": [
+      2.67,
+      3.37,
+      13.37
+     ],
+     "look": [
+      4.5,
+      3.0,
+      3
+     ],
+     "fov": 46
+    },
+    "cut": "à",
+    "w": 0.8,
+    "time": "night",
+    "worldProps": [
+     {
+      "kind": "speaker",
+      "pos": [
+       4.5,
+       3
+      ],
+      "scale": 1.4
+     }
+    ],
+    "fx": [
+     "shake"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "maternite",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "walk",
+      "pos": [
+       4,
+       2
+      ],
+      "dir": 3.14,
+      "speed": 0.4
+     },
+     {
+      "id": "maman_sofia",
+      "action": "lie",
+      "pos": [
+       -13,
+       -1
+      ],
+      "emotion": "sleep"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -1,
+      8.5,
+      22
+     ],
+     "to": [
+      -1,
+      8.3,
+      20.5
+     ],
+     "look": [
+      -2,
+      6,
+      0
+     ],
+     "fov": 48
+    },
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "date": "21 juin"
+    }
+   },
+   {
+    "env": "maternite",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "hug",
+      "pos": [
+       -6.5,
+       -3
+      ],
+      "facing": 0,
+      "emotion": "happy"
+     },
+     {
+      "id": "bebe",
+      "action": "idle",
+      "pos": [
+       -6.5,
+       -1.4
+      ],
+      "float": 2.4,
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -6.5,
+      6.12,
+      13.47
+     ],
+     "to": [
+      -6.5,
+      6.04,
+      12.36
+     ],
+     "look": [
+      -6.5,
+      5,
+      -2.5
+     ],
+     "fov": 46
+    },
+    "cut": "te",
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "date": "21 juin"
+    }
+   },
+   {
+    "env": "maternite",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "hug",
+      "pos": [
+       -6.5,
+       -3
+      ],
+      "facing": 0,
+      "emotion": "joy",
+      "bubble": "Écoute, toute cette musique, c'est pour toi !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 5.0
+     },
+     {
+      "id": "bebe",
+      "action": "idle",
+      "pos": [
+       -6.5,
+       -1.4
+      ],
+      "float": 2.4,
+      "emotion": "shocked"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -6.5,
+      6.02,
+      9.53
+     ],
+     "to": [
+      -6.5,
+      5.99,
+      8.69
+     ],
+     "look": [
+      -6.5,
+      5.6,
+      -2.5
+     ],
+     "fov": 46
+    },
+    "cut": "écoute",
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "date": "21 juin"
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "maternite",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "laugh",
+      "pos": [
+       -6.5,
+       -3
+      ],
+      "facing": 0
+     },
+     {
+      "id": "bebe",
+      "action": "idle",
+      "pos": [
+       -6.5,
+       -1.4
+      ],
+      "float": 2.4,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -6.5,
+      6.75,
+      12.2
+     ],
+     "to": [
+      -6.5,
+      6.64,
+      11.17
+     ],
+     "look": [
+      -6.5,
+      5.2,
+      -2.5
+     ],
+     "fov": 46
+    },
+    "w": 0.8,
+    "time": "night",
+    "envOpts": {
+     "date": "21 juin"
+    }
+   },
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       0,
+       2
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "enfant",
+      "action": "celebrate",
+      "pos": [
+       0,
+       2.2
+      ],
+      "float": 4.6,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      8,
+      24
+     ],
+     "to": [
+      0,
+      8.4,
+      22
+     ],
+     "look": [
+      0,
+      6.5,
+      0
+     ],
+     "fov": 50
+    },
+    "cut": "alors",
+    "w": 1.5,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -16,
+       5.5,
+       16,
+       12
+      ],
+      "n": 80
+     }
+    ]
+   },
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "talk",
+      "pos": [
+       0,
+       2
+      ],
+      "emotion": "happy",
+      "bubble": "Tous ces gens sont venus pour ton anniversaire !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 5.4
+     },
+     {
+      "id": "enfant",
+      "action": "celebrate",
+      "pos": [
+       0,
+       2.2
+      ],
+      "float": 4.6,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.87,
+      21.66
+     ],
+     "to": [
+      -0.0,
+      7.78,
+      20.28
+     ],
+     "look": [
+      0,
+      6.5,
+      2
+     ],
+     "fov": 46
+    },
+    "cut": "et",
+    "w": 1.7,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    },
+    "fx": [
+     "confetti"
+    ],
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "idle",
+      "pos": [
+       0,
+       2
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      3.61,
+      13.56
+     ],
+     "to": [
+      -0.0,
+      3.53,
+      12.75
+     ],
+     "look": [
+      0,
+      2.4,
+      2
+     ],
+     "fov": 42
+    },
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    }
+   },
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "wave",
+      "pos": [
+       -1.5,
+       2.5
+      ],
+      "facing": 0.8,
+      "emotion": "happy"
+     },
+     {
+      "id": "accordeon",
+      "action": "idle",
+      "pos": [
+       1.8,
+       1.5
+      ],
+      "facing": -0.5,
+      "prop": "accordion",
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.2,
+      5.67,
+      21.67
+     ],
+     "to": [
+      0.2,
+      5.52,
+      20.29
+     ],
+     "look": [
+      0.2,
+      3.6,
+      2
+     ],
+     "fov": 46
+    },
+    "cut": "et",
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.4,
+      "gain": -28
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "wave",
+      "pos": [
+       -1.5,
+       2.5
+      ],
+      "facing": 0.8,
+      "emotion": "happy"
+     },
+     {
+      "id": "trombone",
+      "action": "idle",
+      "pos": [
+       1.8,
+       1.5
+      ],
+      "facing": -0.5,
+      "prop": "trombone",
+      "emotion": "tired"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.2,
+      6.07,
+      21.67
+     ],
+     "to": [
+      0.2,
+      5.92,
+      20.29
+     ],
+     "look": [
+      0.2,
+      4,
+      2
+     ],
+     "fov": 46
+    },
+    "w": 1.2,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    }
+   },
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "trombone",
+      "action": "talk",
+      "pos": [
+       1.8,
+       1.5
+      ],
+      "facing": -0.3,
+      "prop": "trombone",
+      "emotion": "sleep",
+      "symbol": "zzz",
+      "bubble": "De rien…",
+      "bubbleAt": 0.1,
+      "bubbleSize": 2.8
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.82,
+      5.52,
+      13.21
+     ],
+     "to": [
+      2.75,
+      5.43,
+      12.39
+     ],
+     "look": [
+      1.8,
+      4.28,
+      1.5
+     ],
+     "fov": 40
+    },
+    "cut": "te",
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.15,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "maitresse",
+      "action": "idle",
+      "pos": [
+       -7,
+       -3.6
+      ],
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4,
+      9,
+      20
+     ],
+     "to": [
+      -4,
+      8.8,
+      18.5
+     ],
+     "look": [
+      -3,
+      6,
+      -4
+     ],
+     "fov": 50
+    },
+    "w": 1.0,
+    "envOpts": {
+     "deskZ": -2.2,
+     "board": "21 juin ?"
+    }
+   },
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "maitresse",
+      "action": "talk",
+      "pos": [
+       -7,
+       -3.6
+      ],
+      "facing": 0.3,
+      "emotion": "happy",
+      "bubble": "Qu'est-ce qu'on fête le 21 juin ?",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.8
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -7.56,
+      5.02,
+      12.44
+     ],
+     "to": [
+      -7.52,
+      4.9,
+      11.32
+     ],
+     "look": [
+      -7,
+      3.33,
+      -3.6
+     ],
+     "fov": 42
+    },
+    "cut": "le",
+    "w": 1.6,
+    "envOpts": {
+     "deskZ": -2.2,
+     "board": "21 juin ?"
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "sit",
+      "pos": [
+       0,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "smug"
+     },
+     {
+      "id": "eleve0",
+      "action": "sit",
+      "pos": [
+       -7,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve1",
+      "action": "sit",
+      "pos": [
+       7,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve2",
+      "action": "sit",
+      "pos": [
+       -7,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve3",
+      "action": "sit",
+      "pos": [
+       0,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve4",
+      "action": "sit",
+      "pos": [
+       7,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6.0,
+      1.6
+     ],
+     "to": [
+      0,
+      5.9,
+      2.2
+     ],
+     "look": [
+      0,
+      3.6,
+      7.6
+     ],
+     "fov": 40
+    },
+    "w": 1.3,
+    "envOpts": {
+     "pupils": true,
+     "deskZ": -2.2,
+     "board": "21 juin ?"
+    }
+   },
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "hold_up",
+      "pos": [
+       0,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "joy"
+     },
+     {
+      "id": "eleve0",
+      "action": "sit",
+      "pos": [
+       -7,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve1",
+      "action": "sit",
+      "pos": [
+       7,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve2",
+      "action": "sit",
+      "pos": [
+       -7,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve3",
+      "action": "sit",
+      "pos": [
+       0,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     },
+     {
+      "id": "eleve4",
+      "action": "sit",
+      "pos": [
+       7,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      8.5,
+      -5.2
+     ],
+     "to": [
+      0,
+      8.2,
+      -4.0
+     ],
+     "look": [
+      0,
+      3.6,
+      10
+     ],
+     "fov": 50
+    },
+    "cut": "tu",
+    "w": 1.0,
+    "envOpts": {
+     "pupils": true,
+     "deskZ": -2.2,
+     "board": "21 juin ?"
+    }
+   },
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "hold_up",
+      "pos": [
+       0,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "joy",
+      "bubble": "Moi !",
+      "bubbleAt": 0.0,
+      "bubbleSize": 2.6
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6.0,
+      1.6
+     ],
+     "to": [
+      0,
+      5.9,
+      2.2
+     ],
+     "look": [
+      0,
+      3.6,
+      7.6
+     ],
+     "fov": 40
+    },
+    "cut": "moi",
+    "w": 0.7,
+    "envOpts": {
+     "pupils": true,
+     "deskZ": -2.2,
+     "board": "21 juin ?"
+    },
+    "fx": [
+     "punch"
+    ],
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.0,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "talk",
+      "pos": [
+       4,
+       -3.2
+      ],
+      "emotion": "joy",
+      "bubble": "C'est mon anniversaire !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.0
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      4.0,
+      3.15,
+      7.6
+     ],
+     "to": [
+      4.0,
+      3.07,
+      6.84
+     ],
+     "look": [
+      4,
+      2.02,
+      -3.2
+     ],
+     "fov": 46
+    },
+    "w": 1.4,
+    "envOpts": {
+     "desk": false,
+     "board": "21 juin ?"
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "card",
+     "title": "TOUTE LA|FRANCE|JOUE POUR|MOI",
+     "sub": "♪ ♪ ♪",
+     "paper": "#d9eefc",
+     "ink": "#1e3a8a",
+     "size": 96
+    },
+    "cut": "et",
+    "w": 1.6,
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.2,
+      "gain": -27
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "eleve0",
+      "action": "sit_talk",
+      "pos": [
+       -7,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "laugh"
+     },
+     {
+      "id": "eleve1",
+      "action": "sit_talk",
+      "pos": [
+       7,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "laugh"
+     },
+     {
+      "id": "eleve2",
+      "action": "sit_talk",
+      "pos": [
+       -7,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "laugh"
+     },
+     {
+      "id": "eleve3",
+      "action": "sit_talk",
+      "pos": [
+       0,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "laugh"
+     },
+     {
+      "id": "eleve4",
+      "action": "sit_talk",
+      "pos": [
+       7,
+       13.4
+      ],
+      "facing": 3.14,
+      "emotion": "laugh"
+     },
+     {
+      "id": "enfant",
+      "action": "sit",
+      "pos": [
+       0,
+       7.4
+      ],
+      "facing": 3.14,
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      8.5,
+      -5.2
+     ],
+     "to": [
+      0,
+      8.2,
+      -4.0
+     ],
+     "look": [
+      0,
+      3.6,
+      10
+     ],
+     "fov": 50
+    },
+    "w": 1.3,
+    "envOpts": {
+     "pupils": true,
+     "deskZ": -2.2,
+     "board": "21 juin ?"
+    },
+    "sfx": [
+     {
+      "name": "cheer",
+      "at": 0,
+      "gain": -30
+     }
+    ]
+   },
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "maitresse",
+      "action": "point",
+      "pos": [
+       -7,
+       -3.6
+      ],
+      "facing": 0.6,
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4,
+      9,
+      20
+     ],
+     "to": [
+      -4,
+      8.8,
+      18.5
+     ],
+     "look": [
+      -3,
+      6,
+      -4
+     ],
+     "fov": 50
+    },
+    "cut": "et",
+    "w": 1.0,
+    "envOpts": {
+     "deskZ": -2.2,
+     "board": "Depuis 1982"
+    }
+   },
+   {
+    "env": "classe",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "sad",
+      "pos": [
+       4,
+       -3.2
+      ],
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      4.0,
+      3.61,
+      8.36
+     ],
+     "to": [
+      4.0,
+      3.53,
+      7.55
+     ],
+     "look": [
+      4,
+      2.4,
+      -3.2
+     ],
+     "fov": 42
+    },
+    "cut": "1982",
+    "w": 0.8,
+    "envOpts": {
+     "desk": false,
+     "board": "Depuis 1982"
+    }
+   }
+  ],
+  [
+   {
+    "env": "salon_fete",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "angry",
+      "pos": [
+       -2,
+       1
+      ],
+      "facing": 0.6,
+      "emotion": "angry"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       2,
+       0.5
+      ],
+      "facing": -0.6,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      6.19,
+      21.83
+     ],
+     "to": [
+      -0.0,
+      6.04,
+      20.37
+     ],
+     "look": [
+      0,
+      4,
+      1
+     ],
+     "fov": 46
+    },
+    "w": 1.3,
+    "time": "night",
+    "envOpts": {
+     "rug": true,
+     "nightWin": true,
+     "bunting": false
+    }
+   },
+   {
+    "env": "salon_fete",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "talk",
+      "pos": [
+       2,
+       0.5
+      ],
+      "facing": -0.3,
+      "emotion": "smug",
+      "bubble": "Ils ont commencé en avance, pour s'entraîner !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 5.0
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      3.4,
+      5.02,
+      16.49
+     ],
+     "to": [
+      3.3,
+      4.9,
+      15.37
+     ],
+     "look": [
+      2,
+      3.33,
+      0.5
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "rug": true,
+     "nightWin": true,
+     "bunting": false
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "salon_fete",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "idle",
+      "pos": [
+       -2,
+       1
+      ],
+      "emotion": "angry",
+      "symbol": "anger"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2.0,
+      3.61,
+      12.56
+     ],
+     "to": [
+      -2.0,
+      3.47,
+      11.17
+     ],
+     "look": [
+      -2,
+      2.4,
+      1
+     ],
+     "fov": 42
+    },
+    "time": "night",
+    "envOpts": {
+     "rug": true,
+     "nightWin": true,
+     "bunting": false
+    }
+   }
+  ],
+  [
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "flyers",
+     "bg": "#e9dcc4"
+    },
+    "w": 1.5,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.2,
+      "gain": -24
+     },
+     {
+      "name": "pop",
+      "at": 0.5,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "enfant1",
+      "action": "walk",
+      "pos": [
+       -6,
+       3
+      ],
+      "dir": 0,
+      "speed": 0.35,
+      "emotion": "joy"
+     },
+     {
+      "id": "enfant2",
+      "action": "walk",
+      "pos": [
+       -3,
+       2.5
+      ],
+      "dir": 0,
+      "speed": 0.35,
+      "emotion": "happy"
+     },
+     {
+      "id": "enfant3",
+      "action": "walk",
+      "pos": [
+       0,
+       3
+      ],
+      "dir": 0,
+      "speed": 0.35,
+      "emotion": "joy"
+     },
+     {
+      "id": "cousin",
+      "action": "walk",
+      "pos": [
+       -1.5,
+       0.5
+      ],
+      "dir": 0,
+      "speed": 0.35
+     },
+     {
+      "id": "cousine",
+      "action": "walk",
+      "pos": [
+       -4.5,
+       0.5
+      ],
+      "dir": 0,
+      "speed": 0.35
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.5,
+      24
+     ],
+     "to": [
+      1,
+      7.5,
+      22
+     ],
+     "look": [
+      -1,
+      4.5,
+      0
+     ],
+     "fov": 50
+    },
+    "cut": "mais",
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "salon_fete",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "idle",
+      "pos": [
+       -1.4,
+       0.5
+      ],
+      "emotion": "sad"
+     },
+     {
+      "id": "enfant1",
+      "action": "idle",
+      "pos": [
+       1.4,
+       0.5
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.42,
+      17.86
+     ],
+     "to": [
+      -0.0,
+      5.3,
+      16.64
+     ],
+     "look": [
+      0,
+      3.6,
+      0.5
+     ],
+     "fov": 46
+    },
+    "w": 1.2,
+    "time": "night",
+    "envOpts": {
+     "rug": true,
+     "balloons": true,
+     "nightWin": true
+    }
+   },
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "accordeon",
+      "action": "dance",
+      "pos": [
+       0,
+       2
+      ],
+      "prop": "accordion",
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      18.05
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      16.93
+     ],
+     "look": [
+      0,
+      3.33,
+      2
+     ],
+     "fov": 42
+    },
+    "cut": "parce",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    },
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.2,
+      "gain": -27
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.38,
+      13.49
+     ],
+     "to": [
+      -0.0,
+      4.27,
+      12.45
+     ],
+     "look": [
+      0,
+      2.8,
+      -1.5
+     ],
+     "fov": 46
+    },
+    "w": 1.4,
+    "envOpts": {
+     "table": false,
+     "calendar": "20"
+    }
+   },
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "smug",
+      "symbol": "idea"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.52,
+      10.25
+     ],
+     "to": [
+      -0.0,
+      5.43,
+      9.43
+     ],
+     "look": [
+      0,
+      4.28,
+      -1.5
+     ],
+     "fov": 40
+    },
+    "cut": "pour",
+    "w": 0.8,
+    "envOpts": {
+     "table": false,
+     "calendar": "20"
+    },
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.1,
+      "gain": -26
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "card",
+     "title": "DIMANCHE|20",
+     "sub": "FÊTE DES PÈRES",
+     "paper": "#ffffff",
+     "ink": "#e8433a",
+     "size": 150
+    },
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.1,
+      "gain": -26
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "salon_fete",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.5,
+      13
+     ],
+     "to": [
+      0,
+      7.2,
+      12
+     ],
+     "look": [
+      0,
+      4.4,
+      2.5
+     ],
+     "fov": 36
+    },
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "table": true,
+     "cake": false,
+     "rug": true,
+     "nightWin": true
+    },
+    "worldProps": [
+     {
+      "kind": "cake",
+      "pos": [
+       0,
+       2.5
+      ],
+      "y": 3.2,
+      "s": 1.0,
+      "candles": 10,
+      "lit": false,
+      "color": "#f8bbd0",
+      "icing": "#ffffff",
+      "text": "Bonne fête papa|et joyeux anniversaire"
+     }
+    ]
+   },
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "card",
+     "title": "Bonne fête|papa",
+     "sub": "et joyeux anniversaire",
+     "paper": "#f8d4e4",
+     "ink": "#a8234e",
+     "size": 110,
+     "subSize": 22
+    },
+    "cut": "et",
+    "w": 1.6
+   }
+  ],
+  [
+   {
+    "env": "salon_fete",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "idle",
+      "pos": [
+       -3.2,
+       -1.2
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       1.8,
+       -2.6
+      ],
+      "facing": -0.4,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.6,
+      9.24,
+      22.26
+     ],
+     "to": [
+      -0.6,
+      8.9,
+      20.67
+     ],
+     "look": [
+      -0.6,
+      4.4,
+      -0.5
+     ],
+     "fov": 46
+    },
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "table": true,
+     "cake": false,
+     "rug": true,
+     "nightWin": true
+    },
+    "worldProps": [
+     {
+      "kind": "cake",
+      "pos": [
+       0,
+       2.5
+      ],
+      "y": 3.2,
+      "s": 1.1,
+      "candles": 10,
+      "color": "#f8bbd0",
+      "icing": "#ffffff",
+      "text": "Bonne fête papa|et joyeux anniversaire"
+     }
+    ]
+   },
+   {
+    "env": "salon_fete",
+    "actors": [
+     {
+      "id": "enfant",
+      "action": "shocked",
+      "pos": [
+       -3.2,
+       -1.2
+      ]
+     },
+     {
+      "id": "papa_bruno",
+      "action": "laugh",
+      "pos": [
+       1.8,
+       -2.6
+      ],
+      "facing": -0.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.5,
+      14
+     ],
+     "to": [
+      0,
+      7.2,
+      12.5
+     ],
+     "look": [
+      0,
+      4.6,
+      1
+     ],
+     "fov": 40
+    },
+    "cut": "et",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "table": true,
+     "cake": false,
+     "rug": true,
+     "nightWin": true
+    },
+    "fx": [
+     "smoke"
+    ],
+    "worldProps": [
+     {
+      "kind": "cake",
+      "pos": [
+       0,
+       2.5
+      ],
+      "y": 3.2,
+      "s": 1.1,
+      "candles": 10,
+      "lit": [
+       2,
+       7
+      ],
+      "color": "#f8bbd0",
+      "icing": "#ffffff",
+      "text": "Bonne fête papa|et joyeux anniversaire"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "rue_musique",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "idle",
+      "pos": [
+       0,
+       2
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "amie",
+      "action": "wave",
+      "pos": [
+       -2.6,
+       1.5
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "pote1",
+      "action": "idle",
+      "pos": [
+       2.6,
+       1.5
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      6.43,
+      24.94
+     ],
+     "to": [
+      -0.0,
+      6.26,
+      23.32
+     ],
+     "look": [
+      0,
+      4,
+      1.8
+     ],
+     "fov": 46
+    },
+    "time": "night",
+    "envOpts": {
+     "speaker": [
+      8,
+      1
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "chanteur",
+      "action": "dance",
+      "pos": [
+       0,
+       -3
+      ],
+      "float": 3.0,
+      "prop": "mic",
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      13,
+      32
+     ],
+     "to": [
+      0,
+      13,
+      29
+     ],
+     "look": [
+      0,
+      7,
+      -3
+     ],
+     "fov": 50
+    },
+    "w": 1.3,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -14,
+       6,
+       14,
+       14
+      ],
+      "n": 90
+     }
+    ]
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "idle",
+      "pos": [
+       0,
+       9
+      ],
+      "facing": 0,
+      "emotion": "happy"
+     },
+     {
+      "id": "amie",
+      "action": "dance",
+      "pos": [
+       -2.6,
+       9.5
+      ],
+      "facing": 0.2
+     },
+     {
+      "id": "pote1",
+      "action": "dance",
+      "pos": [
+       2.6,
+       9.5
+      ],
+      "facing": -0.2
+     },
+     {
+      "id": "crush",
+      "action": "idle",
+      "pos": [
+       5,
+       9.2
+      ],
+      "facing": -0.4,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.2,
+      6.68,
+      34.65
+     ],
+     "to": [
+      1.2,
+      6.49,
+      32.87
+     ],
+     "look": [
+      1.2,
+      4,
+      9.2
+     ],
+     "fov": 46
+    },
+    "cut": "avec",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "crush",
+      "action": "idle",
+      "pos": [
+       5,
+       9.2
+      ],
+      "facing": -0.2,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      6.4,
+      5.02,
+      25.19
+     ],
+     "to": [
+      6.3,
+      4.9,
+      24.07
+     ],
+     "look": [
+      5,
+      3.33,
+      9.2
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 0.9,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "idle",
+      "pos": [
+       0,
+       9
+      ],
+      "facing": 0,
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.41,
+      23.12
+     ],
+     "to": [
+      -0.0,
+      4.31,
+      22.14
+     ],
+     "look": [
+      0,
+      2.93,
+      9
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.3,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   }
+  ],
+  [
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "sad",
+      "pos": [
+       0,
+       9
+      ],
+      "facing": 0,
+      "emotion": "sad",
+      "symbol": "clock"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.41,
+      23.12
+     ],
+     "to": [
+      -0.0,
+      4.31,
+      22.14
+     ],
+     "look": [
+      0,
+      2.93,
+      9
+     ],
+     "fov": 42
+    },
+    "w": 1.5,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "talk",
+      "pos": [
+       0,
+       9
+      ],
+      "facing": -0.6,
+      "emotion": "sad"
+     },
+     {
+      "id": "amie",
+      "action": "idle",
+      "pos": [
+       -2.4,
+       9.3
+      ],
+      "facing": 0.6,
+      "emotion": "shocked"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -1.2,
+      5.82,
+      26.56
+     ],
+     "to": [
+      -1.2,
+      5.7,
+      25.34
+     ],
+     "look": [
+      -1.2,
+      4,
+      9.2
+     ],
+     "fov": 46
+    },
+    "cut": "alors",
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "amie",
+      "action": "point",
+      "pos": [
+       -2.4,
+       9.3
+      ],
+      "facing": 3.14,
+      "emotion": "scream",
+      "bubble": "ELLE A 15 ANS AUJOURD'HUI !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.8
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.64,
+      5.23,
+      23.16
+     ],
+     "to": [
+      2.29,
+      5.16,
+      22.19
+     ],
+     "look": [
+      -2.4,
+      4.2,
+      9.3
+     ],
+     "fov": 46
+    },
+    "cut": "et",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "chanteur",
+      "action": "point",
+      "pos": [
+       -3,
+       -3
+      ],
+      "float": 3.0,
+      "facing": 0.4,
+      "prop": "mic",
+      "emotion": "joy"
+     },
+     {
+      "id": "ado",
+      "action": "walk",
+      "pos": [
+       4,
+       -2
+      ],
+      "float": 3.0,
+      "dir": 3.14,
+      "speed": 0.4,
+      "emotion": "shocked"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      13,
+      28
+     ],
+     "to": [
+      0,
+      13,
+      26
+     ],
+     "look": [
+      0,
+      7,
+      -3
+     ],
+     "fov": 50
+    },
+    "w": 1.2,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -14,
+       6,
+       14,
+       13
+      ],
+      "n": 70
+     }
+    ]
+   },
+   {
+    "env": "scene_concert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      15,
+      -5
+     ],
+     "to": [
+      0,
+      15.2,
+      -4
+     ],
+     "look": [
+      0,
+      3,
+      16
+     ],
+     "fov": 55
+    },
+    "cut": "devant",
+    "w": 1.2,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -16,
+       7,
+       16,
+       22
+      ],
+      "n": 140
+     }
+    ]
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "chanteur",
+      "action": "talk",
+      "pos": [
+       -3,
+       -3
+      ],
+      "float": 3.0,
+      "facing": 0.2,
+      "prop": "mic",
+      "emotion": "love",
+      "bubble": "Cette chanson, c'est pour toi !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3.0,
+      8.02,
+      13.05
+     ],
+     "to": [
+      -3.0,
+      7.9,
+      11.93
+     ],
+     "look": [
+      -3,
+      6.33,
+      -3
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "chanteur",
+      "action": "dance",
+      "pos": [
+       -3,
+       -3
+      ],
+      "float": 3.0,
+      "prop": "mic",
+      "emotion": "joy",
+      "symbol": "note"
+     },
+     {
+      "id": "ado",
+      "action": "idle",
+      "pos": [
+       0.5,
+       -2.5
+      ],
+      "float": 3.0,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -1.2,
+      9.07,
+      16.87
+     ],
+     "to": [
+      -1.2,
+      8.92,
+      15.49
+     ],
+     "look": [
+      -1.2,
+      7.0,
+      -2.8
+     ],
+     "fov": 46
+    },
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "chanteur",
+      "action": "give",
+      "pos": [
+       -3,
+       -3
+      ],
+      "float": 3.0,
+      "facing": 0.8,
+      "prop": "mic",
+      "emotion": "happy"
+     },
+     {
+      "id": "ado",
+      "action": "idle",
+      "pos": [
+       0.5,
+       -2.5
+      ],
+      "float": 3.0,
+      "facing": -0.6,
+      "emotion": "shocked"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.31,
+      8.82,
+      14.49
+     ],
+     "to": [
+      0.21,
+      8.7,
+      13.28
+     ],
+     "look": [
+      -1.2,
+      7.0,
+      -2.8
+     ],
+     "fov": 46
+    },
+    "cut": "il",
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "hold_up",
+      "pos": [
+       0.5,
+       -2.5
+      ],
+      "float": 3.0,
+      "prop": "mic",
+      "emotion": "scared",
+      "symbol": "sweat"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.5,
+      7.41,
+      11.62
+     ],
+     "to": [
+      0.5,
+      7.31,
+      10.64
+     ],
+     "look": [
+      0.5,
+      5.93,
+      -2.5
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   }
+  ],
+  [
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "talk",
+      "pos": [
+       0.5,
+       -2.5
+      ],
+      "float": 3.0,
+      "prop": "mic",
+      "emotion": "scared",
+      "bubble": "La la la…",
+      "bubbleAt": 0.05,
+      "bubbleSize": 3.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.5,
+      7.41,
+      11.62
+     ],
+     "to": [
+      0.5,
+      7.31,
+      10.64
+     ],
+     "look": [
+      0.5,
+      5.93,
+      -2.5
+     ],
+     "fov": 42
+    },
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "scene_concert",
+    "actors": [
+     {
+      "id": "crush",
+      "action": "phone",
+      "pos": [
+       3,
+       9
+      ],
+      "facing": 3.14,
+      "prop": "phone",
+      "emotion": "smug"
+     },
+     {
+      "id": "ado",
+      "action": "talk",
+      "pos": [
+       0.5,
+       -2.5
+      ],
+      "float": 3.0,
+      "prop": "mic",
+      "emotion": "scared"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      6.5,
+      7,
+      15
+     ],
+     "to": [
+      6,
+      7,
+      14
+     ],
+     "look": [
+      1,
+      6,
+      -3
+     ],
+     "fov": 50
+    },
+    "cut": "pendant",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "stageZ": -3
+    }
+   }
+  ],
+  [
+   {
+    "env": "phone2",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.4,
+      7.0,
+      15.5
+     ],
+     "to": [
+      0.3,
+      6.8,
+      14.0
+     ],
+     "look": [
+      0,
+      6.0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "mode": "video",
+     "name": "@theo",
+     "caption": "La meuf connaît même pas les paroles 💀",
+     "sleeve": "#3d7bd9",
+     "bg": "#2b1b4a"
+    },
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.1,
+      "gain": -26
+     },
+     {
+      "name": "pop",
+      "at": 0.8,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "cantine",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "walk",
+      "pos": [
+       0,
+       10
+      ],
+      "dir": 1.57,
+      "speed": 0.35,
+      "emotion": "neutral",
+      "prop": "gateau"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.5,
+      26
+     ],
+     "to": [
+      0,
+      7.5,
+      24.5
+     ],
+     "look": [
+      0,
+      4.5,
+      6
+     ],
+     "fov": 50
+    },
+    "w": 1.5,
+    "envOpts": {
+     "rows": 2,
+     "z0": -1
+    }
+   },
+   {
+    "env": "cantine",
+    "actors": [
+     {
+      "id": "pote1",
+      "action": "laugh",
+      "pos": [
+       -6,
+       -3.6
+      ],
+      "emotion": "laugh",
+      "symbol": "note"
+     },
+     {
+      "id": "amie",
+      "action": "laugh",
+      "pos": [
+       -2,
+       -3.6
+      ],
+      "emotion": "laugh"
+     },
+     {
+      "id": "pote2",
+      "action": "laugh",
+      "pos": [
+       2,
+       -3.6
+      ],
+      "emotion": "laugh",
+      "symbol": "note"
+     },
+     {
+      "id": "pote3",
+      "action": "laugh",
+      "pos": [
+       6,
+       -3.6
+      ],
+      "emotion": "laugh"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      9.38,
+      25.72
+     ],
+     "to": [
+      -0.0,
+      9.03,
+      23.75
+     ],
+     "look": [
+      0,
+      4.4,
+      -2.5
+     ],
+     "fov": 46
+    },
+    "cut": "la",
+    "w": 1.5,
+    "envOpts": {
+     "rows": 2,
+     "z0": -1
+    },
+    "sfx": [
+     {
+      "name": "cheer",
+      "at": 0,
+      "gain": -32
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "cantine",
+    "actors": [
+     {
+      "id": "ado",
+      "action": "idle",
+      "pos": [
+       0,
+       10
+      ],
+      "emotion": "angry",
+      "symbol": "anger"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.41,
+      24.12
+     ],
+     "to": [
+      -0.0,
+      4.24,
+      22.43
+     ],
+     "look": [
+      0,
+      2.93,
+      10
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "rows": 2,
+     "z0": -1
+    }
+   }
+  ],
+  [
+   {
+    "env": "examen",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       0.4
+      ],
+      "emotion": "tired",
+      "prop": "cahier"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      8.54,
+      23.91
+     ],
+     "to": [
+      -0.0,
+      8.26,
+      22.31
+     ],
+     "look": [
+      0,
+      4.5,
+      1
+     ],
+     "fov": 46
+    },
+    "w": 1.3,
+    "envOpts": {
+     "board": "BAC"
+    }
+   },
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "talk",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "happy",
+      "bubble": "Ton cadeau ? On verra après les résultats.",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.8
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.55
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      13.43
+     ],
+     "look": [
+      0,
+      3.33,
+      -1.5
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.6,
+    "envOpts": {
+     "table": false
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "celebrate",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "joy",
+      "prop": "flyer"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.38,
+      13.49
+     ],
+     "to": [
+      -0.0,
+      4.27,
+      12.45
+     ],
+     "look": [
+      0,
+      2.8,
+      -1.5
+     ],
+     "fov": 46
+    },
+    "w": 1.3,
+    "envOpts": {
+     "table": false
+    },
+    "fx": [
+     "confetti"
+    ],
+    "sfx": [
+     {
+      "name": "cheer",
+      "at": 0,
+      "gain": -30
+     }
+    ]
+   },
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "talk",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "joy",
+      "bubble": "Ben voilà, ton cadeau, c'est ton bac !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.6
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.55
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      13.43
+     ],
+     "look": [
+      0,
+      3.33,
+      -1.5
+     ],
+     "fov": 42
+    },
+    "cut": "ben",
+    "w": 1.2,
+    "envOpts": {
+     "table": false
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "tired",
+      "prop": "flyer"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.52,
+      10.25
+     ],
+     "to": [
+      -0.0,
+      5.43,
+      9.43
+     ],
+     "look": [
+      0,
+      4.28,
+      -1.5
+     ],
+     "fov": 40
+    },
+    "cut": "c'est",
+    "w": 0.6,
+    "envOpts": {
+     "table": false
+    }
+   }
+  ],
+  [
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "card",
+     "title": "LOYER|720 €",
+     "sub": "à payer avant le 5",
+     "paper": "#ffffff",
+     "ink": "#e8433a",
+     "size": 130
+    },
+    "w": 1.2,
+    "sfx": [
+     {
+      "name": "cash",
+      "at": 0.1,
+      "gain": -28
+     }
+    ]
+   },
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       -1.6
+      ],
+      "emotion": "tired"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      10.77,
+      19.13
+     ],
+     "to": [
+      -0.0,
+      10.37,
+      17.72
+     ],
+     "look": [
+      0,
+      5.0,
+      -1
+     ],
+     "fov": 46
+    },
+    "cut": "donc",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    }
+   }
+  ],
+  [
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       -2,
+       -1.6
+      ],
+      "emotion": "tired"
+     },
+     {
+      "id": "client",
+      "action": "talk",
+      "pos": [
+       2.2,
+       3
+      ],
+      "facing": 2.6,
+      "emotion": "happy",
+      "bubble": "C'est mon anniversaire !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -5.84,
+      10.43,
+      22.61
+     ],
+     "to": [
+      -5.43,
+      10.03,
+      21.08
+     ],
+     "look": [
+      0,
+      4.8,
+      0.8
+     ],
+     "fov": 46
+    },
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       -2,
+       -1.6
+      ],
+      "emotion": "tired"
+     },
+     {
+      "id": "papi",
+      "action": "talk",
+      "pos": [
+       2.2,
+       3
+      ],
+      "facing": 2.6,
+      "emotion": "joy",
+      "bubble": "C'est mon anniv' !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 3.6
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      5.84,
+      10.43,
+      22.61
+     ],
+     "to": [
+      5.43,
+      10.03,
+      21.08
+     ],
+     "look": [
+      0,
+      4.8,
+      0.8
+     ],
+     "fov": 46
+    },
+    "cut": "pour",
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       -2,
+       -1.6
+      ],
+      "emotion": "happy",
+      "prop": "shot",
+      "symbol": "clock"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2.0,
+      7.23,
+      14.06
+     ],
+     "to": [
+      -2.0,
+      6.96,
+      12.96
+     ],
+     "look": [
+      -2,
+      3.33,
+      -1.6
+     ],
+     "fov": 42
+    },
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    }
+   },
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       -2,
+       -1.6
+      ],
+      "facing": 0.7,
+      "emotion": "happy",
+      "prop": "shot"
+     },
+     {
+      "id": "patron",
+      "action": "idle",
+      "pos": [
+       2,
+       -1.8
+      ],
+      "facing": -0.7,
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      9.78,
+      17.79
+     ],
+     "to": [
+      -0.0,
+      9.45,
+      16.45
+     ],
+     "look": [
+      0,
+      5.0,
+      -1.4
+     ],
+     "fov": 46
+    },
+    "cut": "alors",
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    }
+   },
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "patron",
+      "action": "talk",
+      "pos": [
+       2,
+       -1.8
+      ],
+      "facing": -0.2,
+      "emotion": "smug",
+      "bubble": "Toi aussi ?",
+      "bubbleAt": 0.05,
+      "bubbleSize": 3.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.0,
+      7.14,
+      9.67
+     ],
+     "to": [
+      2.0,
+      6.94,
+      8.86
+     ],
+     "look": [
+      2,
+      4.28,
+      -1.8
+     ],
+     "fov": 40
+    },
+    "cut": "et",
+    "w": 0.9,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "hold_up",
+      "pos": [
+       -2,
+       -1.6
+      ],
+      "facing": 0.5,
+      "emotion": "angry",
+      "prop": "idcard"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2.55,
+      7.23,
+      14.05
+     ],
+     "to": [
+      -2.51,
+      6.96,
+      12.95
+     ],
+     "look": [
+      -2,
+      3.33,
+      -1.6
+     ],
+     "fov": 42
+    },
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    }
+   },
+   {
+    "env": "bar",
+    "actors": [
+     {
+      "id": "patron",
+      "action": "laugh",
+      "pos": [
+       2,
+       -1.8
+      ],
+      "facing": -0.2,
+      "bubble": "Elle est bien faite !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 3.8
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.55,
+      7.23,
+      13.85
+     ],
+     "to": [
+      2.51,
+      6.96,
+      12.75
+     ],
+     "look": [
+      2,
+      3.33,
+      -1.8
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "shots": 6,
+     "counterZ": 0.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "card",
+     "title": "DIMANCHE|21 JUIN",
+     "sub": "",
+     "paper": "#ffffff",
+     "ink": "#e8433a",
+     "size": 120
+    },
+    "w": 1.2,
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.1,
+      "gain": -26
+     }
+    ]
+   },
+   {
+    "env": "insert",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      26
+     ],
+     "to": [
+      0,
+      7,
+      24.5
+     ],
+     "look": [
+      0,
+      7,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "card",
+     "title": "ANNIVERSAIRE|+ MUSIQUE|+ FÊTE|DES PÈRES",
+     "sub": "le même jour",
+     "paper": "#ffe2a8",
+     "ink": "#7b3fe4",
+     "size": 90
+    },
+    "cut": "ton",
+    "w": 1.6,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     },
+     {
+      "name": "pop",
+      "at": 0.5,
+      "gain": -24
+     },
+     {
+      "name": "pop",
+      "at": 0.9,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "phone2",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.4,
+      7.0,
+      15.5
+     ],
+     "to": [
+      0.3,
+      6.8,
+      14.0
+     ],
+     "look": [
+      0,
+      6.0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "mode": "call",
+     "name": "Maman ❤️",
+     "sleeve": "#ff8a2a",
+     "bg": "#ffe2c8"
+    },
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0,
+      "gain": -28
+     }
+    ]
+   },
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "phone",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "neutral",
+      "prop": "phone"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.55
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      13.43
+     ],
+     "look": [
+      0,
+      3.33,
+      -1.5
+     ],
+     "fov": 42
+    },
+    "cut": "elle",
+    "w": 1.4,
+    "envOpts": {
+     "table": false
+    }
+   },
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "phone",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "sad",
+      "prop": "phone"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.52,
+      10.25
+     ],
+     "to": [
+      -0.0,
+      5.43,
+      9.43
+     ],
+     "look": [
+      0,
+      4.28,
+      -1.5
+     ],
+     "fov": 40
+    },
+    "cut": "et",
+    "w": 1.4,
+    "envOpts": {
+     "table": false
+    }
+   }
+  ],
+  [
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "phone",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "sad",
+      "prop": "phone",
+      "bubble": "Non, non…",
+      "bubbleAt": 0.0,
+      "bubbleSize": 3.0
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.02,
+      5.52,
+      10.21
+     ],
+     "to": [
+      0.95,
+      5.43,
+      9.39
+     ],
+     "look": [
+      0,
+      4.28,
+      -1.5
+     ],
+     "fov": 40
+    },
+    "envOpts": {
+     "table": false
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.0,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "cuisine",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       -1.5
+      ],
+      "emotion": "angry",
+      "symbol": "idea"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.55
+     ],
+     "to": [
+      -0.0,
+      4.81,
+      12.62
+     ],
+     "look": [
+      0,
+      3.33,
+      -1.5
+     ],
+     "fov": 42
+    },
+    "w": 1.2,
+    "envOpts": {
+     "table": false
+    },
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.1,
+      "gain": -26
+     }
+    ]
+   },
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       -3,
+       3.4
+      ],
+      "facing": 2.6,
+      "emotion": "smug"
+     },
+     {
+      "id": "dame",
+      "action": "idle",
+      "pos": [
+       0,
+       -2
+      ],
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      3,
+      8,
+      22
+     ],
+     "to": [
+      3,
+      7.8,
+      20.5
+     ],
+     "look": [
+      -0.5,
+      4.6,
+      0
+     ],
+     "fov": 50
+    },
+    "cut": "tu",
+    "w": 1.8,
+    "envOpts": {
+     "counterZ": 0
+    }
+   }
+  ],
+  [
+   {
+    "env": "mairie",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9,
+      2.2
+     ],
+     "to": [
+      0,
+      8.2,
+      1.9
+     ],
+     "look": [
+      0,
+      3.2,
+      0.2
+     ],
+     "fov": 40
+    },
+    "envOpts": {
+     "counterZ": 0,
+     "formText": "Joyeux anniversaire"
+    },
+    "sfx": [
+     {
+      "name": "shutter",
+      "at": 0.2,
+      "gain": -30
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "dame",
+      "action": "talk",
+      "pos": [
+       0,
+       -2
+      ],
+      "emotion": "neutral",
+      "bubble": "Combien de chansons ?",
+      "bubbleAt": 0.05,
+      "bubbleSize": 3.8
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.05
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      12.93
+     ],
+     "look": [
+      0,
+      3.33,
+      -2
+     ],
+     "fov": 42
+    },
+    "w": 1.6,
+    "envOpts": {
+     "counterZ": 0
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       -3,
+       3.4
+      ],
+      "facing": 2.6,
+      "emotion": "smug",
+      "bubble": "Une seule.",
+      "bubbleAt": 0.0,
+      "bubbleSize": 3.0
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -11.03,
+      5.02,
+      17.3
+     ],
+     "to": [
+      -10.46,
+      4.9,
+      16.33
+     ],
+     "look": [
+      -3,
+      3.33,
+      3.4
+     ],
+     "fov": 42
+    },
+    "cut": "une",
+    "w": 0.9,
+    "envOpts": {
+     "counterZ": 0
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.0,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "dame",
+      "action": "talk",
+      "pos": [
+       0,
+       -2
+      ],
+      "emotion": "neutral",
+      "bubble": "Ça dure combien de temps ?",
+      "bubbleAt": 0.05,
+      "bubbleSize": 4.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.05
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      12.93
+     ],
+     "look": [
+      0,
+      3.33,
+      -2
+     ],
+     "fov": 42
+    },
+    "w": 1.4,
+    "envOpts": {
+     "counterZ": 0
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       -3,
+       3.4
+      ],
+      "facing": 2.6,
+      "emotion": "smug",
+      "bubble": "Trois heures.",
+      "bubbleAt": 0.0,
+      "bubbleSize": 3.2
+     },
+     {
+      "id": "dame",
+      "action": "shocked",
+      "pos": [
+       0,
+       -2
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      3,
+      8,
+      18
+     ],
+     "to": [
+      3,
+      7.8,
+      17
+     ],
+     "look": [
+      -1,
+      4.6,
+      0
+     ],
+     "fov": 48
+    },
+    "cut": "trois",
+    "w": 1.0,
+    "envOpts": {
+     "counterZ": 0
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.0,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "dame",
+      "action": "give",
+      "pos": [
+       0,
+       -2
+      ],
+      "emotion": "smug",
+      "prop": "flyer"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      14.05
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      12.93
+     ],
+     "look": [
+      0,
+      3.33,
+      -2
+     ],
+     "fov": 42
+    },
+    "w": 1.4,
+    "envOpts": {
+     "counterZ": 0
+    }
+   },
+   {
+    "env": "kebab",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9,
+      28
+     ],
+     "to": [
+      0,
+      9.5,
+      25
+     ],
+     "look": [
+      0,
+      8,
+      -4
+     ],
+     "fov": 50
+    },
+    "cut": "devant",
+    "w": 1.0,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    }
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "kneel",
+      "pos": [
+       -2.4,
+       1
+      ],
+      "facing": -0.6,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3.4,
+      4.95,
+      19.51
+     ],
+     "to": [
+      -3.4,
+      4.81,
+      18.22
+     ],
+     "look": [
+      -3.4,
+      3,
+      1
+     ],
+     "fov": 46
+    },
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    }
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       0,
+       1.5
+      ],
+      "emotion": "joy",
+      "prop": "mic",
+      "symbol": "note"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.38,
+      16.49
+     ],
+     "to": [
+      -0.0,
+      4.27,
+      15.45
+     ],
+     "look": [
+      0,
+      2.8,
+      1.5
+     ],
+     "fov": 46
+    },
+    "cut": "tu",
+    "w": 1.4,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.2,
+      "gain": -27
+     }
+    ]
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       0,
+       1.5
+      ],
+      "emotion": "smug",
+      "prop": "mic",
+      "symbol": "note"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      17.55
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      16.43
+     ],
+     "look": [
+      0,
+      3.33,
+      1.5
+     ],
+     "fov": 42
+    },
+    "cut": "et",
+    "w": 1.2,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    }
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "bourre",
+      "action": "talk",
+      "pos": [
+       3,
+       3
+      ],
+      "facing": -0.8,
+      "emotion": "joy",
+      "bubble": "Mets du Christophe Maé !",
+      "bubbleAt": 0.1,
+      "bubbleSize": 4.2
+     },
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       1.5
+      ],
+      "facing": 0.5,
+      "prop": "mic"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.5,
+      6.27,
+      21.87
+     ],
+     "to": [
+      1.5,
+      6.12,
+      20.49
+     ],
+     "look": [
+      1.5,
+      4.2,
+      2.2
+     ],
+     "fov": 46
+    },
+    "w": 2.0,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.15,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       0,
+       1.5
+      ],
+      "facing": 0.4,
+      "emotion": "smug",
+      "prop": "mic",
+      "bubble": "Non.",
+      "bubbleAt": 0.0,
+      "bubbleSize": 2.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.52,
+      13.25
+     ],
+     "to": [
+      -0.0,
+      5.43,
+      12.43
+     ],
+     "look": [
+      0,
+      4.28,
+      1.5
+     ],
+     "fov": 40
+    },
+    "cut": "et",
+    "w": 0.8,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.0,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "happy"
+     },
+     {
+      "id": "bourre",
+      "action": "dance",
+      "pos": [
+       -3,
+       2.5
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "pote2",
+      "action": "dance",
+      "pos": [
+       3,
+       2.5
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "pote3",
+      "action": "dance",
+      "pos": [
+       5.5,
+       3
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.0,
+      6.76,
+      28.51
+     ],
+     "to": [
+      1.0,
+      6.57,
+      26.67
+     ],
+     "look": [
+      1,
+      4,
+      2.2
+     ],
+     "fov": 46
+    },
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "sfx": [
+     {
+      "name": "cheer",
+      "at": 0,
+      "gain": -30
+     }
+    ]
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "joy",
+      "symbol": "note"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      19,
+      36
+     ],
+     "to": [
+      0,
+      18.5,
+      34
+     ],
+     "look": [
+      0,
+      4.5,
+      0
+     ],
+     "fov": 48
+    },
+    "cut": "parce",
+    "w": 1.6,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -14,
+       6,
+       14,
+       13
+      ],
+      "n": 60
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "celebrate",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      21,
+      38
+     ],
+     "to": [
+      0,
+      20,
+      35
+     ],
+     "look": [
+      0,
+      4,
+      0
+     ],
+     "fov": 50
+    },
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -18,
+       6,
+       18,
+       16
+      ],
+      "n": 150
+     }
+    ],
+    "fx": [
+     "confetti"
+    ],
+    "sfx": [
+     {
+      "name": "cheer",
+      "at": 0,
+      "gain": -26
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "think",
+      "symbol": "?"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.02,
+      17.55
+     ],
+     "to": [
+      -0.0,
+      4.9,
+      16.43
+     ],
+     "look": [
+      0,
+      3.33,
+      1.5
+     ],
+     "fov": 42
+    },
+    "w": 1.5,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    }
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "bourre",
+      "action": "point",
+      "pos": [
+       3,
+       4
+      ],
+      "facing": -0.5,
+      "emotion": "scream",
+      "bubble": "LA MEUF !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 3.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      4.4,
+      5.02,
+      19.99
+     ],
+     "to": [
+      4.3,
+      4.9,
+      18.87
+     ],
+     "look": [
+      3,
+      3.33,
+      4
+     ],
+     "fov": 42
+    },
+    "cut": "alors",
+    "w": 1.1,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "fx": [
+     "punch"
+    ],
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.05,
+      "gain": -24
+     }
+    ]
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "celebrate",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      19,
+      36
+     ],
+     "to": [
+      0,
+      18.5,
+      34
+     ],
+     "look": [
+      0,
+      4.5,
+      0
+     ],
+     "fov": 48
+    },
+    "cut": "et",
+    "w": 1.8,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -18,
+       6,
+       18,
+       16
+      ],
+      "n": 150
+     }
+    ],
+    "fx": [
+     "confetti"
+    ],
+    "sfx": [
+     {
+      "name": "cheer",
+      "at": 0,
+      "gain": -26
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "walk",
+      "pos": [
+       5,
+       3.5
+      ],
+      "dir": -2.6,
+      "speed": 0.35,
+      "emotion": "joy"
+     },
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.5,
+      6.43,
+      25.14
+     ],
+     "to": [
+      1.5,
+      6.26,
+      23.52
+     ],
+     "look": [
+      1.5,
+      4,
+      2
+     ],
+     "fov": 46
+    },
+    "w": 1.2,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    }
+   },
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "talk",
+      "pos": [
+       1.8,
+       2.3
+      ],
+      "facing": -1.2,
+      "emotion": "joy",
+      "bubble": "Tu vois ? Je te l'avais dit, c'était pour toi !",
+      "bubbleAt": 0.05,
+      "bubbleSize": 5.0
+     },
+     {
+      "id": "lila",
+      "action": "idle",
+      "pos": [
+       0,
+       1.5
+      ],
+      "facing": 0.4,
+      "prop": "mic",
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.9,
+      6.3,
+      18.2
+     ],
+     "to": [
+      0.9,
+      6.18,
+      17.06
+     ],
+     "look": [
+      0.9,
+      4.6,
+      2
+     ],
+     "fov": 46
+    },
+    "cut": "tu",
+    "w": 1.8,
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "talk",
+      "pos": [
+       0,
+       1.5
+      ],
+      "facing": 0.3,
+      "prop": "mic",
+      "emotion": "tired",
+      "bubble": "Papa… ils chantent « la meuf ».",
+      "bubbleAt": 0.0,
+      "bubbleSize": 4.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.52,
+      13.25
+     ],
+     "to": [
+      -0.0,
+      5.43,
+      12.43
+     ],
+     "look": [
+      0,
+      4.28,
+      1.5
+     ],
+     "fov": 40
+    },
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.0,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kebab",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "wave",
+      "pos": [
+       0,
+       1.5
+      ],
+      "prop": "mic",
+      "emotion": "joy"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "celebrate",
+      "pos": [
+       2.6,
+       2.3
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      16,
+      34
+     ],
+     "to": [
+      0,
+      15,
+      31
+     ],
+     "look": [
+      0.5,
+      4.5,
+      0
+     ],
+     "fov": 48
+    },
+    "time": "night",
+    "envOpts": {
+     "speakerX": -4.5
+    },
+    "worldProps": [
+     {
+      "kind": "crowd_wall",
+      "area": [
+       -18,
+       7,
+       18,
+       16
+      ],
+      "n": 150
+     }
+    ],
+    "fx": [
+     "confetti"
+    ],
+    "pets": [
+     {
+      "kind": "pixel",
+      "pos": [
+       -3,
+       3
+      ],
+      "facing": 0.5
+     }
+    ]
+   }
+  ]
+ ]
+}

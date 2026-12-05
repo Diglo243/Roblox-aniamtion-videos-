@@ -90,6 +90,11 @@ def main():
         log("2/5 analysing voice-over:", audio_p)
         timing = audio_align.analyze(audio_p, script)
         jdump(timing, timing_p)
+        sp_ = os.path.join(proj, "style.json")
+        if ref_p and os.path.exists(sp_) and json.load(open(sp_)).get("_timing_from_captions"):
+            # the voice-over IS the reference's audio: its burned-in captions give the exact word timing
+            subprocess.run([sys.executable, os.path.join(HERE, "caption_timing.py"), proj], check=True)
+            timing = json.load(open(timing_p))
         log(f"    duration={timing['duration']:.2f}s words={len(timing['words'])} pauses={len(timing['pauses'])} method={timing['method']}")
     prof = json.load(open(prof_p))
     style_p = os.path.join(proj, "style.json")  # director's manual corrections of the measured style

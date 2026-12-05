@@ -13,7 +13,8 @@ import { TOWN_ENVIRONMENTS } from './env_town.js';
 import { FARM_ENVIRONMENTS, looseStraw, haystack } from './env_farm.js';
 import { MSG_ENVIRONMENTS, msgProp, updateMsgMovers } from './env_msg.js';
 import { SILO_ENVIRONMENTS, siloProp, updateSiloMovers } from './env_silo.js';
-const ENVIRONMENTS = { ...BASE_ENV, ...TOWN_ENVIRONMENTS, ...FARM_ENVIRONMENTS, ...MSG_ENVIRONMENTS, ...SILO_ENVIRONMENTS };
+import { BDAY_ENVIRONMENTS, bdayProp, bdayHandProp } from './env_bday.js';
+const ENVIRONMENTS = { ...BASE_ENV, ...TOWN_ENVIRONMENTS, ...FARM_ENVIRONMENTS, ...MSG_ENVIRONMENTS, ...SILO_ENVIRONMENTS, ...BDAY_ENVIRONMENTS };
 const EMOJI_FONT = '"Poppins", "Noto Color Emoji", sans-serif';
 function bubbleTex(text) {
   return canvasTex('bubble|' + text, 1024, 256, (g, w, h) => {
@@ -105,7 +106,7 @@ function makeProp(kind) {
     case 'check': {
       const tx = canvasTex('bigcheck', 512, 220, (c) => { c.fillStyle = '#fff'; c.fillRect(0, 0, 512, 220); c.fillStyle = '#3fbf5f'; c.fillRect(0, 0, 512, 40); c.fillStyle = '#222'; c.font = '30px "Fredoka"'; c.fillText('BANQUE DE LA VILLE', 20, 30); c.font = '86px "Luckiest Guy"'; c.fillStyle = '#1b5e20'; c.textAlign = 'center'; c.fillText('1 000 000 €', 256, 150); c.fillStyle = '#9e9e9e'; c.fillRect(30, 180, 452, 4); });
       box(g, 7, 3, 0.15, M('#ffffff', { map: tx }), 0, 0.6, 0.5); break; }
-    default: return null;
+    default: return bdayHandProp(kind);
   }
   return g;
 }
@@ -334,6 +335,8 @@ window.setupShot = async function setupShot(spec, cast) {
     }
     if (a.prop) { const pr = makeProp(a.prop); if (pr) { if (a.prop === 'check') { pr.position.set(0, 4.2, 0.3); av.body.add(pr); } else av.hand.add(pr); } }
     if (a.scale) av.inner.scale.setScalar(a.scale);
+    if (a.backpack) { box(av.body, 1.7, 1.9, 0.8, a.backpack, 0, 0.2, -0.85, { round: 0.25 }); box(av.body, 1.2, 0.8, 0.3, shade(a.backpack, -0.15), 0, 0.5, -1.3, { round: 0.1 }); for (const sx of [-0.6, 0.6]) box(av.body, 0.25, 1.9, 0.15, shade(a.backpack, -0.2), sx, 0.2, 0.52); }
+    if (a.prop2) { const pr = makeProp(a.prop2); if (pr) av.handL.add(pr); }
     // shadow tricks: an invisible double performs the FUTURE action and casts the shadow
     let double = null;
     if (a.shadow) {
@@ -370,6 +373,7 @@ window.setupShot = async function setupShot(spec, cast) {
     const st = info.stage;
     if (msgProp(world, wp, st, r, S_movers, {})) continue;
     if (siloProp(world, wp, st, r, S_movers)) continue;
+    if (bdayProp(world, wp, st, r)) continue;
     if (wp.kind === 'car') car(world, st.x + (wp.pos?.[0] ?? 6), st.z + (wp.pos?.[1] ?? -4), wp.facing ?? 0, r, wp.color);
     else if (wp.kind === 'police_car') { const c = car(world, st.x + (wp.pos?.[0] ?? 7), st.z + (wp.pos?.[1] ?? -5), wp.facing ?? 0.3, r, '#ffffff'); box(c, 3, 0.6, 1.2, M('#ff1744', { emissive: '#ff1744', ei: 1.4 }), -0.8, 3.4, -0.6); box(c, 1.4, 0.6, 1.2, M('#2979ff', { emissive: '#2979ff', ei: 1.4 }), 0.8, 3.4, -0.6); }
     else if (wp.kind === 'bus') {

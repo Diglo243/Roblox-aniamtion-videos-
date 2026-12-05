@@ -18,3 +18,12 @@ output/message/
 projects/escaliers/input/*.mp4
 projects/escaliers/input/*.mp3
 output/escaliers/
+projects/aout/input/*.mp4
+projects/aout/input/*.mp3
+output/aout/
+projects/septembre/input/*.mp4
+projects/septembre/input/*.mp3
+output/septembre/
+projects/juin/input/*.mp4
+projects/juin/input/*.mp3
+output/juin/
