@@ -64,7 +64,7 @@ function caption(t) {
   const len = plain.length, size = len > 15 ? Math.round(92 * 15 / len) : 92;
   const cur = ws.findLastIndex(w => w.start <= t + 0.02);
   const col = ws.map((w, k) => `<tspan fill="${k === cur ? '#ffd23f' : '#ffffff'}">${up(w.display || w.word)}</tspan>`).join(' ');
-  const base = `font-family="CAP" font-size="${size}" text-anchor="middle" letter-spacing="1.5"`;
+  const base = `font-family="${film.captionFont || 'CAP'}" font-size="${size}" text-anchor="middle" letter-spacing="1.5"`;
   const y = film.captionY || 1400;
   return `<g transform="translate(540,${y}) scale(${pop.toFixed(3)})"><text ${base} x="7" y="9" fill="#000" fill-opacity="0.35" stroke="#000" stroke-opacity="0.35" stroke-width="20" stroke-linejoin="round">${plain}</text>` +
     `<text ${base} stroke="#1d1a26" stroke-width="19" stroke-linejoin="round" fill="#1d1a26">${plain}</text><text ${base}>${col}</text></g>`;

@@ -28,8 +28,19 @@ const AGES = {
   adult: { hrx: 43, hry: 40, tw: 78, th: 90, legH: 92, legW: 25, gap: 18, armW: 19, armL: 86, hand: 11, shoe: [17, 9.5] },
   old:   { hrx: 43, hry: 40, tw: 76, th: 86, legH: 84, legW: 25, gap: 18, armW: 19, armL: 82, hand: 11, shoe: [17, 9.5] },
 };
+// « meme » style (2nd reference series): big round white heads, thin stick limbs, meme faces
+let STYLE = 'classic';
+export function setStyle(st) { STYLE = st; }
+export function getStyle() { return STYLE; }
+const AGES_MEME = {
+  baby:  { hrx: 44, hry: 44, tw: 40, th: 40, legH: 22, legW: 8, gap: 9, armW: 7, armL: 38, hand: 6, shoe: [10, 6] },
+  kid:   { hrx: 46, hry: 46, tw: 46, th: 56, legH: 58, legW: 8.5, gap: 11, armW: 7.5, armL: 62, hand: 6.5, shoe: [11, 6.5] },
+  teen:  { hrx: 47, hry: 47, tw: 50, th: 70, legH: 86, legW: 9, gap: 12, armW: 8, armL: 78, hand: 7, shoe: [12, 7] },
+  adult: { hrx: 48, hry: 48, tw: 54, th: 82, legH: 106, legW: 9.5, gap: 13, armW: 8.5, armL: 90, hand: 7.5, shoe: [13, 7.5] },
+  old:   { hrx: 48, hry: 48, tw: 54, th: 80, legH: 98, legW: 9.5, gap: 13, armW: 8.5, armL: 86, hand: 7.5, shoe: [13, 7.5] },
+};
 export function proportions(app) {
-  const p = { ...(AGES[app.age] || AGES.kid) };
+  const p = { ...((STYLE === 'meme' ? AGES_MEME : AGES)[app.age] || (STYLE === 'meme' ? AGES_MEME : AGES).kid) };
   if (app.build === 'big') { p.tw *= 1.18; p.legW *= 1.1; p.gap *= 1.12; }
   if (app.build === 'slim') { p.tw *= 0.9; }
   if (app.tall) { p.legH *= app.tall; p.th *= Math.sqrt(app.tall); p.armL *= Math.sqrt(app.tall); }
@@ -177,6 +188,58 @@ function face(p, app, ex, o) {
     }
   }
   if (ex2.sweat) out.push(P(`M${f(rx * 0.72)},${f(-ry * 0.42)}q-8,13 0,17q8,-4 0,-17Z`, '#8fd8ff', { sw: 2 }));
+  return out.join('');
+}
+
+
+// ---------------------------------------------------------------- meme face (2nd reference style)
+function memeFace(p, app, ex, o) {
+  const r = p.hrx, out = [];
+  const blink = o.blink || 0, gaze = (o.gaze || 0) * r * 0.08;
+  const ey = -r * 0.02, exs = r * 0.33, my = r * 0.38;
+  const K = '#1d1715', RED = '#c8243a', TONGUE = '#ff8c9a';
+  const blush = (op = 0.55) => { for (const sd of [-1, 1]) out.push(E(sd * r * 0.58, r * 0.3, r * 0.15, r * 0.085, '#ff9fb0', { stroke: false, op })); };
+  const dot = (k = 1) => { for (const sd of [-1, 1]) { const x = sd * exs + gaze; if (blink > 0.6) out.push(L(`M${f(x - r * 0.08)},${f(ey)}H${f(x + r * 0.08)}`, K, 3)); else out.push(E(x, ey, r * 0.055 * k, r * 0.075 * k, K, { stroke: false })); } };
+  const brows = (kind) => { for (const sd of [-1, 1]) { const x = sd * exs, by = ey - r * 0.22; let d;
+    if (kind === 'angry') d = `M${f(x - sd * r * 0.14)},${f(by - r * 0.05)}L${f(x + sd * r * 0.12)},${f(by + r * 0.06)}`;
+    else if (kind === 'worried') d = `M${f(x - sd * r * 0.13)},${f(by + r * 0.05)}L${f(x + sd * r * 0.12)},${f(by - r * 0.04)}`;
+    else if (kind === 'up') d = `M${f(x - r * 0.12)},${f(by - r * 0.02)}Q${f(x)},${f(by - r * 0.1)} ${f(x + r * 0.12)},${f(by - r * 0.02)}`;
+    else d = `M${f(x - r * 0.12)},${f(by)}H${f(x + r * 0.12)}`;
+    out.push(L(d, K, 3.2)); } };
+  const bigMouth = (w, h, teeth = true) => { const d = `M${f(-w)},${f(my - h * 0.15)}Q0,${f(my - h * 0.05)} ${f(w)},${f(my - h * 0.15)}Q${f(w * 0.95)},${f(my + h)} 0,${f(my + h)}Q${f(-w * 0.95)},${f(my + h)} ${f(-w)},${f(my - h * 0.15)}Z`, id = uid('mm');
+    out.push(`<clipPath id="${id}"><path d="${d}"/></clipPath>` + P(d, RED, { stroke: false }) + `<g clip-path="url(#${id})">${E(0, my + h * 0.95, w * 0.62, h * 0.42, TONGUE, { stroke: false })}${teeth ? `<rect x="${f(-w)}" y="${f(my - h * 0.2)}" width="${f(2 * w)}" height="${f(h * 0.2)}" fill="#fff"/>` : ''}</g>` + P(d, 'none', { sw: 3 })); };
+  const talk = o.talk || 0;
+  switch (ex) {
+    case 'laugh': case 'joy': {
+      for (const sd of [-1, 1]) { const x = sd * exs; out.push(L(`M${f(x - sd * r * 0.1)},${f(ey - r * 0.08)}L${f(x + sd * r * 0.08)},${f(ey)}L${f(x - sd * r * 0.1)},${f(ey + r * 0.08)}`, K, 3.6)); }
+      blush(0.7); bigMouth(r * 0.42, r * 0.46);
+      if (ex === 'laugh') for (const sd of [-1, 1]) out.push(P(`M${f(sd * r * 0.5)},${f(ey - r * 0.04)}q${f(sd * r * 0.1)},${f(r * 0.12)} 0,${f(r * 0.18)}q${f(-sd * r * 0.1)},${f(-r * 0.06)} 0,${f(-r * 0.18)}Z`, '#6ec6ff', { sw: 2 }));
+      break; }
+    case 'happy': dot(1.05); blush(); if (talk > 0.3) bigMouth(r * 0.26, r * 0.26 * (0.6 + talk * 0.4), false); else bigMouth(r * 0.3, r * 0.26); break;
+    case 'shocked': case 'scared':
+      for (const sd of [-1, 1]) { const x = sd * exs; out.push(C(x, ey, r * 0.15, '#fff', { sw: 3 })); out.push(C(x + gaze * 0.4, ey, r * 0.045, K, { stroke: false })); }
+      if (ex === 'scared') { out.push(L(`M${f(-r * 0.18)},${f(my + r * 0.06)}q${f(r * 0.06)},${f(-r * 0.06)} ${f(r * 0.12)},0t${f(r * 0.12)},0t${f(r * 0.12)},0`, K, 3)); out.push(P(`M${f(r * 0.72)},${f(-r * 0.4)}q-8,13 0,17q8,-4 0,-17Z`, '#8fd8ff', { sw: 2 })); }
+      else out.push(E(0, my + r * 0.08, r * 0.1, r * 0.14, RED, { sw: 3 }));
+      break;
+    case 'sad': dot(); brows('worried'); out.push(L(`M${f(-r * 0.14)},${f(my + r * 0.08)}Q0,${f(my - r * 0.04)} ${f(r * 0.14)},${f(my + r * 0.08)}`, K, 3)); break;
+    case 'cry':
+      for (const sd of [-1, 1]) { const x = sd * exs; out.push(L(`M${f(x - r * 0.11)},${f(ey + r * 0.03)}Q${f(x)},${f(ey - r * 0.08)} ${f(x + r * 0.11)},${f(ey + r * 0.03)}`, K, 3.4));
+        const len = r * (0.55 + 0.15 * Math.sin((o.t || 0) * 6)); out.push(P(`M${f(x - r * 0.05)},${f(ey + r * 0.05)}V${f(ey + len)}Q${f(x)},${f(ey + len + r * 0.08)} ${f(x + r * 0.05)},${f(ey + len)}V${f(ey + r * 0.05)}Z`, '#6ec6ff', { sw: 2 })); }
+      brows('worried'); bigMouth(r * 0.24, r * 0.3, false); break;
+    case 'angry': dot(); brows('angry'); { const d = rrect(-r * 0.2, my - r * 0.02, r * 0.4, r * 0.15, 4); out.push(P(d, '#fff', { sw: 3 })); out.push(L(`M${f(-r * 0.2)},${f(my + r * 0.055)}H${f(r * 0.2)}`, K, 1.8)); } break;
+    case 'smug':
+      for (const sd of [-1, 1]) { const x = sd * exs; out.push(E(x, ey + r * 0.02, r * 0.06, r * 0.05, K, { stroke: false })); out.push(L(`M${f(x - r * 0.13)},${f(ey - r * 0.01)}H${f(x + r * 0.13)}`, K, 3.4)); }
+      out.push(L(`M${f(-r * 0.14)},${f(my + r * 0.04)}Q${f(r * 0.05)},${f(my + r * 0.09)} ${f(r * 0.18)},${f(my - r * 0.04)}`, K, 3)); break;
+    case 'worried': dot(); brows('worried'); out.push(L(`M${f(-r * 0.12)},${f(my + r * 0.04)}q${f(r * 0.06)},${f(-r * 0.05)} ${f(r * 0.12)},0t${f(r * 0.12)},0`, K, 3)); out.push(P(`M${f(r * 0.7)},${f(-r * 0.4)}q-8,13 0,17q8,-4 0,-17Z`, '#8fd8ff', { sw: 2 })); break;
+    case 'love':
+      for (const sd of [-1, 1]) { const x = sd * exs, w = r * 0.1, h = r * 0.1; out.push(P(`M${f(x)},${f(ey + h)}C${f(x - w * 2.4)},${f(ey - h * 0.3)} ${f(x - w)},${f(ey - h * 1.6)} ${f(x)},${f(ey - h * 0.45)}C${f(x + w)},${f(ey - h * 1.6)} ${f(x + w * 2.4)},${f(ey - h * 0.3)} ${f(x)},${f(ey + h)}Z`, '#ff3b5c', { sw: 2 })); }
+      blush(0.7); bigMouth(r * 0.26, r * 0.22, false); break;
+    case 'sleepy': for (const sd of [-1, 1]) { const x = sd * exs; out.push(L(`M${f(x - r * 0.1)},${f(ey)}Q${f(x)},${f(ey + r * 0.08)} ${f(x + r * 0.1)},${f(ey)}`, K, 3.2)); } blush(0.4); out.push(L(`M${f(-r * 0.08)},${f(my + r * 0.02)}Q0,${f(my + r * 0.08)} ${f(r * 0.08)},${f(my + r * 0.02)}`, K, 3)); break;
+    case 'serious': dot(); brows('flat'); out.push(L(`M${f(-r * 0.12)},${f(my + r * 0.04)}H${f(r * 0.12)}`, K, 3)); break;
+    default: dot(); blush(0.4);
+      if (talk > 0.3) bigMouth(r * 0.18, r * 0.2 * talk, false); else out.push(L(`M${f(-r * 0.12)},${f(my + r * 0.02)}Q0,${f(my + r * 0.1)} ${f(r * 0.12)},${f(my + r * 0.02)}`, K, 3));
+  }
+  if (talk > 0.3 && ['serious', 'angry', 'smug', 'worried', 'sad', 'shocked'].includes(ex)) { /* keep expression mouth */ }
   return out.join('');
 }
 
@@ -504,6 +567,8 @@ export function drawCat(opts = {}) {
 
 // ---------------------------------------------------------------- character
 export function drawCharacter(app, o = {}) {
+  const MEME = STYLE === 'meme';
+  if (MEME) app = { ...app, skin: '#ffffff', beard: false };
   const p = proportions(app);
   const t = o.t || 0;
   const pose = o.pose || 'idle';
@@ -533,16 +598,22 @@ export function drawCharacter(app, o = {}) {
   const tilt = o.tilt ?? (pose === 'cry' ? Math.sin(t * 9) * 1.5 : 0);
   let head = `<g transform="translate(0,${f(p.headY)}) rotate(${f(tilt)})">`;
   if (view === 'back') {
-    head += C(-p.hrx * 0.98, p.hry * 0.12, p.hry * 0.22, app.skin) + C(p.hrx * 0.98, p.hry * 0.12, p.hry * 0.22, app.skin);
-    head += cel(headPath(p.hrx, p.hry), app.skin, p.hrx * 0.3, p.hrx * 2) + hairBack(p, app);
+    if (MEME) head += C(0, 0, p.hrx, '#ffffff', { sw: SW }) + hairBack(p, app);
+    else head += C(-p.hrx * 0.98, p.hry * 0.12, p.hry * 0.22, app.skin) + C(p.hrx * 0.98, p.hry * 0.12, p.hry * 0.22, app.skin) + cel(headPath(p.hrx, p.hry), app.skin, p.hrx * 0.3, p.hrx * 2) + hairBack(p, app);
     if (app.crown || app.partyHat || app.hat || app.bow) head += headwear(p, { ...app, accessory: 'none', beard: false });
   } else {
     head += hr.back;
+    if (MEME) {
+      head += C(0, 0, p.hrx, '#ffffff', { sw: SW });
+      head += headwear(p, app, { beard: true });
+      head += memeFace(p, app, expr, { blink, talk, t, gaze: o.gaze });
+    } else {
     head += C(-p.hrx * 0.98, p.hry * 0.12, p.hry * 0.22, app.skin) + C(p.hrx * 0.98, p.hry * 0.12, p.hry * 0.22, app.skin);
     head += L(`M${f(-p.hrx * 1.02)},${f(p.hry * 0.06)}q3,4 0,9M${f(p.hrx * 1.02)},${f(p.hry * 0.06)}q-3,4 0,9`, shade(app.skin, 0.7), 2);
     head += cel(headPath(p.hrx, p.hry), app.skin, p.hrx * 0.42, p.hrx * 2, { k: 0.93 });
     head += headwear(p, app, { beard: true });
     head += face(p, app, expr, { blink, talk, t, tears: o.tears, gaze: o.gaze });
+    }
     head += hr.front + headwear(p, app);
   }
   head += '</g>';
