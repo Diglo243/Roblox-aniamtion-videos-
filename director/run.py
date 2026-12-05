@@ -132,6 +132,7 @@ def main():
             import brand
             sb = brand.apply(sb, cast_override, mascot=prof.get("mascot", True))
             log("    brand cast:", ", ".join(f"{k}->{v['brand']}" for k, v in sb["cast"].items() if v.get("brand")) or "(no match)")
+        sb["engine"] = prof.get("engine", "3d")  # "2d": flat-cartoon renderer (director/engine2d)
         jdump(sb, sb_p)
         if not os.path.exists(cast_p):
             jdump(sb["cast"], cast_p)  # editable: names, gender, role, optional "appearance"

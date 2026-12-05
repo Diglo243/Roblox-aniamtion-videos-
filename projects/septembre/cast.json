@@ -19,6 +19,13 @@
    "scale": 0.5,
    "bow": "#7b3fe4",
    "pacifier": true
+  },
+  "app2d": {
+   "top": "#a77de6",
+   "sleeveColor": "#a77de6",
+   "shoes": "#a77de6",
+   "headband": "#a77de6",
+   "bow": "#e9dcff"
   }
  },
  "enfant": {
@@ -39,6 +46,14 @@
    },
    "accessory": "glasses",
    "scale": 0.72
+  },
+  "app2d": {
+   "top": "#a77de6",
+   "topType": "hoodie",
+   "hair": {
+    "style": "pigtails",
+    "color": "#5a3420"
+   }
   }
  },
  "ado": {
@@ -59,6 +74,14 @@
    },
    "accessory": "glasses",
    "scale": 0.88
+  },
+  "app2d": {
+   "top": "#a77de6",
+   "topType": "hoodie",
+   "hair": {
+    "style": "pigtails",
+    "color": "#5a3420"
+   }
   }
  },
  "lila": {
@@ -79,6 +102,14 @@
    },
    "accessory": "glasses",
    "scale": 1.0
+  },
+  "app2d": {
+   "top": "#a77de6",
+   "topType": "hoodie",
+   "hair": {
+    "style": "pigtails",
+    "color": "#5a3420"
+   }
   }
  },
  "soeur": {
@@ -378,6 +409,19 @@
     "color": "#7a3b1a"
    },
    "scale": 0.86
+  }
+ },
+ "maman_sofia": {
+  "name": "Maman",
+  "gender": "f",
+  "app2d": {
+   "hair": {
+    "style": "braid",
+    "color": "#4a2a1a"
+   },
+   "top": "#2e8b57",
+   "topType": "cardigan",
+   "inner": "#ffffff"
   }
  }
 }

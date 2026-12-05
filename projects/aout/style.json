@@ -1,1 +1,1 @@
-{"brand": true, "mascot": true, "_timing_from_captions": true}
+{"brand": true, "mascot": false, "engine": "2d", "_timing_from_captions": true, "caption": {"lowercase": false, "uppercase": false, "font": "Poppins", "color": "#FFFFFF"}}

@@ -39,6 +39,11 @@
    },
    "accessory": "glasses",
    "scale": 0.72
+  },
+  "app2d": {
+   "top": "#f26a2e",
+   "topType": "cardigan",
+   "inner": "#ffffff"
   }
  },
  "ado": {
@@ -59,6 +64,11 @@
    },
    "accessory": "glasses",
    "scale": 0.88
+  },
+  "app2d": {
+   "top": "#f26a2e",
+   "topType": "cardigan",
+   "inner": "#ffffff"
   }
  },
  "lila": {
@@ -79,6 +89,11 @@
    },
    "accessory": "glasses",
    "scale": 1.0
+  },
+  "app2d": {
+   "top": "#f26a2e",
+   "topType": "cardigan",
+   "inner": "#ffffff"
   }
  },
  "maitresse": {
@@ -532,6 +547,15 @@
     "color": "#7a4b2a"
    },
    "scale": 1
+  }
+ },
+ "maman_sofia": {
+  "name": "Maman",
+  "gender": "f",
+  "app2d": {
+   "top": "#2e8b57",
+   "topType": "cardigan",
+   "inner": "#ffffff"
   }
  }
 }
