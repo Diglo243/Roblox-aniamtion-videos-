@@ -18,7 +18,7 @@ Style 2 « têtes blanches ». Durée visée : environ 72 s (225 mots).
 | 9 | Un rendez-vous chez le médecin ? Annulé. Pas de nounou. | Agenda : « Médecin » barré par un tampon « ANNULÉ ». | knock |
 | 10 | Une soirée entre copines ? Annulée. Pas d'argent. | Groupe de copines sur un téléphone, tampon « ANNULÉ », porte-monnaie vide. | knock |
 | 11 | À 35 ans, elle a deux boulots. | Badge « À 35 ANS ». Écran partagé : caisse le jour, ménage le soir. | whoosh |
-| 12 | Son fils demande : « Pourquoi papa vient jamais ? » Elle répond : « Il travaille beaucoup. » Elle ment. | Noah (7 ans) dans sa chambre, bulle. Sophie à genoux, sourire forcé, goutte de sueur. | pad |
+| 12 | Son fils demande : « Pourquoi papa vient jamais ? » Elle répond : « Il travaille beaucoup. » Elle ment, pour le protéger. | Noah (7 ans) dans sa chambre, bulle. Sophie à genoux, sourire forcé, goutte de sueur. | pad |
 | 13 | Au parc, les autres parents sont deux. Elle pousse la balançoire d'une main et répond à son patron de l'autre. | Parc : des couples en arrière-plan. Sophie pousse la balançoire, téléphone à l'oreille. | birds + ding |
 | 14 | Elle n'est pas partie en vacances depuis 2019. Mais son fils, lui, est parti en colo. Elle a tout calculé. | Calendrier « 2019 » couvert de poussière, car de colonie qui part, Noah fait coucou. Calculatrice. | wind → cheer |
 | 15 | À 40 ans, Sophie rentre épuisée. | Badge « À 40 ANS ». Porte qui s'ouvre, Sophie aux yeux cernés. | creak |
