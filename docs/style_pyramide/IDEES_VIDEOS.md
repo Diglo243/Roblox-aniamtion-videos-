@@ -96,3 +96,78 @@ en **vacances** une **fois** par **an**. `[BANDEROLE : VACANCES 1 FOIS PAR AN]`
 viser **trois mois** de **côté** avant **tout** **investissement**.
 `[PLAN pyramide + bouton ABONNE-TOI]` Et **toi**, tu **tiens** **combien** de **temps** ? **Dis-le** en
 **commentaire**. **Prochain** **niveau** : **six mois**.
+
+---
+
+# ➕ 15 idées supplémentaires
+
+## A. Nouvelles pyramides (séries de 5 à 7 épisodes)
+
+### 11. « Combien gagne vraiment un créateur selon ses abonnés ? »
+1 k → 10 k → 100 k → 500 k → 1 M → 5 M → 10 M+. Check-list : matériel, contrats de marque, équipe,
+impôts. Pivot : « Mais les abonnés ne paient pas le loyer… ». Le public cible se reconnaît tout de suite.
+
+### 12. « Les 7 niveaux de la DETTE »
+Aucun crédit → découvert → crédit conso → crédit auto → crédit immo → surendettement → l'État.
+Visuel : chaîne et boulet qui grossissent, compteur d'intérêts rouge qui défile.
+
+### 13. « Ton moyen de transport dit quoi de toi ? »
+À pied → vélo → bus → voiture d'occasion → SUV neuf → chauffeur privé → jet privé.
+Coût au km, temps perdu par jour, la peur (panne, contrôle technique, carburant).
+
+### 14. « Combien d'heures pour t'acheter un iPhone ? »
+Une pyramide de métiers classés par le temps de travail nécessaire (de 3 semaines à 4 minutes).
+Visuel signature : horloge qui tourne à côté du téléphone qui se remplit comme une jauge.
+
+### 15. « Les 7 niveaux de la RETRAITE »
+Minimum vieillesse → petite pension → retraite moyenne → retraite de cadre → rentes immobilières →
+retraite anticipée à 40 ans → « ne jamais avoir besoin de s'arrêter ». Peur : vivre trop longtemps.
+
+### 16. « La hiérarchie dans l'ARMÉE / la POLICE / l'HÔPITAL »
+Une mini-série par institution : du grade le plus bas au plus haut, salaire, horaires, responsabilités.
+Très bon pour le « je ne savais pas ».
+
+### 17. « Dans quelle caste aurais-tu vécu dans l'ÉGYPTE ANTIQUE ? »
+Une suite de l'idée Moyen Âge : esclave → paysan → artisan → scribe → prêtre → vizir → pharaon.
+Une série « Histoire » par époque (Rome, Japon féodal, Révolution française).
+
+## B. Comparaisons « même chose, 7 classes » (un épisode par thème)
+
+### 18. « Ce qu'il y a dans le FRIGO de chaque classe sociale »
+Le même frigo dessiné 7 fois, qui se remplit niveau par niveau. Budget courses par semaine en gros chiffre.
+
+### 19. « Le même WEEK-END dans chaque classe sociale »
+Samedi matin → dimanche soir, découpé en 7 colonnes qui défilent. Fin : « Et ton week-end, il ressemble à quel niveau ? »
+
+### 20. « Ton PREMIER JOB selon ta classe sociale »
+Job d'été au fast-food → stage trouvé par piston → stage chez papa → poste de direction à 25 ans.
+Pivot : le réseau compte plus que le CV (rappel des épisodes classes sociales).
+
+### 21. « Si tu gagnes 1 MILLION au loto… selon ta classe sociale »
+Que devient le million à chaque niveau, 5 ans plus tard ? Visuel : une pile de billets qui fond ou grossit.
+Chiffre choc : la part de gagnants qui se retrouvent dans la même situation qu'avant (à sourcer).
+
+### 22. « Combien coûte un ENFANT de 0 à 18 ans selon ta classe sociale ? »
+Couches → crèche → école → activités → vacances → études. Compteur qui grimpe tout le long de la vidéo.
+
+### 23. « Ce que tu HÉRITES selon ta classe sociale »
+Des dettes → rien → quelques meubles → un appartement → une entreprise → un nom qui ouvre les portes.
+Reprend directement le dicton de la référence : « Le père construit, le fils entretient, le petit-fils détruit ».
+
+## C. Formats à deux personnages (même DA, structure en duel)
+
+### 24. « Même salaire, deux vies »
+Deux personnages gagnent 2 500 €/mois : l'un locataire en ville, l'autre propriétaire à la campagne
+(ou l'un dépense, l'autre investit). Écran coupé en deux, compteur de patrimoine sous chacun, 10 ans en 90 s.
+
+### 25. « Il est né au niveau 1, elle au niveau 6 : leurs vies à 30 ans »
+Deux personnages nés le même jour, la vidéo avance par âges (5, 10, 18, 25, 30 ans) avec la même
+check-list. Fin ouverte : « Lequel des deux est le plus heureux ? Commente. »
+
+---
+
+### Conseils pour choisir
+* **Pour lancer la chaîne** : n°1 (France) ou n°2 (sans salaire). Tout le monde se place en 1 seconde, donc beaucoup de commentaires.
+* **Pour tester des épisodes uniques avant de lancer une série** : section B (n°18 à 23).
+* **Pour un public large hors de France** : n°6 et n°7.
+* **Pour la viralité « débat »** : n°24 et n°25 (les gens prennent parti dans les commentaires).
