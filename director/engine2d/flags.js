@@ -21,6 +21,8 @@ export const FLAGS = {
   ml: { name: 'Mali', colors: ['#14b53a', '#fcd116', '#ce1126'], draw: vert(['#14b53a', '#fcd116', '#ce1126']) },
   bf: { name: 'Burkina Faso', colors: ['#ef2b2d', '#009e49', '#fcd116'], draw: (x, y, w, h) => horz(['#ef2b2d', '#009e49'])(x, y, w, h) + star(x + w / 2, y + h / 2, h * 0.17, '#fcd116') },
   bj: { name: 'Bénin', colors: ['#008751', '#fcd116', '#e8112d'], draw: (x, y, w, h) => rect(x, y, w * 0.4, h, '#008751') + rect(x + w * 0.4, y, w * 0.6, h / 2, '#fcd116') + rect(x + w * 0.4, y + h / 2, w * 0.6, h / 2, '#e8112d') },
+  // Algérie: green | white halves, red crescent + star in the centre
+  dz: { name: 'Algérie', colors: ['#006233', '#ffffff', '#d21034'], draw: (x, y, w, h) => { const cx = x + w / 2, cy = y + h / 2, R = h * 0.25, r = R * 0.78, ix = cx + R * 0.22; const circ = (X, Y, Rr) => `M${f(X - Rr)},${f(Y)}a${f(Rr)},${f(Rr)} 0 1,0 ${f(2 * Rr)},0a${f(Rr)},${f(Rr)} 0 1,0 ${f(-2 * Rr)},0Z`; return rect(x, y, w / 2 + 0.5, h, '#006233') + rect(x + w / 2, y, w / 2, h, '#ffffff') + `<path d="${circ(cx, cy, R)}${circ(ix, cy, r)}" fill="#d21034" fill-rule="evenodd"/>` + star(cx + R * 0.5, cy, R * 0.4, '#d21034'); } },
   tg: { name: 'Togo', colors: ['#006a4e', '#ffce00', '#d21034'], draw: (x, y, w, h) => horz(['#006a4e', '#ffce00', '#006a4e', '#ffce00', '#006a4e'])(x, y, w, h) + rect(x, y, w * 0.4, h * 0.6, '#d21034') + star(x + w * 0.2, y + h * 0.3, h * 0.13, '#ffffff') },
 };
 export function flagSVG(code, x, y, w, h) { const F = FLAGS[code]; return F ? F.draw(x, y, w, h) : ''; }

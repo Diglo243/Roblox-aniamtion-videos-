@@ -126,5 +126,18 @@
    "#5e3620"
   ],
   "_note": "France : famille aux teints variés (la France est diverse)."
+ },
+ "dz": {
+  "pays": "Algérie",
+  "gentile": "Algérien",
+  "flag": "dz",
+  "short": "#006233",
+  "short_trim": "#ffffff",
+  "teints": [
+   "#d9a878",
+   "#c98d5e",
+   "#f2c09c",
+   "#b0703f"
+  ]
  }
 }
