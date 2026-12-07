@@ -9,6 +9,8 @@ Objectif : pouvoir refaire **exactement** ce rendu, puis l'appliquer à d'autres
 
 ---
 
+> **Synchro voix ↔ images : voir [REGLES_SYNCHRO.md](REGLES_SYNCHRO.md)** (calage automatique des mots, durées minimales, contrôle `--check`, planches `--qc`).
+
 ## 1. Fiche technique (mesurée)
 
 | Paramètre | Valeur mesurée |
