@@ -19,6 +19,14 @@ def _hex_to_ass(hexcol):
 
 
 def group_words(words, n_words=2, max_chars=16):
+    if words and all("cap" in w for w in words):  # exact caption groups read off the reference
+        groups = []
+        for w in words:
+            if groups and groups[-1][-1]["cap"] == w["cap"]:
+                groups[-1].append(w)
+            else:
+                groups.append([w])
+        return groups
     groups, cur = [], []
     for w in words:
         cur.append(w)
@@ -50,7 +58,7 @@ def build_ass(words, profile, duration, W=1080, H=1920):
     upper = cap.get("uppercase", True)
     mode = cap.get("mode", "group")
     font = cap.get("font", "Luckiest Guy")
-    if mode == "word":
+    if mode == "word" and not (words and all("cap" in w for w in words)):
         n = 1
     groups = group_words(words, n_words=n, max_chars=14 if n <= 2 else 20)
     head = f"""[Script Info]
@@ -75,7 +83,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         st = g[0]["start"]
         nxt = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else None
         en = g[-1]["end"] + 0.25
-        if nxt is not None and nxt - g[-1]["end"] < 0.6:
+        if nxt is not None and (nxt - g[-1]["end"] < 0.6 or "cap" in g[0]):
             en = nxt
         if nxt is not None:
             en = min(en, nxt)

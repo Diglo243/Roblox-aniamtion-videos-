@@ -13,7 +13,8 @@ import { TOWN_ENVIRONMENTS } from './env_town.js';
 import { FARM_ENVIRONMENTS, looseStraw, haystack } from './env_farm.js';
 import { MSG_ENVIRONMENTS, msgProp, updateMsgMovers } from './env_msg.js';
 import { SILO_ENVIRONMENTS, siloProp, updateSiloMovers } from './env_silo.js';
-const ENVIRONMENTS = { ...BASE_ENV, ...TOWN_ENVIRONMENTS, ...FARM_ENVIRONMENTS, ...MSG_ENVIRONMENTS, ...SILO_ENVIRONMENTS };
+import { WHY_ENVIRONMENTS, whyProp, updateWhyMovers } from './env_why.js';
+const ENVIRONMENTS = { ...BASE_ENV, ...TOWN_ENVIRONMENTS, ...FARM_ENVIRONMENTS, ...MSG_ENVIRONMENTS, ...SILO_ENVIRONMENTS, ...WHY_ENVIRONMENTS };
 const EMOJI_FONT = '"Poppins", "Noto Color Emoji", sans-serif';
 function bubbleTex(text) {
   return canvasTex('bubble|' + text, 1024, 256, (g, w, h) => {
@@ -97,6 +98,12 @@ function makeProp(kind) {
     case 'armful': for (let i = 0; i < 26; i++) box(g, 0.1, 0.1, 2.4, ['#f3c75a', '#e0a92e', '#ffd977'][i % 3], -1.3 + (i % 9) * 0.32, -0.2 + Math.floor(i / 9) * 0.25, 1.0 + ((i * 7) % 5) * 0.05, { ry: Math.PI / 2 + ((i * 13) % 7 - 3) * 0.08, cast: false }); break;
     case 'binoculars': for (const x of [-0.35, 0.35]) cyl(g, 0.3, 0.3, 0.9, '#1b1b1b', x, -0.6, 0.6, { rx: Math.PI / 2 }); for (const x of [-0.35, 0.35]) { const l = cyl(g, 0.24, 0.24, 0.05, M('#4fc3f7', { emissive: '#4fc3f7', ei: 0.6 }), x, -0.6, 1.08, { rx: Math.PI / 2 }); } break;
     case 'flashlight': { cyl(g, 0.22, 0.3, 1.4, '#2b2b2b', 0, -0.9, 0.6, { rx: Math.PI / 2 }); const lens = sphere(g, 0.26, M('#fff8d0', { emissive: '#fff8d0', ei: 3 }), 0, -0.9, 1.35, { cast: false }); const sp = new THREE.SpotLight('#fff3c8', 400, 40, 0.45, 0.5, 1.2); sp.position.set(0, -0.9, 1.3); const tg = new THREE.Object3D(); tg.position.set(0, -0.9, 10); g.add(tg); sp.target = tg; g.add(sp); break; }
+    case 'notebook': box(g, 1.1, 1.4, 0.18, '#e8604c', 0, -0.8, 0.45); box(g, 0.95, 1.25, 0.2, '#ffffff', 0.05, -0.73, 0.45, { cast: false }); break;
+    case 'sharpener': box(g, 0.45, 0.35, 0.35, '#1e88e5', 0, -0.25, 0.5, { round: 0.08 }); break;
+    case 'card': box(g, 0.9, 0.06, 0.6, '#2b2b2b', 0, -0.2, 0.5); box(g, 0.25, 0.07, 0.2, '#f2c14e', -0.2, -0.18, 0.5, { cast: false }); break;
+    case 'receipt': box(g, 0.7, 1.8, 0.03, '#fbfbf6', 0, -1.0, 0.5); for (let i = 0; i < 7; i++) box(g, 0.5, 0.05, 0.04, '#9e9e9e', 0, -0.4 - i * 0.2, 0.52, { cast: false }); break;
+    case 'trolley': box(g, 1.7, 2.3, 0.9, '#3fbf5f', 0, -3.2, 0.2, { round: 0.2 }); box(g, 0.12, 1.2, 0.12, '#333', 0, -0.9, 0.2); for (let i = 0; i < 2; i++) box(g, 1.72, 0.25, 0.92, '#f2c14e', 0, -2.4 + i * 0.6, 0.2, { cast: false }); break;
+    case 'gift_small': box(g, 0.9, 0.7, 0.9, '#7b3fe4', 0, -0.5, 0.6); box(g, 0.94, 0.72, 0.18, '#ffd23f', 0, -0.51, 0.6, { cast: false }); break;
     case 'clock': box(g, 1.0, 1.0, 0.5, '#c62828', 0, -0.6, 0.6, { round: 0.2 }); box(g, 0.8, 0.8, 0.1, '#ffffff', 0, -0.6, 0.88, { cast: false }); break;
     case 'cane': box(g, 0.16, 2.6, 0.16, '#3e2723', 0, -2.2, 0.35); box(g, 0.7, 0.16, 0.16, '#3e2723', 0.25, 0.35, 0.35); break;
     case 'satchel': box(g, 1.2, 1.1, 0.4, '#6d4c41', 0.2, -1.9, -0.1, { round: 0.1 }); break;
@@ -278,6 +285,7 @@ function placeActors(spec, info) {
 }
 
 window.setupShot = async function setupShot(spec, cast) {
+  await Promise.all(['700 64px "Poppins"', '64px "Luckiest Guy"', '600 64px "Fredoka"'].map(f => document.fonts.load(f)));
   await document.fonts.ready;
   spec = JSON.parse(JSON.stringify(spec)); cast = JSON.parse(JSON.stringify(cast || {}));
   const r = rng('shot|' + (spec.parentId || spec.id) + '|' + (spec.seed ?? 0));
@@ -334,6 +342,10 @@ window.setupShot = async function setupShot(spec, cast) {
     }
     if (a.prop) { const pr = makeProp(a.prop); if (pr) { if (a.prop === 'check') { pr.position.set(0, 4.2, 0.3); av.body.add(pr); } else av.hand.add(pr); } }
     if (a.scale) av.inner.scale.setScalar(a.scale);
+    if (a.backpack) { const bp = new THREE.Group(); bp.position.set(0, 0.15, -0.95); av.body.add(bp); box(bp, 1.9, 1.9, 0.8, a.backpack, 0, 0, 0, { round: 0.25 }); box(bp, 1.4, 0.8, 0.3, shade(a.backpack, -0.15), 0, 0.25, -0.45, { round: 0.1 }); for (const sx of [-0.6, 0.6]) box(bp, 0.25, 1.9, 1.3, shade(a.backpack, -0.25), sx, 0.1, 0.6, { cast: false }); }
+    if (a.headphones) { const nk = a.headphones === 'neck'; const hp = new THREE.Group(); av.neck.add(hp); hp.position.set(0, nk ? 0.1 : 0.76, nk ? 0.15 : 0);
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.11, 8, 24, Math.PI), M('#1b1b1b')); arc.rotation.order = 'YXZ'; if (nk) arc.rotation.set(Math.PI / 2, 0, 0); else arc.rotation.set(0, Math.PI / 2, 0); hp.add(arc);
+      for (const sx of [-0.88, 0.88]) box(hp, 0.32, 0.75, 0.75, '#7b3fe4', sx, nk ? -0.3 : -0.38, nk ? 0.3 : 0, { round: 0.15 }); }
     // shadow tricks: an invisible double performs the FUTURE action and casts the shadow
     let double = null;
     if (a.shadow) {
@@ -370,6 +382,7 @@ window.setupShot = async function setupShot(spec, cast) {
     const st = info.stage;
     if (msgProp(world, wp, st, r, S_movers, {})) continue;
     if (siloProp(world, wp, st, r, S_movers)) continue;
+    if (whyProp(world, wp, st, r, S_movers)) continue;
     if (wp.kind === 'car') car(world, st.x + (wp.pos?.[0] ?? 6), st.z + (wp.pos?.[1] ?? -4), wp.facing ?? 0, r, wp.color);
     else if (wp.kind === 'police_car') { const c = car(world, st.x + (wp.pos?.[0] ?? 7), st.z + (wp.pos?.[1] ?? -5), wp.facing ?? 0.3, r, '#ffffff'); box(c, 3, 0.6, 1.2, M('#ff1744', { emissive: '#ff1744', ei: 1.4 }), -0.8, 3.4, -0.6); box(c, 1.4, 0.6, 1.2, M('#2979ff', { emissive: '#2979ff', ei: 1.4 }), 0.8, 3.4, -0.6); }
     else if (wp.kind === 'bus') {
@@ -651,7 +664,7 @@ window.renderAt = function renderAt(t) {
   const u = clamp(ta / Math.max(0.01, S.adur), 0, 1);
   for (const g of S.movers) if (g.userData.spin) { g.rotation.y = ta * 1.2; g.position.y += Math.sin(t * 2) * 0.005; }
   for (const g of S.movers) if (g.userData.move) { const [dx, dz] = g.userData.move; g.position.set(g.userData.base.x + dx * (u - 0.5), 0, g.userData.base.z + dz * (u - 0.5)); }
-  updateMsgMovers(S.movers, ta, u); updateSiloMovers(S.movers, ta, u);
+  updateMsgMovers(S.movers, ta, u); updateSiloMovers(S.movers, ta, u); updateWhyMovers(S.movers, ta);
   if (S.info.update) S.info.update(ta, u, spec);
   scene.updateMatrixWorld(true);
   // camera

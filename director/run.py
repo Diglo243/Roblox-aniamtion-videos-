@@ -88,7 +88,8 @@ def main():
         log(f"    shots={prof.get('num_shots')} median_shot={prof['median_shot']}s cuts/min={prof.get('cuts_per_min')} "
             f"caption y={prof['caption'].get('y')} words/caption={prof['caption'].get('words')}")
         log("2/5 analysing voice-over:", audio_p)
-        timing = audio_align.analyze(audio_p, script)
+        cap_p = os.path.join(proj, "input", "captions.tsv")
+        timing = audio_align.analyze(audio_p, script, cap_p if os.path.exists(cap_p) else None)
         jdump(timing, timing_p)
         log(f"    duration={timing['duration']:.2f}s words={len(timing['words'])} pauses={len(timing['pauses'])} method={timing['method']}")
     prof = json.load(open(prof_p))

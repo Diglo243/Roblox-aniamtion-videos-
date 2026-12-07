@@ -1,0 +1,403 @@
+{
+ "toi_bebe": {
+  "name": "Toi (bébé)",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#c98a5a",
+   "shirt": "#b69be6",
+   "shirtDesign": "none",
+   "sleeves": "long",
+   "pants": "#b69be6",
+   "dress": false,
+   "shoes": "#b69be6",
+   "hair": {
+    "style": "bald",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 0.55,
+   "bow": "#9b7fd4"
+  }
+ },
+ "toi_6": {
+  "name": "Toi (CP)",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#c98a5a",
+   "shirt": "#9b7fd4",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#2b3a68",
+   "dress": false,
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 0.68
+  }
+ },
+ "toi_8": {
+  "name": "Toi (8 ans)",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#c98a5a",
+   "shirt": "#9b7fd4",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#2b3a68",
+   "dress": false,
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 0.74
+  }
+ },
+ "toi_12": {
+  "name": "Toi (6e)",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#c98a5a",
+   "shirt": "#9b7fd4",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#2b3a68",
+   "dress": false,
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 0.85
+  }
+ },
+ "toi": {
+  "name": "Toi",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#c98a5a",
+   "shirt": "#9b7fd4",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#2b3a68",
+   "dress": false,
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 1
+  }
+ },
+ "soeur_6": {
+  "name": "Grande sœur (CP)",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#f2c9a0",
+   "shirt": "#2e7d4f",
+   "shirtDesign": "cardigan",
+   "trim": "#ffffff",
+   "sleeves": "long",
+   "pants": "#2b4a8b",
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6b4423"
+   },
+   "accessory": "none",
+   "scale": 0.68
+  }
+ },
+ "soeur": {
+  "name": "Grande sœur",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#d9a272",
+   "shirt": "#2e7d4f",
+   "shirtDesign": "cardigan",
+   "trim": "#ffffff",
+   "sleeves": "long",
+   "pants": "#2b4a8b",
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6b4423"
+   },
+   "accessory": "none",
+   "scale": 1.0
+  }
+ },
+ "maman_sofia": {
+  "name": "Maman Sofia",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#c98a5a",
+   "shirt": "#2e9e4f",
+   "shirtDesign": "none",
+   "sleeves": "long",
+   "pants": "#1f3a68",
+   "shoes": "#1b1b1b",
+   "hair": {
+    "style": "bob",
+    "color": "#3b2314"
+   },
+   "accessory": "none",
+   "scale": 1
+  }
+ },
+ "mamie_rose": {
+  "name": "Mamie Rose",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#e0a878",
+   "shirt": "#f06292",
+   "shirtDesign": "cardigan",
+   "trim": "#ffd23f",
+   "sleeves": "long",
+   "pants": "#7b3fe4",
+   "dress": true,
+   "shoes": "#7b3fe4",
+   "hair": {
+    "style": "bun",
+    "color": "#f2f2f2"
+   },
+   "accessory": "glasses",
+   "scale": 0.95
+  }
+ },
+ "papy": {
+  "name": "Papy",
+  "gender": "m",
+  "appearance": {
+   "gender": "m",
+   "skin": "#d39a6a",
+   "shirt": "#ffffff",
+   "shirtDesign": "none",
+   "sleeves": "short",
+   "pants": "#c9a77a",
+   "shoes": "#5b4a3a",
+   "hair": {
+    "style": "bald",
+    "color": "#cccccc"
+   },
+   "mustache": true,
+   "accessory": "none",
+   "scale": 1.0
+  }
+ },
+ "maitresse": {
+  "name": "Maîtresse",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#8a5a3b",
+   "shirt": "#a0632f",
+   "shirtDesign": "none",
+   "sleeves": "long",
+   "pants": "#3b2f2a",
+   "shoes": "#3e2723",
+   "hair": {
+    "style": "bun",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 1.0
+  }
+ },
+ "prof": {
+  "name": "Prof (6e)",
+  "gender": "f",
+  "role": "old",
+  "appearance": {
+   "gender": "f",
+   "skin": "#f2d3b8",
+   "shirt": "#9e9e9e",
+   "shirtDesign": "cardigan",
+   "trim": "#ffffff",
+   "sleeves": "long",
+   "pants": "#5d5d6b",
+   "dress": true,
+   "shoes": "#3e2723",
+   "hair": {
+    "style": "bob",
+    "color": "#d6d6d6"
+   },
+   "accessory": "glasses",
+   "scale": 1.0
+  }
+ },
+ "prof2": {
+  "name": "Prof (1re)",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#6b4430",
+   "shirt": "#ffffff",
+   "shirtDesign": "none",
+   "sleeves": "long",
+   "pants": "#2b2b3b",
+   "shoes": "#1b1b1b",
+   "hair": {
+    "style": "bun",
+    "color": "#1b1b1b"
+   },
+   "accessory": "none",
+   "scale": 1.0
+  }
+ },
+ "cousin_a": {
+  "name": "Cousin",
+  "gender": "m",
+  "appearance": {
+   "gender": "m",
+   "skin": "#c98a5a",
+   "shirt": "#1f8a9e",
+   "shirtDesign": "none",
+   "sleeves": "short",
+   "pants": "#2b2b3b",
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "short",
+    "color": "#2b1b10"
+   },
+   "accessory": "none",
+   "scale": 1.0
+  }
+ },
+ "cousine_b": {
+  "name": "Cousine",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#d9a272",
+   "shirt": "#ff8a65",
+   "shirtDesign": "none",
+   "sleeves": "short",
+   "pants": "#f2e6c4",
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#e2a64a"
+   },
+   "accessory": "none",
+   "scale": 0.95
+  }
+ },
+ "enfant_a": {
+  "name": "Ton fils",
+  "gender": "m",
+  "appearance": {
+   "gender": "m",
+   "skin": "#e8b98c",
+   "shirt": "#3fa06a",
+   "shirtDesign": "none",
+   "sleeves": "long",
+   "pants": "#2b3a68",
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "short",
+    "color": "#6b4423"
+   },
+   "accessory": "none",
+   "scale": 0.72
+  }
+ },
+ "enfant_b": {
+  "name": "Ta fille",
+  "gender": "f",
+  "appearance": {
+   "gender": "f",
+   "skin": "#e8b98c",
+   "shirt": "#f2c14e",
+   "shirtDesign": "none",
+   "sleeves": "long",
+   "pants": "#2b3a68",
+   "shoes": "#ffffff",
+   "hair": {
+    "style": "bob",
+    "color": "#6b4423"
+   },
+   "accessory": "none",
+   "scale": 0.7
+  }
+ },
+ "e00": {
+  "name": "Élève",
+  "gender": "m"
+ },
+ "e01": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "e02": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "e03": {
+  "name": "Élève",
+  "gender": "m"
+ },
+ "e10": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "e11": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "e12": {
+  "name": "Élève",
+  "gender": "m"
+ },
+ "e13": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "l00": {
+  "name": "Élève",
+  "gender": "m"
+ },
+ "l01": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "l10": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "l11": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "l12": {
+  "name": "Élève",
+  "gender": "m"
+ },
+ "l13": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "l02": {
+  "name": "Élève",
+  "gender": "f"
+ },
+ "l03": {
+  "name": "Élève",
+  "gender": "m"
+ }
+}

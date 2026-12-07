@@ -1,0 +1,3160 @@
+{
+ "cast": {
+  "toi_bebe": {
+   "name": "Toi (bébé)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff9a3c",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#ff9a3c",
+    "dress": false,
+    "shoes": "#ff9a3c",
+    "hair": {
+     "style": "bald",
+     "color": "#1b1b1b"
+    },
+    "accessory": "none",
+    "scale": 0.55,
+    "bow": "#ff7a1a"
+   }
+  },
+  "toi_6": {
+   "name": "Toi (6 ans)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff8a1f",
+    "shirtDesign": "heart",
+    "sleeves": "short",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "none",
+    "scale": 0.68
+   }
+  },
+  "toi_8": {
+   "name": "Toi (CE2)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff8a1f",
+    "shirtDesign": "heart",
+    "sleeves": "short",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "none",
+    "scale": 0.74
+   }
+  },
+  "toi_14": {
+   "name": "Toi (3e)",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff8a1f",
+    "shirtDesign": "hoodie",
+    "sleeves": "long",
+    "pants": "#7b3fe4",
+    "dress": false,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "glasses",
+    "scale": 0.9
+   }
+  },
+  "toi": {
+   "name": "Toi",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff8a1f",
+    "shirtDesign": "hoodie",
+    "sleeves": "long",
+    "pants": "#2b4a8b",
+    "dress": false,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "glasses",
+    "scale": 1
+   }
+  },
+  "papa_bruno": {
+   "name": "Papa Bruno",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#e0a878",
+    "shirt": "#2e9e4f",
+    "shirtDesign": "plaid",
+    "sleeves": "short",
+    "pants": "#4a3b2a",
+    "shoes": "#3e2723",
+    "hair": {
+     "style": "cap",
+     "color": "#5d3a1a"
+    },
+    "beard": true,
+    "accessory": "none",
+    "scale": 1.05
+   }
+  },
+  "maman_sofia": {
+   "name": "Maman Sofia",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff7a1a",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#1f3a68",
+    "shoes": "#1b1b1b",
+    "hair": {
+     "style": "bob",
+     "color": "#3b2314"
+    },
+    "accessory": "none",
+    "scale": 1
+   }
+  },
+  "mamie_rose": {
+   "name": "Mamie Rose",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5d3b5",
+    "shirt": "#f06292",
+    "shirtDesign": "cardigan",
+    "trim": "#ffd23f",
+    "sleeves": "long",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#7b3fe4",
+    "hair": {
+     "style": "bun",
+     "color": "#f2f2f2"
+    },
+    "accessory": "glasses",
+    "scale": 0.95
+   }
+  },
+  "copain_a": {
+   "name": "Copain",
+   "gender": "m"
+  },
+  "copine_b": {
+   "name": "Copine",
+   "gender": "f"
+  },
+  "pote_a": {
+   "name": "Pote",
+   "gender": "f"
+  },
+  "pote_b": {
+   "name": "Pote",
+   "gender": "m"
+  },
+  "pote_c": {
+   "name": "Pote",
+   "gender": "m"
+  },
+  "pote_d": {
+   "name": "Pote",
+   "gender": "f"
+  },
+  "vieux_a": {
+   "name": "Invité",
+   "gender": "m",
+   "role": "old"
+  },
+  "vieille_b": {
+   "name": "Invitée",
+   "gender": "f",
+   "role": "old",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f0c9a8",
+    "shirt": "#9fc6e8",
+    "shirtDesign": "cardigan",
+    "trim": "#ffffff",
+    "sleeves": "long",
+    "pants": "#6f7fa8",
+    "dress": true,
+    "shoes": "#5b4a3a",
+    "hair": {
+     "style": "bun",
+     "color": "#c9c9c9"
+    },
+    "accessory": "glasses",
+    "scale": 0.95
+   }
+  },
+  "oncle": {
+   "name": "Oncle",
+   "gender": "m"
+  },
+  "tante": {
+   "name": "Tante",
+   "gender": "f"
+  }
+ },
+ "defaults": {
+  "time": "day"
+ },
+ "max_shot": 2.4,
+ "sentences": [
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "sleep"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2.6,
+      5.0,
+      7.6
+     ],
+     "to": [
+      -2.6,
+      5.0,
+      7.1
+     ],
+     "look": [
+      -2.6,
+      4.5,
+      0
+     ],
+     "fov": 40
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "w": 1.0
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "sleep"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       1.6,
+       0.9
+      ],
+      "prop": "trolley",
+      "facing": -0.25
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.5,
+      6.2,
+      23
+     ],
+     "to": [
+      0.5,
+      6.0,
+      21.5
+     ],
+     "look": [
+      0.5,
+      4.6,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "cut": "naître",
+    "w": 1.3
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2.6,
+      5.0,
+      7.6
+     ],
+     "to": [
+      -2.6,
+      5.0,
+      7.1
+     ],
+     "look": [
+      -2.6,
+      4.5,
+      0
+     ],
+     "fov": 40
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "w": 1.0
+   },
+   {
+    "env": "night_window",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9.5,
+      27
+     ],
+     "to": [
+      0,
+      9.8,
+      25
+     ],
+     "look": [
+      0,
+      12,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "street": true,
+     "meteors": 0
+    },
+    "time": "night",
+    "cut": "en",
+    "w": 1.4
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "sleep"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "walk",
+      "pos": [
+       3.5,
+       1.2
+      ],
+      "dir": -0.9,
+      "speed": 0.6,
+      "prop": "trolley"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.5,
+      6.2,
+      23
+     ],
+     "to": [
+      0.5,
+      6.0,
+      21.5
+     ],
+     "look": [
+      0.5,
+      4.6,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "w": 1.6
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       1.6,
+       0.9
+      ],
+      "prop": "trolley",
+      "facing": -0.1
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.6,
+      2.4,
+      12.5
+     ],
+     "to": [
+      1.6,
+      2.4,
+      12.0
+     ],
+     "look": [
+      1.6,
+      2.2,
+      0.9
+     ],
+     "fov": 42
+    },
+    "worldProps": [
+     {
+      "kind": "buoy",
+      "pos": [
+       3.8,
+       0.6
+      ],
+      "y": 1.3,
+      "rx": 0,
+      "color": "#ffd23f"
+     }
+    ],
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "cut": "avec",
+    "w": 1.6
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "sleep"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "look_down",
+      "pos": [
+       1.7,
+       0.9
+      ],
+      "prop": "trolley",
+      "facing": -0.5
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.6,
+      5.8,
+      15
+     ],
+     "to": [
+      -0.6,
+      5.8,
+      14
+     ],
+     "look": [
+      -0.6,
+      5.0,
+      0
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "w": 1.6
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "sleep"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "talk",
+      "pos": [
+       1.7,
+       0.9
+      ],
+      "prop": "trolley",
+      "facing": -0.2,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.6,
+      6.2,
+      13
+     ],
+     "to": [
+      -0.6,
+      6.2,
+      12
+     ],
+     "look": [
+      -0.2,
+      5.6,
+      0
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    },
+    "cut": "on",
+    "w": 1.6
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "sleep"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "kneel",
+      "pos": [
+       0.4,
+       1.6
+      ],
+      "facing": -0.7,
+      "prop": "trolley"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.5,
+      6.2,
+      23
+     ],
+     "to": [
+      0.5,
+      6.0,
+      21.5
+     ],
+     "look": [
+      0.5,
+      4.6,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c"
+    }
+   }
+  ],
+  [
+   {
+    "env": "night_window",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9.5,
+      27
+     ],
+     "to": [
+      0,
+      9.8,
+      25
+     ],
+     "look": [
+      0,
+      12,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "meteors": 3
+    },
+    "time": "night",
+    "w": 1.4
+   },
+   {
+    "env": "night_window",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9,
+      24
+     ],
+     "to": [
+      0,
+      9,
+      23
+     ],
+     "look": [
+      0,
+      40,
+      -100
+     ],
+     "fov": 52,
+     "lookTo": [
+      0,
+      55,
+      -100
+     ]
+    },
+    "envOpts": {
+     "meteors": 5,
+     "period": 1.6
+    },
+    "time": "night",
+    "cut": "il",
+    "w": 1.3
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "toi_bebe",
+      "action": "sit",
+      "pos": [
+       -2.6,
+       -0.2
+      ],
+      "emotion": "neutral"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "look_down",
+      "pos": [
+       -5.9,
+       1.2
+      ],
+      "prop": "phone",
+      "facing": 0.3
+     },
+     {
+      "id": "papa_bruno",
+      "action": "look_down",
+      "pos": [
+       1.8,
+       0.9
+      ],
+      "prop": "paper_a",
+      "facing": -0.3
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2.2,
+      6,
+      23
+     ],
+     "to": [
+      -2.2,
+      6,
+      22
+     ],
+     "look": [
+      -2.2,
+      4.4,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "dateColor": "#ff7a1a",
+     "blanket": "#ff9a3c",
+     "windowNight": true
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       -4,
+       4
+      ],
+      "facing": 0,
+      "prop": "trolley"
+     },
+     {
+      "id": "toi_6",
+      "action": "idle",
+      "pos": [
+       -1.2,
+       4.6
+      ],
+      "facing": -0.2
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3,
+      7,
+      30
+     ],
+     "to": [
+      -3,
+      7,
+      28
+     ],
+     "look": [
+      -4,
+      5,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "van": true,
+     "open": true,
+     "gear": true
+    },
+    "time": "day",
+    "w": 1.7
+   },
+   {
+    "env": "town_street",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6,
+      22
+     ],
+     "to": [
+      0,
+      6,
+      21
+     ],
+     "look": [
+      0,
+      4.5,
+      0
+     ],
+     "fov": 50
+    },
+    "crowd": [
+     {
+      "n": 3,
+      "area": [
+       -4,
+       -1,
+       4,
+       1
+      ],
+      "action": [
+       "idle",
+       "wave"
+      ],
+      "facing": 0,
+      "spread": 0.3
+     }
+    ],
+    "cut": "veille",
+    "w": 1.0
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "talk",
+      "pos": [
+       -4,
+       4
+      ],
+      "facing": 0,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4.49,
+      4.61,
+      18.09
+     ],
+     "to": [
+      -4.45,
+      4.45,
+      16.97
+     ],
+     "look": [
+      -4,
+      2.625,
+      4
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "van": true,
+     "open": true,
+     "gear": true
+    },
+    "time": "day",
+    "w": 1.6
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "point",
+      "pos": [
+       -4,
+       4
+      ],
+      "facing": 0.3,
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4.86,
+      6.25,
+      13.86
+     ],
+     "to": [
+      -4.79,
+      6.14,
+      13.07
+     ],
+     "look": [
+      -4,
+      4.8615,
+      4
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "van": true,
+     "open": true,
+     "gear": true
+    },
+    "time": "day",
+    "cut": "sur",
+    "w": 1.0
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "talk",
+      "pos": [
+       -4,
+       4
+      ],
+      "facing": 0,
+      "emotion": "happy"
+     },
+     {
+      "id": "toi_6",
+      "action": "idle",
+      "pos": [
+       -1.2,
+       4.6
+      ],
+      "facing": -0.2,
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3,
+      7,
+      30
+     ],
+     "to": [
+      -3,
+      7,
+      28
+     ],
+     "look": [
+      -4,
+      5,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "van": true,
+     "open": true,
+     "gear": true
+    },
+    "time": "day"
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi_6",
+      "action": "sit",
+      "pos": [
+       -2,
+       -0.5
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "copain_a",
+      "action": "sit",
+      "pos": [
+       2,
+       -0.5
+      ],
+      "scale": 0.72
+     },
+     {
+      "id": "copine_b",
+      "action": "sit",
+      "pos": [
+       5,
+       -0.5
+      ],
+      "scale": 0.72
+     },
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       -7,
+       -1.5
+      ],
+      "facing": 0.5,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6.5,
+      19
+     ],
+     "to": [
+      0,
+      6.5,
+      17.5
+     ],
+     "look": [
+      0,
+      4.0,
+      0
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "date": [
+      "12",
+      "AOÛT"
+     ],
+     "carpet": false,
+     "balloons": [
+      -12,
+      4
+     ],
+     "gifts": [
+      8,
+      4
+     ]
+    },
+    "w": 1.6
+   },
+   {
+    "env": "party_room",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4,
+      8.6,
+      4
+     ],
+     "to": [
+      -4,
+      8.6,
+      3
+     ],
+     "look": [
+      -4,
+      8.6,
+      -12
+     ],
+     "fov": 40
+    },
+    "worldProps": [
+     {
+      "kind": "calendar",
+      "pos": [
+       -4,
+       -12.2
+      ],
+      "y": 6.5,
+      "month": "JUIN",
+      "day": 28,
+      "startDow": 0
+     }
+    ],
+    "envOpts": {
+     "date": [
+      "28",
+      "JUIN"
+     ],
+     "balloons": [
+      -4,
+      5
+     ],
+     "gifts": [
+      3,
+      4
+     ],
+     "table": true,
+     "cake": false
+    },
+    "cut": "ta",
+    "w": 1.2
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi_6",
+      "action": "idle",
+      "pos": [
+       0,
+       -5.4
+      ],
+      "float": 2.9,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6.6,
+      6.5
+     ],
+     "to": [
+      0,
+      6.6,
+      6.0
+     ],
+     "look": [
+      0,
+      6.0,
+      -4
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "date": [
+      "28",
+      "JUIN"
+     ],
+     "blowAt": 0.55,
+     "candles": 6,
+     "tableZ": -2.5
+    },
+    "noSplit": true
+   }
+  ],
+  [
+   {
+    "env": "pool_garden",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "idle",
+      "pos": [
+       -3,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "happy"
+     },
+     {
+      "id": "toi_8",
+      "action": "idle",
+      "pos": [
+       0,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "neutral"
+     },
+     {
+      "id": "vieux_a",
+      "action": "idle",
+      "pos": [
+       3,
+       -4.5
+      ],
+      "float": 1.4
+     },
+     {
+      "id": "vieille_b",
+      "action": "idle",
+      "pos": [
+       -6,
+       -4.5
+      ],
+      "float": 1.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      17
+     ],
+     "to": [
+      0,
+      7,
+      16
+     ],
+     "look": [
+      0,
+      5.8,
+      -4
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "table": true,
+     "candles": 9
+    }
+   }
+  ],
+  [
+   {
+    "env": "pool_garden",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "idle",
+      "pos": [
+       -3,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "happy"
+     },
+     {
+      "id": "toi_8",
+      "action": "idle",
+      "pos": [
+       0,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "sad"
+     },
+     {
+      "id": "vieux_a",
+      "action": "idle",
+      "pos": [
+       3,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "happy"
+     },
+     {
+      "id": "vieille_b",
+      "action": "idle",
+      "pos": [
+       -6,
+       -4.5
+      ],
+      "float": 1.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.73,
+      8.62,
+      17.54
+     ],
+     "to": [
+      -0.79,
+      8.43,
+      15.77
+     ],
+     "look": [
+      -1.5,
+      6.3,
+      -4.5
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "table": true,
+     "candles": 9
+    }
+   }
+  ],
+  [
+   {
+    "env": "pool_garden",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "talk",
+      "pos": [
+       -3,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "happy",
+      "facing": 0.4
+     },
+     {
+      "id": "toi_8",
+      "action": "idle",
+      "pos": [
+       0,
+       -4.5
+      ],
+      "float": 1.4,
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -1.5,
+      8.24,
+      11.12
+     ],
+     "to": [
+      -1.5,
+      8.11,
+      9.87
+     ],
+     "look": [
+      -1.5,
+      6.6,
+      -4.5
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "table": true,
+     "candles": 9
+    }
+   }
+  ],
+  [
+   {
+    "env": "phone_hand",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      28
+     ],
+     "to": [
+      0,
+      7,
+      26.5
+     ],
+     "look": [
+      0,
+      6.5,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "mode": "contacts",
+     "count": 14,
+     "at": [
+      0.1,
+      0.85
+     ],
+     "room": "#cfe6e0"
+    }
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi_14",
+      "action": "dance",
+      "pos": [
+       0,
+       2
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "pote_a",
+      "action": "dance",
+      "pos": [
+       -3.5,
+       1.5
+      ],
+      "scale": 0.9
+     },
+     {
+      "id": "pote_b",
+      "action": "idle",
+      "pos": [
+       3.5,
+       1.5
+      ],
+      "scale": 0.9
+     },
+     {
+      "id": "pote_c",
+      "action": "dance",
+      "pos": [
+       -6.5,
+       0.5
+      ],
+      "scale": 0.9
+     },
+     {
+      "id": "pote_d",
+      "action": "idle",
+      "pos": [
+       6.5,
+       0.5
+      ],
+      "scale": 0.9
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6,
+      26
+     ],
+     "to": [
+      0,
+      6,
+      24
+     ],
+     "look": [
+      0,
+      4,
+      0
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "table": false,
+     "balloons": [
+      -12,
+      -6
+     ]
+    },
+    "w": 1.0
+   },
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi_14",
+      "action": "dance",
+      "pos": [
+       0,
+       2
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "pote_a",
+      "action": "jump",
+      "pos": [
+       -3.5,
+       1.5
+      ],
+      "scale": 0.9
+     },
+     {
+      "id": "pote_b",
+      "action": "dance",
+      "pos": [
+       3.5,
+       1.5
+      ],
+      "scale": 0.9
+     },
+     {
+      "id": "pote_c",
+      "action": "celebrate",
+      "pos": [
+       -6.5,
+       0.5
+      ],
+      "scale": 0.9
+     },
+     {
+      "id": "pote_d",
+      "action": "dance",
+      "pos": [
+       6.5,
+       0.5
+      ],
+      "scale": 0.9
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      5,
+      20
+     ],
+     "to": [
+      0,
+      5,
+      19
+     ],
+     "look": [
+      0,
+      4,
+      0
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "table": false,
+     "balloons": [
+      -12,
+      -6
+     ]
+    },
+    "cut": "quand",
+    "w": 0.8
+   }
+  ],
+  [
+   {
+    "env": "phone_hand",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      28
+     ],
+     "to": [
+      0,
+      7,
+      26.5
+     ],
+     "look": [
+      0,
+      6.5,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "mode": "chat",
+     "room": "#cfe6e0",
+     "lines": [
+      "Joyeux anniv !",
+      "Bon anniv ma belle 🎉",
+      "JOYEUX ANNIVERSAIRE",
+      "Dsl j'étais pas là",
+      "Bon anniv (en retard)"
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "give",
+      "pos": [
+       -4.5,
+       3
+      ],
+      "facing": 0.6,
+      "prop": "cake",
+      "emotion": "happy"
+     },
+     {
+      "id": "pote_a",
+      "action": "sit",
+      "pos": [
+       0,
+       -6
+      ]
+     },
+     {
+      "id": "pote_b",
+      "action": "sit",
+      "pos": [
+       3.5,
+       -6
+      ]
+     },
+     {
+      "id": "pote_c",
+      "action": "sit",
+      "pos": [
+       -3.5,
+       -6
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2,
+      6.5,
+      22
+     ],
+     "to": [
+      -2,
+      6.5,
+      20.5
+     ],
+     "look": [
+      -1,
+      4.2,
+      -3
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "table": false,
+     "couch": [
+      0,
+      -7
+     ],
+     "date": [
+      "31",
+      "AOÛT"
+     ],
+     "lamp": true
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "pote_a",
+      "action": "sit_sad",
+      "pos": [
+       0,
+       -6
+      ],
+      "emotion": "tired"
+     },
+     {
+      "id": "pote_b",
+      "action": "sit_sad",
+      "pos": [
+       3.5,
+       -6
+      ],
+      "emotion": "tired"
+     },
+     {
+      "id": "pote_c",
+      "action": "sit_sad",
+      "pos": [
+       -3.5,
+       -6
+      ],
+      "emotion": "sleep"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.15,
+      18.74
+     ],
+     "to": [
+      -0.0,
+      6.98,
+      16.78
+     ],
+     "look": [
+      0,
+      5.0,
+      -5.8
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "table": false,
+     "couch": [
+      0,
+      -7
+     ],
+     "lamp": true
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "pool_garden",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "idle",
+      "pos": [
+       0,
+       2
+      ],
+      "prop": "phone",
+      "emotion": "neutral"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6,
+      16
+     ],
+     "to": [
+      0,
+      6,
+      15
+     ],
+     "look": [
+      0,
+      4.5,
+      2
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "table": false,
+     "deckchair": [
+      0,
+      2
+     ]
+    },
+    "w": 1.0
+   },
+   {
+    "env": "pool_garden",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "sit_talk",
+      "pos": [
+       0,
+       2
+      ],
+      "prop": "phone",
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6.5,
+      10.5
+     ],
+     "to": [
+      0,
+      6.5,
+      10
+     ],
+     "look": [
+      0,
+      5.6,
+      2
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "table": false,
+     "deckchair": [
+      0,
+      2
+     ]
+    },
+    "cut": "pour",
+    "w": 1.2
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "phone",
+      "pos": [
+       0,
+       0
+      ],
+      "prop": "phone",
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.37,
+      6.12,
+      10.6
+     ],
+     "to": [
+      -0.34,
+      6.0,
+      9.75
+     ],
+     "look": [
+      0,
+      4.63,
+      0
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "table": false,
+     "couch": [
+      0,
+      -7
+     ],
+     "lamp": true
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "phone_hand",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      28
+     ],
+     "to": [
+      0,
+      7,
+      26.5
+     ],
+     "look": [
+      0,
+      6.5,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "mode": "vocal",
+     "room": "#cfe6e0",
+     "notes": true
+    }
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "sit",
+      "pos": [
+       0,
+       -4.6
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "mamie_rose",
+      "action": "idle",
+      "pos": [
+       -5,
+       -5
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       4,
+       -5
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "oncle",
+      "action": "idle",
+      "pos": [
+       -2.5,
+       -6
+      ]
+     },
+     {
+      "id": "tante",
+      "action": "idle",
+      "pos": [
+       2.5,
+       -6
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.5,
+      15
+     ],
+     "to": [
+      0,
+      7.5,
+      14
+     ],
+     "look": [
+      0,
+      5.4,
+      -4
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white",
+     "candles": 5
+    },
+    "time": "night",
+    "w": 1.0
+   },
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "sit",
+      "pos": [
+       0,
+       -4.6
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "mamie_rose",
+      "action": "idle",
+      "pos": [
+       -5,
+       -5
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       4,
+       -5
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      11
+     ],
+     "to": [
+      0,
+      7,
+      10.3
+     ],
+     "look": [
+      0,
+      5.6,
+      -4
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white",
+     "candles": 5
+    },
+    "time": "night",
+    "cut": "l'anniversaire",
+    "w": 1.3
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "sit",
+      "pos": [
+       0,
+       -4.6
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       4,
+       -5
+      ]
+     },
+     {
+      "id": "toi",
+      "action": "idle",
+      "pos": [
+       3,
+       1
+      ],
+      "prop": "trolley",
+      "facing": -0.4
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.5,
+      8.5,
+      19
+     ],
+     "to": [
+      1.5,
+      8.5,
+      17.5
+     ],
+     "look": [
+      1.5,
+      5.0,
+      -3
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white",
+     "candles": 5
+    },
+    "time": "night",
+    "w": 1.2
+   },
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "idle",
+      "pos": [
+       1.2,
+       0.8
+      ],
+      "prop": "trolley",
+      "facing": -0.3,
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.2,
+      4.6,
+      14
+     ],
+     "to": [
+      2.2,
+      4.6,
+      13.2
+     ],
+     "look": [
+      1.0,
+      3.8,
+      0
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white",
+     "candles": 5
+    },
+    "time": "night",
+    "cut": "devant",
+    "w": 1.0
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "talk",
+      "pos": [
+       1.2,
+       0.8
+      ],
+      "prop": "trolley",
+      "facing": 0,
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      1.2,
+      5.82,
+      9.28
+     ],
+     "to": [
+      1.2,
+      5.73,
+      8.61
+     ],
+     "look": [
+      1.2,
+      4.63,
+      0.8
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white"
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "sit",
+      "pos": [
+       0,
+       -4.6
+      ],
+      "emotion": "neutral"
+     },
+     {
+      "id": "mamie_rose",
+      "action": "laugh",
+      "pos": [
+       -5,
+       -5
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "laugh",
+      "pos": [
+       4,
+       -5
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "oncle",
+      "action": "laugh",
+      "pos": [
+       -2.5,
+       -6
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "tante",
+      "action": "laugh",
+      "pos": [
+       2.5,
+       -6
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "toi",
+      "action": "laugh",
+      "pos": [
+       6.5,
+       -2
+      ],
+      "emotion": "joy",
+      "prop": "trolley"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.5,
+      15
+     ],
+     "to": [
+      0,
+      7.5,
+      14
+     ],
+     "look": [
+      0,
+      5.4,
+      -4
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white",
+     "candles": 5
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "party_room",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "sit",
+      "pos": [
+       0,
+       -4.6
+      ],
+      "emotion": "sad"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "laugh",
+      "pos": [
+       4,
+       -5
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.35,
+      6.85,
+      4.97
+     ],
+     "to": [
+      0.32,
+      6.76,
+      4.18
+     ],
+     "look": [
+      0,
+      5.8,
+      -5
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "carpet": true,
+     "date": [
+      "26",
+      "DÉC."
+     ],
+     "dateColor": "#c62828",
+     "tableZ": -1.5,
+     "cloth": "white",
+     "candles": 5
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "idle",
+      "pos": [
+       -3,
+       4
+      ],
+      "prop": "trolley",
+      "emotion": "happy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       -6.5,
+       3.5
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "toi",
+      "action": "idle",
+      "pos": [
+       1,
+       5
+      ],
+      "emotion": "sad",
+      "facing": -0.3
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3,
+      7,
+      30
+     ],
+     "to": [
+      -3,
+      7,
+      28
+     ],
+     "look": [
+      -4,
+      5,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "van": true,
+     "open": true,
+     "gear": false,
+     "bbq": true,
+     "bike": true
+    },
+    "w": 1.8
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "point",
+      "pos": [
+       -3,
+       4
+      ],
+      "facing": 0.6,
+      "emotion": "happy"
+     },
+     {
+      "id": "toi",
+      "action": "idle",
+      "pos": [
+       2,
+       9
+      ],
+      "facing": 3.14,
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      3,
+      6.5,
+      19
+     ],
+     "to": [
+      3,
+      6.5,
+      18
+     ],
+     "look": [
+      -1,
+      4.5,
+      2
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "van": true,
+     "open": true,
+     "gear": false,
+     "bbq": true,
+     "bike": true
+    },
+    "cut": "en",
+    "w": 1.4
+   }
+  ],
+  [
+   {
+    "env": "terrace_night",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      4,
+      30
+     ],
+     "to": [
+      0,
+      4.5,
+      28
+     ],
+     "look": [
+      0,
+      22,
+      -60
+     ],
+     "fov": 54,
+     "lookTo": [
+      0,
+      30,
+      -60
+     ]
+    },
+    "envOpts": {
+     "meteors": 12,
+     "period": 1.2,
+     "bbq": true,
+     "lit": false
+    },
+    "time": "night",
+    "noSplit": true
+   }
+  ],
+  [
+   {
+    "env": "star_town",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      22,
+      40
+     ],
+     "to": [
+      0,
+      26,
+      38
+     ],
+     "look": [
+      0,
+      18,
+      -60
+     ],
+     "fov": 56
+    },
+    "envOpts": {
+     "meteors": 10
+    },
+    "time": "night",
+    "w": 1.0
+   },
+   {
+    "env": "star_town",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      14,
+      30
+     ],
+     "to": [
+      0,
+      18,
+      28
+     ],
+     "look": [
+      0,
+      34,
+      -100
+     ],
+     "fov": 60
+    },
+    "envOpts": {
+     "meteors": 14,
+     "period": 1.2
+    },
+    "time": "night",
+    "cut": "le",
+    "w": 1.6
+   }
+  ],
+  [
+   {
+    "env": "terrace_night",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "idle",
+      "pos": [
+       1.2,
+       0
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "pote_a",
+      "action": "idle",
+      "pos": [
+       -2.2,
+       -0.6
+      ]
+     },
+     {
+      "id": "pote_b",
+      "action": "idle",
+      "pos": [
+       4.4,
+       -0.4
+      ]
+     },
+     {
+      "id": "pote_c",
+      "action": "idle",
+      "pos": [
+       7.2,
+       -1
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.5,
+      6,
+      21
+     ],
+     "to": [
+      2.5,
+      6,
+      19.5
+     ],
+     "look": [
+      2.5,
+      4,
+      -2
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "bbq": true,
+     "lit": true,
+     "bbqX": 4,
+     "bbqZ": 2.5,
+     "meteors": 3
+    },
+    "time": "night",
+    "w": 1.4
+   },
+   {
+    "env": "terrace_night",
+    "actors": [
+     {
+      "id": "pote_a",
+      "action": "lie",
+      "pos": [
+       -4.5,
+       2
+      ]
+     },
+     {
+      "id": "pote_b",
+      "action": "lie",
+      "pos": [
+       4.5,
+       2
+      ]
+     },
+     {
+      "id": "toi",
+      "action": "lie",
+      "pos": [
+       0,
+       -8
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "pote_c",
+      "action": "lie",
+      "pos": [
+       -8,
+       -7
+      ]
+     },
+     {
+      "id": "pote_d",
+      "action": "lie",
+      "pos": [
+       8,
+       -7
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      34,
+      6.2
+     ],
+     "to": [
+      0,
+      29.92,
+      6.056
+     ],
+     "look": [
+      0,
+      0,
+      5
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "bbq": false,
+     "towels": [
+      [
+       -4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       0,
+       2,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       -8,
+       3,
+       0.6,
+       "#e26d5a"
+      ],
+      [
+       8,
+       3,
+       -0.6,
+       "#3fa06a"
+      ]
+     ],
+     "plates": [
+      0,
+      9
+     ]
+    },
+    "time": "night",
+    "cut": "vous",
+    "w": 1.7
+   }
+  ],
+  [
+   {
+    "env": "phone_hand",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      28
+     ],
+     "to": [
+      0,
+      7,
+      26.5
+     ],
+     "look": [
+      0,
+      6.5,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "mode": "notif",
+     "title": "Papa & Maman",
+     "text": "📷 Photo",
+     "room": "#ff8a1f",
+     "buzz": true
+    },
+    "w": 1.0
+   },
+   {
+    "env": "phone_hand",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      28
+     ],
+     "to": [
+      0,
+      7,
+      26.5
+     ],
+     "look": [
+      0,
+      6.5,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "mode": "photo",
+     "hands": 2,
+     "room": "#1a2550"
+    },
+    "cut": "une",
+    "w": 1.4
+   }
+  ],
+  [
+   {
+    "env": "terrace_night",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "lie",
+      "pos": [
+       -2.3,
+       2
+      ]
+     },
+     {
+      "id": "papa_bruno",
+      "action": "lie",
+      "pos": [
+       2.3,
+       2
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      22,
+      4.7
+     ],
+     "to": [
+      0,
+      19.36,
+      4.556
+     ],
+     "look": [
+      0,
+      0,
+      3.5
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "bbq": false,
+     "towels": [
+      [
+       -2.3,
+       6,
+       0,
+       "#e26d5a"
+      ],
+      [
+       2.3,
+       6,
+       0,
+       "#2e9e4f"
+      ]
+     ],
+     "meteors": 2
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "terrace_night",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "lie",
+      "pos": [
+       0,
+       -8
+      ],
+      "prop": "phone",
+      "emotion": "happy"
+     },
+     {
+      "id": "pote_c",
+      "action": "lie",
+      "pos": [
+       -8,
+       -7
+      ]
+     },
+     {
+      "id": "pote_d",
+      "action": "lie",
+      "pos": [
+       8,
+       -7
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      24,
+      0.2
+     ],
+     "to": [
+      0,
+      15,
+      -0.4
+     ],
+     "look": [
+      0,
+      0,
+      -1.0
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "bbq": false,
+     "towels": [
+      [
+       0,
+       2,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       -8,
+       3,
+       0.6,
+       "#e26d5a"
+      ],
+      [
+       8,
+       3,
+       -0.6,
+       "#3fa06a"
+      ],
+      [
+       -4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ]
+     ],
+     "plates": [
+      0,
+      9
+     ]
+    },
+    "time": "night",
+    "noSplit": true
+   }
+  ],
+  [
+   {
+    "env": "terrace_night",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "lie",
+      "pos": [
+       0,
+       -8
+      ],
+      "prop": "phone",
+      "emotion": "happy"
+     },
+     {
+      "id": "pote_c",
+      "action": "lie",
+      "pos": [
+       -8,
+       -7
+      ]
+     },
+     {
+      "id": "pote_d",
+      "action": "lie",
+      "pos": [
+       8,
+       -7
+      ]
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      22,
+      0.19999999999999996
+     ],
+     "to": [
+      0,
+      19.36,
+      0.05600000000000005
+     ],
+     "look": [
+      0,
+      0,
+      -1.0
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "bbq": false,
+     "towels": [
+      [
+       0,
+       2,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       -8,
+       3,
+       0.6,
+       "#e26d5a"
+      ],
+      [
+       8,
+       3,
+       -0.6,
+       "#3fa06a"
+      ],
+      [
+       -4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ]
+     ],
+     "plates": [
+      0,
+      9
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "terrace_night",
+    "actors": [
+     {
+      "id": "toi",
+      "action": "lie",
+      "pos": [
+       0,
+       -8
+      ],
+      "prop": "phone",
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      15,
+      0.19999999999999996
+     ],
+     "to": [
+      0,
+      13.5,
+      0.08000000000000007
+     ],
+     "look": [
+      0,
+      0,
+      -1.0
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "bbq": false,
+     "towels": [
+      [
+       0,
+       2,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       -8,
+       3,
+       0.6,
+       "#e26d5a"
+      ],
+      [
+       8,
+       3,
+       -0.6,
+       "#3fa06a"
+      ],
+      [
+       -4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ],
+      [
+       4.5,
+       12,
+       0,
+       "#2e5fb8"
+      ]
+     ],
+     "plates": [
+      0,
+      9
+     ]
+    },
+    "time": "night",
+    "noSplit": true
+   }
+  ]
+ ]
+}

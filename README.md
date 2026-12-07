@@ -93,7 +93,19 @@ plans écrite par le réalisateur, calée automatiquement sur la voix off :
   caisse, alarme, moteur, vent, battements de cœur, scintillement, foule…) mixés **à bas niveau**
   sous la voix (réglable via `sfx_gain_db`).
 
-Exemples complets : `projects/ombre/`, `projects/foin/`, `projects/hush/` (adaptation plan par plan de
+* Sous-titres exacts : un fichier optionnel `projects/<p>/input/captions.tsv` (une ligne par
+  sous-titre : `début_en_secondes<TAB>texte`) remplace l'alignement automatique : chaque groupe de
+  mots apparaît exactement au moment et avec le découpage donnés (utile pour recopier les
+  sous-titres d'une vidéo modèle).
+* Décors « Pourquoi c'est horrible de naître en… » (`director/engine/env_why.js`) : `maternity`
+  (berceau + carte de date), `night_window`, `star_town` / `terrace_night` (pluie d'étoiles
+  filantes), `driveway` (van chargé), `party_room`, `pool_garden`, `school_gate`, `class_why`
+  (classe filmable des deux côtés), `kitchen_why`, `phone_hand` (téléphone en main : contacts,
+  messages, vocal, notification, photo, calendrier) + accessoires `calendar`, `date_card`, `cart`,
+  `cake_big`, `big_text`, `buoy`, `deckchair`, `bbq`…
+
+Exemples complets : `projects/aout/` et `projects/septembre/` (format « Pourquoi c'est horrible de
+naître en… »), `projects/ombre/`, `projects/foin/`, `projects/hush/` (adaptation plan par plan de
 la référence : chaque phrase reprend les plans de la référence dans le même ordre, avec le même
 cadrage, et leurs durées relatives — `FR()/HEAD()/BODY()` calculent la caméra à partir de la largeur
 du sujet dans le cadre vertical).

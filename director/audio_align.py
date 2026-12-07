@@ -120,6 +120,7 @@ def tokenize_script(text):
         core = re.sub(r"[\"»”«“]", "", core)
         if not core and toks and punct:
             toks[-1]["punct"] += punct
+            toks[-1]["display"] += "\u00a0" + raw.strip("«»\"“”")  # French spacing: "septembre ?"
             continue
         if not core:
             continue
@@ -278,10 +279,44 @@ def align(words, speech, pauses, duration, nuclei=None):
     return out
 
 
-def analyze(audio_path, script_text):
+def load_captions(path):
+    """captions.tsv: one caption per line, '<start seconds>\t<text>' (the caption shows until the next one).
+    Exact timings read off the reference -> words timed inside their caption, grouped like the reference."""
+    rows = []
+    for line in open(path, encoding="utf-8"):
+        if line.strip():
+            t, txt = line.rstrip("\n").split("\t", 1)
+            rows.append((float(t), txt.strip()))
+    return rows
+
+
+def words_from_captions(rows, duration):
+    words = []
+    for ci, (t, txt) in enumerate(rows):
+        end = rows[ci + 1][0] if ci + 1 < len(rows) else duration
+        toks = tokenize_script(txt)
+        if not toks:
+            continue
+        speak = min(end - t, 0.32 * sum(syllables(w["word"]) for w in toks) + 0.15)
+        weights = [syllables(w["word"]) for w in toks]
+        tot, acc = float(sum(weights)), 0.0
+        for w, k in zip(toks, weights):
+            w["start"] = t + speak * acc / tot
+            acc += k
+            w["end"] = t + speak * acc / tot
+            w["cap"] = ci
+            words.append(w)
+    return words
+
+
+def analyze(audio_path, script_text, captions_path=None):
     duration = ffprobe_duration(audio_path)
     x = load_pcm(audio_path)
     speech, pauses = vad(x)
+    if captions_path:
+        words = words_from_captions(load_captions(captions_path), duration)
+        return {"duration": duration, "method": "captions", "speech": speech, "pauses": pauses,
+                "voice_start": speech[0][0] if speech else 0.0, "voice_end": speech[-1][1] if speech else duration, "words": words}
     words = tokenize_script(script_text)
     times = try_whisper(audio_path, words)
     method = "whisper"

@@ -1,0 +1,8 @@
+{
+ "_info": "Captions copied from the reference: white Poppins, one caption group per on-screen caption (input/captions.tsv), centred slightly below the middle.",
+ "brand": true,
+ "mascot": false,
+ "caption": {"font": "Poppins", "mode": "word", "lowercase": false, "uppercase": false, "upper_words": [], "pop": false,
+             "color": "#FFFFFF", "y": 0.627, "size": 68, "outline": 4, "shadow": 3, "max_width": 0.8},
+ "grade": {"saturation": 1.06, "contrast": 1.03, "brightness": 0.01}
+}
