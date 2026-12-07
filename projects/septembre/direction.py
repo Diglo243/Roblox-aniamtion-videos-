@@ -73,9 +73,9 @@ MOM_ARMS = lambda emo="neutral", x=-6.2, z=1.2, **k: [A("maman_sofia", "carry", 
 STORE = dict(envOpts={})
 GATE = dict(envOpts={"label": "ÉCOLE", "bench": [9, 3]})
 CAL = lambda day=2, sd=4, month="SEPTEMBRE": {"kind": "calendar", "pos": [-6, -11.8], "y": 4.8, "w": 3.6, "day": day, "month": month, "startDow": sd}
-CALCAM = P([-6, 7.0, 2.5], [-6, 7.0, 1.5], [-6, 7.0, -11.8], 40)
+CALCAM = P([-6, 6.4, 3.5], [-6, 6.4, 2.5], [-6, 5.6, -11.8], 40)
 SEATED = lambda x, W=3.0, az=90, ratio=0.55: FR([x, 5.0, -3.8], W, az=az, pitch=9, fov=42, ratio=ratio)
-CAKE = {"kind": "cake_big", "pos": [-1.6, -0.4], "y": 3.0, "candles": 4, "scale": 0.6}
+CAKE = {"kind": "cake_big", "pos": [1.3, 0.2], "y": 3.0, "candles": 4, "scale": 0.45}
 STORE_PAY = P([-7.6, 5.6, 14.6], [-7.6, 5.6, 14.0], [-7.6, 4.4, 4], 48)
 CLASS = dict(envOpts={"wall": "#f2e6c4"})
 LYCEE = dict(envOpts={"wall": "#e3e8ee", "white": True})
@@ -175,7 +175,7 @@ sentences = [
     [S("kitchen_why", [A("toi", "sit", pos=[2.5, -3.8], emotion="happy", headphones="neck"), A("maman_sofia", "sit", pos=[-2.5, -3.8], prop="card", emotion="happy")],
        FR([0, 4.8, -3.8], 9, az=90, pitch=6, ratio=0.85), time="night")],
     # 25 Pourtant, en septembre, les anniversaires ne tombent presque jamais pendant les vacances.   ref: two calendars side by side
-    [S("party_room", [], P([0, 8, 3], [0, 8, 1.5], [0, 8, -12], 44),
+    [S("party_room", [], P([0, 7.6, 5.5], [0, 7.6, 4.5], [0, 7.2, -12], 56),
        worldProps=[{"kind": "calendar", "pos": [-2.6, -12.2], "y": 6.3, "month": "AOÛT", "day": 15, "startDow": 4},
                    {"kind": "calendar", "pos": [2.6, -12.2], "y": 6.3, "month": "SEPTEMBRE", "day": 2, "startDow": 0}],
        envOpts={"table": False, "bunting": False, "panel": False, "wall": "#f6d9d9"}, noSplit=True)],
