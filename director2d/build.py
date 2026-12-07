@@ -93,6 +93,7 @@ class Plan:
         self.cursor = 0
         self.shots = []
         self.cap_y = 1610
+        self.sfx_offset = -4.0  # global trim: SFX stay ~20 dB under the voice
 
     def find(self, phrase, start=0):
         toks = [norm(t) for t in phrase.split()]
@@ -161,7 +162,7 @@ class Plan:
                     continue
                 if name == "blip":
                     last = t
-                ev.append({"name": name, "t": t, "gain": g})
+                ev.append({"name": name, "t": t, "gain": g + self.sfx_offset})
         return ev
 
 
