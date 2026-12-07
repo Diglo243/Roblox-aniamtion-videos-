@@ -117,7 +117,7 @@ S.room = (c, o = {}) => {
     for (const sx of [-1, 1]) box(c, wx + sx * 200 - 40, 270, 80, 560, '#3F6FB8', 4, 5);
     box(c, wx - 260, 255, 520, 26, '#7A5233', 6, 5);
   }
-  if (o.frame !== false) { box(c, 820, 360, 130, 130, '#D9A441', 3, 5); box(c, 840, 380, 90, 90, '#F7F4EC', 2, 4); circ(c, 885, 425, 22, '#E0453A', 4); }
+  if (o.frame !== false) { box(c, 860, 150, 120, 120, '#D9A441', 3, 5); box(c, 878, 168, 84, 84, '#F7F4EC', 2, 4); circ(c, 920, 210, 20, '#E0453A', 4); }
   if (o.plant !== false) { c.save(); c.translate(o.px ?? 900, GROUND - 6); poly(c, [[-50, 0], [-60, -110], [60, -110], [50, 0]], '#C8643C', 5);
     for (const a of [-0.9, -0.45, 0, 0.45, 0.9]) { c.save(); c.translate(0, -110); c.rotate(a); ell(c, 0, -80, 22, 80, '#4F9A4C', 5); c.restore(); } c.restore(); }
   if (o.rug) ell(c, o.rugX ?? 540, GROUND + 230, 380, 90, '#A35AA8', 6);
