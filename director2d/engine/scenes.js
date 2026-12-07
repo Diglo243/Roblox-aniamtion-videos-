@@ -69,6 +69,7 @@ S.station = (c) => {
   box(c, -60, GROUND, W + 120, H - GROUND + 400, '#A3A3AD', 0, 6);
   box(c, -60, GROUND + 40, W + 120, 30, '#F2C542', 0, 0);
 };
+S.beach = (c) => { sky(c, '#9CC8E6', '#CFE6F2'); cloud(c, 250, 300, 1.1); c.fillStyle = '#5DA9D6'; c.fillRect(-400, 1050, W + 800, 300); line(c, -60, 1050, W + 60, 1050, 6); c.fillStyle = '#F2D59A'; c.fillRect(-400, 1300, W + 800, H); line(c, -60, 1300, W + 60, 1300, 6); circ(c, 860, 260, 70, '#F7D046', 6); };
 S.chalk = (c) => { S.interior(c, { wall: '#EFE6D2', floor: '#BF8D63', window: false }); };
 
 // ---- pyramid (7 floors) ----------------------------------------------------------------------
@@ -119,6 +120,7 @@ S.pyramid = (c, o = {}) => {
     // number bubble on the right edge
     const nx = PYR.x + (w0 + w1) / 4 + 34, ny = (y0 + y1) / 2;
     circ(c, nx, ny, 26, '#fff', 5); c.font = '900 30px Montserrat'; c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(k), nx, ny + 2);
+    if (o.tags && o.tags[k - 1]) { const tx = PYR.x, ty = y0 + 46; c.font = '800 30px Montserrat'; const tw = c.measureText(o.tags[k - 1]).width + 34; rrect(c, tx - tw / 2, ty - 22, tw, 44, 8); ink(c, k === o.highlight ? '#C8372D' : '#27365E', 4); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.tags[k - 1], tx, ty + 2); }
     if (o.checks && o.checks.includes(k)) { c.save(); c.translate(nx, ny + 50); P().check(c, {}); c.restore(); }
   }
 };

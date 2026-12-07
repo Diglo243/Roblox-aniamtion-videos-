@@ -3,7 +3,7 @@
 (() => {
 const C = window.CORE, { W, H, FPS, E } = C;
 let TL = null, cv, ctx;
-const TEXT_TYPES = new Set(['banner', 'title', 'label', 'badge', 'bubble', 'button']);
+const TEXT_TYPES = new Set(['banner', 'title', 'label', 'badge', 'bubble', 'button', 'stamp']);
 
 function drawItem(c, it, t) {
   const ap = C.appear(it, t); if (!ap) return;
@@ -16,6 +16,7 @@ function drawItem(c, it, t) {
   // scale about the item's anchor
   c.translate(x, y); const s = (it.s ?? 1) * ap.s; c.scale(s * (it.flip ? -1 : 1), s);
   if (it.rot) c.rotate(it.rot * Math.PI / 180);
+  if (it.sway) c.rotate(Math.sin(t * 2.6) * it.sway * Math.PI / 180);
   const loc = Object.assign({}, it, { x: 0, y: 0, _t: t - (it.at || 0) });
   if (it.type === 'char') window.CHARS.drawChar(c, it, t + (it.seed || 0));
   else if (it.type === 'prop') { const fn = window.PROPS[it.name]; if (fn) fn(c, loc); else console.error('no prop ' + it.name); }
@@ -23,6 +24,7 @@ function drawItem(c, it, t) {
   else if (it.type === 'label') window.TEXT.label(c, loc);
   else if (it.type === 'badge') window.TEXT.badge(c, loc);
   else if (it.type === 'bubble') window.TEXT.bubble(c, loc);
+  else if (it.type === 'stamp') window.TEXT.stamp(c, loc);
   c.restore();
 }
 

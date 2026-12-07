@@ -117,5 +117,14 @@ function hand(ctx, x, y, s = 1) {
   ink(ctx, '#fff', 6); ctx.restore();
 }
 
-window.TEXT = { caption, banner, title, label, badge, bubble, button, outlined, RIBBON };
+function stamp(ctx, it) {
+  const size = it.size || 64, txt = it.text.toUpperCase(), col = it.color || '#D8332B';
+  ctx.font = F(900, size); const w = ctx.measureText(txt).width + 60, h = size * 1.5;
+  ctx.save(); ctx.translate(it.x, it.y); ctx.rotate((it.rot ?? -12) * Math.PI / 180); ctx.globalAlpha *= 0.92;
+  rrect(ctx, -w / 2, -h / 2, w, h, 10); ctx.lineWidth = 9; ctx.strokeStyle = col; ctx.stroke();
+  rrect(ctx, -w / 2 + 12, -h / 2 + 12, w - 24, h - 24, 6); ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 3);
+  ctx.restore();
+}
+window.TEXT = { stamp,  caption, banner, title, label, badge, bubble, button, outlined, RIBBON };
 })();

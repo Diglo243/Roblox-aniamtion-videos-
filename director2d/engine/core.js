@@ -67,7 +67,7 @@ function buildHatch() {
   for (let i = 0; i < 16000; i++) {
     const x = R() * (W + 300) - 150, y = R() * (H + 300) - 150, L = 30 + R() * 150;
     const light = R() < 0.62;
-    g.strokeStyle = light ? `rgba(255,255,255,${0.07 + R() * 0.10})` : `rgba(40,30,30,${0.025 + R() * 0.045})`;
+    g.strokeStyle = light ? `rgba(255,255,255,${0.05 + R() * 0.08})` : `rgba(40,30,30,${0.02 + R() * 0.035})`;
     g.lineWidth = 1 + R() * 2.4;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * L, y + dy * L); g.stroke();
   }
