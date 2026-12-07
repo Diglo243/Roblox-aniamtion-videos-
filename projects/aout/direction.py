@@ -167,7 +167,7 @@ sentences = [
                       A("oncle", "laugh", pos=[-2.5, -6], emotion="joy"), A("tante", "laugh", pos=[2.5, -6], emotion="joy"), A("toi", "laugh", pos=[6.5, -2], emotion="joy", prop="trolley")],
        P([0, 7.5, 15], [0, 7.5, 14], [0, 5.4, -4], 48), envOpts={"carpet": True, "date": ["26", "DÉC."], "dateColor": "#c62828", "tableZ": -1.5, "cloth": "white", "candles": 5}, time="night", sfx=[sfx("laugh", 0.1, -26)])],
     # 27 Lui, un peu moins.
-    [S("party_room", [A("papa_bruno", "sit", pos=[0, -4.6], emotion="sad"), A("maman_sofia", "laugh", pos=[4, -5], emotion="joy")], FR([0, 5.8, -5], 2.6, az=92, pitch=6, fov=42, ratio=0.6),
+    [S("party_room", [A("papa_bruno", "sit", pos=[0, -4.6], emotion="sad"), A("maman_sofia", "laugh", pos=[4, -5], emotion="joy")], FR([0.6, 4.9, -4.6], 3.6, az=84, pitch=16, fov=42, ratio=0.6),
        envOpts={"carpet": True, "date": ["26", "DÉC."], "dateColor": "#c62828", "tableZ": -1.5, "cloth": "white", "candles": 5}, time="night")],
     # 28 À 18 ans, même tes parents partent avant le douze, en te laissant le barbecue.
     [S("driveway", [A("papa_bruno", "idle", pos=[-3, 4], prop="trolley", emotion="happy"), A("maman_sofia", "idle", pos=[-6.5, 3.5], emotion="happy"), A("toi", "idle", pos=[1, 5], emotion="sad", facing=-0.3)],
