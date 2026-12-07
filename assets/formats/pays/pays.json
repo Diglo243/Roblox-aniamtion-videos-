@@ -139,5 +139,18 @@
    "#f2c09c",
    "#b0703f"
   ]
+ },
+ "ma": {
+  "pays": "Maroc",
+  "gentile": "Marocain",
+  "flag": "ma",
+  "short": "#c1272d",
+  "short_trim": "#006233",
+  "teints": [
+   "#d9a878",
+   "#c98d5e",
+   "#f2c09c",
+   "#b0703f"
+  ]
  }
 }
