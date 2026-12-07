@@ -41,7 +41,7 @@ def is_key(word):
     return not (core in STOP or len(core) <= 2)
 
 
-TEXT_ITEMS = {"title", "label", "badge", "banner", "bubble", "stamp"}
+TEXT_ITEMS = {"title", "label", "badge", "banner", "bubble", "stamp", "ftitle"}
 TEXT_HOLD = 1.0    # a text must be readable this long before a cut
 LEAD = 0.08        # an image appears this long before its word
 MIN_HOLD = 0.9     # an image stays on screen at least this long
@@ -117,6 +117,10 @@ class Shot:
         kw.setdefault("anim", "none" if at is None else "pop")
         return self.add("char", at, x=x, y=y, s=s, **kw)
 
+    def chibi(self, x, y, s=1.0, at=None, **kw):
+        kw.setdefault("anim", "none" if at is None else "pop")
+        return self.add("chibi", at, x=x, y=y, s=s, **kw)
+
     def prop(self, name, x, y, s=1.0, at=None, **kw):
         kw.setdefault("anim", "none" if at is None else "pop")
         return self.add("prop", at, name=name, x=x, y=y, s=s, **kw)
@@ -156,6 +160,7 @@ class Plan:
         self.cursor = 0
         self.shots = []
         self.cap_y = 1610
+        self.style = "pencil"   # or "flat" (« Pourquoi c'est horrible de naître… » series)
         self.sfx_offset = -4.0  # global trim: SFX stay ~20 dB under the voice
 
     def find(self, phrase, start=0):
@@ -233,19 +238,46 @@ class Plan:
             else:
                 cam = [dict(c, t=(d if c["t"] == "end" else s.at(c["t"]))) for c in cam]
             out.append({"t0": s.t0, "t1": t1, "bg": s.bg, "bgOpts": s.kw.get("bgOpts", {}), "cam": cam, "items": s.items,
-                        "flash": s.kw.get("flash", False), "capY": s.kw.get("capY")})
+                        "flash": s.kw.get("flash", False), "capY": s.kw.get("capY"),
+                        "fade": s.kw.get("fade", 0), "confetti": s.kw.get("confetti", False)})
         caps = []
+        def cap_ok(t0):
+            sh = next((x for x in reversed(out) if x["t0"] <= t0), out[0])
+            k = out.index(sh)
+            nc = self.shots[k].kw.get("nocap")
+            hidden = nc is True or (nc is not None and nc is not False and t0 - sh["t0"] < self.shots[k].at(nc))
+            return (not hidden), sh
+        clean = lambda w: re.sub(r"[.,;:!?…«»\"“”()]", "", w.get("display") or w["word"]).upper()
+        if self.style == "flat":
+            # 2 words at a time, never across a sentence end; one yellow word per chunk
+            chunks, cur = [], []
+            for i, w in enumerate(self.words):
+                cur.append(i)
+                if len(cur) == 2 or re.search(r"[.!?…:]", w["punct"]) or i == len(self.words) - 1:
+                    chunks.append(cur)
+                    cur = []
+            for n, ch in enumerate(chunks):
+                t0 = self.words[ch[0]]["start"]
+                nxt = self.words[chunks[n + 1][0]]["start"] if n + 1 < len(chunks) else self.words[ch[-1]]["end"] + 0.5
+                t1 = min(nxt, self.words[ch[-1]]["end"] + 0.6)
+                ok, sh = cap_ok(t0)
+                if not ok:
+                    continue
+                keys = [is_key(self.words[i]["word"]) for i in ch]
+                y = ch[-1] if len(ch) == 1 or keys.count(True) != 1 else ch[keys.index(True)]
+                if len(ch) == 2 and keys.count(True) == 0:
+                    y = ch[-1]
+                caps.append({"t0": t0, "t1": t1, "y": sh.get("capY") or self.cap_y,
+                             "words": [{"text": clean(self.words[i]), "key": i == y} for i in ch]})
+            return {"duration": self.duration + 0.4, "shots": out, "captions": caps, "style": self.style}
         for i, w in enumerate(self.words):
             t0 = w["start"]
             t1 = self.words[i + 1]["start"] if i + 1 < len(self.words) else w["end"] + 0.4
             t1 = min(t1, w["end"] + 0.5)
-            txt = re.sub(r"[.,;:!?…«»\"“”()]", "", w.get("display") or w["word"]).upper()
-            sh = next((s for s in reversed(out) if s["t0"] <= t0), out[0])
-            k = out.index(sh)
-            nc = self.shots[k].kw.get("nocap")
-            if nc is True or (nc is not None and nc is not False and t0 - sh["t0"] < self.shots[k].at(nc)):
+            ok, sh = cap_ok(t0)
+            if not ok:
                 continue
-            caps.append({"t0": t0, "t1": t1, "text": txt, "key": is_key(w["word"]), "y": sh.get("capY") or self.cap_y})
+            caps.append({"t0": t0, "t1": t1, "text": clean(w), "key": is_key(w["word"]), "y": sh.get("capY") or self.cap_y})
         return {"duration": self.duration + 0.4, "shots": out, "captions": caps}
 
     def check_sync(self, tl):
@@ -305,7 +337,7 @@ class Plan:
                 if name is None:
                     if it["type"] == "banner":
                         name, g = "bloop", -24
-                    elif it["type"] in ("title", "badge"):
+                    elif it["type"] in ("title", "badge", "ftitle"):
                         name, g = "ding", -30
                     elif it["type"] == "stamp":
                         name, g = "thud", -20

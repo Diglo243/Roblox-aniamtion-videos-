@@ -3,7 +3,7 @@
 (() => {
 const C = window.CORE, { W, H, FPS, E } = C;
 let TL = null, cv, ctx;
-const TEXT_TYPES = new Set(['banner', 'title', 'label', 'badge', 'bubble', 'button', 'stamp']);
+const TEXT_TYPES = new Set(['banner', 'title', 'label', 'badge', 'bubble', 'button', 'stamp', 'ftitle']);
 
 function drawItem(c, it, t) {
   const ap = C.appear(it, t); if (!ap) return;
@@ -22,6 +22,8 @@ function drawItem(c, it, t) {
   if (it.sway) c.rotate(Math.sin(t * 2.6) * it.sway * Math.PI / 180);
   const loc = Object.assign({}, it, { x: 0, y: 0, _t: t - (it.at || 0) });
   if (it.type === 'char') window.CHARS.drawChar(c, it, t + (it.seed || 0));
+  else if (it.type === 'chibi') window.FLAT.chibi(c, it, t);
+  else if (it.type === 'ftitle') window.FLAT.ftitle(c, loc);
   else if (it.type === 'prop') { const fn = window.PROPS[it.name]; if (fn) fn(c, loc); else console.error('no prop ' + it.name); }
   else if (it.type === 'title') window.TEXT.title(c, loc);
   else if (it.type === 'label') window.TEXT.label(c, loc);
@@ -46,10 +48,13 @@ function renderAt(T) {
   ctx.restore();
   for (const it of shot.items) if (it.screen ?? TEXT_TYPES.has(it.type)) drawItem(ctx, it, t);
   // flash on shot start (optional)
+  const flat = TL.style === 'flat';
+  if (shot.confetti) window.FLAT.confetti(ctx, t);
   if (shot.flash && t < 4 / FPS) { ctx.fillStyle = `rgba(255,255,255,${0.6 * (1 - t * FPS / 4)})`; ctx.fillRect(0, 0, W, H); }
-  ctx.drawImage(C.HATCH, 0, 0);
+  if (shot.fade && t < shot.fade) { ctx.fillStyle = `rgba(255,255,255,${1 - E.inOut(t / shot.fade)})`; ctx.fillRect(0, 0, W, H); }
+  if (!flat) ctx.drawImage(C.HATCH, 0, 0);
   let cap = null; for (const k of TL.captions) if (T >= k.t0 && T < k.t1) { cap = k; break; }
-  window.TEXT.caption(ctx, cap, T);
+  if (flat) window.FLAT.caption2(ctx, cap, T); else window.TEXT.caption(ctx, cap, T);
 }
 
 window.loadTimeline = (tl) => { TL = tl; };
