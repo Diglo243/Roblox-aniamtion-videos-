@@ -63,6 +63,10 @@ class Shot:
     def add(self, type, at=None, **kw):
         it = dict(type=type, **kw)
         it["at"] = self.at(at)
+        if type == "banner":
+            it.setdefault("anim", "none")  # the ribbon unfurls by itself
+        if "out" in kw:
+            it["out"] = self.at(kw["out"])
         if "until" in kw:
             it["until"] = self.at(kw["until"])
         if "click" in kw:
@@ -73,6 +77,15 @@ class Shot:
             it["fall"] = self.at(kw["fall"])
         self.items.append(it)
         return it
+
+    def clear(self, at, keep=()):
+        """Shrink out every visible item (reference grammar) except those listed in keep."""
+        t = self.at(at)
+        for it in self.items:
+            if it in keep or it.get("out") is not None or it.get("until") is not None or it["at"] >= t:
+                continue
+            it["out"] = t
+        return t
 
     # shorthands
     def char(self, x, y, s=1.0, at=None, **kw):
@@ -115,11 +128,11 @@ class Plan:
             d = t1 - s.t0
             cam = s.kw.get("cam")
             if cam is None:
-                z0, z1 = s.kw.get("zoom", (1.0, 1.06))
+                z0, z1 = s.kw.get("zoom", (1.0, 1.0))  # reference: static camera
                 cx, cy = s.kw.get("center", (540, 960))
                 cam = [{"t": 0, "x": cx, "y": cy, "z": z0}, {"t": d, "x": cx, "y": cy, "z": z1, "ease": "linear"}]
             else:
-                cam = [dict(c, t=(d if c["t"] == "end" else s.at(c["t"]) if isinstance(c["t"], str) else c["t"])) for c in cam]
+                cam = [dict(c, t=(d if c["t"] == "end" else s.at(c["t"]))) for c in cam]
             out.append({"t0": s.t0, "t1": t1, "bg": s.bg, "bgOpts": s.kw.get("bgOpts", {}), "cam": cam, "items": s.items,
                         "flash": s.kw.get("flash", False), "capY": s.kw.get("capY")})
         caps = []
@@ -129,6 +142,10 @@ class Plan:
             t1 = min(t1, w["end"] + 0.5)
             txt = re.sub(r"[.,;:!?…«»\"“”()]", "", w.get("display") or w["word"]).upper()
             sh = next((s for s in reversed(out) if s["t0"] <= t0), out[0])
+            k = out.index(sh)
+            nc = self.shots[k].kw.get("nocap")
+            if nc is True or (nc is not None and nc is not False and t0 - sh["t0"] < self.shots[k].at(nc)):
+                continue
             caps.append({"t0": t0, "t1": t1, "text": txt, "key": is_key(w["word"]), "y": sh.get("capY") or self.cap_y})
         return {"duration": self.duration + 0.4, "shots": out, "captions": caps}
 

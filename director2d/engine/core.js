@@ -64,11 +64,11 @@ function buildHatch() {
   const ang = -1.15; // steep "/" strokes
   const dx = Math.cos(ang), dy = Math.sin(ang);
   g.lineCap = 'round';
-  for (let i = 0; i < 16000; i++) {
-    const x = R() * (W + 300) - 150, y = R() * (H + 300) - 150, L = 30 + R() * 150;
-    const light = R() < 0.62;
-    g.strokeStyle = light ? `rgba(255,255,255,${0.05 + R() * 0.08})` : `rgba(40,30,30,${0.02 + R() * 0.035})`;
-    g.lineWidth = 1 + R() * 2.4;
+  for (let i = 0; i < 26000; i++) {
+    const x = R() * (W + 300) - 150, y = R() * (H + 300) - 150, L = 25 + R() * 110;
+    const light = R() < 0.6;
+    g.strokeStyle = light ? `rgba(255,255,255,${0.05 + R() * 0.08})` : `rgba(40,30,30,${0.03 + R() * 0.045})`;
+    g.lineWidth = 1 + R() * 2.2;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * L, y + dy * L); g.stroke();
   }
   HATCH = c;
@@ -95,6 +95,17 @@ function appear(it, t) {
   const at = it.at || 0, f = (t - at) * FPS;
   if (f < 0) return null;
   if (it.until !== undefined && t >= it.until) return null;
+  // shrink-out exit (reference: everything scales to 0 before the next group pops in)
+  let k = 1;
+  if (it.out !== undefined && t >= it.out) {
+    const u = (t - it.out) * FPS / 6; if (u >= 1) return null;
+    k = u < 0.25 ? 1 + 0.12 * (u / 0.25) : 1.12 * (1 - E.inOut((u - 0.25) / 0.75));
+  }
+  const r = appear0(it, t, f);
+  if (r && k !== 1) r.s *= k;
+  return r;
+}
+function appear0(it, t, f) {
   const kind = it.anim || 'pop';
   if (kind === 'none') return { s: 1, a: 1, dx: 0, dy: 0 };
   if (kind === 'pop') { const u = E.clamp(f / 8); return { s: Math.max(0, E.backOut(u)), a: 1, dx: 0, dy: 0 }; }

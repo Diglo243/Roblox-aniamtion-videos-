@@ -11,8 +11,11 @@ function drawItem(c, it, t) {
   c.save();
   c.globalAlpha = ap.a * (it.alpha ?? 1);
   const x = (it.x ?? W / 2) + ap.dx, y = (it.y ?? 0) + ap.dy;
-  if (it.type === 'banner') { c.translate(ap.dx, ap.dy); window.TEXT.banner(c, it, ap); c.restore(); return; }
-  if (it.type === 'button') { window.TEXT.button(c, it, t); c.restore(); return; }
+  if (it.type === 'banner' || it.type === 'button') {
+    const bx = it.x ?? W / 2, by = it.y; c.translate(bx + ap.dx, by + ap.dy); c.scale(ap.s, ap.s); c.translate(-bx, -by);
+    if (it.type === 'banner') window.TEXT.banner(c, it, ap); else window.TEXT.button(c, it, t);
+    c.restore(); return;
+  }
   // scale about the item's anchor
   c.translate(x, y); const s = (it.s ?? 1) * ap.s; c.scale(s * (it.flip ? -1 : 1), s);
   if (it.rot) c.rotate(it.rot * Math.PI / 180);
