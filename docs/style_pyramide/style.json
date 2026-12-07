@@ -1,0 +1,57 @@
+{
+ "_info": "Preset « pyramide sociale » (2D crayonné). Valeurs mesurées sur les 7 vidéos de référence — voir STYLE_GUIDE.md.",
+ "format": {"width": 1080, "height": 1920, "fps": 30, "target_duration_s": [95, 110]},
+ "caption": {
+  "font": "Montserrat Black",
+  "fallback_font": "Poppins",
+  "mode": "word",
+  "uppercase": true,
+  "strip_punct": true,
+  "color": "#FFFFFF",
+  "keyword_color": "#FFD21F",
+  "keyword_rule": "noms, verbes forts, adjectifs, chiffres => jaune ; mots-outils => blanc (~50/50)",
+  "y": 0.84,
+  "x": 0.5,
+  "size": 95,
+  "outline": 8,
+  "shadow": 4,
+  "pop": "soft"
+ },
+ "banner": {
+  "font": "Montserrat Bold",
+  "text_color": "#FFFFFF",
+  "colors": ["#C8372D", "#2F5DA8", "#2E8B57", "#6B3FA0", "#C8642D", "#27365E"],
+  "rotation_deg": [-3, 3],
+  "y_range": [0.08, 0.45],
+  "height": 0.028,
+  "unfurl_frames": 6
+ },
+ "texture": {"type": "diagonal_pencil_hatching", "angle_deg": 65, "opacity": 0.2, "static": true},
+ "line": {"color": "#111111", "width_px_1080": 6, "jitter": true},
+ "animation": {
+  "pop_frames": 7, "pop_overshoot": 1.15, "cascade_offset_frames": 2,
+  "shot_zoom": [1.0, 1.06], "blink_every_s": [2, 4]
+ },
+ "editing": {
+  "avg_shot_s": 3.2, "median_shot_s": 3.0, "min_shot_s": 1.3, "max_shot_s": 7.8,
+  "new_element_every_s": 1.0, "transitions": "hard_cut", "cut_on_keyword": true,
+  "voice_max_pause_s": 0.3
+ },
+ "audio": {
+  "music": false,
+  "sfx_gain_db": -22,
+  "loudness_lufs": -14,
+  "true_peak_db": -1,
+  "sfx_map": {
+   "cascade": "blips_arpege_montant",
+   "banner": "bloop_2_notes",
+   "scene_change": "whoosh_grave",
+   "rise": "riser_glissando",
+   "highlight": "ding",
+   "stamp": "thud",
+   "coins": "monnaie",
+   "subscribe_click": "clic_souris"
+  }
+ },
+ "grade": {"saturation": 0.95, "contrast": 1.02, "brightness": 0.0}
+}
