@@ -1,6 +1,9 @@
 # « Lucia » — Recap 2D (DA : assets/brand/da_recap2d/DA.md)
 # Each shot starts on raw word index "w" of input/words.json.
 
+TITLE = "Elle sort de prison… mais elle n'est plus la même 😳"
+HASHTAGS = ["#gta6", "#lucia", "#gta", "#histoire"]
+
 G = 1560  # ground line
 
 

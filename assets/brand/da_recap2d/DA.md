@@ -60,3 +60,9 @@ Préréglage technique : `style.json` (dans ce dossier).
 ## Son — règle de la chaîne
 * **Voix off seule** : ni musique de fond, ni effets sonores (même si les références en ont).
   La voix est seulement normalisée en volume (−14 LUFS) pour TikTok.
+
+## Publication — règle de la chaîne
+* Chaque vidéo est livrée avec **un titre + exactement 4 hashtags** (`TITLE`, `HASHTAGS` dans `direction.py`)
+  → `output/publication.txt` à côté de la vidéo.
+* Titre : court (< 60 caractères), accroche sur le retournement de l'histoire, 1 emoji max, sans spoiler la fin.
+* Hashtags : 1 jeu/univers, 1 personnage, 1 large (#gta…), 1 format (#histoire, #lore…).
