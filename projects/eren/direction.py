@@ -6,9 +6,9 @@ TITLE = "Il voulait libérer l'humanité… il est devenu son cauchemar 🧱"
 HASHTAGS = ["#attaquedestitans", "#eren", "#manga", "#histoire"]
 
 THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, thick dark-brown outlines, bold saturated colors, clean vector shading.
-Tight close-up of the face and upper chest of an original chibi interpretation of Eren (Attack on Titan): messy dark-brown hair, intense green eyes, furious determined look,
+Tight close-up of the face of an original chibi interpretation of Eren (Attack on Titan): messy dark-brown hair, intense green eyes, furious determined look,
 short brown military jacket over a white shirt with leather harness straps across the chest, green cape on the shoulders. The face fills most of the frame.
-Only text: his name "EREN" written small and clean across the front of his chest, white letters with a thin dark outline, modest size (about 1/10 of the image width per letter height at most).
+Only text: his name "EREN" in the middle of his forehead, engraved into the skin like a carved mark, bold white uppercase letters with a subtle engraved/embossed look and a thin dark outline, clearly readable, centered between the eyebrows and the hairline.
 No big title, no text above or behind his head. Simple soft blurred background of a giant stone wall at sunset. No watermark, no other text."""
 
 G = 1560

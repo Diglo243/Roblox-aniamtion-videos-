@@ -6,9 +6,9 @@ TITLE = "Il a massacré son clan… pour une raison terrible 🩸"
 HASHTAGS = ["#naruto", "#itachi", "#manga", "#histoire"]
 
 THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, thick dark-brown outlines, bold saturated colors, clean vector shading.
-Tight close-up of the face and upper chest of an original chibi interpretation of Itachi (Naruto): long straight black hair parted in the middle, glowing red eyes with three black dots,
+Tight close-up of the face of an original chibi interpretation of Itachi (Naruto): long straight black hair parted in the middle, glowing red eyes with three black dots,
 soft lines under the eyes, calm sad expression, blue ninja headband with a scratched metal plate, black high-collar cloak with red clouds. The face fills most of the frame.
-Only text: his name "ITACHI" written small and clean across the front of his chest, white letters with a thin dark outline, modest size (about 1/10 of the image width per letter height at most).
+Only text: his name "ITACHI" in the middle of his forehead, engraved into the metal plate of his headband in place of the usual symbol, bold white uppercase letters with a subtle engraved/embossed look and a thin dark outline, clearly readable, centered between the eyebrows and the hairline.
 No big title, no text above or behind his head. Simple soft blurred background: night sky with a big red moon and a few black crows. No watermark, no other text."""
 
 G = 1560

@@ -6,9 +6,9 @@ TITLE = "Tout le village le détestait… puis il est devenu leur héros 🦊"
 HASHTAGS = ["#naruto", "#narutouzumaki", "#manga", "#histoire"]
 
 THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, thick dark-brown outlines, bold saturated colors, clean vector shading.
-Tight close-up of the face and upper chest of an original chibi interpretation of Naruto: spiky bright-blond hair, blue ninja headband with a metal plate,
+Tight close-up of the face of an original chibi interpretation of Naruto: spiky bright-blond hair, blue ninja headband with a metal plate,
 three whisker marks on each cheek, bright blue eyes, determined look, orange and black jacket. The face fills most of the frame.
-Only text: his name "NARUTO" written small and clean across the front of his chest, white letters with a thin dark outline, modest size (about 1/10 of the image width per letter height at most).
+Only text: his name "NARUTO" in the middle of his forehead, engraved into the metal plate of his headband in place of the usual symbol, bold white uppercase letters with a subtle engraved/embossed look and a thin dark outline, clearly readable, centered between the eyebrows and the hairline.
 No big title, no text above or behind his head. Simple soft blurred village background at sunset. No watermark, no other text."""
 
 G = 1560
