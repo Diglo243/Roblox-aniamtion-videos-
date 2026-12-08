@@ -82,6 +82,16 @@ soleil violet), coupes sèches toutes les ~1,7 s, sous-titres jaunes MAJUSCULES 
 à 73 % de la hauteur, étiquettes-pastilles en haut, tampons rouges « choc », musique de fond
 continue, fin « QUEL PERSONNAGE ENSUITE ? » + « ABONNE-TOI ».
 
+Pipeline 2D associé : `director/recap2d/` (moteur Canvas 2D : personnages chibi, décors vectoriels,
+sous-titres cumulatifs, étiquettes, tampons, outro, musique synthétisée) :
+```
+python3 director/recap2d/build.py projects/<p>            # vidéo finale
+python3 director/recap2d/build.py projects/<p> --stills   # une image par plan (contrôle du cadrage)
+```
+Entrées : `input/voiceover.mp3`, `input/words.json` (timings mot par mot ; créé par faster-whisper si
+`WHISPER_MODEL` est défini) et `direction.py` (liste des plans, chaque plan démarre sur un mot).
+Exemple : `projects/lucia/`.
+
 ## Réalisation dirigée (projets exigeants)
 
 Pour une histoire très spécifique, le découpage automatique peut être remplacé par une liste de
