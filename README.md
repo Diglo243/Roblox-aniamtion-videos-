@@ -74,6 +74,14 @@ sous-titres mot par mot, police Poppins, blanc à contour noir, « HUSH » en ma
 montage nerveux (`max_shot_cut` : tout plan plus long que ~1,25 s est découpé automatiquement en
 angles de couverture — plan rapproché, contre-angle — sans couper les animations).
 
+## DA « Recap 2D » (style de montage de référence)
+
+Fiche complète : `assets/brand/da_recap2d/DA.md` (+ préréglage `style.json`, planches de référence).
+En bref : illustration 2D cartoon à personnages chibi, décors vectoriels sombres (nuit / coucher de
+soleil violet), coupes sèches toutes les ~1,7 s, sous-titres jaunes MAJUSCULES mot par mot cumulatifs
+à 73 % de la hauteur, étiquettes-pastilles en haut, tampons rouges « choc », musique de fond
+continue, fin « QUEL PERSONNAGE ENSUITE ? » + « ABONNE-TOI ».
+
 ## Réalisation dirigée (projets exigeants)
 
 Pour une histoire très spécifique, le découpage automatique peut être remplacé par une liste de

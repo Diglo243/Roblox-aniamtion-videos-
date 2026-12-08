@@ -1,0 +1,33 @@
+{
+ "_info": "Préréglage DA « Recap 2D » (voir DA.md). Mesuré sur 4 vidéos de référence.",
+ "caption": {
+  "font": "Poppins",
+  "weight": 900,
+  "mode": "word_cumulative",
+  "uppercase": true,
+  "lowercase": false,
+  "strip_punct": false,
+  "color": "#FFD21F",
+  "y": 0.73,
+  "x": 0.5,
+  "size": 64,
+  "outline": 3,
+  "outline_color": "#2A1E0A",
+  "shadow": 4,
+  "pop": "none",
+  "max_words": 4,
+  "max_width": 0.9
+ },
+ "label": {"y": 0.3, "size": 30, "bg": "#14161F", "text": "#FFFFFF", "radius": 10,
+           "borders": {"info": "#FFFFFF", "lieu": "#FFD21F", "positif": "#3DDC6B", "danger": "#FF4D6D", "autre": "#A066FF"}},
+ "stamp": {"color": "#D62828", "bg": "#FFFFFF", "rotate_deg": [-6, 6], "anim": "stamp_shake"},
+ "outro": {"bubble": "💬 QUEL PERSONNAGE ENSUITE ?", "button": "ABONNE-TOI", "button_color": "#E5243B"},
+ "camera": {"push_in": [0.03, 0.06], "cuts": "hard"},
+ "max_shot_cut": 2.0,
+ "median_shot": 1.7,
+ "cuts_per_min": [22, 32],
+ "grade": {"saturation": 1.05, "contrast": 1.04, "brightness": -0.02},
+ "music": {"bed": true, "gain_db": -16},
+ "sfx_gain_db": -18,
+ "master_lufs": -11
+}
