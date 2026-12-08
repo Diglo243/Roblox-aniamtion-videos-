@@ -67,3 +67,7 @@ Préréglage technique : `style.json` (dans ce dossier).
   → `output/publication.txt` à côté de la vidéo.
 * Titre : court (< 60 caractères), accroche sur le retournement de l'histoire, 1 emoji max, sans spoiler la fin.
 * Hashtags : 1 jeu/univers, 1 personnage, 1 large (#gta…), 1 format (#histoire, #lore…).
+* Chaque vidéo est aussi livrée avec **un prompt de miniature TikTok** (`THUMB_PROMPT` dans `direction.py`, ajouté à `publication.txt`) :
+  format 9:16 (1080×1920), même DA (cartoon 2D chibi, gros contours brun foncé, couleurs saturées, fond simple),
+  visage du personnage en gros plan, expression forte, 1 élément-clé de l'histoire, 2 à 4 mots d'accroche en français
+  (gros texte blanc/jaune contour noir), zone du bas libre pour l'interface TikTok.

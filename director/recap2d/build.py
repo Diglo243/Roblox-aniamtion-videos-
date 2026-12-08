@@ -121,12 +121,16 @@ def main():
         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-t", str(duration), "-movflags", "+faststart", final])
     os.makedirs(os.path.join(ROOT, "output", os.path.basename(proj)), exist_ok=True)
     sh(["cp", final, os.path.join(ROOT, "output", os.path.basename(proj), "final_tiktok_video.mp4")])
-    # publication text (title + 4 hashtags), required for every video
+    # publication text (title + 4 hashtags + thumbnail prompt), required for every video
     title, tags = d.get("TITLE"), d.get("HASHTAGS", [])
     if not title or len(tags) != 4:
         print("[recap2d] WARNING: direction.py needs TITLE and exactly 4 HASHTAGS")
     else:
         txt = title + "\n\n" + " ".join(t if t.startswith("#") else "#" + t for t in tags) + "\n"
+        if d.get("THUMB_PROMPT"):
+            txt += "\nPrompt miniature TikTok (9:16) :\n" + d["THUMB_PROMPT"].strip() + "\n"
+        else:
+            print("[recap2d] WARNING: direction.py has no THUMB_PROMPT (thumbnail prompt)")
         for dst in (os.path.join(out_dir, "publication.txt"), os.path.join(ROOT, "output", os.path.basename(proj), "publication.txt")):
             open(dst, "w", encoding="utf-8").write(txt)
         print("[recap2d] publication.txt:\n" + txt)

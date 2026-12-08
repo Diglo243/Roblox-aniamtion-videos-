@@ -108,3 +108,10 @@ SHOTS = [
     dict(w=241, bg="spotlight", actors=[A("luffy", 540, "think", "think", s=1.0, sym="?")], label=L("EN COMMENTAIRE", "info")),
     dict(w=246, bg="sea", bgo={"tod": "sunset"}, actors=[A("luffy", 540, "hips", "joy", s=0.92)], outro={"l1": "GÉNIE", "l2": "OU IDIOT ?"}, vig=0.5),
 ]
+
+THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, big head small body, thick dark-brown outlines, bold saturated colors, clean vector shading.
+Close-up of an original chibi interpretation of Luffy (One Piece): straw hat with a red band, messy black hair, small stitched scar under his left eye, red open vest,
+furious expression, throwing a stretched rubber punch straight at an arrogant noble wearing a glass bubble helmet who is flying backwards in shock, yellow impact burst.
+Behind them, a parchment WANTED poster with "3.000.000.000" in red. Red theater curtains in the background.
+Large bold French text at the top, white with thick black outline: "IL A FRAPPÉ" and below in yellow "UN DIEU".
+High contrast, dramatic lighting, keep the bottom 20% free of important elements. No watermark, no extra text."""

@@ -92,3 +92,9 @@ SHOTS = [
     dict(w=246, bg="space", bgo={"ey": 1350, "es": 1.0}, actors=[A("goku", 540, "hips", "smirk", s=0.8, y=1180, noGround=True)], label=L("SON PROTECTEUR", "positif", y=0.1), cam={"z0": 1.1, "z1": 1.0}),
     dict(w=252, bg="mountain", bgo={"tod": "night", "moon": True}, actors=[A("goku", 540, "think", "think", s=0.85, look=0.4)], outro=True, vig=0.5),
 ]
+
+THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, big head small body, thick dark-brown outlines, bold saturated colors, clean vector shading.
+Close-up of an original chibi interpretation of Goku (Dragon Ball): spiky black hair, orange and blue martial-arts gi, determined clenched-teeth expression,
+the right half of his hair turning glowing golden Super Saiyan with a yellow energy aura. Behind him, planet Earth in deep space with a red target crosshair on it.
+Large bold French text at the top, white with thick black outline: "ENVOYÉ POUR DÉTRUIRE" and below in yellow "LA TERRE".
+High contrast, dramatic lighting, simple background, keep the bottom 20% free of important elements. No watermark, no extra text."""
