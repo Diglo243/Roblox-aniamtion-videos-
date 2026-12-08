@@ -1,6 +1,6 @@
 # Top 10 personnages manga — scripts voix off
 
-Format : ~85–90 s (≈ 220–240 mots), 3e personne, hook → nom → enfance → drame → tournant →
+Format : ~1 min 15 (≈ 250 mots au débit de la voix « Guillaume », 3,35 mots/s), 3e personne, hook → nom → enfance → drame → tournant →
 apogée → phrase-choc finale → appel à commenter. À coller tel quel dans ElevenLabs.
 
 Ordre de sortie conseillé : 1 → 10.
@@ -15,12 +15,13 @@ Ordre de sortie conseillé : 1 → 10.
 Goku a été envoyé sur Terre quand il était bébé, avec une seule mission : détruire la planète. Mais un accident va tout changer.
 Son Goku.
 Il est né sous le nom de Kakarot. C'est un Saiyan, un peuple de guerriers venus de l'espace. Sur Terre, un vieil homme le recueille dans la montagne et l'élève comme son petit-fils.
-Un jour, le bébé fait une chute violente et se cogne la tête. Il oublie tout de sa mission et devient le garçon le plus gentil du monde.
+Un jour, le bébé fait une chute violente et se cogne la tête. Il oublie sa mission et devient le garçon le plus gentil du monde.
 Mais il cache un secret. Les soirs de pleine lune, il se transforme en singe géant. Et une nuit, sans le savoir, il écrase son propre grand-père.
 Seul, il grandit avec une seule obsession : devenir plus fort. Il part à la recherche des Dragon Balls et s'entraîne auprès de Tortue Géniale.
-Puis un jour, son frère Raditz débarque de l'espace et lui révèle la vérité : il n'est pas humain.
+Puis son frère Raditz débarque de l'espace et lui révèle la vérité : il n'est pas humain.
 Pour sauver son fils, Goku se sacrifie. Il meurt… puis revient.
 Contre Freezer, il voit mourir son meilleur ami, Krilin. Sa colère le transforme en légende : le Super Saiyan.
+Face à Cell, il se sacrifie une deuxième fois. Et il choisit de rester dans l'au-delà, persuadé que c'est lui qui attire les ennemis sur Terre.
 Depuis, Goku a sauvé la Terre plus de fois que personne. Mais il n'a jamais cherché la gloire.
 Le garçon envoyé pour détruire la planète est devenu celui qui la protège.
 Dis-moi en commentaire quel personnage tu veux qu'on raconte ensuite.
