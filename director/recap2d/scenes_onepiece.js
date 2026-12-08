@@ -74,12 +74,13 @@ Object.assign(PROPS, {
     c.fillStyle = 'rgba(140,100,40,0.15)'; for (let i = 0; i < 20; i++) { ell(c, -300 + hash(i) * 600, -440 + hash(i * 3) * 860, 20 + hash(i * 2) * 40, 12 + hash(i * 5) * 20); c.fill(); }
     c.fillStyle = '#3A2A1A'; c.textAlign = 'center'; c.font = '900 120px Poppins'; c.fillText('WANTED', 0, -330);
     rr(c, -250, -290, 500, 380, 6); c.fillStyle = '#F4E6C4'; c.fill(); c.lineWidth = 6; c.stroke();
-    c.save(); rr(c, -250, -290, 500, 380, 6); c.clip(); drawPerson(c, p.who || 'luffy', { x: 0, y: 420, scale: 0.6, expr: 'joy', noGround: true, t }); c.restore();
+    c.save(); rr(c, -250, -290, 500, 380, 6); c.clip(); drawPerson(c, p.who || 'luffy', { x: 0, y: 420, scale: 0.6, expr: p.expr || 'joy', noGround: true, t, noPop: true }); c.restore();
     c.font = '900 34px Poppins'; c.fillStyle = '#3A2A1A'; c.fillText('DEAD OR ALIVE', 0, 150);
     c.font = '900 52px Poppins'; c.fillText(p.name || 'MONKEY D. LUFFY', 0, 220);
+    if (p.text) { c.font = '900 76px Poppins'; c.fillStyle = '#B0261E'; c.fillText(p.text, 0, 330); } else {
     const v = Math.round((p.value || 3e9) * easeOut((t - 0.3) / 1.2));
     c.font = '900 76px Poppins'; c.fillStyle = '#B0261E'; c.fillText(v.toLocaleString('de-DE'), 0, 320);
-    c.font = '800 34px Poppins'; c.fillStyle = '#3A2A1A'; c.fillText('BERRYS', 0, 375);
+    c.font = '800 34px Poppins'; c.fillStyle = '#3A2A1A'; c.fillText('BERRYS', 0, 375); }
     c.restore();
   },
   strawhat(c, p, t) {

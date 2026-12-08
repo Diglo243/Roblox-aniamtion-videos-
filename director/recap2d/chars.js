@@ -380,7 +380,7 @@ function face(c, ch, o, t) {
     c.beginPath(); c.moveTo(x - sg * 34, -905 + iy); c.quadraticCurveTo(x, -925 + (iy + oy) / 2 - 6, x + sg * 40, -900 + oy);
     c.lineWidth = ch.female ? 13 : 19; c.strokeStyle = ch.brows || OUT; c.lineCap = 'round'; c.stroke();
   }
-  if (ch.mask) return;
+  if (ch.mask || ch.faceCover) return;
   if (window.faceExtra) faceExtra(c, ch, o, t);
   // nose
   if (!ch.noNose) {

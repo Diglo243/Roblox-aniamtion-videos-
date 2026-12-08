@@ -82,3 +82,47 @@ window.extraFront = (c, ch, o, col, OUTC, lw, t, back, sil) => {
   }
   if (ch.goggles && !back && !sil) { rr(c, -184, -1000, 368, 40, 14); fillStroke(c, '#3A6A4A', 6, OUTC); for (const sg of [-1, 1]) { ell(c, sg * 60, -982, 44, 34); fillStroke(c, 'rgba(160,220,255,0.85)', 6, OUTC); } }
 };
+
+// --- clan / Itachi arc (original chibi interpretations) ---
+Object.assign(CAST, {
+  itachi: { female: false, skin: '#F1D2B4', hair: { style: 'longtie', color: '#17151D' }, top: { type: 'long', color: '#16141C', clouds: '#C8342C' }, pants: '#16141C', shoes: '#2A2A30',
+    jaw: 'm', brows: '#17151D', eye: '#C8202A', sharingan: true, tearLines: true, headband: '#2C4E9A', scratch: true },
+  itachi_kid: { base: 'itachi', kid: true, top: { type: 'tee', color: '#2A2A3A' }, pants: '#3A3A48', headband: null, eye: '#1A1A1A', sharingan: false, tearLines: false },
+  itachi_anbu: { base: 'itachi', top: { type: 'long', color: '#2A2A30', flak: '#B8BCC2' }, pants: '#2A2A30', headband: null },
+  sasuke_kid: { base: 'sasuke', kid: true, headband: null, top: { type: 'tee', color: '#2A3A6A' }, pants: '#E8E4DA' },
+  clan_m: { female: false, skin: '#F1D2B4', hair: { style: 'short', color: '#17151D' }, top: { type: 'long', color: '#2A2A3A' }, pants: '#3A3A48', shoes: '#2A2A30', jaw: 'm', brows: '#17151D', eye: '#1A1A1A' },
+  clan_f: { female: true, skin: '#F1D2B4', hair: { style: 'long', color: '#17151D' }, top: { type: 'long', color: '#3A2A3A' }, pants: '#3A3A48', shoes: '#2A2A30', jaw: 'f', brows: '#17151D', lips: '#9C4A44' },
+  elder: { base: 'villager_o', top: { type: 'long', color: '#4A4A52' }, mustache: null, bandage: true, villain: true },
+  anbu: { base: 'clan_m', top: { type: 'long', color: '#2A2A30', flak: '#B8BCC2' }, animalMask: true, faceCover: true },
+  obito: { base: 'clan_m', top: { type: 'long', color: '#16141C', clouds: '#C8342C' }, pants: '#16141C', spiralMask: true, faceCover: true },
+});
+ANIME_HAIR.add('longtie');
+{
+  const pb = window.extraBehind, pf = window.extraFront, pfe = window.faceExtra, phf = window.hairExtraFront;
+  window.hairExtraFront = (c, ch, col, OUTC, lw, t) => {
+    if (ch.hair.style === 'longtie') { // centre-parted long bangs framing the face
+      const hc = col(ch.hair.color);
+      c.beginPath(); c.moveTo(-190, -740); c.bezierCurveTo(-225, -1100, 225, -1100, 190, -740); c.lineTo(150, -760); c.quadraticCurveTo(140, -900, 30, -940); c.lineTo(0, -900);
+      c.lineTo(-30, -940); c.quadraticCurveTo(-140, -900, -150, -760); c.closePath(); fillStroke(c, hc, lw, OUTC);
+      for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(sg * 160, -880); c.quadraticCurveTo(sg * 205, -780, sg * 175, -680); c.lineTo(sg * 150, -700); c.quadraticCurveTo(sg * 160, -800, sg * 130, -870); c.closePath(); fillStroke(c, hc, lw, OUTC); }
+      return true;
+    }
+    return phf(c, ch, col, OUTC, lw, t);
+  };
+  window.faceExtra = (c, ch, o, t) => {
+    pfe(c, ch, o, t);
+    const lx = (o.look || 0) * 26, E = EXPR[o.expr || 'neutral'] || EXPR.neutral;
+    if (ch.sharingan && E.lid !== 'closed') { c.fillStyle = '#100808'; for (const sg of [-1, 1]) for (let k = 0; k < 3; k++) { const a = t * 2 + k * 2.09; ell(c, sg * 64 + lx * 1.5 + Math.cos(a) * 15, -831 + Math.sin(a) * 15, 5, 5); c.fill(); } }
+    if (ch.tearLines) { c.strokeStyle = 'rgba(90,50,40,0.55)'; c.lineWidth = 5; c.beginPath(); for (const sg of [-1, 1]) { c.moveTo(sg * 40 + lx, -790); c.quadraticCurveTo(sg * 52 + lx, -770, sg * 50 + lx, -748); } c.stroke(); }
+    if (ch.bandage) { c.fillStyle = '#ECE6D8'; c.save(); c.translate(lx, 0); c.rotate(-0.25); rr(c, -120, -900, 200, 56, 10); c.fill(); c.restore(); }
+  };
+  window.extraFront = (c, ch, o, col, OUTC, lw, t, back, sil) => {
+    pf(c, ch, o, col, OUTC, lw, t, back, sil);
+    const lx = (o.look || 0) * 26;
+    if (!back && !sil) {
+      if (ch.animalMask) { ell(c, lx, -800, 150, 170); fillStroke(c, '#F4F2EC', 7); c.strokeStyle = '#C8342C'; c.lineWidth = 7; c.beginPath(); for (const sg of [-1, 1]) { c.moveTo(sg * 30 + lx, -900); c.quadraticCurveTo(sg * 90 + lx, -880, sg * 110 + lx, -830); } c.stroke(); for (const sg of [-1, 1]) { ell(c, sg * 60 + lx, -830, 26, 12); c.fillStyle = '#16141C'; c.fill(); } }
+      if (ch.spiralMask) { ell(c, lx, -810, 165, 190); fillStroke(c, '#E8862A', 7); c.strokeStyle = '#A8501A'; c.lineWidth = 6; c.beginPath(); for (let a = 0; a < Math.PI * 7; a += 0.2) { const r = 6 + a * 7; c.lineTo(lx + 64 + Math.cos(a) * r, -835 + Math.sin(a) * r); } c.stroke(); ell(c, lx + 64, -835, 16, 16); c.fillStyle = '#16141C'; c.fill(); }
+    }
+    if (ch.scratch && ch.headband && !back && !sil) { c.beginPath(); c.moveTo(-64, -962); c.lineTo(64, -962); c.lineWidth = 7; c.strokeStyle = '#2A2A2A'; c.stroke(); }
+  };
+}

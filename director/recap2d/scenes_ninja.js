@@ -29,7 +29,7 @@ Object.assign(BG, {
     const tod = o.tod || 'day', night = tod === 'night';
     const sky = night ? [[0, '#0B1029'], [1, '#2A3566']] : tod === 'sunset' ? [[0, '#3B2A6E'], [0.55, '#E2607E'], [1, '#FBB45C']] : [[0, '#5FB6E8'], [1, '#CDEBFA']];
     c.fillStyle = vgrad(c, 0, 1200, sky); c.fillRect(0, 0, W, H);
-    if (night) { stars(c, 60, 6, 700, t); ell(c, 820, 260, 90, 90); c.fillStyle = '#F7F1D6'; c.fill(); }
+    if (night) { stars(c, 60, 6, 700, t); if (o.redmoon) { ell(c, 760, 300, 260, 260); c.fillStyle = 'rgba(220,40,40,0.15)'; c.fill(); ell(c, 760, 300, 170, 170); c.fillStyle = '#D8343C'; c.fill(); } else { ell(c, 820, 260, 90, 90); c.fillStyle = '#F7F1D6'; c.fill(); } }
     else if (tod === 'day') { cloud(c, 100, 200, 0.9, 'rgba(255,255,255,0.9)'); cloud(c, 760, 150, 0.7, 'rgba(255,255,255,0.85)'); }
     if (o.red) { c.fillStyle = 'rgba(200,40,20,0.35)'; c.fillRect(0, 0, W, H); }
     // carved cliff
@@ -105,6 +105,15 @@ Object.assign(PROPS, {
   counter(c, p, t) { // wooden ramen-bar counter (front)
     const y = p.y; c.fillStyle = '#8A5A32'; c.fillRect(0, y, W, H - y); c.fillStyle = '#A8703E'; c.fillRect(0, y - 30, W, 40); c.fillStyle = 'rgba(0,0,0,0.2)'; c.fillRect(0, y + 10, W, 14);
     c.lineWidth = 6; c.strokeStyle = OUT; c.beginPath(); c.moveTo(0, y - 30); c.lineTo(W, y - 30); c.stroke();
+  },
+  crows(c, p, t) { // flock of black crows flying across
+    const n = p.n || 9;
+    for (let i = 0; i < n; i++) {
+      const sp = 260 + hash(i) * 200, x = ((p.dir || 1) > 0 ? -150 + ((t * sp + hash(i * 3) * W) % (W + 300)) : W + 150 - ((t * sp + hash(i * 3) * W) % (W + 300))), y = (p.y || 500) + (hash(i * 7) - 0.5) * (p.h || 700) + Math.sin(t * 3 + i) * 20;
+      const s = 0.6 + hash(i * 5) * 0.7, f = Math.sin(t * 14 + i * 2) * 0.9; c.save(); c.translate(x, y); c.scale(s * (p.dir || 1), s);
+      c.fillStyle = '#141218'; ell(c, 0, 0, 46, 20); c.fill(); ell(c, 42, -8, 18, 16); c.fill(); poly(c, [[58, -10], [80, -4], [58, 0]]); c.fill(); poly(c, [[-40, -6], [-80, -20], [-80, 10]]); c.fill();
+      poly(c, [[-14, -6], [20, -6], [0, -6 - 70 * f]]); c.fill(); ell(c, 46, -12, 4, 4); c.fillStyle = '#E02424'; c.fill(); c.restore();
+    }
   },
   dotlines(c, p, t) { // anime speed lines from the edges
     c.strokeStyle = rgba(p.col || '#FFFFFF', 0.5); c.lineWidth = 6;
