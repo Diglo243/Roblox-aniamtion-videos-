@@ -59,6 +59,7 @@ Préréglage technique : `style.json` (dans ce dossier).
 
 ## Son
 * Voix off FR, débit rapide (~2 changements de sous-titre/s), ton grave/dramatique.
-* **Musique de fond continue** (jamais de silence < −45 dB), ambiance sombre/tension.
+* **PAS de musique de fond** (choix de la chaîne, même si les références en ont une) : voix off seule +
+  quelques bruitages discrets.
 * Mix fort et compressé (≈ −9,6 dB RMS, crête 0 dB). SFX ponctuels : whoosh sur coupes, impact
   sur tampons, sonnerie de téléphone, sirène, billets.

@@ -34,7 +34,7 @@ CAMCU = {"z0": 1.0, "z1": 1.06, "fy": 760}
 
 WORD_FIX = {46: "sait", 47: "", 48: "marcher,", 203: "les", 204: "Keys."}
 
-MUSIC = {"drop_words": [99, 283], "build_word": 177, "hit_words": [224, 297]}
+MUSIC = None  # pas de musique de fond (ancien réglage : {"drop_words": [99, 283], "build_word": 177, "hit_words": [224, 297]})
 MUSIC_GAIN_DB = -14
 
 SHOTS = [

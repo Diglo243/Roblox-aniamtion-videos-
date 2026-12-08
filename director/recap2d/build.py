@@ -198,9 +198,13 @@ def main():
     if "--skip-render" not in sys.argv:
         sh(["node", os.path.join(HERE, "render.js"), os.path.join(work, "timeline.json"), silent])
     # audio: music + sfx bed + voice
-    marks = d.get("MUSIC", {})
-    m = music(duration, {"drop": [raw[i]["s"] for i in marks.get("drop_words", [])], "build": raw[marks["build_word"]]["s"] if "build_word" in marks else 1e9,
-                         "hit": [raw[i]["s"] for i in marks.get("hit_words", [])]})
+    marks = d.get("MUSIC")  # default: no background music (channel choice); a dict enables it
+    if marks is None:  # MUSIC = None in direction.py -> no background music
+        m = np.zeros(int(duration * SR))
+    else:
+        m = music(duration, {"drop": [raw[i]["s"] for i in marks.get("drop_words", [])],
+                                 "build": raw[marks["build_word"]]["s"] if "build_word" in marks else 1e9,
+                             "hit": [raw[i]["s"] for i in marks.get("hit_words", [])]})
     sfx.write_wav(os.path.join(work, "music.wav"), m)
     events = []
     for s in shots:
