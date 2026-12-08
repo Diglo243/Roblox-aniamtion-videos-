@@ -5,11 +5,11 @@
 TITLE = "Tout le village le détestait… puis il est devenu leur héros 🦊"
 HASHTAGS = ["#naruto", "#narutouzumaki", "#manga", "#histoire"]
 
-THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, big head small body, thick dark-brown outlines, bold saturated colors, clean vector shading.
-Close-up of an original chibi interpretation of Naruto: spiky bright-blond hair, blue ninja headband with a metal plate, three whisker marks on each cheek, orange jacket,
-blue eyes full of tears but a determined smile. Behind him, a huge shadowy orange nine-tailed fox with glowing red eyes, and an angry crowd of villagers in dark silhouette.
-Large bold French text at the top, white with thick black outline: "TOUT LE VILLAGE" and below in yellow "LE DÉTESTAIT".
-High contrast, dramatic lighting, keep the bottom 20% free of important elements. No watermark, no extra text."""
+THUMB_PROMPT = """Vertical 9:16 TikTok cover, 1080x1920. Flat 2D chibi cartoon style, thick dark-brown outlines, bold saturated colors, clean vector shading.
+Tight close-up of the face and upper chest of an original chibi interpretation of Naruto: spiky bright-blond hair, blue ninja headband with a metal plate,
+three whisker marks on each cheek, bright blue eyes, determined look, orange and black jacket. The face fills most of the frame.
+Only text: his name "NARUTO" written small and clean across the front of his chest, white letters with a thin dark outline, modest size (about 1/10 of the image width per letter height at most).
+No big title, no text above or behind his head. Simple soft blurred village background at sunset. No watermark, no other text."""
 
 G = 1560
 
@@ -50,7 +50,7 @@ WORD_FIX = {9: "amour,", 45: "Hokage,", 56: "queues", 113: "Hokage.", 149: "Jira
 
 SHOTS = [
     # --- hook: face first
-    dict(w=0, bg="konoha", bgo={"tod": "sunset"}, actors=[CU("naruto", "determined", acts=[act("nod", 0.5, 0.6)])], label=L("NARUTO", "lieu", size=38, y=0.63), cam=CAMCU),
+    dict(w=0, bg="konoha", bgo={"tod": "sunset"}, actors=[CU("naruto", "determined", acts=[act("nod", 0.5, 0.6)])], label=L("NARUTO", "lieu", size=56, y=0.1), cam=CAMCU),
     dict(w=3, bg="spotlight", actors=[A("naruto_kid", 540, "sad", "sad", s=1.15, exprAt=[0.6, "cry"])], label=L("SANS PARENTS", "danger")),
     dict(w=5, bg="konoha", actors=[A("kid_a", 760, "stand", "happy", s=1.0, to=dict(x=1150, at=0.1, dur=1.0)), A("naruto_kid", 300, "reach", "worried", s=1.0)], label=L("SANS AMIS", "danger")),
     dict(w=8, bg="konoha", bgo={"tod": "night"}, fx=["rain"], actors=[A("naruto_kid", 540, "sad", "cry", s=1.05)], label=L("SANS AMOUR", "danger"), cam=CAMIN),

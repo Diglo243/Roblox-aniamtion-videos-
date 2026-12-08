@@ -69,8 +69,7 @@ Préréglage technique : `style.json` (dans ce dossier).
 * Hashtags : 1 jeu/univers, 1 personnage, 1 large (#gta…), 1 format (#histoire, #lore…).
 * Chaque vidéo est aussi livrée avec **un prompt de miniature TikTok** (`THUMB_PROMPT` dans `direction.py`, ajouté à `publication.txt`) :
   format 9:16 (1080×1920), même DA (cartoon 2D chibi, gros contours brun foncé, couleurs saturées, fond simple),
-  visage du personnage en gros plan, expression forte, 1 élément-clé de l'histoire, 2 à 4 mots d'accroche en français
-  (gros texte blanc/jaune contour noir), zone du bas libre pour l'interface TikTok.
+  visage du personnage en gros plan, son nom en petit devant sa poitrine (voir « Miniature TikTok » plus bas).
 
 ## Animation — règles anti-statique / anti-incohérence (depuis la vidéo n°3)
 Le moteur anime désormais tout seul chaque personnage (respiration, balancement, bras qui bougent, tête qui penche) et
@@ -89,7 +88,7 @@ Contrôle qualité obligatoire avant le rendu final :
 2. Les avertissements `LINT` doivent être corrigés (accessoire en mouvement sans passager, personnage assis sur rien,
    hors champ, plan long sans action). `--strict` bloque le rendu tant qu'il en reste.
 
-## Plan d'ouverture (depuis la vidéo Naruto)
-* 1er plan = **gros plan du visage** du personnage, rien d'autre de gros à l'écran.
-* Son nom en **petite étiquette (taille 38) posée devant sa poitrine** (`label=L("NOM", "lieu", size=38, y=0.63)`),
-  jamais en grand au-dessus ni derrière sa tête.
+## Miniature TikTok (depuis la vidéo Naruto)
+* Le prompt `THUMB_PROMPT` décrit **seulement le visage du personnage en gros plan** (visage + haut de la poitrine),
+  avec **son nom écrit en petit devant sa poitrine**.
+* **Aucun grand titre**, aucun texte au-dessus ou derrière sa tête, pas d'autre texte.
