@@ -128,3 +128,5 @@ Object.assign(PROPS, {
 });
 
 function star5(c, x, y, r, col) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } c.closePath(); c.fillStyle = col; c.fill(); }
+
+Object.assign(PROP_MOTION, { pod: (p, t) => ({ dx: (p.vx || 0) * t, dy: (p.vy || 0) * t }) });

@@ -79,6 +79,49 @@ def caption_groups(words, max_words=4, max_chars=17):
     return res
 
 
+STATIC_EXPR = {"neutral"}
+MOVING = {"rowboat", "boat", "car", "pod"}
+
+
+def lint(shots):
+    """Consistency checks: actors must ride moving props, sit on something, stay in frame, and act (not stay static)."""
+    issues = []
+    for s in shots:
+        props = s.get("props", []); actors = s.get("actors", []); ids = {p.get("id") for p in props if p.get("id")}
+        tag = f"shot {s['id']} (w={s['w']}, {s['dur']:.1f}s)"
+        for p in props:
+            if p["type"] in MOVING and (p.get("vx") or p.get("vy")) and actors and not (p.get("id") and any(a.get("on") == p["id"] for a in actors)):
+                issues.append(f"{tag}: moving {p['type']} but no actor rides it (give the prop an id and the actor on=<id>)")
+        for a in actors:
+            if a.get("on") and a["on"] not in ids:
+                issues.append(f"{tag}: actor {a['c']} on={a['on']} but no prop has that id")
+            if a.get("sit") and not a.get("on") and s.get("bg") not in ("interior", "cell", "spotlight", "red", "dark", "war", "gold"):
+                issues.append(f"{tag}: {a['c']} sits on nothing")
+            x = a.get("x", 540)
+            if not a.get("enter") and not (40 <= x <= 1040):
+                issues.append(f"{tag}: {a['c']} x={x} is off-screen")
+        if s["dur"] > 2.2 and actors and all(a.get("expr", "neutral") in STATIC_EXPR and not (a.get("acts") or a.get("to") or a.get("poseAt") or a.get("exprAt") or a.get("enter") or a.get("walk")) for a in actors):
+            issues.append(f"{tag}: long shot with only neutral, inactive actors — add acts/to/poseAt/exprAt")
+        if s["dur"] > 2.8 and not (s.get("cam") or s.get("shake") or any(a.get("acts") or a.get("to") or a.get("poseAt") for a in actors)):
+            issues.append(f"{tag}: long shot without any action — split it or add an action")
+    for i in issues:
+        print("[recap2d] LINT:", i)
+    return issues
+
+
+def check_sheet(d, out):
+    """One row per shot: start / middle / end frames, to verify motion and continuity."""
+    from PIL import Image
+    fs = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
+    shots = sorted({f.split("_")[1] for f in fs}); cw, chh = 180, 320
+    per = 4; rows = (len(shots) + per - 1) // per
+    im = Image.new("RGB", (per * 3 * cw + (per - 1) * 20, rows * chh), (20, 20, 20))
+    for i, sid in enumerate(shots):
+        for j, f in enumerate(sorted(x for x in fs if x.split("_")[1] == sid)):
+            im.paste(Image.open(os.path.join(d, f)).resize((cw, chh)), ((i % per) * (3 * cw + 20) + j * cw, (i // per) * chh))
+    im.save(out, quality=82); print("[recap2d] check sheet ->", out)
+
+
 def main():
     proj = os.path.abspath(sys.argv[1]); stills = "--stills" in sys.argv
     work = os.path.join(proj, "work"); os.makedirs(work, exist_ok=True)
@@ -102,12 +145,15 @@ def main():
     for k, s in enumerate(shots):
         s["dur"] = round((shots[k + 1]["t0"] if k + 1 < len(shots) else duration) - s["t0"], 3)
     tl = {"duration": duration, "shots": shots, "captions": caps}
+    if lint(shots) and "--strict" in sys.argv:
+        sys.exit("[recap2d] lint failed (--strict)")
     json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     durs = [s["dur"] for s in shots]
     print(f"[recap2d] {len(shots)} shots, avg {np.mean(durs):.2f}s median {np.median(durs):.2f}s min {min(durs):.2f} max {max(durs):.2f}; "
           f"{len(shots) / duration * 60:.1f} cuts/min; {len(caps)} caption groups")
     if stills:
-        sh(["node", os.path.join(HERE, "render.js"), os.path.join(work, "timeline.json"), "-", "--stills", os.path.join(work, "stills")])
+        sh(["node", os.path.join(HERE, "render.js"), os.path.join(work, "timeline.json"), "-", "--stills", os.path.join(work, "stills"), "--frames", "0.08,0.5,0.95"])
+        check_sheet(os.path.join(work, "stills"), os.path.join(proj, "check_sheet.jpg"))
         return
     silent = os.path.join(work, "video_silent.mp4")
     if "--skip-render" not in sys.argv:

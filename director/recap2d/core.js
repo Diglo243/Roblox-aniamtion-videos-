@@ -1,5 +1,6 @@
 // Recap 2D engine — core helpers (canvas 1080x1920, deterministic).
 'use strict';
+window.PROP_MOTION = {};   // prop type -> (p, t) => {dx, dy, rot}: lets actors ride moving props (actor.on = prop.id)
 const W = 1080, H = 1920;
 const OUT = '#2a1c15';           // outline colour (dark brown, like the references)
 const R2D = { W, H, OUT };

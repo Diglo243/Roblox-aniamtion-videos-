@@ -11,6 +11,7 @@ const [tlPath, outPath] = args;
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const WORKERS = parseInt(opt('--workers', String(Math.max(1, Math.min(4, require('os').cpus().length)))), 10);
 const STILLS = opt('--stills', null);
+const FRAMES = opt('--frames', null); // e.g. 0.08,0.5,0.95 -> several stills per shot (motion check)
 const FPS = 30;
 
 (async () => {
@@ -30,9 +31,12 @@ const FPS = 30;
     fs.mkdirSync(STILLS, { recursive: true });
     const page = await open();
     for (const s of tl.shots) {
-      const T = s.t0 + Math.min(s.dur * 0.75, s.dur - 0.05);
-      const d = await page.evaluate((t) => { window.renderAt(t); return window.grab(0.85); }, T);
-      fs.writeFileSync(path.join(STILLS, `shot_${String(s.id).padStart(2, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
+      const fr = FRAMES ? FRAMES.split(',').map(Number) : [null];
+      for (let j = 0; j < fr.length; j++) {
+        const T = s.t0 + (fr[j] == null ? Math.min(s.dur * 0.75, s.dur - 0.05) : Math.min(s.dur * fr[j], s.dur - 0.04));
+        const d = await page.evaluate((t) => { window.renderAt(t); return window.grab(0.85); }, T);
+        fs.writeFileSync(path.join(STILLS, `shot_${String(s.id).padStart(2, '0')}${FRAMES ? '_' + j : ''}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
+      }
     }
     await browser.close(); srv.close(); return;
   }

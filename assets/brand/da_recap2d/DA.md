@@ -71,3 +71,20 @@ Préréglage technique : `style.json` (dans ce dossier).
   format 9:16 (1080×1920), même DA (cartoon 2D chibi, gros contours brun foncé, couleurs saturées, fond simple),
   visage du personnage en gros plan, expression forte, 1 élément-clé de l'histoire, 2 à 4 mots d'accroche en français
   (gros texte blanc/jaune contour noir), zone du bas libre pour l'interface TikTok.
+
+## Animation — règles anti-statique / anti-incohérence (depuis la vidéo n°3)
+Le moteur anime désormais tout seul chaque personnage (respiration, balancement, bras qui bougent, tête qui penche) et
+**joue l'émotion** : `joy` sautille, `rage` tremble, `shock` sursaute, `cry` sanglote, `think` penche la tête…
+Chaque plan doit en plus contenir **au moins une action** :
+* `acts=[dict(type=…, at=s, dur=s)]` : `jump`, `punch`, `wave`, `nod`, `raise` (bras en l'air), `fall` (tombe, `dir=±1`), `stomp`.
+* `to=dict(x=…, at=…, dur=…)` : le personnage **marche** jusqu'à un point (jambes animées, se tourne dans le bon sens).
+* `poseAt=[t, pose]` : changement de pose **fluide** ; `exprAt=[t, expr]` : changement d'expression ; `flipAt=t` : se retourne.
+* `on="<id>"` : le personnage **suit un accessoire qui bouge** (bateau, voiture, capsule…) : il monte dedans, avance et tangue avec lui.
+  Ex. bateau : `props=[dict(type="rowboat", id="boat", …, front=True)]` + `A("luffy", …, sit=True, on="boat")`.
+* Caméra : si aucun `cam` n'est donné, chaque plan a automatiquement un zoom avant, arrière ou un travelling.
+
+Contrôle qualité obligatoire avant le rendu final :
+1. `python3 director/recap2d/build.py projects/<p> --stills` → `projects/<p>/check_sheet.jpg` (début / milieu / fin de **chaque** plan),
+   à relire pour vérifier mouvement et continuité (personne qui flotte, objet qui part seul, personnage hors cadre…).
+2. Les avertissements `LINT` doivent être corrigés (accessoire en mouvement sans passager, personnage assis sur rien,
+   hors champ, plan long sans action). `--strict` bloque le rendu tant qu'il en reste.

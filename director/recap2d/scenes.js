@@ -294,3 +294,5 @@ const PROPS = {
 };
 
 Object.assign(window, { BG, PROPS, GROUND });
+
+Object.assign(PROP_MOTION, { boat: (p, t) => ({ dx: (p.vx || 0) * t, dy: Math.sin(t * 2) * 8 }), car: (p, t) => ({ dx: (p.vx || 0) * t }) });

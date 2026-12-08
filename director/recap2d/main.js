@@ -1,5 +1,6 @@
 // Recap 2D — timeline: shots (bg + props + actors + fx), camera push-in, and the 3 text layers.
 'use strict';
+
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 let DATA = null;
@@ -26,7 +27,8 @@ function symbol(c, s, x, y, t) { // floating bubble symbols ("!!!", "?", "#@!")
 
 function drawShot(c, sh, t) {
   const d = sh.dur;
-  const cam = Object.assign({ z0: 1.0, z1: 1.07, fx: 540, fy: 1000, px: 0, py: 0 }, sh.cam || {});
+  const dflt = (sh.id || 0) % 3 === 0 ? { z0: 1.0, z1: 1.09 } : (sh.id || 0) % 3 === 1 ? { z0: 1.09, z1: 1.0 } : { z0: 1.05, z1: 1.05, px: ((sh.id || 0) % 2 ? -1 : 1) * 40 };
+  const cam = Object.assign({ z0: 1.0, z1: 1.07, fx: 540, fy: 1000, px: 0, py: 0 }, sh.cam || dflt);
   const k = easeInOut(t / d) * 0.85 + (t / d) * 0.15;
   const z = lerp(cam.z0, cam.z1, k);
   c.save();
@@ -37,12 +39,29 @@ function drawShot(c, sh, t) {
   for (const p of sh.props || []) if (!p.front && t >= (p.at || 0)) PROPS[p.type](c, p, t - (p.at || 0));
   for (const a of sh.actors || []) {
     if (t < (a.at || 0)) continue;
-    const o = Object.assign({}, a, { t: t - (a.at || 0) });
-    if (a.enter) { const e = easeOut((t - (a.at || 0)) / 0.45); o.x = a.x + (a.enter === 'left' ? -700 : a.enter === 'right' ? 700 : 0) * (1 - e); o.y = a.y + (a.enter === 'up' ? 400 : 0) * (1 - e); }
+    const lt = t - (a.at || 0);
+    const o = Object.assign({}, a, { t: lt });
+    if (a.enter) { const e = easeOut(lt / 0.45); o.x = a.x + (a.enter === 'left' ? -700 : a.enter === 'right' ? 700 : 0) * (1 - e); o.y = a.y + (a.enter === 'up' ? 400 : 0) * (1 - e); if (e < 1 && a.enter !== 'up') o.stepping = true; }
+    if (a.to) { // walk/move to another spot: {x, y, at, dur}
+      const k = clamp((t - (a.to.at || 0)) / (a.to.dur || 0.8), 0, 1), e = easeInOut(k);
+      o.x = lerp(o.x, a.to.x != null ? a.to.x : a.x, e); o.y = lerp(o.y, a.to.y != null ? a.to.y : a.y, e);
+      if (k > 0 && k < 1 && !a.to.glide) o.stepping = true;
+      if (a.to.x != null && k > 0 && k < 1 && a.to.face !== false) o.flip = a.to.x < a.x;
+    }
     if (a.exprAt && t >= a.exprAt[0]) o.expr = a.exprAt[1];
-    if (a.poseAt && t >= a.poseAt[0]) o.pose = a.poseAt[1];
+    if (a.flipAt && t >= a.flipAt) o.flip = !a.flip;
+    if (a.poseAt) { // smooth pose transition (0.22 s)
+      const k = clamp((t - a.poseAt[0]) / 0.22, 0, 1);
+      if (k > 0) { const P0 = POSES[a.pose || 'stand'], P1 = POSES[a.poseAt[1]]; o.pose = k < 0.5 ? a.pose : a.poseAt[1]; o.poseObj = { L: P0.L.map((v, i) => i < 2 ? lerp(v, P1.L[i], easeOut(k)) : (k < 0.5 ? v : P1.L[i])), R: P0.R.map((v, i) => i < 2 ? lerp(v, P1.R[i], easeOut(k)) : (k < 0.5 ? v : P1.R[i])) }; }
+    }
+    c.save();
+    if (a.on) { // ride a prop: follow its motion
+      const p = (sh.props || []).find(q => q.id === a.on);
+      if (p) { const m = (PROP_MOTION[p.type] || (() => ({})))(p, t - (p.at || 0)); c.translate(p.x, p.y); c.translate(m.dx || 0, m.dy || 0); c.rotate(m.rot || 0); c.translate(-p.x, -p.y); }
+    }
     drawPerson(c, a.c, o);
-    if (a.sym && t >= (a.symAt || 0.15)) symbol(c, a.sym, a.x + (a.symDx || 0), a.y - 1130 * (a.scale || 1) * (a.c.includes('kid') ? 0.66 : 1), t - (a.symAt || 0.15));
+    if (a.sym && t >= (a.symAt || 0.15)) symbol(c, a.sym, o.x + (a.symDx || 0), o.y - 1130 * (a.scale || 1) * (a.c.includes('kid') ? 0.66 : 1), t - (a.symAt || 0.15));
+    c.restore();
   }
   for (const p of sh.props || []) if (p.front && t >= (p.at || 0)) PROPS[p.type](c, p, t - (p.at || 0));
   c.restore();

@@ -53,21 +53,60 @@ function drawPerson(c, name, o) {
   const col = (x) => sil ? '#16131E' : x;
   const lw = 9;
   c.save();
-  // walking / bob
-  let bob = Math.sin(t * 2.4 + (o.seed || 0)) * 4;
+  // ---- body motion: idle life + expression-driven acting + timed actions (o.acts) ----
+  const E = o.expr || 'neutral', seed = o.seed || (o.x || 0) * 0.013, still = !!o.still;
+  let bob = still ? 0 : Math.sin(t * 2.4 + seed) * 5, hop = 0, lean = o.lean || 0, tilt = 0, trem = 0;
   let ph = 0;
-  if (o.walk) { ph = t * 9; bob = -Math.abs(Math.sin(ph)) * 16; }
+  const stepping = o.walk || o.stepping;
+  if (stepping) { ph = t * 9; bob = -Math.abs(Math.sin(ph)) * 16; }
+  if (!still && !stepping) {
+    tilt = Math.sin(t * 1.3 + seed) * 0.035;
+    if (E === 'joy' || E === 'love') hop = -Math.abs(Math.sin(t * 6.5 + seed)) * 20;
+    else if (E === 'happy') hop = -Math.abs(Math.sin(t * 3.2 + seed)) * 8;
+    if (E === 'rage' || E === 'angry') trem = Math.sin(t * 55) * 4;
+    if (E === 'cry') { hop = -Math.abs(Math.sin(t * 9)) * 7; tilt = 0.07 + Math.sin(t * 9) * 0.02; }
+    if (E === 'shock') { const k = clamp(t / 0.32, 0, 1); hop = -Math.sin(k * Math.PI) * 70; lean -= 0.06 * Math.sin(k * Math.PI); trem = t > 0.32 ? Math.sin(t * 40) * 2.5 : 0; }
+    if (E === 'think') tilt = 0.1 + Math.sin(t * 1.5) * 0.04;
+    if (E === 'worried' || E === 'sad') lean += Math.sin(t * 1.6 + seed) * 0.025;
+    if (E === 'smirk' || E === 'cold') tilt = -0.06 + Math.sin(t * 1.1) * 0.02;
+    if (E === 'determined') lean += 0.015 + Math.sin(t * 2) * 0.01;
+  }
+  let armOv = null, rotAct = 0;
+  for (const a of o.acts || []) { // {at, type, dur}
+    const d = a.dur || 0.5, k = (t - (a.at || 0)) / d; if (k < 0) continue; const kk = clamp(k, 0, 1), arc = Math.sin(kk * Math.PI);
+    if (a.type === 'jump' && k <= 1) hop -= arc * (a.h || 130);
+    if (a.type === 'nod' && k <= 1) tilt += Math.sin(kk * Math.PI * 4) * 0.09;
+    if (a.type === 'punch' && k <= 1) armOv = { R: [lerp(150, 470, arc), lerp(-560, -700, arc), 1] };
+    if (a.type === 'wave' && k <= 1) armOv = { R: [235 + Math.sin(kk * Math.PI * 6) * 45, -900, -1] };
+    if (a.type === 'raise') armOv = { R: [lerp(142, 300, easeOut(kk)), lerp(-338, -900, easeOut(kk)), -1], L: [lerp(-142, -300, easeOut(kk)), lerp(-338, -900, easeOut(kk)), -1] };
+    if (a.type === 'fall') rotAct = (a.dir || 1) * (o.flip ? -1 : 1) * Math.PI / 2 * easeOut(kk); // dir 1 = towards screen-right
+    if (a.type === 'stomp' && k <= 1) trem += Math.sin(kk * 60) * 10 * (1 - kk);
+  }
   const dx = o.walk ? o.walk * t * 140 : 0;
-  c.translate(o.x + dx, o.y);
-  if (o.rot) c.rotate(o.rot);
-  c.scale(s * (o.flip ? -1 : 1), s);
+  const pop = o.noPop ? 1 : lerp(0.9, 1, easeBack(t / 0.22));
+  c.translate(o.x + dx + trem, o.y);
+  if (o.rot || rotAct) c.rotate((o.rot || 0) + rotAct);
+  c.scale(s * pop * (o.flip ? -1 : 1), s * pop);
   if (o.shake) c.translate(Math.sin(t * 70) * 6, 0);
   // ground shadow
-  if (!o.noGround) { ell(c, 0, 0, 190, 30); c.fillStyle = 'rgba(0,0,0,0.28)'; c.fill(); }
+  if (!o.noGround) { ell(c, 0, 0, 190 * (1 + hop / 400), 30); c.fillStyle = 'rgba(0,0,0,0.28)'; c.fill(); }
   const sit = o.pose === 'sit' || o.sit;
   const sitDy = sit ? 190 : 0;
-  c.translate(0, bob + sitDy);
-  const pose = POSES[o.pose] || POSES.stand;
+  c.translate(0, bob + hop + sitDy);
+  if (lean) c.rotate(lean);
+  if (!still) { const br = Math.sin(t * 2.2 + seed) * 0.012; c.translate(0, -380); c.scale(1 - br * 0.5, 1 + br); c.translate(0, 380); }
+  const base = o.poseObj || POSES[o.pose] || POSES.stand;
+  const pose = {};
+  for (const side of ['L', 'R']) { // idle arm sway, bigger when acting
+    const sg = side === 'R' ? 1 : -1; let [x, y, b] = (armOv && armOv[side]) || base[side];
+    if (!still) {
+      const amp = E === 'joy' || E === 'love' ? 28 : E === 'rage' || E === 'angry' ? 6 : 9, sp = E === 'joy' || E === 'love' ? 6.5 : 1.9;
+      x += Math.sin(t * sp + seed + sg) * amp * 0.6; y += Math.cos(t * sp * 1.1 + seed + sg * 2) * amp;
+      if (E === 'rage' || E === 'angry') { x += Math.sin(t * 50 + sg) * 5; y += Math.cos(t * 47) * 5; }
+    }
+    pose[side] = [x, y, b];
+  }
+  o = Object.assign({}, o, { _tilt: tilt });
   const back = !!o.back;
   const OUTC = sil ? '#0A0910' : OUT;
 
@@ -113,8 +152,10 @@ function drawPerson(c, name, o) {
   const armsBefore = !['shock', 'think', 'wave', 'fistup'].includes(o.pose);
   const drawArmsNow = () => arms(c, ch, pose, o, col, OUTC, lw, ph, sil);
   if (armsBefore) drawArmsNow();
+  c.save(); if (o._tilt) { c.translate(0, -680); c.rotate(o._tilt); c.translate(0, 680); }
   head(c, ch, o, col, OUTC, lw, t, back, sil);
   if (window.extraFront) extraFront(c, ch, o, col, OUTC, lw, t, back, sil);
+  c.restore();
   if (!armsBefore) drawArmsNow();
   c.restore();
 }
@@ -168,7 +209,7 @@ function arms(c, ch, pose, o, col, OUTC, lw, ph, sil) {
   for (const side of ['L', 'R']) {
     const sg = side === 'R' ? 1 : -1;
     let [tx, ty, b] = pose[side];
-    if (o.walk && (o.pose || 'stand') === 'stand') tx += Math.sin(ph) * 50 * sg * (side === 'R' ? 1 : -1);
+    if ((o.walk || o.stepping) && (o.pose || 'stand') === 'stand') tx += Math.sin(ph) * 50 * sg * (side === 'R' ? 1 : -1);
     const sx = sg * (ch.female ? 100 : 114), sy = -625;
     if (ch.oneArm && side === 'L') { capsule(c, sx, sy, sx - 30, sy + 110, aw + 14); fillStroke(c, col(ch.top.color), lw, OUTC); continue; }
     const { ex, ey, hx, hy } = ik(sx, sy, tx, ty, l1, l2, b * -sg);

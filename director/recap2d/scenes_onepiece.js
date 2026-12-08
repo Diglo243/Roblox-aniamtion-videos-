@@ -100,11 +100,14 @@ Object.assign(PROPS, {
     c.restore();
   },
   rowboat(c, p, t) {
-    const x = p.x + (p.vx || 0) * t, y = p.y + Math.sin(t * 2.2) * 10, s = p.s || 1; c.save(); c.translate(x, y); c.rotate(Math.sin(t * 2.2) * 0.03); c.scale(s, s);
+    const m = PROP_MOTION.rowboat(p, t), s = p.s || 1; c.save(); c.translate(p.x + m.dx, p.y + m.dy); c.rotate(m.rot); c.scale(s, s);
     c.beginPath(); c.moveTo(-260, -70); c.lineTo(260, -70); c.quadraticCurveTo(230, 60, 140, 70); c.lineTo(-140, 70); c.quadraticCurveTo(-230, 60, -260, -70); c.closePath(); fillStroke(c, '#9C6A3A', 10);
     c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 5; for (const y2 of [-20, 25]) { c.beginPath(); c.moveTo(-235, y2); c.lineTo(235, y2); c.stroke(); }
-    c.fillStyle = vgrad(c, 40, 140, [[0, 'rgba(46,143,208,0.95)'], [1, 'rgba(27,94,156,0.95)']]); c.fillRect(-400, 45, 800, 160);
     c.restore();
+    // water line in front of the hull, full width, so the boat sits IN the sea
+    const wy = p.y + m.dy + 40 * s; c.fillStyle = 'rgba(30,120,200,0.92)'; c.beginPath(); c.moveTo(0, H); c.lineTo(0, wy);
+    for (let x = 0; x <= W; x += 30) c.lineTo(x, wy + Math.sin(t * 3 + x * 0.015) * 9); c.lineTo(W, H); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 5; i++) c.fillRect(((i * 251 + t * 50) % (W + 200)) - 100, wy + 30 + i * 40, 110, 6);
   },
   jolly(c, p, t) { // waving pirate flag with a straw-hat skull
     const s = p.s || 1; c.save(); c.translate(p.x, p.y); c.scale(s, s);
@@ -172,4 +175,9 @@ Object.assign(PROPS, {
     for (let i = 0; i < 10; i++) { const by = y - 40 - ((t * 260 + i * 90) % 500); if (by < y - 520) continue; ell(c, 480 + Math.sin(i * 2 + t * 3) * 120, by + 600, 12 + (i % 3) * 6, 12 + (i % 3) * 6); c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,0.7)'; c.stroke(); }
   },
   vs(c, p, t) { const k = easeBack(t / 0.3); c.save(); c.translate(p.x || 540, p.y || 900); c.scale(k, k); c.rotate(-0.08); c.font = '900 150px Poppins'; c.textAlign = 'center'; c.lineWidth = 18; c.strokeStyle = OUT; c.strokeText(p.text || 'VS', 0, 0); c.fillStyle = p.col || '#FFD21F'; c.fillText(p.text || 'VS', 0, 0); c.restore(); },
+});
+
+Object.assign(PROP_MOTION, {
+  rowboat: (p, t) => ({ dx: (p.vx || 0) * t, dy: Math.sin(t * 2.2) * 10, rot: Math.sin(t * 2.2) * 0.03 }),
+  seaking: (p, t) => ({ dy: 380 * (p.s || 1) * (1 - easeOut(t / 0.7)) }),
 });
