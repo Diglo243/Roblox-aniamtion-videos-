@@ -7,7 +7,8 @@ Préréglage technique : `style.json` (dans ce dossier).
 ## Format & histoire
 * **Vertical 9:16**, **90–105 s**, biographie / « lore » d'un personnage racontée à la 3e personne
   par une voix off FR rapide et dramatique : enfance → drame → ascension → trahison → fin amère.
-* **Hook** dès la 1re seconde (plan fort + chiffre/drame : « Pendant 9 ans… »).
+* **Hook** dès la 1re seconde : la voix énonce un fait choc sur le personnage **sans le nommer**
+  (le nom vient juste après), et l'image ouvre sur un **gros plan du visage** du personnage.
 * **Fin systématique** : bulle blanche « 💬 QUEL PERSONNAGE ENSUITE ? » en haut + pastille rouge
   **ABONNE-TOI** en bas, sur un plan calme de nuit.
 
