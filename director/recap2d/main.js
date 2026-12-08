@@ -53,7 +53,7 @@ function drawShot(c, sh, t) {
   if (sh.label) label(c, sh.label, t);
   if (sh.label2) label(c, sh.label2, t);
   if (sh.stamp) stamp(c, sh.stamp, t);
-  if (sh.outro) outro(c, t);
+  if (sh.outro) outro(c, t, sh.outro);
 }
 
 const LABEL_COL = { info: '#FFFFFF', lieu: '#FFD21F', positif: '#3DDC6B', danger: '#FF4D6D', autre: '#A47BFF', rose: '#FF8FB8' };
@@ -79,7 +79,8 @@ function stamp(c, S, t) {
   c.fillStyle = '#D62828'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.text, 0, 4);
   c.restore(); c.textBaseline = 'alphabetic';
 }
-function outro(c, t) {
+function outro(c, t, O) {
+  const l1 = (O && O.l1) || 'QUEL PERSONNAGE', l2 = (O && O.l2) || 'ENSUITE ?';
   const k = easeBack((t - 0.1) / 0.3); if (t < 0.1) return;
   c.save(); c.translate(540, 0.205 * H); c.scale(k, k);
   rr(c, -330, -88, 660, 176, 34); c.fillStyle = '#FFFFFF'; c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 24; c.fill(); c.shadowColor = 'transparent';
@@ -87,7 +88,7 @@ function outro(c, t) {
   // speech-bubble icon
   ell(c, -232, -26, 30, 24); c.fillStyle = '#1A1A22'; c.fill(); poly(c, [[-250, -6], [-262, 14], [-232, 0]]); c.fill();
   c.fillStyle = '#1A1A22'; c.font = '800 44px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText('QUEL PERSONNAGE', 20, -26); c.fillText('ENSUITE ?', 0, 32);
+  c.fillText(l1, 20, -26); c.fillText(l2, 0, 32);
   c.restore();
   const k2 = easeBack((t - 0.45) / 0.3); if (t < 0.45) return;
   c.save(); c.translate(540, 0.885 * H); c.scale(k2 * (1 + Math.sin(t * 6) * 0.03), k2 * (1 + Math.sin(t * 6) * 0.03));

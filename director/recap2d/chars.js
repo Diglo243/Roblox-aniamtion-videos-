@@ -59,6 +59,7 @@ function drawPerson(c, name, o) {
   if (o.walk) { ph = t * 9; bob = -Math.abs(Math.sin(ph)) * 16; }
   const dx = o.walk ? o.walk * t * 140 : 0;
   c.translate(o.x + dx, o.y);
+  if (o.rot) c.rotate(o.rot);
   c.scale(s * (o.flip ? -1 : 1), s);
   if (o.shake) c.translate(Math.sin(t * 70) * 6, 0);
   // ground shadow
@@ -84,6 +85,7 @@ function drawPerson(c, name, o) {
   for (const [x1, y1, x2, y2] of legs) {
     capsule(c, x1, y1, x2, y2, legW); fillStroke(c, skirt ? col(ch.skin) : pantsCol, lw, OUTC);
     if (!sil && !skirt) { capsule(c, x1 + 18, y1, x2 + 18, y2, 22); c.fillStyle = 'rgba(0,0,0,0.12)'; c.fill(); }
+    if (ch.shorts && !skirt) { const mx = lerp(x1, x2, 0.52), my = lerp(y1, y2, 0.52); capsule(c, mx, my, x2, y2, legW - 16); fillStroke(c, col(ch.skin), lw, OUTC); }
   }
   if (sit) { rr(c, -100, -410, 200, 90, 40); fillStroke(c, skirt ? col(ch.top.color) : pantsCol, lw, OUTC); }
   // shoes
@@ -168,6 +170,7 @@ function arms(c, ch, pose, o, col, OUTC, lw, ph, sil) {
     let [tx, ty, b] = pose[side];
     if (o.walk && (o.pose || 'stand') === 'stand') tx += Math.sin(ph) * 50 * sg * (side === 'R' ? 1 : -1);
     const sx = sg * (ch.female ? 100 : 114), sy = -625;
+    if (ch.oneArm && side === 'L') { capsule(c, sx, sy, sx - 30, sy + 110, aw + 14); fillStroke(c, col(ch.top.color), lw, OUTC); continue; }
     const { ex, ey, hx, hy } = ik(sx, sy, tx, ty, l1, l2, b * -sg);
     const skin = col(ch.skin);
     capsule(c, sx, sy, ex, ey, aw); fillStroke(c, sleeve > 0.99 ? col(ch.top.color) : skin, lw, OUTC);
