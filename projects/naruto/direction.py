@@ -50,7 +50,7 @@ WORD_FIX = {9: "amour,", 45: "Hokage,", 56: "queues", 113: "Hokage.", 149: "Jira
 
 SHOTS = [
     # --- hook: face first
-    dict(w=0, bg="konoha", bgo={"tod": "sunset"}, actors=[CU("naruto", "determined", acts=[act("nod", 0.5, 0.6)])], label=L("NARUTO", "lieu", size=56, y=0.1), cam=CAMCU),
+    dict(w=0, bg="konoha", bgo={"tod": "sunset"}, actors=[CU("naruto", "determined", acts=[act("nod", 0.5, 0.6)])], label=L("NARUTO", "lieu", size=38, y=0.63), cam=CAMCU),
     dict(w=3, bg="spotlight", actors=[A("naruto_kid", 540, "sad", "sad", s=1.15, exprAt=[0.6, "cry"])], label=L("SANS PARENTS", "danger")),
     dict(w=5, bg="konoha", actors=[A("kid_a", 760, "stand", "happy", s=1.0, to=dict(x=1150, at=0.1, dur=1.0)), A("naruto_kid", 300, "reach", "worried", s=1.0)], label=L("SANS AMIS", "danger")),
     dict(w=8, bg="konoha", bgo={"tod": "night"}, fx=["rain"], actors=[A("naruto_kid", 540, "sad", "cry", s=1.05)], label=L("SANS AMOUR", "danger"), cam=CAMIN),

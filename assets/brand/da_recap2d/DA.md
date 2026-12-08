@@ -88,3 +88,8 @@ Contrôle qualité obligatoire avant le rendu final :
    à relire pour vérifier mouvement et continuité (personne qui flotte, objet qui part seul, personnage hors cadre…).
 2. Les avertissements `LINT` doivent être corrigés (accessoire en mouvement sans passager, personnage assis sur rien,
    hors champ, plan long sans action). `--strict` bloque le rendu tant qu'il en reste.
+
+## Plan d'ouverture (depuis la vidéo Naruto)
+* 1er plan = **gros plan du visage** du personnage, rien d'autre de gros à l'écran.
+* Son nom en **petite étiquette (taille 38) posée devant sa poitrine** (`label=L("NOM", "lieu", size=38, y=0.63)`),
+  jamais en grand au-dessus ni derrière sa tête.
