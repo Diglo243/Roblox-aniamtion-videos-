@@ -1,10 +1,10 @@
 # Top 10 personnages manga — scripts voix off
 
-Format : ~1 min 15 (≈ 230 mots : débit réel mesuré de la voix « Guillaume » ≈ 3 mots/s), 3e personne, intro choc (un fait marquant, SANS dire le nom) → nom → enfance → drame → tournant →
+Format : ~1 min 15 (≈ 230 mots : débit réel mesuré de la voix « Guillaume » ≈ 3 mots/s), 3e personne, intro choc (nom + fait marquant) → nom → enfance → drame → tournant →
 apogée → phrase-choc finale → appel à commenter. À coller tel quel dans ElevenLabs.
 
-Règle d'ouverture (depuis #2) : la 1re phrase énonce un fait fort sur le personnage sans le nommer ; à l'image, on ouvre sur un gros plan de son visage dès la 1re seconde. Débit réel mesuré : ~3 mots/s → viser ~230 mots.
-Structure « qui fait réagir » (depuis #2) : fait-choc sans nom → nom → vraie vie en accéléré → ce que les fans adorent (moments cultes) → ce que les haters reprochent → drame / révélation → question clivante en commentaire.
+Règle d'ouverture (depuis #2) : la 1re phrase commence par le NOM du personnage + un fait fort ; à l'image, gros plan de son visage dès la 1re seconde. Après l'intro, une ligne avec seulement son nom complet (ex. « Monkey D. Luffy. »). Débit réel mesuré : ~3 mots/s → viser ~230 mots.
+Structure « qui fait réagir » (depuis #2) : nom + fait-choc → nom complet seul → vraie vie en accéléré → ce que les fans adorent (moments cultes) → ce que les haters reprochent → drame / révélation → question clivante en commentaire.
 
 Ordre de sortie conseillé : 1 → 10.
 
@@ -37,9 +37,9 @@ Dis-moi en commentaire quel personnage tu veux qu'on raconte ensuite.
 **Hashtags :** #onepiece #luffy #manga #histoire
 **Image d'ouverture :** gros plan du visage de Luffy (sourire, cicatrice sous l'œil) dès la 1re seconde.
 
-Ce garçon a frappé un homme qui se prend pour un dieu. Devant des centaines de témoins. Et il n'a jamais regretté.
+Luffy a frappé un homme qui se prend pour un dieu. Devant des centaines de témoins. Et il n'a jamais regretté.
 Sa tête vaut trois milliards de berrys… et pourtant, il ne sait même pas nager.
-Lui, c'est Monkey D. Luffy.
+Monkey D. Luffy.
 Enfant, il se taillade la joue pour impressionner un pirate : Shanks le Roux. Le jour où un monstre marin veut le dévorer, Shanks le sauve… et y laisse son bras. Il lui confie son chapeau de paille : « Rends-le-moi quand tu seras un grand pirate. »
 À dix-sept ans, Luffy part seul, sur une simple barque. Son rêve : devenir le Roi des pirates.
 Ses fans l'adorent pour une raison : il n'abandonne jamais personne. Quand Nami lui demande de l'aide en pleurant, il pose son chapeau sur sa tête… et démolit le repaire d'Arlong. Quand Robin hurle qu'elle veut vivre, il déclare la guerre au Gouvernement Mondial.
