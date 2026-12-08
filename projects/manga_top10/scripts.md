@@ -1,9 +1,10 @@
 # Top 10 personnages manga — scripts voix off
 
-Format : ~1 min 15 (≈ 250 mots au débit de la voix « Guillaume », 3,35 mots/s), 3e personne, intro choc (un fait marquant, SANS dire le nom) → nom → enfance → drame → tournant →
+Format : ~1 min 15 (≈ 230 mots : débit réel mesuré de la voix « Guillaume » ≈ 3 mots/s), 3e personne, intro choc (un fait marquant, SANS dire le nom) → nom → enfance → drame → tournant →
 apogée → phrase-choc finale → appel à commenter. À coller tel quel dans ElevenLabs.
 
 Règle d'ouverture (depuis #2) : la 1re phrase énonce un fait fort sur le personnage sans le nommer ; à l'image, on ouvre sur un gros plan de son visage dès la 1re seconde. Débit réel mesuré : ~3 mots/s → viser ~230 mots.
+Structure « qui fait réagir » (depuis #2) : fait-choc sans nom → nom → vraie vie en accéléré → ce que les fans adorent (moments cultes) → ce que les haters reprochent → drame / révélation → question clivante en commentaire.
 
 Ordre de sortie conseillé : 1 → 10.
 
@@ -32,23 +33,21 @@ Dis-moi en commentaire quel personnage tu veux qu'on raconte ensuite.
 
 ## 2. Luffy — One Piece
 
-**Titre :** Il a tout perdu… sauf son chapeau de paille 👒
+**Titre :** Il a frappé un « dieu »… et ne s'est jamais excusé 👊
 **Hashtags :** #onepiece #luffy #manga #histoire
+**Image d'ouverture :** gros plan du visage de Luffy (sourire, cicatrice sous l'œil) dès la 1re seconde.
 
-Ce garçon a la tête mise à prix à plus de trois milliards… et la moitié du monde le prend encore pour un idiot.
+Ce garçon a frappé un homme qui se prend pour un dieu. Devant des centaines de témoins. Et il n'a jamais regretté.
+Sa tête vaut trois milliards de berrys… et pourtant, il ne sait même pas nager.
 Lui, c'est Monkey D. Luffy.
-À sept ans, il s'entaille la joue au couteau, juste pour prouver son courage à un pirate : Shanks le Roux.
-Puis il croque par erreur un fruit du démon. Son corps devient élastique comme du caoutchouc… mais il ne pourra plus jamais nager.
-Attaqué par un monstre marin, il est sauvé par Shanks… qui y laisse son bras.
-Avant de partir, il lui confie son chapeau de paille : « Tu me le rendras quand tu seras devenu un grand pirate. »
-Il grandit avec un frère de cœur : Ace.
-À dix-sept ans, Luffy part seul sur une barque. Son rêve : devenir le Roi des pirates.
-Il réunit un équipage de rejetés… et ensemble, ils défient le Gouvernement Mondial.
-Mais à Marineford, tout s'effondre. Ace se jette devant un poing de lave pour le protéger… et meurt dans ses bras.
-Luffy est brisé. Il disparaît deux ans pour devenir plus fort.
-À son retour, il renverse Kaido, la créature la plus forte du monde. Et la vérité éclate : son fruit n'a jamais été du caoutchouc. C'est celui de Nika, le dieu du Soleil que le Gouvernement cachait depuis huit siècles.
-Aujourd'hui, il est l'un des quatre Empereurs des mers… et il porte toujours le chapeau de Shanks.
-Dis-moi en commentaire quel personnage tu veux qu'on raconte ensuite.
+Enfant, il se taillade la joue pour impressionner un pirate : Shanks le Roux. Le jour où un monstre marin veut le dévorer, Shanks le sauve… et y laisse son bras. Il lui confie son chapeau de paille : « Rends-le-moi quand tu seras un grand pirate. »
+À dix-sept ans, Luffy part seul, sur une simple barque. Son rêve : devenir le Roi des pirates.
+Ses fans l'adorent pour une raison : il n'abandonne jamais personne. Quand Nami lui demande de l'aide en pleurant, il pose son chapeau sur sa tête… et démolit le repaire d'Arlong. Quand Robin hurle qu'elle veut vivre, il déclare la guerre au Gouvernement Mondial.
+Mais ses haters sont sans pitié. Ils disent qu'il est bête. Qu'il gagne grâce à ses amis. Qu'il ne tue jamais personne.
+Pourtant, à Marineford, il a tout perdu. Son frère Ace meurt dans ses bras.
+Deux ans plus tard, face à Kaido, la vérité éclate : son fruit n'était pas du caoutchouc. C'était celui de Nika, un dieu que le Gouvernement cachait depuis huit cents ans.
+Cheveux blancs, rire géant… Pour certains, c'est génial. Pour d'autres, c'est ridicule.
+Alors dis-moi en commentaire : Luffy, génie ou idiot ?
 
 ---
 
