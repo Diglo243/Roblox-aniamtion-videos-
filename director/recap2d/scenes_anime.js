@@ -122,7 +122,7 @@ Object.assign(PROPS, {
     c.fillStyle = g; c.fillRect(Math.min(p.x, x2), p.y - w - wob, Math.abs(x2 - p.x), 2 * (w + wob));
     ell(c, x2, p.y, w * 1.4, w * 1.4); c.fillStyle = 'rgba(200,240,255,0.9)'; c.fill();
   },
-  baby(c, p, t) { c.save(); c.translate(p.x, p.y); ell(c, 0, 0, 80, 60); fillStroke(c, '#F5F1E6', 7); ell(c, 0, -60, 52, 50); fillStroke(c, '#F1C08F', 7); c.fillStyle = '#151217'; poly(c, [[-52, -78], [-36, -130], [-8, -100], [14, -140], [40, -104], [54, -76], [30, -96], [0, -92], [-26, -96]]); c.fill();
+  baby(c, p, t) { c.save(); c.translate(p.x, p.y); ell(c, 0, 0, 80, 60); fillStroke(c, '#F5F1E6', 7); ell(c, 0, -60, 52, 50); fillStroke(c, '#F1C08F', 7); c.fillStyle = p.hair || '#151217'; poly(c, [[-52, -78], [-36, -130], [-8, -100], [14, -140], [40, -104], [54, -76], [30, -96], [0, -92], [-26, -96]]); c.fill();
     ell(c, -18, -60, 6, 7); c.fill(); ell(c, 18, -60, 6, 7); c.fill(); c.beginPath(); c.arc(0, -46, 12, 0.2, Math.PI - 0.2); c.lineWidth = 4; c.strokeStyle = OUT; c.stroke(); c.restore(); },
   villains_ring(c, p, t) { const L = [['raditz', 150, 900], ['freezer', 920, 820], ['cell', 170, 1700], ['raditz', 930, 1700]]; L.forEach(([n, x, y], i) => drawPerson(c, n, { x, y, scale: 0.5, shadow: true, eyes: '#FF2B2B', t: t + i, pose: 'cross', flip: x > 540 })); },
 });

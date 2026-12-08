@@ -98,11 +98,11 @@ def lint(shots):
             if a.get("sit") and not a.get("on") and s.get("bg") not in ("interior", "cell", "spotlight", "red", "dark", "war", "gold"):
                 issues.append(f"{tag}: {a['c']} sits on nothing")
             x = a.get("x", 540)
-            if not a.get("enter") and not (40 <= x <= 1040):
+            if not (a.get("enter") or a.get("to")) and not (40 <= x <= 1040):
                 issues.append(f"{tag}: {a['c']} x={x} is off-screen")
         if s["dur"] > 2.2 and actors and all(a.get("expr", "neutral") in STATIC_EXPR and not (a.get("acts") or a.get("to") or a.get("poseAt") or a.get("exprAt") or a.get("enter") or a.get("walk")) for a in actors):
             issues.append(f"{tag}: long shot with only neutral, inactive actors — add acts/to/poseAt/exprAt")
-        if s["dur"] > 2.8 and not (s.get("cam") or s.get("shake") or any(a.get("acts") or a.get("to") or a.get("poseAt") for a in actors)):
+        if s["dur"] > 2.8 and not (s.get("cam") or s.get("shake") or any(a.get("acts") or a.get("to") or a.get("poseAt") or a.get("enter") for a in actors)):
             issues.append(f"{tag}: long shot without any action — split it or add an action")
     for i in issues:
         print("[recap2d] LINT:", i)

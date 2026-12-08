@@ -168,7 +168,7 @@ Object.assign(PROPS, {
   },
   crowd(c, p, t) { // silhouette crowd of given characters
     const n = p.n || 6, L = p.chars || ['marine'];
-    for (let i = 0; i < n; i++) { const x = (i + 0.5) * W / n + (hash(i) - 0.5) * 60; drawPerson(c, L[i % L.length], { x, y: p.y + (i % 2) * 40, scale: p.s || 0.55, shadow: true, eyes: p.eyes || null, t: t + i, flip: i % 2, pose: p.pose || 'stand' }); }
+    for (let i = 0; i < n; i++) { const x = (i + 0.5) * W / n + (hash(i) - 0.5) * 60; drawPerson(c, L[i % L.length], { x, y: p.y + (i % 2) * 40, scale: p.s || 0.55, shadow: !p.color, eyes: p.eyes || null, t: t + i * 0.37, seed: i * 1.7, flip: i % 2, pose: Array.isArray(p.pose) ? p.pose[i % p.pose.length] : (p.pose || 'stand'), expr: p.expr || 'neutral', noPop: true, acts: p.jump ? [{ type: 'jump', at: (i * 0.23) % 0.7, dur: 0.45, h: 90 }, { type: 'jump', at: 0.9 + (i * 0.19) % 0.6, dur: 0.45, h: 90 }] : null }); }
   },
   water(c, p, t) { // front water surface (for sinking)
     const y = p.y; c.fillStyle = 'rgba(30,110,190,0.78)'; c.beginPath(); c.moveTo(0, H); c.lineTo(0, y); for (let x = 0; x <= W; x += 40) c.lineTo(x, y + Math.sin(t * 4 + x * 0.02) * 14); c.lineTo(W, H); c.closePath(); c.fill();

@@ -24,3 +24,5 @@ projects/goku/input/*.mp3
 output/goku/
 projects/luffy/input/*.mp3
 output/luffy/
+projects/naruto/input/*.mp3
+output/naruto/
