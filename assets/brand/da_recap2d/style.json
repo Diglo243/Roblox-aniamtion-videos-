@@ -27,7 +27,6 @@
  "median_shot": 1.7,
  "cuts_per_min": [22, 32],
  "grade": {"saturation": 1.05, "contrast": 1.04, "brightness": -0.02},
- "music": {"bed": false},
- "sfx_gain_db": -18,
- "master_lufs": -11
+ "voice_only": true,
+ "voice_lufs": -14
 }

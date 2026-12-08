@@ -161,7 +161,8 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", raw], check=True)
         audio_in = audio_p
         amix = None
-        if sb.get("sfx"):
+        # channel rule: voice-over + picture only (no sound effects, no music) unless a style sets "voice_only": false
+        if sb.get("sfx") and prof.get("voice_only", True) is False:
             import sfx as sfxmod
             bed = os.path.join(work, "sfx_bed.wav")
             sfxmod.render_bed(sb["sfx"], timing["duration"], bed, prof.get("sfx_gain_db", -24.0))

@@ -57,9 +57,6 @@ Préréglage technique : `style.json` (dans ce dossier).
    « stamp » (échelle 1,4 → 1 + secousse) : « DÉJÀ MORT », « CRASH ! », « VIRÉ », « ACCUSÉ », « NON. »,
    « PIÈGE ». 1 tous les ~10–15 s, sur les retournements.
 
-## Son
-* Voix off FR, débit rapide (~2 changements de sous-titre/s), ton grave/dramatique.
-* **PAS de musique de fond** (choix de la chaîne, même si les références en ont une) : voix off seule +
-  quelques bruitages discrets.
-* Mix fort et compressé (≈ −9,6 dB RMS, crête 0 dB). SFX ponctuels : whoosh sur coupes, impact
-  sur tampons, sonnerie de téléphone, sirène, billets.
+## Son — règle de la chaîne
+* **Voix off seule** : ni musique de fond, ni effets sonores (même si les références en ont).
+  La voix est seulement normalisée en volume (−14 LUFS) pour TikTok.

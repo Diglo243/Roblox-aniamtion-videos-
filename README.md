@@ -79,11 +79,11 @@ angles de couverture — plan rapproché, contre-angle — sans couper les anima
 Fiche complète : `assets/brand/da_recap2d/DA.md` (+ préréglage `style.json`, planches de référence).
 En bref : illustration 2D cartoon à personnages chibi, décors vectoriels sombres (nuit / coucher de
 soleil violet), coupes sèches toutes les ~1,7 s, sous-titres jaunes MAJUSCULES mot par mot cumulatifs
-à 73 % de la hauteur, étiquettes-pastilles en haut, tampons rouges « choc », musique de fond
-continue, fin « QUEL PERSONNAGE ENSUITE ? » + « ABONNE-TOI ».
+à 73 % de la hauteur, étiquettes-pastilles en haut, tampons rouges « choc », voix off seule (pas de
+musique ni d'effets sonores), fin « QUEL PERSONNAGE ENSUITE ? » + « ABONNE-TOI ».
 
 Pipeline 2D associé : `director/recap2d/` (moteur Canvas 2D : personnages chibi, décors vectoriels,
-sous-titres cumulatifs, étiquettes, tampons, outro, musique synthétisée) :
+sous-titres cumulatifs, étiquettes, tampons, outro ; son = voix off seule) :
 ```
 python3 director/recap2d/build.py projects/<p>            # vidéo finale
 python3 director/recap2d/build.py projects/<p> --stills   # une image par plan (contrôle du cadrage)
@@ -107,6 +107,8 @@ plans écrite par le réalisateur, calée automatiquement sur la voix off :
 * Décors « ville colorée » : `town_plaza`, `shadow_wall`, `town_street`, `hills` (ville en
   contrebas, fissures, effondrement animé), `cave_entrance`, `cave`, `cross_section` (vue en coupe
   de la ville au-dessus du vide), `construction`, `school_new`.
+* **Règle de la chaîne : voix off seule, sans musique ni effets sonores** (`"voice_only": true` dans
+  `assets/brand/style.json`). Les effets synthétisés ci-dessous ne sont mixés que si un projet met `"voice_only": false`.
 * Effets sonores synthétisés (`director/sfx.py` : whoosh, grondement, craquement, boum, cloche,
   caisse, alarme, moteur, vent, battements de cœur, scintillement, foule…) mixés **à bas niveau**
   sous la voix (réglable via `sfx_gain_db`).

@@ -21,5 +21,6 @@
   ]
  },
  "max_shot_cut": 1.25,
+ "voice_only": true,
  "sfx_gain_db": -24
 }
