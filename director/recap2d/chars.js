@@ -72,6 +72,7 @@ function drawPerson(c, name, o) {
 
   // back hair (long)
   const hc = ch.hair || {};
+  if (window.extraBehind) extraBehind(c, ch, o, col, OUTC, lw, t, back, sil);
   if (!back) backHair(c, hc, col, OUTC, lw, t);
 
   // legs
@@ -111,6 +112,7 @@ function drawPerson(c, name, o) {
   const drawArmsNow = () => arms(c, ch, pose, o, col, OUTC, lw, ph, sil);
   if (armsBefore) drawArmsNow();
   head(c, ch, o, col, OUTC, lw, t, back, sil);
+  if (window.extraFront) extraFront(c, ch, o, col, OUTC, lw, t, back, sil);
   if (!armsBefore) drawArmsNow();
   c.restore();
 }
@@ -154,6 +156,7 @@ function torsoDetail(c, ch, back) {
   if (ch.necklace && !back) { c.beginPath(); c.arc(0, -660, 52, 0.25 * Math.PI, 0.75 * Math.PI); c.lineWidth = 5; c.strokeStyle = ch.necklace; c.stroke(); }
   // belt line
   if (tp.type !== 'dress' && tp.type !== 'jumpsuit') { c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(-140, -392, 280, 22); }
+  if (window.torsoExtra) torsoExtra(c, ch, back);
   c.restore();
 }
 
@@ -225,6 +228,7 @@ function hairBack(c, ch, col, OUTC, lw) {
   c.save(); headPath(c, ch); c.clip();
   const hcol = col(hc.color);
   if (hc.style === 'bald' || ch.mask) { c.restore(); return; }
+  if (window.ANIME_HAIR && ANIME_HAIR.has(hc.style)) { c.restore(); hairExtraFront(c, ch, col, OUTC, lw, 0); return; }
   c.fillStyle = hcol; const bottom = hc.style === 'long' || hc.style === 'bun' || hc.style === 'pony' ? -640 : hc.style === 'buzz' ? -760 : -730;
   c.fillRect(-200, -1100, 400, bottom + 1100);
   c.restore();
@@ -240,6 +244,7 @@ function capShape(c, color, OUTC, lw, back) {
 }
 
 function hairFront(c, ch, col, OUTC, lw, t) {
+  if (window.hairExtraFront && hairExtraFront(c, ch, col, OUTC, lw, t)) return;
   const hc = ch.hair, hcol = col(hc.color);
   if (hc.style === 'long' || hc.style === 'pony') {
     c.beginPath(); c.moveTo(-182, -800);
@@ -332,8 +337,10 @@ function face(c, ch, o, t) {
     c.lineWidth = ch.female ? 13 : 19; c.strokeStyle = ch.brows || OUT; c.lineCap = 'round'; c.stroke();
   }
   if (ch.mask) return;
+  if (window.faceExtra) faceExtra(c, ch, o, t);
   // nose
-  c.beginPath(); c.moveTo(lx * 1.2 - 4, -800); c.quadraticCurveTo(lx * 1.2 + 16, -770, lx * 1.2 - 8, -760); c.lineWidth = 6; c.strokeStyle = rgba(OUT, 0.75); c.stroke();
+  if (!ch.noNose) {
+  c.beginPath(); c.moveTo(lx * 1.2 - 4, -800); c.quadraticCurveTo(lx * 1.2 + 16, -770, lx * 1.2 - 8, -760); c.lineWidth = 6; c.strokeStyle = rgba(OUT, 0.75); c.stroke(); }
   if (ch.old) { for (const sg of [-1, 1]) { c.beginPath(); c.arc(sg * 64 + lx, -835, 58, sg > 0 ? -0.1 : Math.PI - 0.5, sg > 0 ? 0.5 : Math.PI + 0.1); c.lineWidth = 4; c.strokeStyle = rgba(OUT, 0.35); c.stroke(); } }
   // beard / stubble
   if (ch.beard) { c.save(); headPath(c, ch); c.clip(); c.beginPath(); c.moveTo(-175, -800); c.quadraticCurveTo(-150, -700, -60, -656); c.quadraticCurveTo(0, -640, 60, -656); c.quadraticCurveTo(150, -700, 175, -800); c.lineTo(175, -760); c.quadraticCurveTo(120, -790, 60, -770); c.quadraticCurveTo(0, -790, -60, -770); c.quadraticCurveTo(-120, -790, -175, -760); c.closePath(); c.fillStyle = rgba(ch.beard, 0.42); c.fill(); c.restore(); }

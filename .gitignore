@@ -20,3 +20,5 @@ projects/escaliers/input/*.mp3
 output/escaliers/
 projects/lucia/input/*.mp3
 output/lucia/
+projects/goku/input/*.mp3
+output/goku/
