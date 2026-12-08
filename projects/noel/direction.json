@@ -1,0 +1,2323 @@
+{
+ "cast": {
+  "nino": {
+   "name": "Nino",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f2c9a0",
+    "shirt": "#7b3fe4",
+    "shirtDesign": "bolt",
+    "trim": "#ffd23f",
+    "sleeves": "long",
+    "pants": "#1f1f2e",
+    "shoes": "#ff7a1a",
+    "hair": {
+     "style": "spiky",
+     "color": "#ff7a1a"
+    },
+    "accessory": "none",
+    "scale": 1
+   }
+  },
+  "nino_pull": {
+   "name": "Nino",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f2c9a0",
+    "shirt": "#c62828",
+    "shirtDesign": "xmas",
+    "trim": "#ffd23f",
+    "sleeves": "long",
+    "pants": "#1f1f2e",
+    "shoes": "#ff7a1a",
+    "hair": {
+     "style": "spiky",
+     "color": "#ff7a1a"
+    },
+    "accessory": "none",
+    "scale": 1
+   }
+  },
+  "papy": {
+   "name": "Papy",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#f2c9a0",
+    "shirt": "#d32f2f",
+    "shirtDesign": "santa",
+    "sleeves": "long",
+    "pants": "#d32f2f",
+    "shoes": "#1b1b1b",
+    "hair": {
+     "style": "bald",
+     "color": "#f5f5f5"
+    },
+    "beard": true,
+    "santaHat": true,
+    "accessory": "glasses",
+    "scale": 1.05
+   }
+  },
+  "tante": {
+   "name": "Tante",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#e8b98c",
+    "shirt": "#26a69a",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#4a148c",
+    "dress": true,
+    "shoes": "#4a148c",
+    "hair": {
+     "style": "curly",
+     "color": "#b5651d"
+    },
+    "accessory": "glasses",
+    "scale": 1
+   }
+  },
+  "oncle": {
+   "name": "Oncle",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#c98a5a",
+    "shirt": "#1e88e5",
+    "shirtDesign": "xmas",
+    "sleeves": "long",
+    "pants": "#37474f",
+    "shoes": "#3e2723",
+    "hair": {
+     "style": "short",
+     "color": "#1b1b1b"
+    },
+    "beard": true,
+    "accessory": "none",
+    "scale": 1.08
+   }
+  },
+  "lila": {
+   "name": "Lila",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ffd23f",
+    "shirtDesign": "heart",
+    "sleeves": "short",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "accessory": "glasses",
+    "scale": 1
+   }
+  },
+  "mamie_rose": {
+   "name": "Mamie Rose",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#f5d3b5",
+    "shirt": "#f06292",
+    "shirtDesign": "cardigan",
+    "trim": "#ffd23f",
+    "sleeves": "long",
+    "pants": "#7b3fe4",
+    "dress": true,
+    "shoes": "#7b3fe4",
+    "hair": {
+     "style": "bun",
+     "color": "#f2f2f2"
+    },
+    "accessory": "glasses",
+    "scale": 0.95
+   }
+  },
+  "papa_bruno": {
+   "name": "Papa Bruno",
+   "gender": "m",
+   "appearance": {
+    "gender": "m",
+    "skin": "#e0a878",
+    "shirt": "#2e9e4f",
+    "shirtDesign": "plaid",
+    "sleeves": "short",
+    "pants": "#4a3b2a",
+    "shoes": "#3e2723",
+    "hair": {
+     "style": "cap",
+     "color": "#5d3a1a"
+    },
+    "beard": true,
+    "accessory": "none",
+    "scale": 1.05
+   }
+  },
+  "maman_sofia": {
+   "name": "Maman Sofia",
+   "gender": "f",
+   "appearance": {
+    "gender": "f",
+    "skin": "#c98a5a",
+    "shirt": "#ff7a1a",
+    "shirtDesign": "none",
+    "sleeves": "long",
+    "pants": "#1f3a68",
+    "shoes": "#1b1b1b",
+    "hair": {
+     "style": "bob",
+     "color": "#3b2314"
+    },
+    "accessory": "none",
+    "scale": 1
+   }
+  }
+ },
+ "defaults": {
+  "time": "night"
+ },
+ "max_shot": 1.7,
+ "sentences": [
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "sit",
+      "pos": [
+       3,
+       -9
+      ],
+      "emotion": "love",
+      "prop": "baby"
+     },
+     {
+      "id": "papa_bruno",
+      "action": "wave",
+      "pos": [
+       8,
+       -6
+      ],
+      "facing": -0.6,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2,
+      8.5,
+      10
+     ],
+     "to": [
+      -1.5,
+      8,
+      8.5
+     ],
+     "look": [
+      1.5,
+      5,
+      -7
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "fx": [
+     "snow"
+    ],
+    "w": 1.4,
+    "pets": [
+     {
+      "kind": "pixel",
+      "pos": [
+       -6.5,
+       3
+      ],
+      "facing": 0.6
+     }
+    ],
+    "time": "night"
+   },
+   {
+    "env": "card",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      0,
+      40
+     ],
+     "to": [
+      0,
+      0,
+      37.5
+     ],
+     "look": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "calendar",
+     "top": "NOËL",
+     "day": "25",
+     "month": "DÉCEMBRE",
+     "holly": true,
+     "bg": "#f3c6c6",
+     "pattern": "snow"
+    },
+    "time": "day",
+    "noSplit": true,
+    "fx": [],
+    "cut": "25",
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.05,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "card",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      0,
+      40
+     ],
+     "to": [
+      0,
+      0,
+      37.5
+     ],
+     "look": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "clock",
+     "text": "00:00",
+     "sub": "NUIT DE NOËL",
+     "bg": "#1d2b5a",
+     "pattern": "snow"
+    },
+    "time": "day",
+    "noSplit": true,
+    "fx": [],
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.1,
+      "gain": -27
+     }
+    ]
+   },
+   {
+    "env": "house_ext",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      18,
+      6,
+      40
+     ],
+     "to": [
+      14,
+      7,
+      34
+     ],
+     "look": [
+      0,
+      7,
+      -6
+     ],
+     "fov": 54
+    },
+    "cut": "pendant",
+    "fx": [
+     "snow"
+    ],
+    "worldProps": [
+     {
+      "kind": "snowman",
+      "pos": [
+       9,
+       2
+      ]
+     },
+     {
+      "kind": "garland",
+      "pos": [
+       0,
+       -9.6
+      ],
+      "w": 20,
+      "y": 9
+     }
+    ],
+    "w": 1.2,
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.2,
+      "gain": -27
+     },
+     {
+      "name": "ding",
+      "at": 0.9,
+      "gain": -27
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "papy",
+      "action": "walk",
+      "pos": [
+       -11,
+       6
+      ],
+      "dir": 1.3,
+      "speed": 0.5,
+      "facing": 1.3,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6,
+      16
+     ],
+     "to": [
+      -1,
+      6,
+      14
+     ],
+     "look": [
+      -10,
+      4.5,
+      6
+     ],
+     "fov": 48,
+     "lookTo": [
+      -8,
+      4.5,
+      6
+     ]
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "w": 1.4,
+    "time": "night"
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "papy",
+      "action": "laugh",
+      "pos": [
+       -4,
+       2
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4.0,
+      5.82,
+      10.48
+     ],
+     "to": [
+      -4.0,
+      5.73,
+      9.81
+     ],
+     "look": [
+      -4,
+      4.63,
+      2
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "cut": "degu",
+    "w": 1.1,
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.1,
+      "gain": -26
+     }
+    ],
+    "fx": [
+     "sparkles"
+    ],
+    "time": "night"
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "papy",
+      "action": "celebrate",
+      "pos": [
+       -4,
+       2
+      ],
+      "emotion": "joy",
+      "prop": "hotte",
+      "facing": 2.6
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2.11,
+      7.75,
+      17.4
+     ],
+     "to": [
+      1.62,
+      7.5,
+      16.05
+     ],
+     "look": [
+      -4,
+      4.6,
+      0.6
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "cut": "pose",
+    "w": 1.3,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.2,
+      "gain": -24
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "papy",
+      "action": "talk",
+      "pos": [
+       -4,
+       2
+      ],
+      "emotion": "happy",
+      "facing": 0.3,
+      "symbol": "heart"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3.18,
+      5.95,
+      11.39
+     ],
+     "to": [
+      -3.24,
+      5.85,
+      10.64
+     ],
+     "look": [
+      -4,
+      4.63,
+      2
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "fx": [
+     "hearts"
+    ],
+    "noSplit": true,
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "sit_sad",
+      "pos": [
+       0,
+       -6
+      ],
+      "scale": 0.72,
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      10,
+      9,
+      16
+     ],
+     "to": [
+      8,
+      8.5,
+      13
+     ],
+     "look": [
+      -4,
+      4,
+      -8
+     ],
+     "fov": 52
+    },
+    "envOpts": {
+     "fire": true
+    },
+    "w": 1.2,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "idle",
+      "pos": [
+       0,
+       0
+      ],
+      "scale": 0.72,
+      "prop": "gift",
+      "emotion": "sad"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.19,
+      6.11
+     ],
+     "to": [
+      -0.0,
+      4.12,
+      5.62
+     ],
+     "look": [
+      0,
+      3.33,
+      0
+     ],
+     "fov": 42
+    },
+    "cut": "tu",
+    "w": 1.3,
+    "time": "night"
+   },
+   {
+    "env": "card",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      0,
+      40
+     ],
+     "to": [
+      0,
+      0,
+      37.5
+     ],
+     "look": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "tag",
+     "l1": "NOËL",
+     "l2": "+ ANNIVERSAIRE",
+     "bg": "#cfe8d4",
+     "pattern": "dots"
+    },
+    "time": "day",
+    "noSplit": true,
+    "fx": [],
+    "cut": "avec",
+    "w": 1.6,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.05,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      6.2,
+      8.0
+     ],
+     "to": [
+      0,
+      5.9,
+      6.2
+     ],
+     "look": [
+      0,
+      4.7,
+      -2
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "table": 3
+    },
+    "worldProps": [
+     {
+      "kind": "buche",
+      "pos": [
+       0,
+       -2
+      ],
+      "candles": 1,
+      "scale": 1.3
+     }
+    ],
+    "noSplit": true,
+    "w": 1.4,
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.3,
+      "gain": -28
+     }
+    ],
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "sit_talk",
+      "pos": [
+       -4,
+       -6
+      ]
+     },
+     {
+      "id": "papa_bruno",
+      "action": "sit_talk",
+      "pos": [
+       4,
+       -6
+      ]
+     },
+     {
+      "id": "nino",
+      "action": "sit",
+      "pos": [
+       0,
+       -6
+      ],
+      "scale": 0.72,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      9,
+      16
+     ],
+     "to": [
+      0,
+      8.6,
+      14
+     ],
+     "look": [
+      0,
+      4,
+      -5
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "table": 3
+    },
+    "worldProps": [
+     {
+      "kind": "buche",
+      "pos": [
+       0,
+       -2
+      ],
+      "candles": 1
+     }
+    ],
+    "crowd": [
+     {
+      "n": 4,
+      "area": [
+       -10,
+       -7.5,
+       10,
+       -7
+      ],
+      "action": [
+       "talk",
+       "laugh",
+       "talk"
+      ],
+      "facing": 0,
+      "spread": 0.3,
+      "symbols": [
+       "note"
+      ],
+      "old": 0.3
+     }
+    ],
+    "fx": [
+     "sparkles"
+    ],
+    "cut": "toute",
+    "w": 1.6,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "talk",
+      "pos": [
+       -2.5,
+       0
+      ],
+      "symbol": "note"
+     },
+     {
+      "id": "papy",
+      "action": "talk",
+      "pos": [
+       2.5,
+       0
+      ],
+      "emotion": "joy",
+      "symbol": "note"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.69,
+      21.96
+     ],
+     "to": [
+      -0.0,
+      7.44,
+      20.2
+     ],
+     "look": [
+      0,
+      4.6,
+      0
+     ],
+     "fov": 46
+    },
+    "cut": "il",
+    "w": 1.5,
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.1,
+      "gain": -28
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "celebrate",
+      "pos": [
+       0,
+       0
+      ],
+      "scale": 0.72,
+      "emotion": "joy",
+      "symbol": "star"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.19,
+      6.11
+     ],
+     "to": [
+      -0.0,
+      4.12,
+      5.62
+     ],
+     "look": [
+      0,
+      3.33,
+      0
+     ],
+     "fov": 42
+    },
+    "fx": [
+     "sparkles"
+    ],
+    "w": 1.0,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "dance",
+      "pos": [
+       0,
+       0
+      ],
+      "scale": 0.72,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3.47,
+      3.32,
+      9.54
+     ],
+     "to": [
+      -3.19,
+      3.2,
+      8.78
+     ],
+     "look": [
+      0,
+      1.89,
+      0
+     ],
+     "fov": 46
+    },
+    "fx": [
+     "confetti"
+    ],
+    "cut": "parle",
+    "w": 1.0,
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "give",
+      "pos": [
+       0,
+       2
+      ],
+      "scale": 0.8,
+      "prop": "invite",
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      6,
+      6,
+      18
+     ],
+     "to": [
+      5,
+      6,
+      16
+     ],
+     "look": [
+      0,
+      3.6,
+      4
+     ],
+     "fov": 50
+    },
+    "crowd": [
+     {
+      "n": 7,
+      "area": [
+       -11,
+       -10,
+       11,
+       -2
+      ],
+      "action": [
+       "idle",
+       "look_around"
+      ],
+      "facing": 0,
+      "spread": 0.6,
+      "kids": 1.0
+     }
+    ],
+    "w": 1.6
+   },
+   {
+    "env": "ski",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      6,
+      6,
+      26
+     ],
+     "to": [
+      4,
+      7,
+      22
+     ],
+     "look": [
+      0,
+      6,
+      -20
+     ],
+     "fov": 55
+    },
+    "cut": "mais",
+    "fx": [
+     "snow"
+    ],
+    "crowd": [
+     {
+      "n": 12,
+      "area": [
+       -14,
+       -30,
+       14,
+       4
+      ],
+      "action": [
+       "celebrate",
+       "jump",
+       "wave",
+       "run"
+      ],
+      "facing": 0,
+      "spread": 1.4,
+      "kids": 1.0,
+      "emotion": "joy"
+     }
+    ],
+    "w": 1.6,
+    "sfx": [
+     {
+      "name": "whoosh",
+      "at": 0.1,
+      "gain": -27
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "sit_sad",
+      "pos": [
+       0,
+       -6
+      ],
+      "scale": 0.8,
+      "emotion": "sad"
+     },
+     {
+      "id": "tante",
+      "action": "sit",
+      "pos": [
+       4,
+       -6
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      10,
+      17
+     ],
+     "to": [
+      0,
+      9.6,
+      15
+     ],
+     "look": [
+      1,
+      4,
+      -5
+     ],
+     "fov": 52
+    },
+    "envOpts": {
+     "table": 3
+    },
+    "w": 1.3,
+    "sfx": [
+     {
+      "name": "wind",
+      "at": 0,
+      "gain": -32
+     }
+    ],
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "tante",
+      "action": "give",
+      "pos": [
+       2,
+       0
+      ],
+      "facing": -0.6,
+      "prop": "sweater",
+      "emotion": "joy"
+     },
+     {
+      "id": "nino",
+      "action": "idle",
+      "pos": [
+       -2,
+       0
+      ],
+      "scale": 0.8,
+      "facing": 0.6
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.11,
+      20.74
+     ],
+     "to": [
+      -0.0,
+      6.88,
+      19.08
+     ],
+     "look": [
+      0,
+      4.2,
+      0
+     ],
+     "fov": 46
+    },
+    "cut": "qui",
+    "w": 1.0,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino_pull",
+      "action": "sad",
+      "pos": [
+       0,
+       0
+      ],
+      "scale": 0.8,
+      "emotion": "sad",
+      "symbol": "sweat"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      4.66,
+      6.79
+     ],
+     "to": [
+      -0.0,
+      4.58,
+      6.24
+     ],
+     "look": [
+      0,
+      3.7,
+      0
+     ],
+     "fov": 42
+    },
+    "cut": "pull",
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.1,
+      "gain": -24
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "talk",
+      "pos": [
+       -2,
+       0
+      ],
+      "scale": 0.92,
+      "facing": 0.7,
+      "emotion": "happy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "idle",
+      "pos": [
+       2,
+       0
+      ],
+      "facing": -0.7
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.5,
+      22.03
+     ],
+     "to": [
+      -0.0,
+      7.25,
+      20.27
+     ],
+     "look": [
+      0,
+      4.4,
+      0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "noTable": true
+    },
+    "w": 1.5
+   },
+   {
+    "env": "card",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      0,
+      40
+     ],
+     "to": [
+      0,
+      0,
+      37.5
+     ],
+     "look": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "calendar",
+     "top": "JUIN",
+     "day": "25",
+     "month": "JUIN",
+     "bg": "#fff1b8",
+     "pattern": "dots",
+     "head": "#ff9800"
+    },
+    "time": "day",
+    "noSplit": true,
+    "fx": [],
+    "cut": "juin",
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.05,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "maman_sofia",
+      "action": "point",
+      "pos": [
+       0,
+       0
+      ],
+      "emotion": "smug"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0.74,
+      5.82,
+      8.45
+     ],
+     "to": [
+      0.68,
+      5.73,
+      7.78
+     ],
+     "look": [
+      0,
+      4.63,
+      0
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "noTable": true
+    },
+    "w": 1.2
+   },
+   {
+    "env": "card",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      0,
+      40
+     ],
+     "to": [
+      0,
+      0,
+      37.5
+     ],
+     "look": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "calendar",
+     "top": "JUIN",
+     "day": "25",
+     "month": "JUIN",
+     "bg": "#fff1b8",
+     "pattern": "dots",
+     "head": "#ff9800",
+     "cross": 0.15
+    },
+    "time": "day",
+    "noSplit": true,
+    "fx": [],
+    "cut": "ce",
+    "w": 1.2,
+    "sfx": [
+     {
+      "name": "crack",
+      "at": 0.2,
+      "gain": -27
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "celebrate",
+      "pos": [
+       0,
+       -6
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7,
+      9
+     ],
+     "to": [
+      0,
+      6.6,
+      7.5
+     ],
+     "look": [
+      0,
+      4,
+      -5
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "table": 1
+    },
+    "worldProps": [
+     {
+      "kind": "bday_cake",
+      "pos": [
+       0,
+       -1.4
+      ],
+      "candles": 5
+     }
+    ],
+    "w": 1.2,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      7.4,
+      6.0
+     ],
+     "to": [
+      0,
+      6.8,
+      4.6
+     ],
+     "look": [
+      0,
+      4.0,
+      -1.4
+     ],
+     "fov": 44
+    },
+    "envOpts": {
+     "table": 1
+    },
+    "worldProps": [
+     {
+      "kind": "bday_cake",
+      "pos": [
+       0,
+       -1.4
+      ],
+      "candles": 5
+     }
+    ],
+    "cut": "rien",
+    "w": 1.0,
+    "fx": [
+     "sparkles"
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "oncle",
+      "action": "laugh",
+      "pos": [
+       2.4,
+       -2.6
+      ],
+      "facing": -1.2,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -4.5,
+      6.15,
+      13.66
+     ],
+     "to": [
+      -4.04,
+      6.01,
+      12.4
+     ],
+     "look": [
+      1.2,
+      4.4,
+      -2.0
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "table": 1
+    },
+    "worldProps": [
+     {
+      "kind": "bday_cake",
+      "pos": [
+       0,
+       -1.4
+      ],
+      "candles": 5,
+      "outAt": 0.45
+     }
+    ],
+    "fx": [
+     "smoke"
+    ],
+    "w": 1.3,
+    "sfx": [
+     {
+      "name": "whoosh",
+      "at": 0.4,
+      "gain": -27
+     }
+    ],
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "shocked",
+      "pos": [
+       0,
+       0
+      ],
+      "symbol": "!?"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.71,
+      7.71
+     ],
+     "to": [
+      -0.0,
+      5.63,
+      7.1
+     ],
+     "look": [
+      0,
+      4.63,
+      0
+     ],
+     "fov": 42
+    },
+    "cut": "en",
+    "fx": [
+     "shake"
+    ],
+    "w": 1.0,
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "house_ext",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      -14,
+      5,
+      36
+     ],
+     "to": [
+      -10,
+      6,
+      30
+     ],
+     "look": [
+      0,
+      7,
+      -6
+     ],
+     "fov": 52
+    },
+    "fx": [
+     "snow"
+    ],
+    "worldProps": [
+     {
+      "kind": "snowman",
+      "pos": [
+       -9,
+       2
+      ]
+     },
+     {
+      "kind": "garland",
+      "pos": [
+       0,
+       -9.6
+      ],
+      "w": 20,
+      "y": 9
+     }
+    ],
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "sparkle",
+      "at": 0.1,
+      "gain": -28
+     }
+    ],
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "sit_talk",
+      "pos": [
+       -4,
+       -6
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "papy",
+      "action": "sit_talk",
+      "pos": [
+       0,
+       -6
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "maman_sofia",
+      "action": "sit_talk",
+      "pos": [
+       4,
+       -6
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      11,
+      20
+     ],
+     "to": [
+      0,
+      10,
+      17
+     ],
+     "look": [
+      0,
+      4,
+      -4
+     ],
+     "fov": 54
+    },
+    "envOpts": {
+     "table": 3
+    },
+    "worldProps": [
+     {
+      "kind": "buche",
+      "pos": [
+       0,
+       -2
+      ],
+      "candles": 1
+     }
+    ],
+    "crowd": [
+     {
+      "n": 5,
+      "area": [
+       -12,
+       -10,
+       12,
+       -8
+      ],
+      "action": [
+       "talk",
+       "laugh",
+       "wave"
+      ],
+      "facing": 0,
+      "spread": 0.4,
+      "old": 0.3,
+      "emotion": "joy"
+     }
+    ],
+    "cut": "c'est",
+    "w": 1.3,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "papa_bruno",
+      "action": "laugh",
+      "pos": [
+       -3,
+       0
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "tante",
+      "action": "laugh",
+      "pos": [
+       0,
+       -0.5
+      ],
+      "emotion": "joy"
+     },
+     {
+      "id": "oncle",
+      "action": "laugh",
+      "pos": [
+       3,
+       0
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.96,
+      24.95
+     ],
+     "to": [
+      -0.0,
+      7.68,
+      22.92
+     ],
+     "look": [
+      0,
+      4.4,
+      -0.4
+     ],
+     "fov": 46
+    },
+    "cut": "toute",
+    "w": 1.4,
+    "fx": [
+     "confetti"
+    ],
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "mamie_rose",
+      "action": "hug",
+      "pos": [
+       -1.3,
+       0
+      ],
+      "facing": 0.8,
+      "emotion": "love"
+     },
+     {
+      "id": "nino",
+      "action": "hug",
+      "pos": [
+       1.3,
+       0
+      ],
+      "facing": -0.8,
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      6.57,
+      16.85
+     ],
+     "to": [
+      -0.0,
+      6.38,
+      15.5
+     ],
+     "look": [
+      0,
+      4.2,
+      0
+     ],
+     "fov": 46
+    },
+    "cut": "sans",
+    "fx": [
+     "hearts"
+    ],
+    "w": 1.0,
+    "pets": [
+     {
+      "kind": "pixel",
+      "pos": [
+       3.5,
+       1.5
+      ],
+      "facing": -0.4
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "house_ext",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "wave",
+      "pos": [
+       0,
+       -2
+      ],
+      "facing": 0,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      28,
+      11,
+      24
+     ],
+     "to": [
+      24,
+      10,
+      21
+     ],
+     "look": [
+      0,
+      4,
+      2
+     ],
+     "fov": 50
+    },
+    "fx": [
+     "snow"
+    ],
+    "crowd": [
+     {
+      "n": 8,
+      "area": [
+       -5,
+       4,
+       5,
+       13
+      ],
+      "action": "walk",
+      "dir": 3.14,
+      "speed": 0.25,
+      "facing": 3.14,
+      "spread": 0.3,
+      "props": [
+       "gift"
+      ],
+      "emotion": "joy"
+     }
+    ],
+    "worldProps": [
+     {
+      "kind": "snowman",
+      "pos": [
+       -9,
+       2
+      ]
+     },
+     {
+      "kind": "garland",
+      "pos": [
+       0,
+       -9.6
+      ],
+      "w": 20,
+      "y": 9
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "sit",
+      "pos": [
+       0,
+       -6
+      ],
+      "emotion": "happy"
+     },
+     {
+      "id": "nino",
+      "action": "sit_talk",
+      "pos": [
+       4,
+       -6
+      ],
+      "emotion": "happy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      2,
+      7.4,
+      8
+     ],
+     "to": [
+      2,
+      7,
+      6.5
+     ],
+     "look": [
+      1.5,
+      4,
+      -5
+     ],
+     "fov": 48
+    },
+    "envOpts": {
+     "table": 3
+    },
+    "worldProps": [
+     {
+      "kind": "buche",
+      "pos": [
+       0,
+       -2
+      ],
+      "candles": 1
+     }
+    ],
+    "w": 1.0,
+    "time": "night"
+   },
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "shocked",
+      "pos": [
+       -1.5,
+       0
+      ],
+      "emotion": "shocked",
+      "symbol": "!"
+     },
+     {
+      "id": "nino",
+      "action": "scared",
+      "pos": [
+       1.8,
+       0
+      ],
+      "emotion": "shocked"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      7.11,
+      20.74
+     ],
+     "to": [
+      -0.0,
+      6.88,
+      19.08
+     ],
+     "look": [
+      0,
+      4.2,
+      0
+     ],
+     "fov": 46
+    },
+    "worldProps": [
+     {
+      "kind": "puddle",
+      "pos": [
+       -1.5,
+       1.2
+      ],
+      "grow": [
+       0.3,
+       2.4
+      ]
+     }
+    ],
+    "cut": "perd",
+    "fx": [
+     "flash",
+     "shake"
+    ],
+    "w": 1.1,
+    "sfx": [
+     {
+      "name": "boom",
+      "at": 0.05,
+      "gain": -28
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "lila",
+      "action": "sit",
+      "pos": [
+       3,
+       -9
+      ],
+      "emotion": "love",
+      "prop": "baby"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -2,
+      8.5,
+      10
+     ],
+     "to": [
+      -1.5,
+      8,
+      8.5
+     ],
+     "look": [
+      2,
+      5,
+      -7
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "fx": [
+     "snow"
+    ],
+    "w": 1.0,
+    "time": "night"
+   },
+   {
+    "env": "card",
+    "actors": [],
+    "camera": {
+     "type": "path",
+     "from": [
+      0,
+      0,
+      40
+     ],
+     "to": [
+      0,
+      0,
+      37.5
+     ],
+     "look": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "envOpts": {
+     "kind": "calendar",
+     "top": "NOËL",
+     "day": "25",
+     "month": "DÉCEMBRE",
+     "holly": true,
+     "bg": "#f3c6c6",
+     "pattern": "snow"
+    },
+    "time": "day",
+    "noSplit": true,
+    "fx": [],
+    "cut": "25",
+    "w": 1.0,
+    "sfx": [
+     {
+      "name": "pop",
+      "at": 0.05,
+      "gain": -24
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "idle",
+      "pos": [
+       -3,
+       2
+      ],
+      "prop": "baby",
+      "emotion": "love"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -5.45,
+      4.61,
+      15.89
+     ],
+     "to": [
+      -5.25,
+      4.45,
+      14.78
+     ],
+     "look": [
+      -3,
+      2.62,
+      2
+     ],
+     "fov": 46
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "fx": [
+     "hearts"
+    ],
+    "w": 1.4,
+    "time": "night"
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "talk",
+      "pos": [
+       -3,
+       2
+      ],
+      "prop": "baby",
+      "emotion": "smug"
+     },
+     {
+      "id": "papy",
+      "action": "laugh",
+      "pos": [
+       -6.5,
+       -1
+      ],
+      "facing": 0.5,
+      "emotion": "joy"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -3.74,
+      5.82,
+      10.45
+     ],
+     "to": [
+      -3.68,
+      5.73,
+      9.78
+     ],
+     "look": [
+      -3,
+      4.63,
+      2
+     ],
+     "fov": 42
+    },
+    "envOpts": {
+     "tree": true
+    },
+    "cut": "bienvenue",
+    "w": 1.3,
+    "sfx": [
+     {
+      "name": "ding",
+      "at": 0.3,
+      "gain": -26
+     }
+    ],
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "xmas_room",
+    "actors": [
+     {
+      "id": "nino",
+      "action": "point_cam",
+      "pos": [
+       0,
+       0
+      ],
+      "emotion": "happy",
+      "symbol": "?"
+     }
+    ],
+    "camera": {
+     "type": "path",
+     "from": [
+      -0.0,
+      5.71,
+      7.71
+     ],
+     "to": [
+      -0.0,
+      5.63,
+      7.1
+     ],
+     "look": [
+      0,
+      4.63,
+      0
+     ],
+     "fov": 42
+    },
+    "noSplit": true,
+    "pets": [
+     {
+      "kind": "pixel",
+      "pos": [
+       3,
+       1.5
+      ],
+      "facing": -0.5
+     }
+    ],
+    "time": "night"
+   }
+  ]
+ ]
+}

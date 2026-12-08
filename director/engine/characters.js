@@ -161,6 +161,8 @@ function shirtTex(a) {
     g.fillStyle = a.shirt; g.fillRect(0, 0, w, h);
     const dark = '#00000040', light = '#ffffffcc';
     switch (a.shirtDesign) {
+      case 'santa': g.fillStyle = '#ffffff'; g.fillRect(112, 0, 32, h); g.fillRect(0, 228, w, 28); g.fillStyle = '#1b1b1b'; g.fillRect(0, 150, w, 30); g.fillStyle = '#ffd23f'; g.fillRect(108, 146, 40, 38); g.fillStyle = '#1b1b1b'; g.fillRect(118, 156, 20, 18); break;
+      case 'xmas': g.fillStyle = '#ffffff'; g.fillRect(0, 40, w, 18); g.fillRect(0, 196, w, 18); g.fillStyle = '#2e7d32'; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(i * 32 + 16, 72); g.lineTo(i * 32 + 4, 100); g.lineTo(i * 32 + 28, 100); g.fill(); } g.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) { g.save(); g.translate(28 + i * 40, 150); for (let k = 0; k < 3; k++) { g.rotate(Math.PI / 3); g.fillRect(-14, -2, 28, 4); } g.restore(); } g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(128, 126, 10, 0, 7); g.fill(); break;
       case 'stripe': g.fillStyle = light; g.fillRect(0, 96, w, 40); break;
       case 'ribs': g.fillStyle = '#1b1b1b'; g.fillRect(122, 20, 12, 200); for (let i = 0; i < 5; i++) { g.fillRect(40, 40 + i * 34, 76, 9); g.fillRect(140, 40 + i * 34, 76, 9); } break;
       case 'pajama': g.fillStyle = '#ffffffaa'; for (let i = 0; i < 18; i++) { g.beginPath(); g.arc(20 + (i % 6) * 44, 30 + Math.floor(i / 6) * 80, 8, 0, 7); g.fill(); } break;
@@ -217,6 +219,7 @@ function addHair(head, a) {
   }
   if (a.beard) { const bm = M(a.hair.color, { rough: 0.9 }); H(1.34, 0.34, 0.3, 0, -0.6, 0.56, { mat: bm }); H(0.3, 0.9, 1.0, 0.6, -0.1, 0.1, { mat: bm }); H(0.3, 0.9, 1.0, -0.6, -0.1, 0.1, { mat: bm }); H(0.9, 0.4, 0.3, 0, -0.8, 0.5, { mat: bm }); }
   if (a.goggles) { H(1.42, 0.18, 1.42, 0, 0.42, 0, { mat: M('#5d4037') }); for (const x of [-0.3, 0.3]) H(0.42, 0.36, 0.2, x, 0.45, 0.66, { mat: M('#80deea', { rough: 0.1, metal: 0.3 }) }); }
+  if (a.santaHat) { const rm = M('#d32f2f', { rough: 0.7 }), wm = M('#ffffff', { rough: 0.95 }); H(1.5, 0.36, 1.5, 0, 0.72, 0, { mat: wm, round: 0.15 }); H(1.2, 0.6, 1.2, 0, 1.12, -0.05, { mat: rm }); H(0.85, 0.5, 0.85, 0.1, 1.55, -0.15, { mat: rm, rz: -0.25 }); H(0.5, 0.45, 0.5, 0.35, 1.85, -0.25, { mat: rm, rz: -0.6 }); H(0.42, 0.42, 0.42, 0.7, 1.9, -0.3, { mat: wm, round: 0.2 }); }
   if (a.topHat) { H(2.0, 0.12, 2.0, 0, 0.66, 0, { mat: M('#141414'), round: 0.04 }); H(1.25, 1.6, 1.25, 0, 1.5, 0, { mat: M('#141414') }); H(1.27, 0.25, 1.27, 0, 0.85, 0, { mat: M('#c62828') }); }
   if (a.hat === 'fedora') { H(2.0, 0.12, 2.0, 0, 0.66, 0, { mat: M('#6d4c41'), round: 0.04 }); H(1.35, 0.6, 1.35, 0, 0.95, 0, { mat: M('#6d4c41') }); H(1.37, 0.18, 1.37, 0, 0.75, 0, { mat: M('#3e2723') }); }
   if (a.needle) {

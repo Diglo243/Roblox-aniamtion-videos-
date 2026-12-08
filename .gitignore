@@ -27,3 +27,6 @@ output/juin/
 projects/septembre/input/*.mp4
 projects/septembre/input/*.mp3
 output/septembre/
+projects/noel/input/*.mp4
+projects/noel/input/*.mp3
+output/noel/

@@ -13,7 +13,8 @@ import { TOWN_ENVIRONMENTS } from './env_town.js';
 import { FARM_ENVIRONMENTS, looseStraw, haystack } from './env_farm.js';
 import { MSG_ENVIRONMENTS, msgProp, updateMsgMovers } from './env_msg.js';
 import { SILO_ENVIRONMENTS, siloProp, updateSiloMovers } from './env_silo.js';
-const ENVIRONMENTS = { ...BASE_ENV, ...TOWN_ENVIRONMENTS, ...FARM_ENVIRONMENTS, ...MSG_ENVIRONMENTS, ...SILO_ENVIRONMENTS };
+import { XMAS_ENVIRONMENTS, xmasProp, updateXmasMovers } from './env_xmas.js';
+const ENVIRONMENTS = { ...BASE_ENV, ...TOWN_ENVIRONMENTS, ...FARM_ENVIRONMENTS, ...MSG_ENVIRONMENTS, ...SILO_ENVIRONMENTS, ...XMAS_ENVIRONMENTS };
 const EMOJI_FONT = '"Poppins", "Noto Color Emoji", sans-serif';
 function bubbleTex(text) {
   return canvasTex('bubble|' + text, 1024, 256, (g, w, h) => {
@@ -66,6 +67,10 @@ let S = null; // current shot state
 function makeProp(kind) {
   const g = new THREE.Group();
   switch (kind) {
+    case 'baby': box(g, 1.3, 0.9, 0.9, '#bbdefb', 0, -0.75, 0.75, { round: 0.35 }); { const hd = box(g, 0.7, 0.66, 0.66, '#f7d9c4', 0.72, -0.5, 0.75, { round: 0.25 }); const fx = canvasTex('babyface', 64, 64, (c) => { c.fillStyle = '#f7d9c4'; c.fillRect(0, 0, 64, 64); c.fillStyle = '#1b1b1b'; c.fillRect(16, 22, 8, 10); c.fillRect(40, 22, 8, 10); c.fillStyle = '#ff8fb1'; c.beginPath(); c.arc(32, 44, 6, 0, 7); c.fill(); }); box(g, 0.02, 0.5, 0.5, M('#ffffff', { map: fx }), 1.08, -0.47, 0.75, { cast: false, ry: Math.PI / 2 }); box(g, 0.74, 0.3, 0.7, '#bbdefb', 0.72, -0.15, 0.75, { round: 0.15 }); } break;
+    case 'hotte': box(g, 1.8, 2.4, 1.6, '#8d5a34', 0.2, -1.2, -1.3, { round: 0.6 }); box(g, 1.2, 0.3, 1.0, '#6d4c41', 0.2, 0.05, -1.3); { const hd = box(g, 0.66, 0.62, 0.62, '#f7d9c4', 0.2, 0.45, -1.3, { round: 0.25 }); box(g, 0.7, 0.3, 0.66, '#bbdefb', 0.2, 0.75, -1.3, { round: 0.12 }); const fx = canvasTex('babyface2', 64, 64, (c) => { c.fillStyle = '#f7d9c4'; c.fillRect(0, 0, 64, 64); c.fillStyle = '#1b1b1b'; c.fillRect(16, 22, 8, 10); c.fillRect(40, 22, 8, 10); c.fillStyle = '#5a1418'; c.beginPath(); c.arc(32, 44, 7, 0, Math.PI); c.fill(); }); box(g, 0.48, 0.48, 0.02, M('#ffffff', { map: fx }), 0.2, 0.45, -0.98, { cast: false }); } break;
+    case 'sweater': box(g, 1.5, 1.2, 0.3, '#c62828', 0, -0.6, 0.6, { round: 0.1 }); box(g, 1.52, 0.22, 0.32, '#ffffff', 0, -0.4, 0.6, { cast: false }); box(g, 1.52, 0.22, 0.32, '#2e7d32', 0, -0.85, 0.6, { cast: false }); break;
+    case 'invite': box(g, 1.0, 0.7, 0.06, '#fff8e7', 0, -0.4, 0.45); box(g, 0.8, 0.12, 0.08, '#e53935', 0, -0.25, 0.46, { cast: false }); box(g, 0.6, 0.08, 0.08, '#9e9e9e', 0, -0.5, 0.46, { cast: false }); break;
     case 'phone': box(g, 0.5, 0.95, 0.12, '#111', 0, -0.45, 0.2); box(g, 0.42, 0.8, 0.02, M('#4fc3f7', { emissive: '#4fc3f7', ei: 0.7 }), 0, -0.38, 0.27, { cast: false }); break;
     case 'money': for (let i = 0; i < 4; i++) box(g, 1.0, 0.12, 0.55, '#4caf50', 0, -0.3 + i * 0.13, 0.5); box(g, 1.02, 0.5, 0.15, '#2e7d32', 0, -0.3, 0.5, { cast: false }); break;
     case 'cake': cyl(g, 0.75, 0.75, 0.6, '#f8bbd0', 0, -0.3, 0.8); cyl(g, 0.78, 0.78, 0.12, '#ffffff', 0, 0.28, 0.8); cyl(g, 0.05, 0.05, 0.4, '#ffeb3b', 0, 0.4, 0.8); break;
@@ -370,6 +375,7 @@ window.setupShot = async function setupShot(spec, cast) {
     const st = info.stage;
     if (msgProp(world, wp, st, r, S_movers, {})) continue;
     if (siloProp(world, wp, st, r, S_movers)) continue;
+    if (xmasProp(world, wp, st, r, S_movers, info)) continue;
     if (wp.kind === 'car') car(world, st.x + (wp.pos?.[0] ?? 6), st.z + (wp.pos?.[1] ?? -4), wp.facing ?? 0, r, wp.color);
     else if (wp.kind === 'police_car') { const c = car(world, st.x + (wp.pos?.[0] ?? 7), st.z + (wp.pos?.[1] ?? -5), wp.facing ?? 0.3, r, '#ffffff'); box(c, 3, 0.6, 1.2, M('#ff1744', { emissive: '#ff1744', ei: 1.4 }), -0.8, 3.4, -0.6); box(c, 1.4, 0.6, 1.2, M('#2979ff', { emissive: '#2979ff', ei: 1.4 }), 0.8, 3.4, -0.6); }
     else if (wp.kind === 'bus') {
@@ -651,7 +657,7 @@ window.renderAt = function renderAt(t) {
   const u = clamp(ta / Math.max(0.01, S.adur), 0, 1);
   for (const g of S.movers) if (g.userData.spin) { g.rotation.y = ta * 1.2; g.position.y += Math.sin(t * 2) * 0.005; }
   for (const g of S.movers) if (g.userData.move) { const [dx, dz] = g.userData.move; g.position.set(g.userData.base.x + dx * (u - 0.5), 0, g.userData.base.z + dz * (u - 0.5)); }
-  updateMsgMovers(S.movers, ta, u); updateSiloMovers(S.movers, ta, u);
+  updateMsgMovers(S.movers, ta, u); updateSiloMovers(S.movers, ta, u); updateXmasMovers(S.movers, ta, u);
   if (S.info.update) S.info.update(ta, u, spec);
   scene.updateMatrixWorld(true);
   // camera
