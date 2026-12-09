@@ -11,3 +11,5 @@
   Chaîne : `director/audio_align.py` (texte + voix) → `story.py` → `node director2d/render2d.js` →
   `python3 director2d/audio.py` (par défaut : **voix off seule, sans musique ni bruitages**, -14 LUFS — demande de l'utilisateur). Exemple complet : `projects/toiqui/`.
 - La transcription automatique n'est pas disponible dans le conteneur : demander le texte de la voix off.
+- **À chaque vidéo livrée** : donner un titre TikTok + 4 hashtags, et les écrire dans
+  `projects/<p>/output/publication.txt` (et `output/<p>/publication.txt`).
