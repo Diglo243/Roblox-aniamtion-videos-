@@ -1,7 +1,8 @@
 """Soundtrack for 2D videos: procedural light-hearted music bed (plucks + marimba + bass + shaker),
 sound effects placed from the timeline (pops on appearances, whooshes on whip transitions, dings),
 mixed UNDER the untouched voice-over, then muxed with the rendered picture.
-usage: python3 director2d/audio.py <timeline.json> <voiceover> <video.mp4> <out.mp4>"""
+usage: python3 director2d/audio.py <timeline.json> <voiceover> <video.mp4> <out.mp4> [--with-music]
+Default output: voice-over only (no music, no sound effects)."""
 import json
 import os
 import subprocess
@@ -131,6 +132,15 @@ def write(path, x):
         w.writeframes((np.stack([x, x], 1) * 32767).astype(np.int16).tobytes())
 
 
+def voice_only(voice, video, out):
+    """default: the voice-over alone (no music, no sound effects), loudness-normalised for TikTok"""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", video,
+                    "-filter_complex", "[0:a]aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+                    "-map", "1:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-movflags", "+faststart", "-shortest", out], check=True)
+    print("->", out)
+
+
 def main(tl_path, voice, video, out):
     tl = json.load(open(tl_path))
     d = tl["duration"]
@@ -149,4 +159,8 @@ def main(tl_path, voice, video, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    # default = voice only (the user's choice); pass --with-music to add the music bed and sound effects
+    if "--with-music" in sys.argv:
+        main(*[a for a in sys.argv[1:] if a != "--with-music"][:4])
+    else:
+        voice_only(sys.argv[2], sys.argv[3], sys.argv[4])
