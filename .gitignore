@@ -20,3 +20,5 @@ projects/escaliers/input/*.mp3
 output/escaliers/
 projects/toiqui/input/*.mp3
 output/toiqui/
+projects/toiqui_hugo/input/*.mp3
+output/toiqui_hugo/

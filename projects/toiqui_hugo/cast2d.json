@@ -1,0 +1,12 @@
+{
+ "nino":  {"name": "Nino", "skin": "#f2c9a0", "shirt": "#7b3fe4", "design": "bolt", "trim": "#ffd23f", "pants": "#2a2a40", "shoes": "#ff7a1a", "hair": {"style": "spiky", "color": "#ff7a1a"}},
+ "papa":  {"name": "Papa Bruno", "skin": "#e0a878", "shirt": "#2e9e4f", "design": "plaid", "sleeves": "short", "pants": "#4a3b2a", "shoes": "#3e2723", "hair": {"style": "cap", "color": "#5d3a1a", "capColor": "#ff7a1a"}, "beard": true},
+ "maman": {"name": "Maman Sofia", "skin": "#f0c7a0", "shirt": "#ff7a1a", "design": "buttons", "pants": "#3b4a7a", "shoes": "#8a4b2a", "hair": {"style": "bob", "color": "#6b3f22"}, "lashes": true},
+ "mamie": {"name": "Mamie Rose", "skin": "#f5d3b5", "shirt": "#f06292", "design": "cardigan", "trim": "#ffd23f", "dress": true, "pants": "#7b3fe4", "shoes": "#7b3fe4", "hair": {"style": "bun", "color": "#eeeeee"}, "glasses": true, "lashes": true, "browColor": "#b9b0aa"},
+ "max":   {"name": "Max", "skin": "#f5d3b5", "shirt": "#1b1b1b", "design": "leather", "trim": "#e53935", "pants": "#3b3b4f", "shoes": "#ffffff", "hair": {"style": "side", "color": "#f2d16b"}},
+ "lila":  {"name": "Lila", "skin": "#c98a5a", "shirt": "#ffd23f", "design": "heart", "sleeves": "short", "dress": true, "pants": "#7b3fe4", "shoes": "#ffffff", "hair": {"style": "ponytail", "color": "#1b1b1b"}, "glasses": true, "lashes": true},
+ "sami":  {"name": "Sami", "skin": "#8d5a3b", "shirt": "#5ec8ff", "design": "hoodie", "trim": "#ffffff", "pants": "#3a3a50", "shoes": "#ff5d5d", "hair": {"style": "curly", "color": "#2a1a12"}},
+ "kid1":  {"name": "Jade", "skin": "#f0c7a0", "shirt": "#ff9ec4", "design": "tee", "sleeves": "short", "pants": "#5a6bb5", "shoes": "#ffffff", "hair": {"style": "pigtails", "color": "#7a4a2a"}, "lashes": true},
+ "kid2":  {"name": "Tom", "skin": "#c98a5a", "shirt": "#7ee06a", "design": "stripes", "trim": "#3d8f3d", "pants": "#4a4a60", "shoes": "#2b2b3a", "hair": {"style": "buzz", "color": "#2a1a12"}},
+ "kid3":  {"name": "Inès", "skin": "#6e4530", "shirt": "#ffb23f", "design": "hoodie", "pants": "#3b4a7a", "shoes": "#ffffff", "hair": {"style": "braids", "color": "#1b1b1b"}, "lashes": true}
+}
