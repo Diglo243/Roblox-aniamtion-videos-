@@ -125,6 +125,7 @@ function drawCharacter(c, actor, app, t, extra = {}) {
   if (exprName === 'laugh') { bob += -Math.abs(Math.sin(t * 13 + s)) * 7; rock += Math.sin(t * 6.5 + s) * 0.03; }
   if (actor.hop) { const w = inWindows(actor.hop, t); if (w) bob -= Math.sin(clamp01((t - w[0]) / (w[1] - w[0])) * Math.PI) * 70; }
   if (pose === 'cheer' || pose === 'raiseWave') bob += -Math.abs(Math.sin(t * 7 + s)) * 8;
+  if (actor.groove) bob += -Math.abs(Math.sin(t * 7.2)) * 6;
 
   c.save();
   // ground shadow
@@ -179,7 +180,7 @@ function drawCharacter(c, actor, app, t, extra = {}) {
   // ---- head (drawn before arms so hands can reach the face)
   const headCY = topY - A.R * 0.74 - breath * 2.2;
   const look = track(actor.look, t) || 0;
-  const tilt = (track(actor.tilt, t) || 0) + Math.sin(t * 0.9 + s * 3.1) * 0.03 + (exprName === 'confused' ? 0.12 : 0);
+  const tilt = (track(actor.tilt, t) || 0) + Math.sin(t * 0.9 + s * 3.1) * 0.03 + (exprName === 'confused' ? 0.12 : 0) + (actor.groove ? Math.sin(t * 7.2) * 0.08 : 0);
   const blowCheeks = expr.puff;
   c.save();
   c.translate(0, headCY + A.R * 0.7); c.rotate(tilt - sway * 0.6); c.translate(0, -A.R * 0.7);
@@ -289,6 +290,11 @@ function drawHead(c, R, app, actor, t, expr, exprName, look) {
     c.lineWidth = 5; c.strokeStyle = app.glassesColor || '#3a2a22';
     for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * R * 0.34 + tx, R * 0.1, R * 0.2, R * 0.18, 0, 0, Math.PI * 2); c.stroke(); }
     line(c, [[-R * 0.14 + tx, R * 0.06], [R * 0.14 + tx, R * 0.06]], 4, app.glassesColor || '#3a2a22');
+  }
+  if (app.hat === 'headphones') {
+    c.beginPath(); c.arc(0, -R * 0.05, R * 1.08, Math.PI * 1.08, Math.PI * 1.92); c.lineWidth = R * 0.16 + LW * 2; c.strokeStyle = OL; c.stroke();
+    c.lineWidth = R * 0.16; c.strokeStyle = app.hatColor || '#ff5d8f'; c.stroke();
+    for (const sd of [-1, 1]) { rect(c, sd * R * 1.02 - R * 0.17, -R * 0.2, R * 0.34, R * 0.5, R * 0.14, app.hatColor || '#ff5d8f', 5); ell(c, sd * R * 1.02, R * 0.05, R * 0.08, R * 0.12, '#ffffff', 3); }
   }
   if (app.hat === 'party') {
     c.save(); c.translate(R * 0.3, -R * 0.82); c.rotate(0.28);
@@ -473,6 +479,18 @@ function drawHeld(c, item, p, side, t, A) {
     c.rotate(side * -0.2); rect(c, -34, -46, 68, 48, 6, '#ffe36e', 5); ell(c, 0, -22, 9, 9, '#ff5d8f', 3);
   } else if (item === 'icing') {
     c.rotate(-0.6); poly(c, [[-18, -40], [18, -40], [4, 30], [-4, 30]], '#f5f5ff', 5); line(c, [[-12, -22], [12, -22]], 4, '#ff8fb8');
+  } else if (item === 'book' || (item && item.kind === 'book')) {
+    c.rotate(side * 0.08);
+    rect(c, -58, -78, 116, 84, 8, '#5ec8ff', 5); line(c, [[0, -78], [0, 6]], 4); rect(c, -50, -70, 46, 70, 4, '#fff8ec', 3); rect(c, 4, -70, 46, 70, 4, '#fff8ec', 3);
+    for (let i = 0; i < 4; i++) { line(c, [[-44, -58 + i * 14], [-12, -58 + i * 14]], 3, '#c9bfb0'); line(c, [[10, -58 + i * 14], [42, -58 + i * 14]], 3, '#c9bfb0'); }
+  } else if (item === 'mug') {
+    rect(c, -26, -56, 52, 56, 10, '#ff9ec4', 5); c.beginPath(); c.arc(30, -30, 14, -1.4, 1.4); c.lineWidth = 6 + LW; c.strokeStyle = OL; c.stroke(); c.lineWidth = 6; c.strokeStyle = '#ff9ec4'; c.stroke();
+    for (let i = 0; i < 3; i++) { const k = ((t * 0.6 + i / 3) % 1); c.save(); c.globalAlpha = (1 - k) * 0.8; line(c, [[-12 + i * 12, -64 - k * 70], [-4 + i * 12 + Math.sin(t * 3 + i) * 8, -84 - k * 70]], 5, '#ffffff'); c.restore(); }
+  } else if (item === 'clipboard') {
+    c.rotate(side * -0.1); rect(c, -44, -110, 88, 116, 8, '#c98d57', 5); rect(c, -34, -98, 68, 94, 4, '#ffffff', 3); rect(c, -18, -118, 36, 18, 5, '#9aa7b8', 4);
+    for (let i = 0; i < 4; i++) line(c, [[-24, -80 + i * 18], [24, -80 + i * 18]], 3, '#9ab');
+  } else if (item && item.kind === 'sign') {
+    rect(c, -120, -150, 240, 110, 16, item.color || '#ffffff', 6); text(c, item.text, 0, -95, item.size || 40, item.textColor || '#2b201d', { weight: 900 });
   } else if (item === 'bigcake') {
     drawCake(c, { tiers: 5, w: 230, text: '', candles: 5, base: 0 }, t, 0, -10);
   } else if (item === 'cake') {

@@ -59,7 +59,7 @@ function drawItem(c, it, shot, lt) {
   c.translate(x, y); if (it.rot) c.rotate(it.rot);
   let s = (it.s || 1) * k;
   // overlays (bubbles, texts, symbols) keep a constant on-screen size whatever the camera zoom
-  if (['bubble', 'text', 'haha', 'sym'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
+  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
   c.scale(s * (it.flip ? -1 : 1), s);
   const t = lt - (it.in || 0);
   switch (it.type) {
@@ -75,6 +75,12 @@ function drawItem(c, it, shot, lt) {
     case 'gift': rect(c, -70, -140, 140, 140, 10, it.color || '#5ec8ff', 6); rect(c, -14, -140, 28, 140, 0, '#ffd23f', 5); ell(c, -30, -150, 30, 18, '#ffd23f', 5); ell(c, 30, -150, 30, 18, '#ffd23f', 5); break;
     case 'card': { c.font = '900 46px Poppins'; const cw = Math.max(220, c.measureText(it.text || '').width + 60); rect(c, -cw / 2, -150, cw, 150, 12, it.color || '#ffe36e', 6); text(c, it.text || '', 0, -75, 46, '#d94680', { weight: 900 }); break; }
     case 'bottle': rect(c, -32, -150, 64, 130, 20, '#e8f6ff', 6); rect(c, -32, -110, 64, 60, 0, '#ffd1e6', 0); rect(c, -32, -150, 64, 130, 20, null, 6); rect(c, -22, -180, 44, 34, 10, '#ff9ec4', 5); ell(c, 0, -190, 12, 14, '#ffc48a', 5); break;
+    case 'tag': drawTag(c, it, t); break;
+    case 'battery': drawBattery(c, it, t, lt); break;
+    case 'bigclock': drawBigClock(c, it, t); break;
+    case 'thought': drawThought(c, it, t); break;
+    case 'phonebuzz': drawPhoneBuzz(c, it, t); break;
+    case 'whiteboard': drawWhiteboard(c, it, t); break;
     case 'pacifier': ell(c, 0, 0, 40, 30, '#7fd0ff', 5); ell(c, 0, 0, 16, 16, '#ffffff', 4); break;
     default: drawFurniture(c, it.type, it, lt);
   }

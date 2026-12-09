@@ -269,3 +269,48 @@ function drawFurniture(c, type, p, t) {
     }
   }
 }
+
+// label sticker crossed out at xAt
+function drawTag(c, p, t) {
+  c.font = `900 ${p.size || 50}px Poppins`; const w = c.measureText(p.text).width + 60, h = (p.size || 50) * 1.6;
+  c.save(); c.rotate(p.trot || 0);
+  rect(c, -w / 2, -h / 2, w, h, 18, p.color || '#ffe36e', 6); text(c, p.text, 0, 2, p.size || 50, '#2b201d', { weight: 900 });
+  if (p.xAt !== undefined && t >= p.xAt) drawMark(c, 'x', 0, 0, Math.min(w, h * 2) * 0.42, t - p.xAt);
+  c.restore();
+}
+// social battery: level 0..1 (track), recharge flag adds a bolt
+function drawBattery(c, p, t, lt) {
+  const lv = clamp01(track(p.level, lt)); const w = 220, h = 110;
+  const col = lv > 0.55 ? '#46c86a' : lv > 0.25 ? '#ffb23f' : '#ff4d4d';
+  rect(c, -w / 2, -h / 2, w, h, 20, '#ffffff', 7); rect(c, w / 2 + 2, -22, 18, 44, 6, OL, 0);
+  if (lv > 0.01) rect(c, -w / 2 + 12, -h / 2 + 12, (w - 24) * lv, h - 24, 10, col, 0);
+  text(c, Math.round(lv * 100) + '%', 0, h * 0.9, 46, col, { outline: 8, weight: 900 });
+  if (p.charging) poly(c, [[10, -44], [-22, 6], [0, 6], [-10, 44], [22, -8], [0, -8]], '#ffd23f', 5);
+}
+function drawBigClock(c, p, t) {
+  const r = p.r || 260; ell(c, 0, 0, r, r, '#ffffff', 10); ell(c, 0, 0, r * 0.9, r * 0.9, null, 4);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; line(c, [[Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72], [Math.cos(a) * r * 0.84, Math.sin(a) * r * 0.84]], 9); }
+  const sp = p.speed || 1; const a1 = -Math.PI / 2 + t * 0.55 * sp, a2 = -Math.PI / 2 + t * 6.6 * sp;
+  line(c, [[0, 0], [Math.cos(a1) * r * 0.45, Math.sin(a1) * r * 0.45]], 16); line(c, [[0, 0], [Math.cos(a2) * r * 0.7, Math.sin(a2) * r * 0.7]], 10, '#e04848'); ell(c, 0, 0, 18, 18, OL, 0);
+}
+function drawThought(c, p, t) {
+  const w = p.w || 260, h = p.h || 180;
+  ell(c, -w * 0.32, h * 0.62, 18, 18, '#ffffff', 5); ell(c, -w * 0.18, h * 0.42, 28, 28, '#ffffff', 5);
+  blob(c, [[-w / 2, 0], [-w * 0.3, -h / 2], [0, -h * 0.58], [w * 0.32, -h / 2], [w / 2, 0], [w * 0.3, h * 0.4], [0, h * 0.46], [-w * 0.3, h * 0.38]], '#ffffff');
+  if (p.bulb) { ell(c, 0, -14, 44, 48, '#ffe36e', 6); rect(c, -20, 28, 40, 30, 6, '#b0b8c8', 5); }
+  else if (p.text) text(c, p.text, 0, 0, p.size || 70, p.color || '#2b201d', { weight: 900 });
+}
+function drawPhoneBuzz(c, p, t) {
+  const sh = Math.sin(t * 60) * 5 * (Math.sin(t * 3) > 0 ? 1 : 0);
+  c.save(); c.translate(sh, 0); c.rotate(-0.2);
+  rect(c, -40, -150, 80, 150, 14, '#20202c', 5); rect(c, -32, -140, 64, 128, 8, '#8fd3ff', 0);
+  ell(c, 26, -150, 20, 20, '#ff4d4d', 4); text(c, String(p.count || 9), 26, -150, 26, '#fff', { weight: 900 });
+  c.restore();
+}
+function drawWhiteboard(c, p, t) {
+  const w = p.w || 640, h = p.h || 400;
+  rect(c, -w / 2 - 14, -h - 14, w + 28, h + 28, 14, '#b9c3cf', 6); rect(c, -w / 2, -h, w, h, 8, '#ffffff', 5);
+  (p.lines || []).forEach((s, i) => { const k = p.writeAt === undefined ? 1 : clamp01((t - p.writeAt - i * 0.4) / 0.4); if (k > 0) text(c, s.slice(0, Math.ceil(s.length * k)), 0, -h + 90 + i * 100, p.size || 64, ['#3e6fb5', '#e04848', '#2eb872'][i % 3], { weight: 900 }); });
+  if (p.strike !== undefined && t > p.strike) { const k = clamp01((t - p.strike) / 0.3); line(c, [[-w * 0.4, -h + 90], [-w * 0.4 + w * 0.8 * k, -h + 90]], 12, '#e04848'); }
+  if (p.brain) { c.save(); c.translate(0, -h * 0.42); blob(c, [[-120, 0], [-100, -80], [-20, -110], [60, -100], [120, -50], [115, 30], [40, 60], [-60, 55]], '#ffb8c8'); line(c, [[0, -100], [-10, -40], [10, 0], [0, 50]], 5); line(c, [[-70, -50], [-30, -30]], 5); line(c, [[50, -60], [80, -20]], 5); c.restore(); }
+}

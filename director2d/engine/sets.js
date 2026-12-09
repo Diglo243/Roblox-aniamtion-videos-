@@ -108,6 +108,15 @@ const SETS = {
     c.save(); c.translate(-560, 0); drawFurniture(c, 'desk', { w: 420 }, t); c.restore();
     rect(c, -720, -360, 30, 130, 6, '#7a6a5a', 4); poly(c, [[-760, -380], [-650, -380], [-680, -440], [-730, -440]], '#ffd23f', 5);
   },
+  office(c, o, t) {
+    wallpaper(c, o.wall || '#d6ecf7', 'stripes', shade(o.wall || '#d6ecf7', -0.04));
+    woodFloor(c, '#c9a27a'); baseboard(c, '#ffffff');
+    windowFrame(c, 520, -800, 300, 360, o.night, { curtains: '#a8d8b9' });
+    for (const [x, y] of [[-760, -900], [-560, -900]]) { rect(c, x - 80, y - 60, 160, 120, 6, '#e0a85e', 6); rect(c, x - 62, y - 44, 124, 88, 3, '#fffaf0', 3); ell(c, x, y + 20, 14, 14, '#ffd23f', 3); }
+    shelf(c, -650, -560, 380); shelf(c, -650, -330, 380);
+    c.save(); c.translate(800, 0); drawFurniture(c, 'plant', {}, t); c.restore();
+    clock(c, 180, -1000, 60, t);
+  },
   plain(c, o, t) {
     const col = o.color || '#ffd8a8';
     c.fillStyle = col; c.fillRect(X0, YT, X1 - X0, YB - YT);

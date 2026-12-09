@@ -22,3 +22,5 @@ projects/toiqui/input/*.mp3
 output/toiqui/
 projects/toiqui_hugo/input/*.mp3
 output/toiqui_hugo/
+projects/seul/input/*.mp3
+output/seul/
