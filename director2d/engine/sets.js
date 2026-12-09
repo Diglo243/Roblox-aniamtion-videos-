@@ -104,7 +104,7 @@ const SETS = {
     c.beginPath(); c.moveTo(-1000, -1150); c.quadraticCurveTo(0, -1000, 1000, -1150); c.lineWidth = 4; c.strokeStyle = OL; c.stroke();
     for (let i = 0; i < 16; i++) { const u = i / 15; const x = lerp(-1000, 1000, u); const y = (1 - u) * (1 - u) * -1150 + 2 * u * (1 - u) * -1000 + u * u * -1150; ell(c, x, y + 18, 11, 15, ['#ffd23f', '#ff8fb8', '#7fd0ff'][i % 3], 4); }
     // bed right
-    rect(c, 420, -380, 640, 120, 30, '#ffffff', 6); rect(c, 380, -300, 700, 300, 30, o.duvet || '#8e6bd8', 6); rect(c, 380, -420, 40, 420, 14, '#b77d4e', 6);
+    if (!o.noBed) { rect(c, 420, -380, 640, 120, 30, '#ffffff', 6); rect(c, 380, -300, 700, 300, 30, o.duvet || '#8e6bd8', 6); rect(c, 380, -420, 40, 420, 14, '#b77d4e', 6); }
     c.save(); c.translate(-560, 0); drawFurniture(c, 'desk', { w: 420 }, t); c.restore();
     rect(c, -720, -360, 30, 130, 6, '#7a6a5a', 4); poly(c, [[-760, -380], [-650, -380], [-680, -440], [-730, -440]], '#ffd23f', 5);
   },

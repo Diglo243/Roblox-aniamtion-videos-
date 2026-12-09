@@ -61,6 +61,9 @@ const EXPR = {
   desperate: { eyes: 'wide', brows: -0.3, browsTilt: 'sad', mouth: 'open', sweat: true },
   excited:   { eyes: 'sparkle', brows: 0.35, mouth: 'open' },
   sweet:     { eyes: 'happy', brows: 0.2, mouth: 'smile' },
+  tired:     { eyes: 'half', brows: -0.25, browsTilt: 'sad', mouth: 'flat' },
+  sleep:     { eyes: 'closed', brows: 0, mouth: 'flat' },
+  worried:   { eyes: 'open', brows: -0.3, browsTilt: 'sad', mouth: 'wavy', sweat: true },
   awkward:   { eyes: 'open', brows: -0.2, browsTilt: 'sad', mouth: 'flatSmile', sweat: true },
 };
 

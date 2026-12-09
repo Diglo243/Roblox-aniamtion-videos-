@@ -128,6 +128,12 @@ function drawSymbol(c, kind, t, size = 90, color) {
   else if (kind === 'note') { const s = size / 90; c.scale(s, s); line(c, [[10, 20], [10, -40], [34, -30]], 7, color || '#7b3fe4'); ell(c, 0, 22, 14, 11, color || '#7b3fe4', 0); }
   else if (kind === 'anger') { const s = size / 90; c.scale(s, s); c.strokeStyle = '#ff3b3b'; c.lineWidth = 9; c.lineCap = 'round'; for (const [a, b] of [[[-30, -8], [-8, -8]], [[-8, -30], [-8, -8]], [[30, 8], [8, 8]], [[8, 30], [8, 8]], [[30, -8], [8, -8]], [[8, -30], [8, -8]], [[-30, 8], [-8, 8]], [[-8, 30], [-8, 8]]]) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
   else if (kind === 'sparkle') { const s = size / 90 * (1 + 0.15 * Math.sin(t * 9)); c.scale(s, s); c.rotate(t * 1.5); poly(c, [[0, -44], [10, -10], [44, 0], [10, 10], [0, 44], [-10, 10], [-44, 0], [-10, -10]], color || '#ffd23f', 5); }
+  else if (kind === 'loop') { const s = size / 90; c.scale(s, s); c.rotate(t * 3); c.lineCap = 'round';
+    for (const [w, col] of [[16, OL], [8, color || '#5ec8ff']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(0, 0, 34, 0.3, Math.PI * 1.75); c.stroke(); }
+    poly(c, [[34 * Math.cos(0.3) - 16, 34 * Math.sin(0.3) - 2], [34 * Math.cos(0.3) + 16, 34 * Math.sin(0.3) - 2], [34 * Math.cos(0.3), 34 * Math.sin(0.3) + 20]].map(([x, y]) => [x, y - 6]), color || '#5ec8ff', 5); }
+  else if (kind === 'scribble') { const s = size / 90; c.scale(s, s); c.rotate(Math.sin(t * 2) * 0.3); c.lineCap = 'round'; c.lineJoin = 'round';
+    const pts = []; for (let i = 0; i <= 60; i++) { const a = i * 0.55 + t * 4; const r = 30 + 14 * Math.sin(i * 1.3); pts.push([Math.cos(a) * r + Math.sin(i * 0.7) * 10, Math.sin(a) * r * 0.75]); }
+    for (const [w, col] of [[11, OL], [5, color || '#5a5a7a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); } }
   c.restore();
 }
 
@@ -235,6 +241,20 @@ function drawFurniture(c, type, p, t) {
       ell(c, -w / 2 + 70, -20, 20, 20, '#6b7a90', 4); ell(c, w / 2 - 60, -20, 20, 20, '#6b7a90', 4);
       break;
     }
+    case 'bed': { // side view bed, headboard on the left; mattress top at y=-200
+      const w = p.w || 640;
+      rect(c, -w / 2 - 20, -430, 50, 430, 16, p.wood || '#b77d4e', 6); rect(c, w / 2 - 30, -270, 40, 270, 14, p.wood || '#b77d4e', 6);
+      rect(c, -w / 2, -230, w, 90, 24, '#ffffff', 6); rect(c, -w / 2 + 10, -140, w - 20, 50, 10, p.wood || '#b77d4e', 6);
+      ell(c, -w / 2 + 100, -250, 85, 42, p.pillow || '#f4f0ff', 6);
+      break;
+    }
+    case 'duvet': {
+      const w = p.w || 470, h = p.h || 230; const br = Math.sin(t * 2.2) * 4;
+      c.beginPath(); c.moveTo(-w / 2, -h + 30 + br); c.quadraticCurveTo(-w / 2 + 20, -h - 10 + br, 40, -h + br); c.quadraticCurveTo(w / 2 + 10, -h + 10, w / 2 + 10, -h + 80); c.lineTo(w / 2 + 10, 0); c.lineTo(-w / 2 - 10, 0); c.closePath();
+      fillStroke(c, p.color || '#8e6bd8', 6);
+      c.save(); c.clip(); c.fillStyle = 'rgba(255,255,255,0.18)'; for (let x = -w / 2; x < w / 2; x += 70) { c.beginPath(); c.arc(x + 20, -h / 2, 12, 0, 7); c.fill(); c.beginPath(); c.arc(x + 55, -h / 2 + 60, 9, 0, 7); c.fill(); } c.restore();
+      break;
+    }
     case 'bassinet': {
       line(c, [[-70, 0], [-50, -120]], 8); line(c, [[70, 0], [50, -120]], 8);
       c.beginPath(); c.moveTo(-120, -210); c.lineTo(120, -210); c.quadraticCurveTo(110, -110, 0, -110); c.quadraticCurveTo(-110, -110, -120, -210); fillStroke(c, '#e9f6ff', 6);
@@ -298,7 +318,7 @@ function drawThought(c, p, t) {
   ell(c, -w * 0.32, h * 0.62, 18, 18, '#ffffff', 5); ell(c, -w * 0.18, h * 0.42, 28, 28, '#ffffff', 5);
   blob(c, [[-w / 2, 0], [-w * 0.3, -h / 2], [0, -h * 0.58], [w * 0.32, -h / 2], [w / 2, 0], [w * 0.3, h * 0.4], [0, h * 0.46], [-w * 0.3, h * 0.38]], '#ffffff');
   if (p.bulb) { ell(c, 0, -14, 44, 48, '#ffe36e', 6); rect(c, -20, 28, 40, 30, 6, '#b0b8c8', 5); }
-  else if (p.text) text(c, p.text, 0, 0, p.size || 70, p.color || '#2b201d', { weight: 900 });
+  else if (p.text) { const ls = String(p.text).split('\n'), fs = p.size || 70; ls.forEach((l, i) => text(c, l, 0, (i - (ls.length - 1) / 2) * fs * 1.1, fs, p.color || '#2b201d', { weight: 900 })); }
 }
 function drawPhoneBuzz(c, p, t) {
   const sh = Math.sin(t * 60) * 5 * (Math.sin(t * 3) > 0 ? 1 : 0);
@@ -310,7 +330,7 @@ function drawPhoneBuzz(c, p, t) {
 function drawWhiteboard(c, p, t) {
   const w = p.w || 640, h = p.h || 400;
   rect(c, -w / 2 - 14, -h - 14, w + 28, h + 28, 14, '#b9c3cf', 6); rect(c, -w / 2, -h, w, h, 8, '#ffffff', 5);
-  (p.lines || []).forEach((s, i) => { const k = p.writeAt === undefined ? 1 : clamp01((t - p.writeAt - i * 0.4) / 0.4); if (k > 0) text(c, s.slice(0, Math.ceil(s.length * k)), 0, -h + 90 + i * 100, p.size || 64, ['#3e6fb5', '#e04848', '#2eb872'][i % 3], { weight: 900 }); });
+  (p.lines || []).forEach((s, i) => { const wa = p.writeAts ? p.writeAts[i] : (p.writeAt === undefined ? undefined : p.writeAt + i * 0.4); const k = wa === undefined ? 1 : clamp01((t - wa) / 0.4); if (k > 0) text(c, s.slice(0, Math.ceil(s.length * k)), 0, -h + 90 + i * 100, p.size || 64, ['#3e6fb5', '#e04848', '#2eb872'][i % 3], { weight: 900 }); });
   if (p.strike !== undefined && t > p.strike) { const k = clamp01((t - p.strike) / 0.3); line(c, [[-w * 0.4, -h + 90], [-w * 0.4 + w * 0.8 * k, -h + 90]], 12, '#e04848'); }
   if (p.brain) { c.save(); c.translate(0, -h * 0.42); blob(c, [[-120, 0], [-100, -80], [-20, -110], [60, -100], [120, -50], [115, 30], [40, 60], [-60, 55]], '#ffb8c8'); line(c, [[0, -100], [-10, -40], [10, 0], [0, 50]], 5); line(c, [[-70, -50], [-30, -30]], 5); line(c, [[50, -60], [80, -20]], 5); c.restore(); }
 }

@@ -26,3 +26,5 @@ projects/seul/input/*.mp3
 output/seul/
 projects/seul2/input/*.mp3
 output/seul2/
+projects/pensees/input/*.mp3
+output/pensees/

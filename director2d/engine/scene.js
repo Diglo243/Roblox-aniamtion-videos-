@@ -91,7 +91,7 @@ function drawActor(c, a, shot, lt) {
   const k = popScale(a, lt); if (k <= 0) return;
   const app = Object.assign({}, CAST[a.id] || {}, a.app || {});
   const p = actorPos(a, lt); const wk = walkState(a, lt);
-  c.save(); c.translate(p[0], p[1]);
+  c.save(); c.translate(p[0], p[1]); if (a.rot) c.rotate(a.rot);
   const s = (a.s || 1) * k; c.scale(s * (a.flip ? -1 : 1), s);
   // auto look direction while walking
   const a2 = Object.assign({}, a);
