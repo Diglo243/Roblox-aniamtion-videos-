@@ -6,3 +6,8 @@
 - Les animations doivent être **fluides** : idle et respiration permanents, clignements, lip-sync,
   poses interpolées, marche balancée, caméra en push-in lent, comme dans les vidéos de référence.
 - L'utilisateur écrit en français : répondre en français.
+- **Moteur à utiliser pour cette DA : `director2d/`** (Canvas 2D dans Chromium, rendu image par image).
+  Un projet = `projects/<p>/cast2d.json` + `projects/<p>/story.py` (plans calés sur `work/align.json`).
+  Chaîne : `director/audio_align.py` (texte + voix) → `story.py` → `node director2d/render2d.js` →
+  `python3 director2d/audio.py` (musique générée + bruitages + voix, -14 LUFS). Exemple complet : `projects/toiqui/`.
+- La transcription automatique n'est pas disponible dans le conteneur : demander le texte de la voix off.
