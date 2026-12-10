@@ -139,7 +139,7 @@ def main():
 
     # --------------------------------------------------------------- render
     if "render" in run_stages:
-        log(f"4/5 rendering {len(sb['shots'])} shots in 3D (workers={args.workers})")
+        log(f"4/5 rendering {len(sb['shots'])} shots ({'2D' if sb.get('engine') == 'flat' else '3D'}, workers={args.workers})")
         r = subprocess.run(["node", os.path.join(HERE, "render.js"), sb_p, seg_dir, "--workers", str(args.workers)], cwd=ROOT)
         if r.returncode:
             sys.exit("render failed")

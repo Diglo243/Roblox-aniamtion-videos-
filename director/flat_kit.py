@@ -88,6 +88,25 @@ def P(kind, x=540, y=FLOOR, **k):
     return d
 
 
+def ARM(frm, to, sleeve="#7b3fe4", item=None, **k):
+    """An arm entering the frame from an edge (world coordinates), optionally holding a prop."""
+    d = {"kind": "arm", "x": 0, "y": 0, "from": list(frm), "to": list(to), "sleeve": sleeve, "z": k.pop("z", 18)}
+    if item:
+        d["item"] = item
+    d.update(k)
+    return d
+
+
+def PHONE(**k):
+    d = {"kind": "phone", "scale": 0.32}
+    d.update(k)
+    return d
+
+
+def KID_CU(x=540, z=2.3):           # head and shoulders of a kid standing on the floor
+    return cam((z, z * 1.04), (x, 1000))
+
+
 def S(env, actors=(), props=(), camera=None, **k):
     d = {"env": env, "actors": list(actors), "props": list(props), "camera": camera or WIDE}
     d.update(k)

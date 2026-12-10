@@ -1,0 +1,4085 @@
+{
+ "engine": "flat",
+ "max_shot": 0,
+ "cast": {
+  "bebe": {
+   "appearance": {
+    "age": "baby",
+    "skin": "#eba66e",
+    "swaddle": "#f08a2c",
+    "bow": true
+   }
+  },
+  "papa": {
+   "appearance": {
+    "skin": "#e9b183",
+    "shirt": "#3cb54a",
+    "print": "palm",
+    "sleeves": "short",
+    "pants": "#d8c49a",
+    "shoes": "#3a6fb0",
+    "hair": {
+     "style": "short",
+     "color": "#6b4226"
+    },
+    "beard": true,
+    "watch": true,
+    "collarColor": "#5fd06b"
+   }
+  },
+  "papa_maison": {
+   "appearance": {
+    "skin": "#e9b183",
+    "shirt": "#3cb54a",
+    "print": "palm",
+    "sleeves": "short",
+    "pants": "#d8c49a",
+    "shoes": "#3a6fb0",
+    "hair": {
+     "style": "short",
+     "color": "#6b4226"
+    },
+    "beard": true,
+    "watch": true,
+    "collarColor": "#5fd06b"
+   }
+  },
+  "maman": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#8a2f4a",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "bob",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "hat": "bun"
+   }
+  },
+  "toi6": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f3c9a0",
+    "shirt": "#ff7a1a",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "buns",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "pocket": true
+   }
+  },
+  "toi8": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f3c9a0",
+    "shirt": "#ff7a1a",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "pocket": true
+   }
+  },
+  "toi15": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#ff7a1a",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "long",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "height": 0.92
+   }
+  },
+  "toi18": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#ff7a1a",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "bob",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "height": 0.92,
+    "sleeves": "short",
+    "hat": "bun"
+   }
+  },
+  "mamie": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#f3ede0",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bun_top",
+     "color": "#e8e4e0"
+    },
+    "glasses": true,
+    "print": "heart"
+   }
+  },
+  "mamie_plage": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#f3ede0",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bun_top",
+     "color": "#e8e4e0"
+    },
+    "glasses": true,
+    "hat": "straw"
+   }
+  },
+  "vieux1": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#a9c6e2",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#dddddd"
+    },
+    "hat": null,
+    "hatColor": "#efe4c8",
+    "glasses": true
+   }
+  },
+  "vieux2": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#b7a6e0",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "curly",
+     "color": "#c9c3d6"
+    },
+    "glasses": true
+   }
+  },
+  "vieux3": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#ffffff",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#dddddd"
+    },
+    "hat": "cap",
+    "hatColor": "#2f3445",
+    "glasses": true
+   }
+  },
+  "p1": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "afro",
+     "color": "#1f140c"
+    }
+   }
+  },
+  "p2": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f3c9a0",
+    "shirt": "#e9e9e9",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "short",
+     "color": "#e0b35a"
+    }
+   }
+  },
+  "p3": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#b9794a",
+    "shirt": "#ff8fb1",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#2a1a10"
+    },
+    "lashes": true
+   }
+  },
+  "p4": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#ffffff",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#4a2e1a"
+    }
+   }
+  },
+  "a1": {
+   "appearance": {
+    "skin": "#7a4a2c",
+    "shirt": "#3a3f55",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "afro",
+     "color": "#1f140c"
+    },
+    "height": 0.92
+   }
+  },
+  "a2": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#6c8fb8",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "short",
+     "color": "#e0b35a"
+    },
+    "height": 0.92,
+    "glasses": true
+   }
+  },
+  "a3": {
+   "appearance": {
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "braid",
+     "color": "#1f140c"
+    },
+    "lashes": true,
+    "height": 0.92
+   }
+  },
+  "a4": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#f3ede0",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#8a5a2b"
+    },
+    "height": 0.92
+   }
+  },
+  "tonton": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#8fa9c9",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#5a4a3a"
+    },
+    "hat": null,
+    "hatColor": "#efe4c8",
+    "glasses": true
+   }
+  }
+ },
+ "sentences": [
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 540,
+      "y": 1180,
+      "emotion": "sleep"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 540,
+      "y": 1830,
+      "z": 2
+     },
+     {
+      "kind": "bar",
+      "x": 540,
+      "y": 935,
+      "w": 1400,
+      "z": 12
+     },
+     {
+      "kind": "crib_front",
+      "x": 540,
+      "y": 1830,
+      "z": 15,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.78
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "envOpts": {
+     "window": false,
+     "door": false
+    }
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 700,
+      "y": 1420,
+      "emotion": "sleep"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 960,
+      "y": 1490,
+      "z": 11
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    },
+    "cut": "naître"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 540,
+      "y": 1180,
+      "emotion": "unimpressed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 540,
+      "y": 1830,
+      "z": 2
+     },
+     {
+      "kind": "bar",
+      "x": 540,
+      "y": 935,
+      "w": 1400,
+      "z": 12
+     },
+     {
+      "kind": "crib_front",
+      "x": 540,
+      "y": 1830,
+      "z": 15,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.78
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "envOpts": {
+     "window": false,
+     "door": false
+    }
+   },
+   {
+    "env": "night_window",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "en"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 700,
+      "y": 1420,
+      "emotion": "neutral",
+      "action": "walk"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 960,
+      "y": 1490,
+      "z": 11
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    }
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 700,
+      "y": 1420,
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 960,
+      "y": 1490,
+      "z": 11
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "at": [
+      700,
+      1150
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    },
+    "cut": "en"
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 540,
+      "y": 2100,
+      "emotion": "neutral",
+      "pose": "relaxed",
+      "handItem": {
+       "kind": "suitcase",
+       "x": 0,
+       "y": 360,
+       "scale": 1.2
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "lifebuoy",
+      "x": 700,
+      "y": 1250,
+      "scale": 0.8,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.66
+     ],
+     "at": [
+      540,
+      1250
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true
+    },
+    "cut": "avec"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 660,
+      "y": 1420,
+      "emotion": "neutral",
+      "tilt": -8
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 960,
+      "y": 1490,
+      "z": 11
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      560,
+      1000
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    }
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 660,
+      "y": 1420,
+      "emotion": "neutral",
+      "tilt": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 960,
+      "y": 1490,
+      "z": 11
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      560,
+      1000
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    },
+    "cut": "puis"
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 660,
+      "y": 1420,
+      "emotion": "happy",
+      "talk": true
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 960,
+      "y": 1490,
+      "z": 11
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      560,
+      1000
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    },
+    "cut": "on"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "annoyed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 620,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": {
+       "kind": "suitcase",
+       "scale": 0.6
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    }
+   },
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "annoyed",
+      "z": 3
+     },
+     {
+      "id": "papa",
+      "x": 700,
+      "y": 1420,
+      "emotion": "calm"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     },
+     {
+      "kind": "suitcase",
+      "x": 330,
+      "y": 1430,
+      "rot": 90,
+      "scale": 0.55,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    },
+    "cut": "berceau"
+   }
+  ],
+  [
+   {
+    "env": "night_window",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "night_sky",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "il"
+   }
+  ],
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1060,
+      "scale": 0.45,
+      "emotion": "unimpressed",
+      "z": 3
+     },
+     {
+      "id": "maman",
+      "x": 120,
+      "y": 1420,
+      "emotion": "neutral",
+      "pose": "hold",
+      "hold": {
+       "kind": "bag",
+       "scale": 0.6
+      }
+     },
+     {
+      "id": "papa",
+      "x": 760,
+      "y": 1420,
+      "emotion": "neutral",
+      "pose": "hold",
+      "hold": {
+       "kind": "map",
+       "scale": 0.5
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 2
+     },
+     {
+      "kind": "crib_front",
+      "x": 330,
+      "y": 1440,
+      "scale": 0.45,
+      "z": 4,
+      "card": {
+       "day": "12",
+       "month": "AOÛT"
+      }
+     },
+     {
+      "kind": "lavender",
+      "x": 160,
+      "y": 690,
+      "z": 1
+     },
+     {
+      "kind": "fan",
+      "x": 980,
+      "y": 1320,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "at": [
+      520,
+      1050
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "night": true,
+     "winX": -60
+    }
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "relaxed"
+     },
+     {
+      "id": "toi6",
+      "x": 860,
+      "y": 1420,
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "wave"
+     },
+     {
+      "id": "toi6",
+      "x": 860,
+      "y": 1420,
+      "emotion": "unimpressed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "veille"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "vieux1",
+      "x": 300,
+      "y": 1420,
+      "emotion": "neutral"
+     },
+     {
+      "id": "vieux2",
+      "x": 620,
+      "y": 1420,
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 1100,
+      "y": 1360,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "happy",
+      "talk": true,
+      "action": "gesture"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "at": [
+      560,
+      1000
+     ]
+    },
+    "cut": "presque"
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 600,
+      "y": 1420,
+      "emotion": "smirk",
+      "talk": true,
+      "pose": "point"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      2.1,
+      2.184
+     ],
+     "at": [
+      560,
+      740
+     ]
+    },
+    "cut": "part"
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "happy",
+      "talk": true,
+      "pose": "point"
+     },
+     {
+      "id": "toi6",
+      "x": 860,
+      "y": 1420,
+      "emotion": "unimpressed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "on"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 170,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "toi6",
+      "x": 420,
+      "y": 1360,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "p2",
+      "x": 620,
+      "y": 1360,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "p3",
+      "x": 820,
+      "y": 1360,
+      "emotion": "happy",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1700,
+      "w": 1000,
+      "h": 420,
+      "stripes": "#cfe3f2",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 420,
+      "y": 1290,
+      "scale": 0.6,
+      "z": 13,
+      "candles": 6
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true
+    }
+   },
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1700,
+      "w": 1000,
+      "h": 420,
+      "stripes": "#cfe3f2",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1290,
+      "scale": 0.6,
+      "z": 13,
+      "out": true
+     },
+     {
+      "kind": "balloon",
+      "x": 250,
+      "y": 1800,
+      "color": "#e0533b",
+      "z": 14
+     },
+     {
+      "kind": "balloon",
+      "x": 540,
+      "y": 1820,
+      "color": "#ffd23f",
+      "z": 14
+     },
+     {
+      "kind": "balloon",
+      "x": 820,
+      "y": 1800,
+      "color": "#4fc3f7",
+      "z": 14
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "confetti"
+    ],
+    "cut": "ta"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "toi6",
+      "x": 540,
+      "y": 1300,
+      "emotion": "surprised",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1700,
+      "w": 1000,
+      "h": 420,
+      "stripes": "#cfe3f2",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1290,
+      "scale": 0.75,
+      "z": 13,
+      "candles": 6
+     }
+    ],
+    "camera": {
+     "zoom": [
+      2.0,
+      2.08
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   },
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "toi6",
+      "x": 540,
+      "y": 1300,
+      "emotion": "unimpressed",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1700,
+      "w": 1000,
+      "h": 420,
+      "stripes": "#cfe3f2",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1290,
+      "scale": 0.75,
+      "z": 13,
+      "candles": 6,
+      "out": true
+     }
+    ],
+    "camera": {
+     "zoom": [
+      2.0,
+      2.08
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "cut": "sans"
+   }
+  ],
+  [
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "vieux2",
+      "x": 120,
+      "y": 1300,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "mamie",
+      "x": 330,
+      "y": 1300,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "toi8",
+      "x": 540,
+      "y": 1300,
+      "emotion": "neutral",
+      "z": 6
+     },
+     {
+      "id": "vieux3",
+      "x": 760,
+      "y": 1300,
+      "emotion": "neutral",
+      "z": 5
+     },
+     {
+      "id": "vieux1",
+      "x": 960,
+      "y": 1300,
+      "emotion": "calm",
+      "z": 4
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1440,
+      "w": 1100,
+      "h": 260,
+      "check": "#e0533b",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1200,
+      "scale": 0.7,
+      "z": 13,
+      "tiers": 1,
+      "candles": 8,
+      "color": "#fbf3e6",
+      "icing": "#f6d2dc"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "poolY": 1440
+    }
+   },
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "vieux2",
+      "x": 120,
+      "y": 1300,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "mamie",
+      "x": 330,
+      "y": 1300,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "toi8",
+      "x": 540,
+      "y": 1300,
+      "emotion": "neutral",
+      "z": 6
+     },
+     {
+      "id": "vieux3",
+      "x": 760,
+      "y": 1300,
+      "emotion": "neutral",
+      "z": 5
+     },
+     {
+      "id": "vieux1",
+      "x": 960,
+      "y": 1300,
+      "emotion": "calm",
+      "z": 4
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1440,
+      "w": 1100,
+      "h": 260,
+      "check": "#e0533b",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1200,
+      "scale": 0.7,
+      "z": 13,
+      "tiers": 1,
+      "candles": 8,
+      "color": "#fbf3e6",
+      "icing": "#f6d2dc"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.15,
+      1.2
+     ],
+     "at": [
+      540,
+      1150
+     ]
+    },
+    "envOpts": {
+     "poolY": 1440
+    },
+    "cut": "au"
+   }
+  ],
+  [
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 300,
+      "y": 1300,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "toi8",
+      "x": 540,
+      "y": 1300,
+      "emotion": "unimpressed",
+      "z": 6
+     },
+     {
+      "id": "vieux3",
+      "x": 780,
+      "y": 1300,
+      "emotion": "neutral",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1440,
+      "w": 1100,
+      "h": 260,
+      "check": "#e0533b",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1200,
+      "scale": 0.7,
+      "z": 13,
+      "tiers": 1,
+      "candles": 8,
+      "color": "#fbf3e6",
+      "icing": "#f6d2dc"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.4,
+      1.45
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "envOpts": {
+     "poolY": 1440
+    }
+   },
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "vieux3",
+      "x": 540,
+      "y": 1300,
+      "emotion": "sleep",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1440,
+      "w": 1100,
+      "h": 260,
+      "check": "#e0533b",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1200,
+      "scale": 0.7,
+      "z": 13,
+      "tiers": 1,
+      "candles": 8,
+      "color": "#fbf3e6",
+      "icing": "#f6d2dc"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      820
+     ]
+    },
+    "envOpts": {
+     "poolY": 1440
+    },
+    "cut": "à"
+   }
+  ],
+  [
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 340,
+      "y": 1300,
+      "emotion": "happy",
+      "talk": true,
+      "z": 5
+     },
+     {
+      "id": "toi8",
+      "x": 600,
+      "y": 1300,
+      "emotion": "joy",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1440,
+      "w": 1100,
+      "h": 260,
+      "check": "#e0533b",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1200,
+      "scale": 0.7,
+      "z": 13,
+      "tiers": 1,
+      "candles": 8,
+      "color": "#fbf3e6",
+      "icing": "#f6d2dc"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.65
+     ],
+     "at": [
+      470,
+      960
+     ]
+    },
+    "envOpts": {
+     "poolY": 1440
+    }
+   },
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 340,
+      "y": 1300,
+      "emotion": "happy",
+      "talk": true,
+      "pose": "hug",
+      "z": 5
+     },
+     {
+      "id": "toi8",
+      "x": 600,
+      "y": 1300,
+      "emotion": "unimpressed",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1440,
+      "w": 1100,
+      "h": 260,
+      "check": "#e0533b",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1200,
+      "scale": 0.7,
+      "z": 13,
+      "tiers": 1,
+      "candles": 8,
+      "color": "#fbf3e6",
+      "icing": "#f6d2dc"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.95
+     ],
+     "at": [
+      450,
+      880
+     ]
+    },
+    "envOpts": {
+     "poolY": 1440
+    },
+    "cut": "t'as"
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       900,
+       2300
+      ],
+      "to": [
+       700,
+       1500
+      ],
+      "sleeve": "#ff7a1a",
+      "z": 18,
+      "item": {
+       "kind": "phone",
+       "scale": 1.4,
+       "lines": [
+        "Invités : 0"
+       ],
+       "dx": -260,
+       "dy": -640
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "bedroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       900,
+       2300
+      ],
+      "to": [
+       700,
+       1500
+      ],
+      "sleeve": "#ff7a1a",
+      "z": 18,
+      "item": {
+       "kind": "phone",
+       "scale": 1.4,
+       "time": "14",
+       "lines": [
+        "invités"
+       ],
+       "dx": -260,
+       "dy": -640
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "personnes"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "a3",
+      "x": 200,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "toi15",
+      "x": 400,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "a1",
+      "x": 600,
+      "y": 1420,
+      "emotion": "neutral",
+      "z": 4
+     },
+     {
+      "id": "a4",
+      "x": 800,
+      "y": 1420,
+      "emotion": "neutral",
+      "z": 4
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "a3",
+      "x": 200,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer",
+      "z": 4
+     },
+     {
+      "id": "toi15",
+      "x": 400,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer",
+      "z": 5
+     },
+     {
+      "id": "a1",
+      "x": 600,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "jump",
+      "z": 4
+     },
+     {
+      "id": "a4",
+      "x": 800,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer",
+      "z": 4
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "fx": [
+     "notes"
+    ],
+    "cut": "et"
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       900,
+       2300
+      ],
+      "to": [
+       720,
+       1500
+      ],
+      "sleeve": "#ff7a1a",
+      "z": 18,
+      "item": {
+       "kind": "phone",
+       "scale": 1.4,
+       "dx": -280,
+       "dy": -660,
+       "msgs": [
+        {
+         "t": "joyeux anniv !!"
+        },
+        {
+         "t": "bon anniv ma belle"
+        },
+        {
+         "t": "JOYEUX ANNIVERSAIRE"
+        },
+        {
+         "t": "dsl j'étais pas là"
+        },
+        {
+         "t": "bon anniv !"
+        }
+       ]
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#eef0f3"
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi15",
+      "x": 260,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": {
+       "kind": "plate",
+       "food": "#e0533b"
+      },
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "sofa",
+      "x": 680,
+      "y": 1520,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "envOpts": {
+     "bunting": true
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi15",
+      "x": 260,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 6
+     },
+     {
+      "id": "a1",
+      "x": 600,
+      "y": 1250,
+      "emotion": "neutral",
+      "sit": true,
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 800,
+      "y": 1250,
+      "emotion": "neutral",
+      "sit": true,
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "sofa",
+      "x": 680,
+      "y": 1520,
+      "z": 4
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "cut": "pour"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "a1",
+      "x": 420,
+      "y": 1250,
+      "emotion": "sleep",
+      "sit": true,
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 680,
+      "y": 1250,
+      "emotion": "unimpressed",
+      "sit": true,
+      "pose": "phone",
+      "handItem": {
+       "kind": "phone",
+       "scale": 0.25
+      },
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "sofa",
+      "x": 540,
+      "y": 1520,
+      "z": 4
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "time": "night",
+    "fx": [
+     "zzz"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "mamie_plage",
+      "x": 540,
+      "y": 1450,
+      "emotion": "calm",
+      "pose": "phone",
+      "handItem": {
+       "kind": "phone",
+       "scale": 0.25
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "deckchair",
+      "x": 540,
+      "y": 1500,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.2,
+      1.24
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "poolY": 1700,
+     "parasol": false
+    }
+   },
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "mamie_plage",
+      "x": 540,
+      "y": 1450,
+      "emotion": "happy",
+      "talk": true,
+      "pose": "phone",
+      "handItem": {
+       "kind": "phone",
+       "scale": 0.25
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "deckchair",
+      "x": 540,
+      "y": 1500,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "poolY": 1700,
+     "parasol": false
+    },
+    "cut": "je"
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi15",
+      "x": 540,
+      "y": 1420,
+      "emotion": "tearful",
+      "pose": "phone",
+      "handItem": {
+       "kind": "phone",
+       "scale": 0.25
+      }
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "time": "night",
+    "cut": "c'est"
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       900,
+       2300
+      ],
+      "to": [
+       700,
+       1500
+      ],
+      "sleeve": "#ff7a1a",
+      "z": 18,
+      "item": {
+       "kind": "phone",
+       "scale": 1.4,
+       "msgs": [
+        {
+         "t": "▶ vocal  0:12"
+        }
+       ],
+       "dx": -260,
+       "dy": -640
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "bedroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       900,
+       2300
+      ],
+      "to": [
+       700,
+       1500
+      ],
+      "sleeve": "#ff7a1a",
+      "z": 18,
+      "item": {
+       "kind": "phone",
+       "scale": 1.4,
+       "msgs": [
+        {
+         "t": "▶ vocal  0:12"
+        }
+       ],
+       "dx": -260,
+       "dy": -640
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "at": [
+      540,
+      960
+     ],
+     "shake": 6
+    },
+    "fx": [
+     "notes"
+    ],
+    "cut": "faux"
+   }
+  ],
+  [
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 150,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "tonton",
+      "x": 360,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "papa_maison",
+      "x": 580,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 860,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "down",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1520,
+      "w": 640,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "cake",
+      "x": 520,
+      "y": 1230,
+      "scale": 0.6,
+      "z": 11,
+      "candles": 5
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   },
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 150,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "tonton",
+      "x": 360,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "papa_maison",
+      "x": 580,
+      "y": 1420,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 860,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "down",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1520,
+      "w": 640,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "cake",
+      "x": 520,
+      "y": 1230,
+      "scale": 0.6,
+      "z": 11,
+      "candles": 5
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.35
+     ],
+     "at": [
+      560,
+      1000
+     ]
+    },
+    "time": "night",
+    "cut": "c'est"
+   }
+  ],
+  [
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 150,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "tonton",
+      "x": 360,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "papa_maison",
+      "x": 580,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 860,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "hold",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1520,
+      "w": 640,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "cake",
+      "x": 520,
+      "y": 1230,
+      "scale": 0.6,
+      "z": 11,
+      "candles": 5
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   },
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 150,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "tonton",
+      "x": 360,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "papa_maison",
+      "x": 580,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 860,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "down",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1520,
+      "w": 640,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "cake",
+      "x": 520,
+      "y": 1230,
+      "scale": 0.6,
+      "z": 11,
+      "candles": 5
+     },
+     {
+      "kind": "suitcase",
+      "x": 700,
+      "y": 1360,
+      "scale": 0.7,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.5,
+      1.55
+     ],
+     "at": [
+      600,
+      950
+     ]
+    },
+    "time": "night",
+    "cut": "tu"
+   },
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 150,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "tonton",
+      "x": 360,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 4
+     },
+     {
+      "id": "papa_maison",
+      "x": 580,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 860,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "down",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1520,
+      "w": 640,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "cake",
+      "x": 520,
+      "y": 1230,
+      "scale": 0.6,
+      "z": 11,
+      "candles": 5
+     },
+     {
+      "kind": "suitcase",
+      "x": 700,
+      "y": 1360,
+      "scale": 0.7,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.85
+     ],
+     "at": [
+      650,
+      850
+     ]
+    },
+    "time": "night",
+    "cut": "on"
+   }
+  ],
+  [
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 150,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 4
+     },
+     {
+      "id": "tonton",
+      "x": 360,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 4
+     },
+     {
+      "id": "papa_maison",
+      "x": 580,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 860,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1520,
+      "w": 640,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "suitcase",
+      "x": 520,
+      "y": 1360,
+      "scale": 0.7,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "livingroom_xmas",
+    "actors": [
+     {
+      "id": "papa_maison",
+      "x": 540,
+      "y": 1420,
+      "emotion": "annoyed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 520,
+      "y": 1600,
+      "w": 700,
+      "h": 300,
+      "z": 10
+     },
+     {
+      "kind": "suitcase",
+      "x": 640,
+      "y": 1440,
+      "scale": 0.7,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      760
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 860,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 5
+     },
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "wave",
+      "z": 6
+     },
+     {
+      "id": "toi18",
+      "x": 420,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "z": 7
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "barbecue",
+      "x": 980,
+      "y": 1560,
+      "z": 8
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "wave"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "barbecue",
+      "x": 980,
+      "y": 1560,
+      "z": 8
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "at": [
+      620,
+      1000
+     ]
+    },
+    "cut": "partent"
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 640,
+      "y": 1420,
+      "emotion": "calm",
+      "pose": "point"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "z": 2
+     },
+     {
+      "kind": "suitcase",
+      "x": 120,
+      "y": 1560,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "lifebuoy",
+      "x": 300,
+      "y": 1620,
+      "scale": 0.7,
+      "z": 3
+     },
+     {
+      "kind": "barbecue",
+      "x": 920,
+      "y": 1560,
+      "z": 8
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      700,
+      1050
+     ]
+    },
+    "cut": "en"
+   }
+  ],
+  [
+   {
+    "env": "backyard_night",
+    "actors": [],
+    "props": [
+     {
+      "kind": "barbecue",
+      "x": 800,
+      "y": 1500
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "night_sky",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ],
+    "cut": "c'est"
+   },
+   {
+    "env": "night_town",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "filantes"
+   }
+  ],
+  [
+   {
+    "env": "night_town",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "night_sky",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "le"
+   },
+   {
+    "env": "night_town",
+    "actors": [],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.1,
+      1.15
+     ],
+     "at": [
+      540,
+      1100
+     ]
+    },
+    "cut": "presque"
+   }
+  ],
+  [
+   {
+    "env": "backyard_night",
+    "actors": [
+     {
+      "id": "a3",
+      "x": 220,
+      "y": 1420,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 440,
+      "y": 1420,
+      "emotion": "joy",
+      "z": 6
+     },
+     {
+      "id": "a2",
+      "x": 660,
+      "y": 1420,
+      "emotion": "happy",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "barbecue",
+      "x": 880,
+      "y": 1500,
+      "lit": true,
+      "z": 7
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "terrace",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1560,
+      "emotion": "calm",
+      "pose": "hold",
+      "hold": {
+       "kind": "phone",
+       "scale": 0.28,
+       "screen": "#1c2a5a"
+      },
+      "noShadow": true,
+      "z": 6
+     },
+     {
+      "id": "a1",
+      "x": 160,
+      "y": 380,
+      "rot": 200,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     },
+     {
+      "id": "a3",
+      "x": 920,
+      "y": 330,
+      "rot": 160,
+      "noShadow": true,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 330,
+      "y": 140,
+      "rot": 180,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "towel",
+      "x": 540,
+      "y": 1680,
+      "w": 420,
+      "h": 1000,
+      "z": 2
+     },
+     {
+      "kind": "plate",
+      "x": 540,
+      "y": 420,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 380,
+      "y": 520,
+      "scale": 0.6,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 720,
+      "y": 500,
+      "scale": 0.6,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "night": true
+    },
+    "cut": "et"
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       300,
+       2400
+      ],
+      "to": [
+       540,
+       1750
+      ],
+      "sleeve": "#ff7a1a",
+      "z": 18,
+      "item": {
+       "kind": "phone",
+       "scale": 1.5,
+       "dx": 0,
+       "dy": -700,
+       "screen": "#11182e"
+      },
+      "thick": 160
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "at": [
+      540,
+      960
+     ],
+     "shake": 5
+    },
+    "envOpts": {
+     "color": "#f39a3c",
+     "dots": false
+    }
+   }
+  ],
+  [
+   {
+    "env": "night_sky",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       200,
+       2400
+      ],
+      "to": [
+       330,
+       1500
+      ],
+      "sleeve": "#f0c29a",
+      "z": 18,
+      "thick": 150
+     },
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       880,
+       2400
+      ],
+      "to": [
+       750,
+       1500
+      ],
+      "sleeve": "#f0c29a",
+      "z": 18,
+      "thick": 150
+     },
+     {
+      "kind": "phone",
+      "x": 540,
+      "y": 1050,
+      "scale": 0.9,
+      "z": 19,
+      "screen": "#11182e"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "night_sky",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       200,
+       2400
+      ],
+      "to": [
+       330,
+       1500
+      ],
+      "sleeve": "#f0c29a",
+      "z": 18,
+      "thick": 150
+     },
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       880,
+       2400
+      ],
+      "to": [
+       750,
+       1500
+      ],
+      "sleeve": "#f0c29a",
+      "z": 18,
+      "thick": 150
+     },
+     {
+      "kind": "phone",
+      "x": 540,
+      "y": 1050,
+      "scale": 0.9,
+      "z": 19,
+      "screen": "#3a4f8f",
+      "lines": [
+       "✦  ✦",
+       "photo floue"
+      ]
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "floue"
+   },
+   {
+    "env": "terrace",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 420,
+      "y": 1500,
+      "emotion": "happy",
+      "noShadow": true
+     },
+     {
+      "id": "papa",
+      "x": 660,
+      "y": 1500,
+      "emotion": "happy",
+      "noShadow": true,
+      "pose": "hold",
+      "hold": {
+       "kind": "phone",
+       "scale": 0.25
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "towel",
+      "x": 540,
+      "y": 1640,
+      "w": 640,
+      "h": 1050,
+      "z": 2,
+      "color": "#7bd389"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "night": true
+    },
+    "cut": "ici"
+   }
+  ],
+  [
+   {
+    "env": "terrace",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1560,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": {
+       "kind": "phone",
+       "scale": 0.28,
+       "screen": "#2b3d72"
+      },
+      "noShadow": true,
+      "z": 6
+     },
+     {
+      "id": "a1",
+      "x": 160,
+      "y": 380,
+      "rot": 200,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     },
+     {
+      "id": "a3",
+      "x": 920,
+      "y": 330,
+      "rot": 160,
+      "noShadow": true,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 330,
+      "y": 140,
+      "rot": 180,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "towel",
+      "x": 540,
+      "y": 1680,
+      "w": 420,
+      "h": 1000,
+      "z": 2
+     },
+     {
+      "kind": "plate",
+      "x": 540,
+      "y": 420,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 380,
+      "y": 520,
+      "scale": 0.6,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 720,
+      "y": 500,
+      "scale": 0.6,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "night": true
+    }
+   },
+   {
+    "env": "terrace",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1560,
+      "emotion": "joy",
+      "pose": "hold",
+      "hold": {
+       "kind": "phone",
+       "scale": 0.28,
+       "screen": "#2b3d72"
+      },
+      "noShadow": true,
+      "z": 6
+     },
+     {
+      "id": "a1",
+      "x": 160,
+      "y": 380,
+      "rot": 200,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     },
+     {
+      "id": "a3",
+      "x": 920,
+      "y": 330,
+      "rot": 160,
+      "noShadow": true,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 330,
+      "y": 140,
+      "rot": 180,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "towel",
+      "x": 540,
+      "y": 1680,
+      "w": 420,
+      "h": 1000,
+      "z": 2
+     },
+     {
+      "kind": "plate",
+      "x": 540,
+      "y": 420,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 380,
+      "y": 520,
+      "scale": 0.6,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 720,
+      "y": 500,
+      "scale": 0.6,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.5,
+      1.55
+     ],
+     "at": [
+      540,
+      1150
+     ]
+    },
+    "envOpts": {
+     "night": true
+    },
+    "cut": "on"
+   }
+  ],
+  [
+   {
+    "env": "terrace",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1560,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": {
+       "kind": "phone",
+       "scale": 0.28,
+       "screen": "#2b3d72"
+      },
+      "noShadow": true,
+      "z": 6
+     },
+     {
+      "id": "a1",
+      "x": 160,
+      "y": 380,
+      "rot": 200,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     },
+     {
+      "id": "a3",
+      "x": 920,
+      "y": 330,
+      "rot": 160,
+      "noShadow": true,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 330,
+      "y": 140,
+      "rot": 180,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "towel",
+      "x": 540,
+      "y": 1680,
+      "w": 420,
+      "h": 1000,
+      "z": 2
+     },
+     {
+      "kind": "plate",
+      "x": 540,
+      "y": 420,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 380,
+      "y": 520,
+      "scale": 0.6,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 720,
+      "y": 500,
+      "scale": 0.6,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.2,
+      1.25
+     ],
+     "at": [
+      540,
+      1100
+     ]
+    },
+    "envOpts": {
+     "night": true
+    }
+   }
+  ],
+  [
+   {
+    "env": "terrace",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1560,
+      "emotion": "joy",
+      "pose": "hold",
+      "hold": {
+       "kind": "phone",
+       "scale": 0.28,
+       "screen": "#2b3d72"
+      },
+      "noShadow": true,
+      "z": 6
+     },
+     {
+      "id": "a1",
+      "x": 160,
+      "y": 380,
+      "rot": 200,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     },
+     {
+      "id": "a3",
+      "x": 920,
+      "y": 330,
+      "rot": 160,
+      "noShadow": true,
+      "emotion": "joy",
+      "z": 5
+     },
+     {
+      "id": "a2",
+      "x": 330,
+      "y": 140,
+      "rot": 180,
+      "noShadow": true,
+      "emotion": "calm",
+      "z": 5
+     }
+    ],
+    "props": [
+     {
+      "kind": "towel",
+      "x": 540,
+      "y": 1680,
+      "w": 420,
+      "h": 1000,
+      "z": 2
+     },
+     {
+      "kind": "plate",
+      "x": 540,
+      "y": 420,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 380,
+      "y": 520,
+      "scale": 0.6,
+      "z": 3
+     },
+     {
+      "kind": "plate",
+      "x": 720,
+      "y": 500,
+      "scale": 0.6,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.66
+     ],
+     "at": [
+      540,
+      1150
+     ]
+    },
+    "envOpts": {
+     "night": true
+    }
+   }
+  ]
+ ]
+}

@@ -19,3 +19,10 @@ projects/escaliers/input/*.mp4
 projects/escaliers/input/*.mp3
 output/escaliers/
 projects/test_2d/input/*.mp3
+projects/*/input/zz_voix_temporaire.wav
+projects/aout/input/*.mp3
+projects/juin/input/*.mp3
+projects/septembre/input/*.mp3
+output/aout/
+output/juin/
+output/septembre/

@@ -1,0 +1,320 @@
+{
+ "bebe": {
+  "appearance": {
+   "age": "baby",
+   "skin": "#eba66e",
+   "swaddle": "#f08a2c",
+   "bow": true
+  }
+ },
+ "papa": {
+  "appearance": {
+   "skin": "#e9b183",
+   "shirt": "#3cb54a",
+   "print": "palm",
+   "sleeves": "short",
+   "pants": "#d8c49a",
+   "shoes": "#3a6fb0",
+   "hair": {
+    "style": "short",
+    "color": "#6b4226"
+   },
+   "beard": true,
+   "watch": true,
+   "collarColor": "#5fd06b"
+  }
+ },
+ "papa_maison": {
+  "appearance": {
+   "skin": "#e9b183",
+   "shirt": "#3cb54a",
+   "print": "palm",
+   "sleeves": "short",
+   "pants": "#d8c49a",
+   "shoes": "#3a6fb0",
+   "hair": {
+    "style": "short",
+    "color": "#6b4226"
+   },
+   "beard": true,
+   "watch": true,
+   "collarColor": "#5fd06b"
+  }
+ },
+ "maman": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#8a2f4a",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "bob",
+    "color": "#6b4226"
+   },
+   "lashes": true,
+   "hat": "bun"
+  }
+ },
+ "toi6": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#f3c9a0",
+   "shirt": "#ff7a1a",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "buns",
+    "color": "#6b4226"
+   },
+   "lashes": true,
+   "pocket": true
+  }
+ },
+ "toi8": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#f3c9a0",
+   "shirt": "#ff7a1a",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#6b4226"
+   },
+   "lashes": true,
+   "pocket": true
+  }
+ },
+ "toi15": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#ff7a1a",
+   "pocket": true,
+   "zip": true,
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "long",
+    "color": "#6b4226"
+   },
+   "lashes": true,
+   "height": 0.92
+  }
+ },
+ "toi18": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#ff7a1a",
+   "pocket": true,
+   "zip": true,
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "bob",
+    "color": "#6b4226"
+   },
+   "lashes": true,
+   "height": 0.92,
+   "sleeves": "short",
+   "hat": "bun"
+  }
+ },
+ "mamie": {
+  "appearance": {
+   "skin": "#f3d2b4",
+   "shirt": "#f3ede0",
+   "buttons": true,
+   "pants": "#7a6a8a",
+   "shoes": "#7a5a3a",
+   "hair": {
+    "style": "bun_top",
+    "color": "#e8e4e0"
+   },
+   "glasses": true,
+   "print": "heart"
+  }
+ },
+ "mamie_plage": {
+  "appearance": {
+   "skin": "#f3d2b4",
+   "shirt": "#f3ede0",
+   "buttons": true,
+   "pants": "#7a6a8a",
+   "shoes": "#7a5a3a",
+   "hair": {
+    "style": "bun_top",
+    "color": "#e8e4e0"
+   },
+   "glasses": true,
+   "hat": "straw"
+  }
+ },
+ "vieux1": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#a9c6e2",
+   "pants": "#d8d0bd",
+   "shoes": "#7a5a3a",
+   "hair": {
+    "style": "bald",
+    "color": "#dddddd"
+   },
+   "hat": null,
+   "hatColor": "#efe4c8",
+   "glasses": true
+  }
+ },
+ "vieux2": {
+  "appearance": {
+   "skin": "#f3d2b4",
+   "shirt": "#b7a6e0",
+   "buttons": true,
+   "pants": "#7a6a8a",
+   "shoes": "#7a5a3a",
+   "hair": {
+    "style": "curly",
+    "color": "#c9c3d6"
+   },
+   "glasses": true
+  }
+ },
+ "vieux3": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#ffffff",
+   "pants": "#d8d0bd",
+   "shoes": "#7a5a3a",
+   "hair": {
+    "style": "bald",
+    "color": "#dddddd"
+   },
+   "hat": "cap",
+   "hatColor": "#2f3445",
+   "glasses": true
+  }
+ },
+ "p1": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#7a4a2c",
+   "shirt": "#ffd23f",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "afro",
+    "color": "#1f140c"
+   }
+  }
+ },
+ "p2": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#f3c9a0",
+   "shirt": "#e9e9e9",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "short",
+    "color": "#e0b35a"
+   }
+  }
+ },
+ "p3": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#b9794a",
+   "shirt": "#ff8fb1",
+   "pants": "#3a3f55",
+   "shoes": "#fff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#2a1a10"
+   },
+   "lashes": true
+  }
+ },
+ "p4": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#f0c29a",
+   "shirt": "#ffffff",
+   "pants": "#3a3f55",
+   "shoes": "#fff",
+   "hair": {
+    "style": "side",
+    "color": "#4a2e1a"
+   }
+  }
+ },
+ "a1": {
+  "appearance": {
+   "skin": "#7a4a2c",
+   "shirt": "#3a3f55",
+   "pants": "#2f3445",
+   "shoes": "#fff",
+   "hair": {
+    "style": "afro",
+    "color": "#1f140c"
+   },
+   "height": 0.92
+  }
+ },
+ "a2": {
+  "appearance": {
+   "skin": "#f0c29a",
+   "shirt": "#6c8fb8",
+   "pants": "#2f3445",
+   "shoes": "#fff",
+   "hair": {
+    "style": "short",
+    "color": "#e0b35a"
+   },
+   "height": 0.92,
+   "glasses": true
+  }
+ },
+ "a3": {
+  "appearance": {
+   "skin": "#7a4a2c",
+   "shirt": "#ffd23f",
+   "pocket": true,
+   "zip": true,
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "braid",
+    "color": "#1f140c"
+   },
+   "lashes": true,
+   "height": 0.92
+  }
+ },
+ "a4": {
+  "appearance": {
+   "skin": "#f0c29a",
+   "shirt": "#f3ede0",
+   "pants": "#2f3445",
+   "shoes": "#fff",
+   "hair": {
+    "style": "side",
+    "color": "#8a5a2b"
+   },
+   "height": 0.92
+  }
+ },
+ "tonton": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#8fa9c9",
+   "pants": "#d8d0bd",
+   "shoes": "#7a5a3a",
+   "hair": {
+    "style": "bald",
+    "color": "#5a4a3a"
+   },
+   "hat": null,
+   "hatColor": "#efe4c8",
+   "glasses": true
+  }
+ }
+}
