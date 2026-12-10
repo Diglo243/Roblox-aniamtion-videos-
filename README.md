@@ -117,3 +117,31 @@ Dépendances : Node ≥ 18, Python ≥ 3.10, FFmpeg avec libx264 + libass.
 
 Blender n'est pas utilisé : sans GPU, un rendu Cycles d'une minute de vidéo 1080×1920 prendrait
 des heures ; le moteur Three.js produit la même esthétique « Roblox » en quelques minutes sur CPU.
+
+## Style 2D « Pourquoi c'est en … ? » (moteur `flat`)
+
+Deuxième moteur, en **dessin animé 2D plat**, copié sur la série « Pourquoi c'est ton anniversaire
+en [mois] ? » : personnages à grosse tête ronde, yeux ovales noirs avec reflet, joues roses,
+contour brun épais, palette chaude, grain papier, caméra fixe avec léger zoom avant, coupe toutes
+les ~2 s, sous-titres **blancs Poppins, 1–2 mots, casse et ponctuation d'origine** (y = 63 %).
+
+* Moteur : `director/flat/flat.js` (Canvas 2D, même interface que le moteur 3D ; `render.js` le
+  choisit quand `direction.json` contient `"engine": "flat"`).
+* Kit d'écriture : `director/flat_kit.py` — `S()` plan, `A()` personnage, `P()` accessoire,
+  caméras `WIDE / MED / CU / XCU`, looks prêts (`papa`, `maman`, `fille`, `garcon`, `ado_f`,
+  `ado_g`, `mamie`, `papy`, `prof`, `pote1-3`, `baby()`), plans types `baby_hook(jour, mois)`
+  (bébé dans le berceau de la maternité avec la carte date) et `baby_room()`, et `write()` qui
+  écrit `direction.json` + `style.json` (sous-titres de la série, pas de bande 3D).
+* Décors : `maternity`, `hospital`, `livingroom`, `kitchen`, `bedroom`, `classroom` (texte au
+  tableau), `school_gate`, `street` (fête, guirlandes, jour/nuit), `shop`, `bar`, `night_window`,
+  `night_sky`, `night_town`, `plain`, `bokeh`.
+* Poses : `down, relaxed, wave, point, hips, hold, holdlow, cheer, phone, think, shrug, cross,
+  hug, mic, reach, wipe…` ; actions animées `walk, run, jump, shake, nod, gesture` ; émotions
+  `neutral, happy, joy, laugh, sad, cry, tearful, angry, annoyed, unimpressed, sleep, calm, proud,
+  surprised, shock, smirk, determined, worried, love` ; `talk: true` anime la bouche.
+* Accessoires : `datecard, crib, crib_front, cake, table, desk, suitcase, phone, hand_phone, sign,
+  poster, frame, clock, plant, lavender, balloon, gift, speaker, sofa, bed, fan, bag, book,
+  microphone, cup, tv, console, money, heart, star, symbol, bubble`. Effets : `notes, confetti,
+  hearts, zzz, sparkle, rain, leaves`, `flash`, `fadeIn`.
+
+Exemple complet : `projects/test_2d/` (voix off de la démo rejouée dans ce style).

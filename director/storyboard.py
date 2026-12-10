@@ -668,7 +668,7 @@ def build_from_direction(direction, timing, profile):
                 at = ev.get("at", 0)
                 t = cuts[k + 1] - 0.05 if at == "end" else cuts[k] + float(at)
                 sfx.append({"name": ev["name"], "t": round(t, 3), **({"gain": ev["gain"]} if "gain" in ev else {}), **({"dur": ev["dur"]} if "dur" in ev else {})})
-    max_shot = float(direction.get("max_shot") or profile.get("max_shot_cut") or 0)
+    max_shot = float(direction["max_shot"] if "max_shot" in direction else (profile.get("max_shot_cut") or 0))
     if max_shot > 0:
         shots = split_coverage(shots, words, max_shot)
     for sh in shots:
@@ -681,7 +681,7 @@ def build_from_direction(direction, timing, profile):
     total = round(dur_total * FPS)
     shots[-1]["frames"] += total - sum(s["frames"] for s in shots)
     shots[-1]["duration"] = shots[-1]["frames"] / FPS
-    return {"cast": direction.get("cast", {}), "shots": shots, "sfx": sfx, "fps": FPS, "duration": dur_total, "total_frames": total,
+    return {"engine": direction.get("engine", "3d"), "cast": direction.get("cast", {}), "shots": shots, "sfx": sfx, "fps": FPS, "duration": dur_total, "total_frames": total,
             "profile": {k: profile.get(k) for k in ("source", "median_shot", "min_shot", "max_shot", "caption", "grade")}}
 
 

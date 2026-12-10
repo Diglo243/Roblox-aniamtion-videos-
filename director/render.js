@@ -34,7 +34,8 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const crypto = require('crypto');
   const eh = crypto.createHash('sha1');
-  for (const f of fs.readdirSync(path.join(__dirname, 'engine')).sort()) eh.update(fs.readFileSync(path.join(__dirname, 'engine', f)));
+  const EDIR = sb.engine === 'flat' ? 'flat' : 'engine';  // 'flat' = 2D cartoon engine, default = 3D Roblox engine
+  for (const f of fs.readdirSync(path.join(__dirname, EDIR)).sort()) eh.update(fs.readFileSync(path.join(__dirname, EDIR, f)));
   const ENGINE = eh.digest('hex').slice(0, 12);
   const key = (s) => JSON.stringify({ engine: ENGINE, cast: sb.cast, shot: s });
   let shots = sb.shots;
@@ -48,7 +49,7 @@ async function main() {
   console.log(`[render] ${todo.length}/${shots.length} shots to render with ${WORKERS} workers`);
   if (!todo.length) return;
   const srv = await serve();
-  const url = `http://127.0.0.1:${srv.address().port}/director/engine/index.html`;
+  const url = `http://127.0.0.1:${srv.address().port}/director/${EDIR}/index.html`;
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-sandbox'] });
   const queue = todo.slice().sort((a, b) => b.frames - a.frames);
   let done = 0; const t0 = Date.now();
@@ -82,7 +83,7 @@ async function main() {
       }
       done++;
       const el = (Date.now() - t0) / 1000;
-      console.log(`[render] ${done}/${todo.length} shot ${shot.id} (${shot.env}/${shot.camera?.type}) ${shot.frames}f  elapsed ${el.toFixed(0)}s`);
+      console.log(`[render] ${done}/${todo.length} shot ${shot.id} (${shot.env}/${shot.camera?.type || 'flat'}) ${shot.frames}f  elapsed ${el.toFixed(0)}s`);
     }
     await page.close();
   }

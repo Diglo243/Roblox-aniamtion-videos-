@@ -1,0 +1,96 @@
+{
+ "leo": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#f0c29a",
+   "shirt": "#4f86c6",
+   "pants": "#3a3f55",
+   "shoes": "#fff",
+   "hair": {
+    "style": "side",
+    "color": "#4a2e1a"
+   }
+  }
+ },
+ "kevin": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#f3c9a0",
+   "shirt": "#222831",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "short",
+    "color": "#e0b35a"
+   },
+   "collarColor": "#e0533b"
+  }
+ },
+ "maman": {
+  "appearance": {
+   "skin": "#f3c9a0",
+   "shirt": "#2f8f5b",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "braid",
+    "color": "#6b4226"
+   },
+   "lashes": true
+  }
+ },
+ "leo_adulte": {
+  "appearance": {
+   "age": "adult",
+   "skin": "#f0c29a",
+   "shirt": "#7b3fe4",
+   "pants": "#3a3f55",
+   "shoes": "#fff",
+   "hair": {
+    "style": "side",
+    "color": "#4a2e1a"
+   },
+   "zip": true
+  }
+ },
+ "kevin_adulte": {
+  "appearance": {
+   "age": "adult",
+   "skin": "#f3c9a0",
+   "shirt": "#6b6f80",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "short",
+    "color": "#e0b35a"
+   }
+  }
+ },
+ "p1": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#7a4a2c",
+   "shirt": "#ffd23f",
+   "pants": "#2f4a6e",
+   "shoes": "#fff",
+   "hair": {
+    "style": "afro",
+    "color": "#1f140c"
+   }
+  }
+ },
+ "p3": {
+  "appearance": {
+   "age": "kid",
+   "skin": "#b9794a",
+   "shirt": "#ff8fb1",
+   "pants": "#3a3f55",
+   "shoes": "#fff",
+   "hair": {
+    "style": "ponytail",
+    "color": "#2a1a10"
+   },
+   "lashes": true
+  }
+ }
+}

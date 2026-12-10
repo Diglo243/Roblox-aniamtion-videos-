@@ -131,7 +131,7 @@ def main():
             jdump(sb["cast"], cast_p)  # editable: names, gender, role, optional "appearance"
         with open(os.path.join(work, "storyboard.txt"), "w", encoding="utf-8") as f:
             for s in sb["shots"]:
-                f.write(f'{s["id"]} {s["start"]:6.2f}-{s["end"]:6.2f}  {s["env"]:<11} {s["time"]:<6} {s["camera"]["type"]:<10} '
+                f.write(f'{s["id"]} {s["start"]:6.2f}-{s["end"]:6.2f}  {s["env"]:<11} {s["time"]:<6} {s["camera"].get("type", "flat"):<10} '
                         + " | ".join(f'{a["id"]}:{a.get("action")}/{a.get("emotion")}' for a in s["actors"])
                         + f'  fx={",".join(s["fx"])}\n      « {s.get("text", "")} »\n')
         log(f"    {len(sb['shots'])} shots, {len(sb['cast'])} characters, avg shot {timing['duration'] / len(sb['shots']):.2f}s")

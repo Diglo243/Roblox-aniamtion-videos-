@@ -1,0 +1,30 @@
+{
+ "_info": "Style « Pourquoi c'est en … ? » : sous-titres blancs Poppins, 1-2 mots, casse et ponctuation d'origine.",
+ "brand": false,
+ "max_shot_cut": 0,
+ "caption": {
+  "font": "Poppins",
+  "mode": "group",
+  "words": 2,
+  "uppercase": false,
+  "lowercase": false,
+  "strip_punct": false,
+  "color": "#FFFFFF",
+  "y": 0.633,
+  "x": 0.5,
+  "size": 92,
+  "outline": 6,
+  "shadow": 3,
+  "pop": false,
+  "char_w": 0.56,
+  "max_width": 0.8,
+  "spacing": 0,
+  "upper_words": []
+ },
+ "grade": {
+  "saturation": 1.0,
+  "contrast": 1.0,
+  "brightness": 0.0
+ },
+ "sfx_gain_db": -28
+}

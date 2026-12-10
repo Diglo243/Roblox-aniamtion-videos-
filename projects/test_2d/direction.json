@@ -1,0 +1,883 @@
+{
+ "engine": "flat",
+ "max_shot": 0,
+ "cast": {
+  "leo": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#4f86c6",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#4a2e1a"
+    }
+   }
+  },
+  "kevin": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f3c9a0",
+    "shirt": "#222831",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "short",
+     "color": "#e0b35a"
+    },
+    "collarColor": "#e0533b"
+   }
+  },
+  "maman": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#2f8f5b",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "braid",
+     "color": "#6b4226"
+    },
+    "lashes": true
+   }
+  },
+  "leo_adulte": {
+   "appearance": {
+    "age": "adult",
+    "skin": "#f0c29a",
+    "shirt": "#7b3fe4",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#4a2e1a"
+    },
+    "zip": true
+   }
+  },
+  "kevin_adulte": {
+   "appearance": {
+    "age": "adult",
+    "skin": "#f3c9a0",
+    "shirt": "#6b6f80",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "short",
+     "color": "#e0b35a"
+    }
+   }
+  },
+  "p1": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "afro",
+     "color": "#1f140c"
+    }
+   }
+  },
+  "p3": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#b9794a",
+    "shirt": "#ff8fb1",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#2a1a10"
+    },
+    "lashes": true
+   }
+  }
+ },
+ "sentences": [
+  [
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "neutral",
+      "pose": "wave"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "at": [
+      540,
+      1100
+     ]
+    }
+   },
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "sad"
+     },
+     {
+      "id": "p1",
+      "x": 150,
+      "y": 1420,
+      "emotion": "laugh",
+      "z": 4
+     },
+     {
+      "id": "p3",
+      "x": 930,
+      "y": 1420,
+      "emotion": "laugh",
+      "z": 4
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "tout"
+   },
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "tearful"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.2,
+      2.2880000000000003
+     ],
+     "at": [
+      540,
+      1060
+     ]
+    },
+    "cut": "parce"
+   }
+  ],
+  [
+   {
+    "env": "street",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "action": "walk",
+      "emotion": "sad",
+      "z": 8
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.05,
+      1.1
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "street",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "action": "walk",
+      "emotion": "sad",
+      "hold": "bag",
+      "pose": "holdlow"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.6640000000000001
+     ],
+     "at": [
+      540,
+      1150
+     ]
+    },
+    "cut": "avec"
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 300,
+      "y": 1420,
+      "emotion": "neutral",
+      "z": 4
+     },
+     {
+      "id": "kevin",
+      "x": 760,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "hips",
+      "z": 4
+     }
+    ],
+    "props": [
+     {
+      "kind": "desk",
+      "x": 300,
+      "y": 1560,
+      "z": 12
+     },
+     {
+      "kind": "desk",
+      "x": 760,
+      "y": 1560,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": "Lundi"
+    }
+   },
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "kevin",
+      "x": 540,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "hips"
+     }
+    ],
+    "props": [
+     {
+      "kind": "money",
+      "x": 780,
+      "y": 900,
+      "z": 12,
+      "scale": 1.2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      2.0,
+      2.08
+     ],
+     "at": [
+      540,
+      1070
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ],
+    "cut": "le"
+   },
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "kevin",
+      "x": 540,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake",
+      "pose": "point"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      1070
+     ]
+    },
+    "cut": "riait"
+   }
+  ],
+  [
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "kevin",
+      "x": 640,
+      "y": 1420,
+      "emotion": "angry",
+      "pose": "point"
+     },
+     {
+      "id": "leo",
+      "x": 330,
+      "y": 1420,
+      "emotion": "shock"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bag",
+      "x": 470,
+      "y": 1450,
+      "rot": 80,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "flash": true
+   },
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock"
+     },
+     {
+      "id": "p1",
+      "x": 150,
+      "y": 1420,
+      "emotion": "laugh",
+      "z": 4
+     },
+     {
+      "id": "p3",
+      "x": 930,
+      "y": 1420,
+      "emotion": "laugh",
+      "z": 4
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "devant"
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "cry",
+      "pose": "wipe"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.1,
+      2.184
+     ],
+     "at": [
+      540,
+      1060
+     ]
+    },
+    "envOpts": {
+     "color": "#cfd8e6"
+    },
+    "fx": [
+     "rain"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 640,
+      "y": 1420,
+      "emotion": "sad"
+     },
+     {
+      "id": "leo",
+      "x": 360,
+      "y": 1420,
+      "emotion": "sad"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 600,
+      "y": 1420,
+      "emotion": "calm",
+      "pose": "hug"
+     },
+     {
+      "id": "leo",
+      "x": 470,
+      "y": 1420,
+      "emotion": "cry",
+      "z": 11
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "time": "night",
+    "fx": [
+     "hearts"
+    ],
+    "cut": "ma"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 540,
+      "y": 1420,
+      "emotion": "happy",
+      "talk": true,
+      "action": "gesture"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      760
+     ]
+    },
+    "time": "night"
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "tearful"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.2,
+      2.2880000000000003
+     ],
+     "at": [
+      540,
+      1060
+     ]
+    },
+    "time": "night",
+    "cut": "décider"
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "determined",
+      "pose": "hold",
+      "hold": "book"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "at": [
+      540,
+      1100
+     ]
+    }
+   },
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "leo",
+      "x": 540,
+      "y": 1420,
+      "emotion": "sleep",
+      "pose": "hold",
+      "hold": "book"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "at": [
+      540,
+      1100
+     ]
+    },
+    "time": "night",
+    "fx": [
+     "zzz"
+    ],
+    "cut": "nuit"
+   }
+  ],
+  [
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 900,
+      "text": "10 ans plus tard",
+      "w": 760,
+      "size": 86
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "leo_adulte",
+      "x": 540,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "cheer"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "confetti"
+    ],
+    "cut": "j'ai"
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "leo_adulte",
+      "x": 300,
+      "y": 1420,
+      "emotion": "neutral"
+     },
+     {
+      "id": "kevin_adulte",
+      "x": 780,
+      "y": 1420,
+      "action": "walk",
+      "emotion": "worried"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "kevin_adulte",
+      "x": 540,
+      "y": 1420,
+      "emotion": "worried",
+      "pose": "hold",
+      "hold": {
+       "kind": "poster",
+       "title": "CV",
+       "text": "Kevin",
+       "w": 300,
+       "h": 380
+      }
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "cut": "pour"
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "kevin_adulte",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.5,
+      2.575
+     ],
+     "at": [
+      540,
+      760
+     ]
+    },
+    "flash": true
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "kevin_adulte",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock",
+      "action": "shake"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 760,
+      "y": 420,
+      "text": "!",
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      760
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "leo_adulte",
+      "x": 540,
+      "y": 1420,
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      760
+     ]
+    }
+   },
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "leo_adulte",
+      "x": 330,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "reach"
+     },
+     {
+      "id": "kevin_adulte",
+      "x": 760,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "reach"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "et"
+   }
+  ],
+  [
+   {
+    "env": "night_sky",
+    "actors": [],
+    "props": [
+     {
+      "kind": "heart",
+      "x": 540,
+      "y": 900,
+      "scale": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ]
+   }
+  ]
+ ]
+}
