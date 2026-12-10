@@ -636,10 +636,39 @@ function drawIcon(c, kind, t, size = 160, color) {
     rect(c, -110, -90, 100, 44, 20, '#d9a273', 6); rect(c, 10, -90, 100, 44, 20, '#6b4128', 6); rect(c, -40, -100, 80, 54, 24, '#c98a5a', 6);
     for (let i = 0; i < 3; i++) line(c, [[-20 + i * 18, -96], [-20 + i * 18, -60]], 4, 'rgba(0,0,0,0.35)');
     rect(c, -130, -96, 30, 56, 8, '#2f6db5', 5); rect(c, 100, -96, 30, 56, 8, '#7b3fe4', 5);
+  } else if (kind === 'post') {
+    rect(c, -90, -190, 180, 190, 14, '#ffffff', 6); ell(c, -64, -166, 14, 14, '#ff9ec4', 4); rect(c, -42, -172, 70, 12, 6, '#cfd6e6', 0);
+    c.save(); c.beginPath(); c.rect(-76, -146, 152, 100); c.clip(); c.fillStyle = C || '#7fd0ff'; c.fillRect(-76, -146, 152, 100);
+    ell(c, 40, -120, 16, 16, '#ffd23f', 3); poly(c, [[-80, -46], [-30, -110], [10, -60], [40, -86], [80, -46]], '#3ccf6e', 4); c.restore();
+    c.strokeStyle = OL; c.lineWidth = 4; c.strokeRect(-76, -146, 152, 100);
+    c.save(); c.translate(-58, -24); const hb = 1 + Math.max(0, Math.sin(t * 6)) * 0.18; c.scale(hb, hb); drawSymbol(c, 'heart', t, 30); c.restore();
+    text(c, String(120 + Math.floor(t * 37) % 900), 10, -24, 24, '#2b201d', { weight: 900 });
+  } else if (kind === 'bag') {
+    c.rotate(Math.sin(t * 2.5) * 0.05); c.beginPath(); c.arc(0, -130, 30, Math.PI, 0); c.lineWidth = 8; c.strokeStyle = OL; c.stroke();
+    poly(c, [[-70, -130], [70, -130], [82, 0], [-82, 0]], C || '#ff9ec4', 6); ell(c, 0, -66, 30, 30, '#ffd23f', 5); text(c, 'B', 0, -64, 34, '#2b201d', { weight: 900 });
+  } else if (kind === 'plate') {
+    ell(c, 0, -60, 90, 40, '#ffffff', 6); ell(c, 0, -62, 60, 24, '#f2f4fa', 4);
+    ell(c, -16, -70, 20, 12, '#e8823a', 4); ell(c, 18, -66, 18, 11, '#3ccf6e', 4); ell(c, 2, -80, 12, 8, '#e53950', 3);
+    rect(c, -122, -120, 12, 100, 5, '#cfd6e6', 4); for (let i = 0; i < 3; i++) rect(c, -128 + i * 8, -140, 5, 24, 2, '#cfd6e6', 2);
+    rect(c, 110, -140, 14, 120, 6, '#cfd6e6', 4);
+  } else if (kind === 'camera') {
+    rect(c, -95, -130, 190, 120, 18, C || '#2b2b3a', 6); rect(c, -40, -150, 60, 26, 6, C || '#2b2b3a', 5);
+    ell(c, 0, -70, 44, 44, '#7fd0ff', 6); ell(c, 0, -70, 22, 22, '#2b2550', 4); ell(c, 10, -80, 7, 7, '#ffffff', 0);
+    ell(c, 66, -108, 9, 9, (Math.floor(t * 2) % 2) ? '#ffd23f' : '#ff5252', 3);
+  } else if (kind === 'calendar') {
+    rect(c, -80, -160, 160, 160, 12, '#ffffff', 6); rect(c, -80, -160, 160, 44, 12, '#e53950', 6);
+    for (const x of [-40, 40]) rect(c, x - 6, -176, 12, 30, 6, '#7b7f8c', 4);
+    text(c, '30', 0, -62, 70, '#2b201d', { weight: 900 }); text(c, 'FIN', 0, -136, 24, '#ffffff', { weight: 900 });
+  } else if (kind === 'lock') {
+    c.beginPath(); c.arc(0, -110, 40, Math.PI, 0); c.lineWidth = 16; c.strokeStyle = OL; c.stroke(); c.lineWidth = 8; c.strokeStyle = '#cfd6e6'; c.stroke();
+    rect(c, -70, -112, 140, 112, 14, C || '#ffd23f', 6); ell(c, 0, -66, 14, 14, '#2b201d', 0); rect(c, -5, -66, 10, 32, 4, '#2b201d', 0);
+  } else if (kind === 'cracked') {
+    rect(c, -90, -190, 180, 190, 14, '#ffffff', 6); c.fillStyle = '#9aa6c4'; c.fillRect(-76, -146, 152, 120); c.strokeStyle = OL; c.lineWidth = 4; c.strokeRect(-76, -146, 152, 120);
+    line(c, [[-60, -150], [-20, -100], [-40, -70], [10, -40], [0, -20]], 6, '#2b201d'); line(c, [[-20, -100], [40, -120], [70, -140]], 5, '#2b201d');
   } else if (kind === 'family') {
     for (const [x, r, col] of [[-50, 34, '#5a3824'], [50, 34, '#6b4128'], [0, 24, '#5e3a24']]) { ell(c, x, -60 - r, r, r, col, 5); rect(c, x - r, -60, r * 2, 60, r, ['#2ec4a0', '#ffd23f', '#ff7a1a'][[-50, 50, 0].indexOf(x)], 5); }
     drawSymbol(c, 'heart', t, 50); 
-  }
+  } else { c.translate(0, -70); drawSymbol(c, kind, t, 130, C); }
   c.restore();
 }
 
