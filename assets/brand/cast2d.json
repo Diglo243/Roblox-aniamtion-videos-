@@ -204,5 +204,22 @@
   "glasses": true,
   "browColor": "#8a8a8a",
   "eyeStyle": "sclera"
+ },
+ "prof_classe": {
+  "name": "Mme Morel",
+  "skin": "#e8b48a",
+  "shirt": "#2e9e8f",
+  "design": "cardigan",
+  "trim": "#ffd23f",
+  "pants": "#3b3b5a",
+  "shoes": "#5b3b2a",
+  "dress": true,
+  "hair": {
+   "style": "bob",
+   "color": "#9c4a2a"
+  },
+  "glasses": true,
+  "lashes": true,
+  "eyeStyle": "sclera"
  }
 }

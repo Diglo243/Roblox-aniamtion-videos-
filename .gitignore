@@ -32,3 +32,5 @@ projects/anticipe/input/*.mp3
 output/anticipe/
 projects/maison/input/*.mp3
 output/maison/
+projects/souvenir/input/*.mp3
+output/souvenir/

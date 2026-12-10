@@ -399,3 +399,31 @@ function drawDoor(c, p, t, lt) {
   c.fillStyle = '#1d1a2e'; c.fillRect(-w / 2, -h, w, h);
   c.save(); c.translate(-w / 2, 0); c.scale(1 - 0.75 * open, 1); rect(c, 0, -h, w, h, 6, p.color || '#c98a5a', 6); rect(c, 30, -h + 40, w - 60, 220, 8, null, 4); rect(c, 30, -h + 300, w - 60, 240, 8, null, 4); ell(c, w - 40, -h / 2, 16, 16, '#ffd23f', 4); c.restore();
 }
+
+// horizontal timeline: "past" on the left, "AUJOURD'HUI" on the right; an event marker slides along (pos track 0..1)
+function drawTimeline(c, p, t, lt) {
+  const w = p.w || 820, pos = clamp01(track(p.pos, lt));
+  line(c, [[-w / 2, 0], [w / 2, 0]], 18, OL); line(c, [[-w / 2, 0], [w / 2, 0]], 8, '#ffffff');
+  poly(c, [[w / 2 + 40, 0], [w / 2 - 10, -34], [w / 2 - 10, 34]], '#ffffff', 6);
+  for (let i = 0; i <= 5; i++) line(c, [[-w / 2 + i * w / 6, -18], [-w / 2 + i * w / 6, 18]], 6);
+  text(c, p.left || 'AVANT', -w / 2 + 40, 80, 40, '#ffffff', { outline: 8, weight: 900 });
+  text(c, p.right || "AUJOURD'HUI", w / 2 - 90, 80, 40, '#ffd23f', { outline: 8, weight: 900 });
+  const x = -w / 2 + 40 + (w - 120) * pos;
+  c.save(); c.translate(x, -40 + Math.sin(lt * 4) * 5);
+  poly(c, [[0, 40], [-28, 0], [28, 0]], p.color || '#ff5d8f', 5); ell(c, 0, -36, 56, 56, p.color || '#ff5d8f', 6);
+  text(c, p.icon || '!', 0, -34, 60, '#ffffff', { outline: 6, weight: 900 }); c.restore();
+}
+// TV / monitor replaying a scene (laughing heads + replay arrow)
+function drawScreen(c, p, t, lt) {
+  const w = p.w || 520, h = p.h || 340;
+  rect(c, -w / 2 - 22, -h - 22, w + 44, h + 44, 22, '#2b3346', 7);
+  c.save(); c.beginPath(); rrPath(c, -w / 2, -h, w, h, 10); c.clip();
+  c.fillStyle = '#3a3f86'; c.fillRect(-w / 2, -h, w, h);
+  const cols = ['#f2c9a0', '#c98a5a', '#f5d3b5'];
+  for (let i = 0; i < 3; i++) { const x = (i - 1) * 150, y = -h / 2 + 10 + Math.sin(lt * 9 + i) * 8; ell(c, x, y, 52, 52, cols[i], 5); c.beginPath(); c.arc(x, y + 12, 22, 0, Math.PI); fillStroke(c, '#6e2626', 4); line(c, [[x - 26, y - 14], [x - 10, y - 8], [x - 26, y - 2]], 5); line(c, [[x + 26, y - 14], [x + 10, y - 8], [x + 26, y - 2]], 5); }
+  text(c, p.text || 'HA HA HA', 0, -h + 50, 46, '#ffd23f', { outline: 8, weight: 900 });
+  c.fillStyle = 'rgba(255,255,255,0.08)'; for (let y = -h; y < 0; y += 8) c.fillRect(-w / 2, y, w, 3);
+  c.restore();
+  c.save(); c.translate(w / 2 - 50, -50); c.rotate(-lt * 3); c.lineWidth = 12; c.strokeStyle = '#ffffff'; c.beginPath(); c.arc(0, 0, 26, 0.4, Math.PI * 1.8); c.stroke(); c.restore();
+  rect(c, -30, 22, 60, 40, 4, '#2b3346', 5);
+}

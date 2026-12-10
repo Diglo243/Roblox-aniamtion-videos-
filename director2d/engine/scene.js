@@ -90,6 +90,8 @@ function drawItem(c, it, shot, lt) {
     case 'days': drawDays(c, it, t, lt); break;
     case 'backpack': drawBackpack(c, it); break;
     case 'door': drawDoor(c, it, t, lt); break;
+    case 'timeline': drawTimeline(c, it, t, lt); break;
+    case 'screen': drawScreen(c, it, t, lt); break;
     case 'pacifier': ell(c, 0, 0, 40, 30, '#7fd0ff', 5); ell(c, 0, 0, 16, 16, '#ffffff', 4); break;
     default: drawFurniture(c, it.type, it, lt);
   }
@@ -132,6 +134,9 @@ function renderShot(c, shot, lt) {
   // screen space fx
   c.setTransform(1, 0, 0, 1, 0, 0);
   for (const f of shot.fx || []) {
+    if (f.type === 'memory' && lt >= (f.from || 0)) { // flashback look: warm tint + rounded white frame
+      c.fillStyle = 'rgba(255,214,150,0.22)'; c.fillRect(0, 0, W, H);
+      c.save(); c.lineWidth = 40; c.strokeStyle = '#fffaf0'; c.beginPath(); rrPath(c, 20, 20, W - 40, H - 40, 50); c.stroke(); c.lineWidth = 6; c.strokeStyle = OL; c.beginPath(); rrPath(c, 40, 40, W - 80, H - 80, 36); c.stroke(); c.restore(); }
     if (f.type === 'flash' && lt >= f.at && lt < f.at + 0.25) { c.fillStyle = `rgba(255,255,255,${0.8 * (1 - (lt - f.at) / 0.25)})`; c.fillRect(0, 0, W, H); }
     if (f.type === 'vignette') { const g = c.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, f.color || 'rgba(40,10,60,0.45)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
     if (f.type === 'speedlines' && lt >= (f.from || 0) && lt < (f.to || 99)) { c.save(); c.translate(W / 2, H * 0.4); for (let i = 0; i < 40; i++) { const a = hash(i * 3.7 + Math.floor(lt * 12)) * Math.PI * 2; const r0 = 520 + 200 * hash(i + Math.floor(lt * 12)); c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 6 + 6 * hash(i * 2); c.beginPath(); c.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); c.lineTo(Math.cos(a) * 1400, Math.sin(a) * 1400); c.stroke(); } c.restore(); }

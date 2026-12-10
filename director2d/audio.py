@@ -175,6 +175,10 @@ def effects_v2(tl):
             elif ty == "days":
                 for i in range(p.get("n", 10)):
                     add("tick", t0 + p.get("tickFrom", 0) + i * p.get("tickEvery", 0.18), -27)
+            elif ty == "timeline":
+                add("swish", t0 + 0.3, -28)
+            elif ty == "screen":
+                add("blip", t0 + 0.1, -27)
             elif ty == "crowdgrid":
                 add("sparkle", t0 + 0.05, -29)
             elif ty == "bigclock":
@@ -197,6 +201,8 @@ def effects_v2(tl):
                 add("zap", t0 + f["at"], -27)
             elif f["type"] == "shake":
                 add("rumble", t0 + f.get("from", 0), -33, dur=max(1.3, min(2.0, min(f.get("to", 9), t1 - t0) - f.get("from", 0))))
+            elif f["type"] == "memory":
+                add("whoosh", t0 + f.get("from", 0) + 0.02, -28)
             elif f["type"] == "ring":
                 add("slam", t0 + f["at"], -24)
             elif f["type"] == "speedlines":

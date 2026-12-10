@@ -133,6 +133,18 @@ const SETS = {
     drawPhoneInsert(c, o, t);
   },
   // ---- brand sets (DA v2) -------------------------------------------------
+  // classroom: green chalkboard, clock, pale wall
+  classroom(c, o, t) {
+    wallpaper(c, o.wall || '#f3e6c9', 'stripes', shade(o.wall || '#f3e6c9', -0.035));
+    woodFloor(c, '#c99567'); baseboard(c, '#ffffff');
+    const bx = o.boardX === undefined ? 0 : o.boardX;
+    rect(c, bx - 380, -980, 760, 440, 14, '#b77d4e', 7); rect(c, bx - 350, -950, 700, 380, 8, '#2f6b4f', 5);
+    c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 6; c.lineCap = 'round';
+    for (const [x0, y0, x1] of [[-280, -880, -40], [40, -880, 260], [-280, -800, 120]]) { c.beginPath(); c.moveTo(bx + x0, y0); for (let x = x0; x <= x1; x += 20) c.lineTo(bx + x, y0 + Math.sin(x * 0.15) * 6); c.stroke(); }
+    text(c, o.boardText || '7 × 8 = ?', bx + 150, -680, 60, 'rgba(255,255,255,0.9)', { weight: 700 });
+    rect(c, bx - 200, -560, 400, 20, 6, '#b77d4e', 4);
+    clock(c, bx + 560, -1020, 70, t);
+  },
   // flat pastel colour + a big lighter disc behind the subject
   disc(c, o, t) {
     const col = o.color || '#cfe6ff';

@@ -49,6 +49,7 @@ contours épais et des joues roses.
 | `max` | Max | le frimeur | blond, blouson noir |
 | `psy` | Dr Claire | chercheuse ou psy | chignon, lunettes, blouse blanche |
 | `prof` | Pr Malik | chercheur | cheveux gris ras, lunettes, blouse |
+| `prof_classe` | Mme Morel | la prof (salle de classe) | carré roux, lunettes, gilet vert d'eau |
 | `papa`, `maman`, `mamie` | la famille | | casquette orange et chemise à carreaux ; carré et chemisier orange ; chignon blanc et gilet rose |
 | `kid1`, `kid2`, `kid3` | Jade, Tom, Inès | petits frères et sœurs, cousins | âge `kid` ou `preteen` |
 
