@@ -49,3 +49,5 @@ projects/apparence/input/*.mp3
 output/apparence/
 projects/langue/input/*.mp3
 output/langue/
+projects/envoi/input/*.mp3
+output/envoi/
