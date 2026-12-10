@@ -1,0 +1,1151 @@
+{
+ "music_db": null,
+ "sfx_offset_db": 0,
+ "sentences": [
+  {
+   "text": "Les 5 signes qu'une fille commence à tomber amoureuse de toi sans même s'en rendre compte.",
+   "scene": {
+    "env": "street",
+    "tint": "warm",
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 370,
+      "pose": "stand",
+      "expr": "neutral"
+     },
+     {
+      "type": "girl",
+      "id": "elle",
+      "x": 1260,
+      "face": -1,
+      "pose": "stand",
+      "expr": "happy",
+      "phase": 1.7
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "x": 700,
+     "dur": 1.8
+    },
+    {
+     "id": "lui",
+     "on": "signes",
+     "pose": "wave",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "amoureuse",
+     "expr": "love",
+     "heart": "end",
+     "pose": "shy"
+    },
+    {
+     "id": "lui",
+     "on": "toi",
+     "pose": "chest",
+     "expr": "shock"
+    },
+    {
+     "id": "lui",
+     "on": "rendre",
+     "pose": "stand",
+     "expr": "think"
+    }
+   ],
+   "ui": [
+    {
+     "type": "title",
+     "cat": "Psychologie",
+     "l1": "5 SIGNES QU'ELLE",
+     "l2": "TOMBE AMOUREUSE",
+     "on": "start",
+     "off": "end"
+    },
+    {
+     "type": "icon",
+     "kind": "heart",
+     "at": "elle",
+     "dy": -125,
+     "on": "amoureuse",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Et crois-moi, le cinquième est souvent le plus révélateur.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "crois",
+     "pose": "chin",
+     "expr": "think"
+    },
+    {
+     "id": "elle",
+     "on": "cinquième",
+     "pose": "hip",
+     "expr": "smug"
+    },
+    {
+     "id": "lui",
+     "on": "révélateur",
+     "pose": "shock",
+     "expr": "shock"
+    }
+   ],
+   "ui": [
+    {
+     "type": "signs",
+     "y": 310,
+     "on": "crois",
+     "off": "end",
+     "active": [
+      {
+       "on": "cinquième",
+       "k": 5
+      }
+     ]
+    },
+    {
+     "type": "icon",
+     "kind": "!",
+     "at": "lui",
+     "dy": -125,
+     "on": "révélateur",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "1. Elle trouve des prétextes pour te parler.",
+   "scene": {
+    "env": "lockers",
+    "tint": "warm",
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 380,
+      "pose": "phone",
+      "expr": "neutral"
+     },
+     {
+      "type": "girl",
+      "id": "elle",
+      "x": 1250,
+      "face": -1,
+      "pose": "stand",
+      "expr": "happy",
+      "phase": 1.7
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "trouve",
+     "x": 720,
+     "dur": 1.4
+    },
+    {
+     "id": "elle",
+     "on": "parler",
+     "pose": "wave",
+     "expr": "laugh",
+     "talk": "end"
+    },
+    {
+     "id": "lui",
+     "on": "parler",
+     "pose": "stand",
+     "expr": "happy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "heart",
+     "num": 1,
+     "label": "Signe",
+     "x": 540,
+     "y": 560,
+     "on": "1",
+     "off": "+1.25",
+     "tEnd": "scene"
+    },
+    {
+     "type": "card",
+     "label": "Signe n°1",
+     "value": "PRÉTEXTES",
+     "w": 600,
+     "y": 330,
+     "on": "+1.3",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Elle t'envoie une vidéo, te pose une question ou revient sur une conversation déjà terminée.",
+   "scene": {
+    "env": "room",
+    "tint": "warm",
+    "clock": {
+     "x": 150,
+     "y": 380,
+     "start": 1250
+    },
+    "sofa": {
+     "x": 480,
+     "w": 560
+    },
+    "windowX": 610,
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 510,
+      "pose": "sitPhone",
+      "expr": "neutral"
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "lui",
+     "on": "vidéo",
+     "expr": "laugh"
+    },
+    {
+     "id": "lui",
+     "on": "question",
+     "expr": "happy"
+    },
+    {
+     "id": "lui",
+     "on": "revient",
+     "expr": "think"
+    },
+    {
+     "id": "lui",
+     "on": "terminée",
+     "expr": "shock"
+    }
+   ],
+   "ui": [
+    {
+     "type": "phone",
+     "name": "léa",
+     "on": "start",
+     "off": "end",
+     "msgs": [
+      {
+       "from": "them",
+       "text": "Regarde cette vidéo mdr",
+       "on": "vidéo"
+      },
+      {
+       "from": "them",
+       "text": "Tu fais quoi ce week-end ?",
+       "on": "question"
+      },
+      {
+       "from": "them",
+       "text": "Au fait, pour ce qu'on disait hier...",
+       "on": "revient"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Même lorsqu'elle n'a rien de particulier à raconter, elle trouve toujours une raison de venir te parler.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "expr": "happy"
+    },
+    {
+     "id": "lui",
+     "on": "raison",
+     "expr": "love",
+     "heart": "end"
+    }
+   ],
+   "ui": [
+    {
+     "type": "card",
+     "label": "Messages reçus",
+     "value": "12",
+     "on": "start",
+     "off": "end",
+     "steps": [
+      {
+       "on": "toujours",
+       "value": "27",
+       "sub": "Sans raison"
+      }
+     ]
+    },
+    {
+     "type": "thought",
+     "at": "lui",
+     "dx": -190,
+     "dy": -270,
+     "on": "elle",
+     "off": "end",
+     "mini": {
+      "type": "girl",
+      "pose": "phone",
+      "expr": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "text": "2. Elle remarque les petits détails.",
+   "scene": {
+    "env": "street",
+    "tint": "warm",
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 380,
+      "pose": "relax",
+      "expr": "happy"
+     },
+     {
+      "type": "girl",
+      "id": "elle",
+      "x": 710,
+      "face": -1,
+      "pose": "stand",
+      "expr": "neutral",
+      "phase": 1.7
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "remarque",
+     "pose": "chin",
+     "expr": "think"
+    },
+    {
+     "id": "lui",
+     "on": "détails",
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "ui": [
+    {
+     "type": "heart",
+     "num": 2,
+     "label": "Signe",
+     "x": 540,
+     "y": 560,
+     "on": "2",
+     "off": "+1.25",
+     "tEnd": "scene"
+    },
+    {
+     "type": "card",
+     "label": "Signe n°2",
+     "value": "LES DÉTAILS",
+     "w": 600,
+     "y": 330,
+     "on": "+1.3",
+     "off": "end"
+    },
+    {
+     "type": "icon",
+     "kind": "!",
+     "at": "elle",
+     "dy": -125,
+     "on": "détails",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Tu changes de coupe, tu lui racontes un problème ou tu mentionnes une chanson que tu aimes.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "changes",
+     "pose": "point",
+     "expr": "happy",
+     "talk": "end"
+    },
+    {
+     "id": "lui",
+     "on": "problème",
+     "pose": "shrug",
+     "expr": "worried"
+    },
+    {
+     "id": "lui",
+     "on": "chanson",
+     "pose": "wave",
+     "expr": "laugh"
+    },
+    {
+     "id": "elle",
+     "on": "start",
+     "pose": "stand",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "aimes",
+     "pose": "chest",
+     "expr": "shy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "value": "Nouvelle coupe",
+     "x": 540,
+     "y": 470,
+     "w": 420,
+     "on": "coupe",
+     "off": "racontes"
+    },
+    {
+     "type": "tag",
+     "value": "Un problème",
+     "x": 540,
+     "y": 470,
+     "w": 420,
+     "on": "problème",
+     "off": "mentionnes"
+    },
+    {
+     "type": "tag",
+     "value": "Ta chanson",
+     "x": 540,
+     "y": 470,
+     "w": 420,
+     "on": "chanson",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Quelques jours plus tard, elle s'en souvient encore.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "pose": "phone",
+     "expr": "neutral"
+    },
+    {
+     "id": "elle",
+     "on": "souvient",
+     "pose": "point",
+     "expr": "laugh",
+     "talk": "end"
+    },
+    {
+     "id": "lui",
+     "on": "encore",
+     "pose": "shock",
+     "expr": "shock"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "label": "Plus tard",
+     "value": "3 jours",
+     "x": 540,
+     "y": 330,
+     "on": "start",
+     "off": "end"
+    },
+    {
+     "type": "bubble",
+     "text": "Et ta chanson ?",
+     "at": "elle",
+     "dx": -20,
+     "dy": -150,
+     "on": "souvient",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Ce n'est peut-être pas un hasard : elle fait attention à ce que tu lui racontes.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "pose": "chin",
+     "expr": "think"
+    },
+    {
+     "id": "elle",
+     "on": "start",
+     "pose": "stand",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "attention",
+     "pose": "chest",
+     "expr": "love",
+     "heart": "end"
+    },
+    {
+     "id": "lui",
+     "on": "racontes",
+     "pose": "relax",
+     "expr": "happy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "icon",
+     "kind": "?",
+     "at": "lui",
+     "dy": -125,
+     "on": "hasard",
+     "off": "attention"
+    },
+    {
+     "type": "tag",
+     "label": "En réalité",
+     "value": "Elle t'écoute",
+     "x": 540,
+     "y": 470,
+     "w": 420,
+     "on": "attention",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "3. Elle partage spontanément ses journées avec toi.",
+   "scene": {
+    "env": "room",
+    "tint": "pink",
+    "clock": {
+     "x": 930,
+     "y": 380,
+     "start": 1250
+    },
+    "sofa": {
+     "x": 600,
+     "w": 560
+    },
+    "windowX": 70,
+    "chars": [
+     {
+      "type": "girl",
+      "id": "elle",
+      "x": 640,
+      "face": -1,
+      "pose": "sitPhone",
+      "expr": "happy"
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "partage",
+     "expr": "laugh"
+    },
+    {
+     "id": "elle",
+     "on": "toi",
+     "expr": "happy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "heart",
+     "num": 3,
+     "label": "Signe",
+     "x": 540,
+     "y": 560,
+     "on": "3",
+     "off": "+1.25",
+     "tEnd": "scene"
+    },
+    {
+     "type": "card",
+     "label": "Signe n°3",
+     "value": "SES JOURNÉES",
+     "w": 600,
+     "y": 330,
+     "on": "+1.3",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Une bonne nouvelle, une anecdote drôle ou même une journée compliquée.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "nouvelle",
+     "expr": "laugh"
+    },
+    {
+     "id": "elle",
+     "on": "anecdote",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "compliquée",
+     "expr": "sad"
+    }
+   ],
+   "ui": [
+    {
+     "type": "phone",
+     "name": "lucas",
+     "on": "start",
+     "off": "end",
+     "msgs": [
+      {
+       "from": "me",
+       "text": "J'ai eu mon permis !!!",
+       "on": "nouvelle"
+      },
+      {
+       "from": "me",
+       "text": "Tu devineras jamais ce qui m'est arrivé",
+       "on": "anecdote"
+      },
+      {
+       "from": "me",
+       "text": "Journée horrible... je peux t'appeler ?",
+       "on": "compliquée"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Elle ressent naturellement l'envie de te raconter ce qui lui arrive.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "pose": "sitBack",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "raconter",
+     "pose": "sitPhone",
+     "expr": "laugh"
+    }
+   ],
+   "ui": [
+    {
+     "type": "thought",
+     "at": "elle",
+     "dx": 230,
+     "dy": -260,
+     "side": -1,
+     "on": "ressent",
+     "off": "end",
+     "mini": {
+      "type": "boy",
+      "pose": "phone",
+      "expr": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Et petit à petit, tu deviens une personne importante dans son quotidien.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "expr": "love",
+     "heart": "end",
+     "pose": "sitBack"
+    }
+   ],
+   "ui": [
+    {
+     "type": "chart",
+     "label": "Ta place dans sa vie",
+     "nowLabel": "Aujourd'hui",
+     "y": 330,
+     "on": "start",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "4. Elle cherche ton avis.",
+   "scene": {
+    "env": "lockers",
+    "tint": "warm",
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 380,
+      "pose": "relax",
+      "expr": "neutral"
+     },
+     {
+      "type": "girl",
+      "id": "elle",
+      "x": 710,
+      "face": -1,
+      "pose": "chin",
+      "expr": "think",
+      "phase": 1.7
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "cherche",
+     "expr": "worried"
+    },
+    {
+     "id": "lui",
+     "on": "avis",
+     "pose": "stand",
+     "expr": "happy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "heart",
+     "num": 4,
+     "label": "Signe",
+     "x": 540,
+     "y": 560,
+     "on": "4",
+     "off": "+1.25",
+     "tEnd": "scene"
+    },
+    {
+     "type": "card",
+     "label": "Signe n°4",
+     "value": "TON AVIS",
+     "w": 600,
+     "y": 330,
+     "on": "+1.3",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Elle te demande ce que tu penses d'un choix, d'un projet ou même d'une situation personnelle.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "demande",
+     "pose": "shrug",
+     "expr": "worried",
+     "talk": "end"
+    },
+    {
+     "id": "lui",
+     "on": "projet",
+     "pose": "chin",
+     "expr": "think"
+    },
+    {
+     "id": "elle",
+     "on": "personnelle",
+     "pose": "chest",
+     "expr": "sad"
+    }
+   ],
+   "ui": [
+    {
+     "type": "bubble",
+     "text": "T'en penses quoi ?",
+     "at": "elle",
+     "dx": -20,
+     "dy": -150,
+     "on": "demande",
+     "off": "end"
+    },
+    {
+     "type": "icon",
+     "kind": "?",
+     "at": "lui",
+     "dy": -125,
+     "on": "penses",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Elle veut connaître ton opinion parce que ton regard compte pour elle.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "pose": "point",
+     "expr": "happy",
+     "talk": "opinion"
+    },
+    {
+     "id": "elle",
+     "on": "opinion",
+     "pose": "stand",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "regard",
+     "pose": "shy",
+     "expr": "love",
+     "heart": "end"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "label": "Pour elle",
+     "value": "Ton avis compte",
+     "x": 540,
+     "y": 470,
+     "w": 460,
+     "on": "regard",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "5. Elle devient complètement naturelle en ta présence.",
+   "scene": {
+    "env": "street",
+    "tint": "warm",
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 380,
+      "pose": "stand",
+      "expr": "neutral"
+     },
+     {
+      "type": "girl",
+      "id": "elle",
+      "x": 700,
+      "face": -1,
+      "pose": "stand",
+      "expr": "neutral",
+      "phase": 1.7
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "naturelle",
+     "pose": "hip",
+     "expr": "happy"
+    },
+    {
+     "id": "lui",
+     "on": "présence",
+     "expr": "happy"
+    }
+   ],
+   "lampOff": [
+    {
+     "on": "5",
+     "off": "elle"
+    }
+   ],
+   "ui": [
+    {
+     "type": "heart",
+     "num": 5,
+     "label": "Signe",
+     "x": 540,
+     "y": 560,
+     "on": "5",
+     "off": "+1.25",
+     "tEnd": "scene"
+    },
+    {
+     "type": "card",
+     "label": "Signe n°5",
+     "value": "NATURELLE",
+     "w": 600,
+     "y": 330,
+     "on": "+1.3",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Elle plaisante davantage, te taquine gentiment et n'a plus besoin de faire semblant.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "plaisante",
+     "pose": "point",
+     "expr": "laugh",
+     "talk": "end"
+    },
+    {
+     "id": "lui",
+     "on": "taquine",
+     "pose": "shock",
+     "expr": "shock"
+    },
+    {
+     "id": "lui",
+     "on": "besoin",
+     "pose": "shrug",
+     "expr": "laugh"
+    },
+    {
+     "id": "elle",
+     "on": "semblant",
+     "pose": "excited",
+     "expr": "laugh"
+    }
+   ],
+   "ui": [
+    {
+     "type": "bubble",
+     "text": "T'es trop nul !",
+     "at": "elle",
+     "dx": -20,
+     "dy": -150,
+     "on": "taquine",
+     "off": "besoin"
+    },
+    {
+     "type": "icon",
+     "kind": "heart",
+     "at": "elle",
+     "dy": -125,
+     "on": "semblant",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Elle apprécie simplement ta présence, même lorsqu'il ne se passe absolument rien.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "x": 560,
+     "dur": 1.2,
+     "pose": "relax",
+     "expr": "happy"
+    },
+    {
+     "id": "lui",
+     "on": "start",
+     "x": 330,
+     "dur": 0.8,
+     "pose": "relax",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "présence",
+     "expr": "shy",
+     "heart": "end"
+    },
+    {
+     "id": "lui",
+     "on": "absolument",
+     "expr": "love",
+     "heart": "end"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "label": "Même quand",
+     "value": "Il ne se passe rien",
+     "x": 540,
+     "y": 470,
+     "w": 520,
+     "on": "lorsqu",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Mais attention, un seul signe ne suffit pas pour confirmer ses sentiments.",
+   "scene": {
+    "env": "lockers",
+    "tint": "warm",
+    "chars": [
+     {
+      "type": "boy",
+      "id": "lui",
+      "x": 540,
+      "pose": "stand",
+      "expr": "worried"
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "lui",
+     "on": "suffit",
+     "pose": "facepalm",
+     "expr": "sad"
+    },
+    {
+     "id": "lui",
+     "on": "sentiments",
+     "pose": "chin",
+     "expr": "think"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "label": "Attention",
+     "value": "Un seul signe",
+     "x": 540,
+     "y": 330,
+     "w": 420,
+     "on": "attention",
+     "off": "end"
+    },
+    {
+     "type": "xmark",
+     "at": "lui",
+     "dx": 0,
+     "dy": -20,
+     "size": 95,
+     "on": "suffit",
+     "off": "+1.2"
+    }
+   ]
+  },
+  {
+   "text": "C'est surtout la régularité de son comportement qui compte.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "régularité",
+     "pose": "point",
+     "expr": "confident"
+    },
+    {
+     "id": "lui",
+     "on": "compte",
+     "pose": "stand",
+     "expr": "happy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "card",
+     "label": "Ce qui compte",
+     "value": "RÉGULARITÉ",
+     "w": 640,
+     "on": "surtout",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Alors, lequel de ces signes as-tu déjà remarqué ?",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "pose": "shrug",
+     "expr": "think"
+    },
+    {
+     "id": "lui",
+     "on": "remarqué",
+     "pose": "point",
+     "expr": "happy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "signs",
+     "y": 310,
+     "on": "start",
+     "off": "end",
+     "active": [
+      {
+       "on": "lequel",
+       "k": 1
+      },
+      {
+       "on": "de",
+       "k": 2
+      },
+      {
+       "on": "ces",
+       "k": 3
+      },
+      {
+       "on": "signes",
+       "k": 4
+      },
+      {
+       "on": "déjà",
+       "k": 5
+      }
+     ]
+    },
+    {
+     "type": "icon",
+     "kind": "?",
+     "at": "lui",
+     "dy": -125,
+     "on": "remarqué",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Raconte en commentaire et abonne-toi pour la prochaine vidéo.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "pose": "wave",
+     "expr": "laugh"
+    }
+   ],
+   "ui": [
+    {
+     "type": "endcard",
+     "kicker": "Dis-le en commentaire",
+     "l1": "ABONNE-TOI POUR LA",
+     "l2": "PROCHAINE VIDÉO",
+     "y": 560,
+     "on": "abonne"
+    }
+   ]
+  }
+ ]
+}

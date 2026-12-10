@@ -79,3 +79,10 @@ Police **Poppins** partout.
 ## Son
 * Voix off française posée + **nappe musicale douce et continue** (lo-fi / piano, ≈ –30 dB sous la voix),
   petits « pop » discrets à l'apparition des cartes.
+* Variante **sans musique** (demandée pour « 5 signes ») : `"music_db": null` dans direction.json → voix off
+  intacte + effets sonores seuls, placés automatiquement : whoosh aux changements de décor et aux cartes,
+  pop à chaque carte / étiquette / bulle / message, ding + scintillement sur le gros cœur numéroté, battement
+  de cœur sur le cœur poitrine, clac sur tampon / croix, pas quand un perso marche, boum quand la lampe s'éteint.
+* Voix off fournie : `input/voiceover.mp3` + `input/timings.json` (une liste de mots `{w,t0,t1}` par phrase),
+  générée par l'alignement `director/audio_align.py` (pauses de la voix ↔ ponctuation du script).
+

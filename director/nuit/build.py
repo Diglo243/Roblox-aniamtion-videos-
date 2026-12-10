@@ -147,13 +147,13 @@ def build(pdir, stills=None, workers=None):
     if vo and os.path.exists(os.path.join(pdir, 'input', 'timings.json')):
         sh('ffmpeg', '-y', '-loglevel', 'error', '-i', vo, '-ar', str(SR), '-ac', '1', os.path.join(work, 'vo.wav'))
         voice = read_wav(os.path.join(work, 'vo.wav'))
-        words = json.load(open(os.path.join(pdir, 'input', 'timings.json')))
-        i = 0
-        for s in sents:
-            n = len(words_of(s['text']))
-            ws = words[i:i + n]; i += n
+        per = json.load(open(os.path.join(pdir, 'input', 'timings.json')))   # one list of {w,t0,t1} per sentence
+        assert len(per) == len(sents), f'timings.json has {len(per)} sentences, direction {len(sents)}'
+        words = []
+        for s, ws in zip(sents, per):
             s['t0'], s['t1'], s['words'] = ws[0]['t0'], ws[-1]['t1'], ws
-        lead = 0
+            words += ws
+        supplied = True
     else:
         chunks = [np.zeros(int(LEAD * SR), np.float32)]
         for k, s in enumerate(sents):
@@ -165,6 +165,10 @@ def build(pdir, stills=None, workers=None):
             chunks += [x, np.zeros(int((s.get('pause', GAP)) * SR), np.float32)]
             t += dur + s.get('pause', GAP)
         voice = np.concatenate(chunks)
+        supplied = False
+    # captions: a word stays on screen until the next one (short gaps only)
+    for a, b in zip(words, words[1:]):
+        if 0 < b['t0'] - a['t1'] < 0.45: a['t1'] = b['t0']
     duration = max(len(voice) / SR, sents[-1]['t1']) + TAIL
     # ---- scenes ----
     scenes = []
@@ -178,6 +182,12 @@ def build(pdir, stills=None, workers=None):
         s['_scene'] = scenes[-1]
     scenes[-1]['t1'] = duration
     pops = []
+    sfx_ev = []
+    for i, sc in enumerate(scenes):
+        if i: sfx_ev.append(('whoosh', sc['t0'] - 0.12, -21))
+        for c in sc['chars']:
+            for k in c['keys']:
+                if 'x' in k: sfx_ev.append(('steps', k['t'], -26))
     overlay, dims = [], []
     for s in sents:
         sc, R = s['_scene'], Resolver(s, s['words'])
@@ -206,12 +216,24 @@ def build(pdir, stills=None, workers=None):
             if 'stamp' in e: e['stamp']['t'] = R.t(e['stamp'].pop('on'), e['t0'], se)
             if 'drop' in e: e['drop'] = R.t(e['drop'], e['t0'], se)
             if 'tEnd' in e: e['tEnd'] = R.t(e['tEnd'], e['t0'], se)
-            if e['type'] in ('card', 'tag', 'stamp', 'heart', 'signs', 'chart', 'bubble', 'endcard', 'xmark', 'icon'):
-                pops.append((e['t0'], e['type']))
+            SFX = {'card': [('pop', -19)], 'tag': [('pop', -19)], 'bubble': [('pop', -21)], 'icon': [('pop', -23)],
+                   'signs': [('whoosh', -24), ('pop', -21)], 'chart': [('whoosh', -24), ('riser', -26)], 'heart': [('ding', -20), ('sparkle', -25)],
+                   'stamp': [('shutter', -16), ('knock', -20)], 'xmark': [('shutter', -17)], 'phone': [('whoosh', -20)],
+                   'thought': [('sparkle', -26)], 'endcard': [('sparkle', -21), ('ding', -23)], 'title': [('whoosh', -22)]}
+            for nm, g in SFX.get(e['type'], []): sfx_ev.append((nm, e['t0'], g))
+            for m in e.get('msgs', []): sfx_ev.append(('pop', m['t'], -18 if m.get('from') == 'them' else -21))
+            if 'stamp' in e: sfx_ev += [('shutter', e['stamp']['t'], -16), ('knock', e['stamp']['t'], -20)]
+            for st in e.get('active', []): sfx_ev.append(('pop', st['t'], -22))
+            for st in e.get('steps', []): sfx_ev.append(('pop', st['t'], -21))
             if e['type'] == 'endcard':
                 e['t1'] = duration; overlay.append(e); dims.append({'t0': e['t0'], 't1': duration + 5, 'level': 0.55})
             else: sc['ui'].append(e)
+        for fx in s.get('sfx', []):
+            sfx_ev.append((fx['name'], R.t(fx.get('on', 'start')), fx.get('gain', -20)))
+        for a in s.get('act', []):
+            if 'heart' in a: sfx_ev.append(('heartbeat', R.t(a.get('on', 'start')), -20))
         for lo in s.get('lampOff', []):
+            sfx_ev.append(('boom', R.t(lo['on']), -18))
             sc['lampOff'].append({'t0': R.t(lo['on']), 't1': R.t(lo.get('off', 'end'), R.t(lo['on']), se)})
     for sc in scenes:
         for c in sc['chars']: c['keys'].sort(key=lambda k: k['t'])
@@ -222,16 +244,26 @@ def build(pdir, stills=None, workers=None):
     if stills:
         sh(*render, os.path.join(work, 'stills'), '--stills', stills); return
     vid = os.path.join(work, 'video.mp4')
-    sh(*render, vid, *(['--workers', str(workers)] if workers else []))
+    if not (os.environ.get('NUIT_AUDIO_ONLY') and os.path.exists(vid)):
+        sh(*render, vid, *(['--workers', str(workers)] if workers else []))
     # ---- audio mix ----
     n = int(duration * SR)
     v = np.zeros(n, np.float32); v[:min(n, len(voice))] = voice[:n]
-    v *= 0.5 / (np.percentile(np.abs(v[v != 0]), 99.5) + 1e-9) if np.any(v) else 1
-    m = music_bed(duration) * 10 ** (d.get('music_db', -27) / 20)
+    if not supplied:   # synthetic voice: normalise; a supplied voice-over is used exactly as delivered
+        v *= 0.5 / (np.percentile(np.abs(v[v != 0]), 99.5) + 1e-9) if np.any(v) else 1
+    m = music_bed(duration) * 10 ** (d['music_db'] / 20) if d.get('music_db', -27) is not None else 0
     fx = np.zeros(n, np.float32)
-    for t0, kind in pops:
-        p = pop(freq=1250 if kind in ('stamp', 'xmark') else 820) * 10 ** (d.get('sfx_db', -30) / 20)
-        a = int(t0 * SR); fx[a:a + len(p)] += p[:max(0, n - a)]
+    sys.path.insert(0, os.path.join(ROOT, 'director')); import sfx as SX
+    cache = {}
+    off = d.get('sfx_offset_db', 0)
+    for nm, t0, g in sfx_ev:
+        if nm not in cache:
+            x = SX.LIBRARY[nm]().astype(np.float32)
+            cache[nm] = np.interp(np.arange(int(len(x) * SR / SX.SR)) * SX.SR / SR, np.arange(len(x)), x).astype(np.float32)
+        p = cache[nm] * 10 ** ((g + off) / 20)
+        a = int(max(0, t0) * SR); L = min(len(p), n - a)
+        if L > 0: fx[a:a + L] += p[:L]
+    write_wav(os.path.join(work, 'sfx.wav'), fx)
     write_wav(os.path.join(work, 'mix.wav'), v + m + fx)
     out = os.path.join(pdir, 'output'); os.makedirs(out, exist_ok=True)
     final = os.path.join(out, 'final_tiktok_video.mp4')

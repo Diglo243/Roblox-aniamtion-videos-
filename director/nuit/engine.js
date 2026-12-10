@@ -542,10 +542,10 @@ const UI = {
   },
   chart(c, e, t) {
     const a = env(t, e.t0, e.t1, 0.25, 0.25); if (!a) return;
-    const x = 540, y = e.y ?? 300, w = 640, h = 300;
+    const x = 540, y = e.y ?? 300, w = 640, h = 340;
     popXf(c, a, x, y, t, e.t0); panel(c, x - w / 2, y - h / 2, w, h);
     txt(c, (e.label || 'SON INTÉRÊT POUR TOI').toUpperCase(), x, y - h / 2 + 40, font(700, 19), '#a9aec2', 'center', 4);
-    const px = (u) => x - w / 2 + 50 + u * (w - 100), py = (v) => y + h / 2 - 40 - v * (h - 120);
+    const px = (u) => x - w / 2 + 50 + u * (w - 100), py = (v) => y + h / 2 - 36 - v * (h - 175);
     const curve = (u) => Math.pow(u, 1.8) * 0.9;
     const k = clamp((t - e.t0 - 0.2) / 1.2), um = e.peak ?? 0.62;
     c.strokeStyle = '#3fe08a'; c.lineWidth = 7; c.lineCap = 'round'; c.shadowColor = 'rgba(63,224,138,0.6)'; c.shadowBlur = 14;
