@@ -387,6 +387,7 @@ function drawProp(p, t) {
       const w = p.w || 360, h = p.h || 700;
       rr(-w / 2, -h / 2, w, h, 54); fs('#1f2230', 10); rr(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36, 40); fs(p.screen || '#1c2a5a', 0);
       rr(-50, -h / 2 + 30, 100, 26, 13); fs('#111', 0);
+      if (p.cracked) { const cx = w * 0.12, cy = -h * 0.1; for (const [a, b] of [[-w / 2 + 20, -h / 2 + 60], [w / 2 - 20, -h / 2 + 140], [w / 2 - 20, h / 4], [-w / 2 + 20, h / 3], [-60, h / 2 - 20], [cx + 40, -h / 2 + 20]]) line([[cx, cy], [(cx + a) / 2 + 18, (cy + b) / 2 - 12], [a, b]], 4, 'rgba(255,255,255,.85)'); }
       if (p.time) { text(p.time, 0, -h / 2 + 190, 96, '#fff', 800); if (p.date) text(p.date, 0, -h / 2 + 260, 28, '#f7c948', 700); }
       if (p.lines) p.lines.forEach((l, i) => fitText(l, 0, -40 + i * 60, 34, w - 80, '#fff', 700));
       if (p.msgs) p.msgs.forEach((m, i) => { const mine = m.me; const bw = w - 120; rr(mine ? -w / 2 + 80 : -w / 2 + 40, -h / 2 + 140 + i * 120, bw, 90, 26); fs(mine ? '#4f8cff' : '#e9ecf2', 0); fitText(m.t, mine ? 40 : 0, -h / 2 + 185 + i * 120, 30, bw - 40, mine ? '#fff' : '#222', 600); });
@@ -455,6 +456,38 @@ const MORE = {
   },
   carton(p, t) { rr(-150, -220, 300, 220, 6); fs('#c9955e'); line([[-150, -170], [150, -170]], 6, '#a8743f'); rr(-40, -220, 80, 60, 0); fs('#e2c08a', 5); if (p.text) fitText(p.text, 0, -90, 40, 260, '#6b4426', 800); },
   robot(p, t) { if (p.broken) { g.save(); g.rotate(0.5); } rr(-60, -170, 120, 110, 16); fs('#8fb8de'); circ(-25, -120, 14); fs('#fff', 4); circ(25, -120, 14); fs('#fff', 4); line([[0, -170], [0, -210]], 6, OL); circ(0, -215, 10); fs('#e0533b', 4); if (p.broken) g.restore(); rr(-70, -60, 140, 60, 12); fs('#5a86b8'); if (p.broken) { line([[-20, -160], [10, -110], [-10, -80]], 6, OL); } },
+  bike(p, t) {   // side-view bicycle, wheels on the ground (p.old: rusty, bent, no brakes)
+    const col = p.color || (p.old ? '#9a6b4f' : '#e0533b'), sp = p.still ? 0 : t * 6;
+    for (const x of [-210, 210]) { circ(x, -130, 130); fs(null, 16); circ(x, -130, 118); fs(null, 6, '#888'); for (let i = 0; i < 6; i++) { const a = sp + i * Math.PI / 3; line([[x, -130], [x + Math.cos(a) * 115, -130 + Math.sin(a) * 115]], 3, '#999'); } circ(x, -130, 14); fs('#666', 4); }
+    line([[-210, -130], [-40, -130], [150, -330], [-80, -330], [-210, -130]], 18, col); line([[-40, -130], [-110, -380]], 18, col); line([[210, -130], [140, -420]], 18, col);
+    rr(-170, -410, 130, 34, 16); fs('#333', 6); line([[140, -420], [200, -450], [240, -430]], 14, '#333');
+    if (p.old) { for (const [x, y] of [[40, -250], [-120, -200], [180, -300]]) { circ(x, y, 12); fs('#7a4a2c', 0); } }
+  },
+  photo(p, t) {   // polaroid; p.blur smears it, p.empty leaves it blank, p.kids = shirt colours
+    const w = p.w || 300, h = p.h || 360; g.save(); g.rotate(p.rot || 0); rr(-w / 2, -h / 2, w, h, 8); fs('#fdfdf8', 8);
+    rr(-w / 2 + 22, -h / 2 + 22, w - 44, h - 110, 4); fs(p.empty ? '#d9d9d2' : '#bfe3f2', 5);
+    if (!p.empty) { g.save(); rr(-w / 2 + 22, -h / 2 + 22, w - 44, h - 110, 4); g.clip(); if (p.blur) g.filter = 'blur(7px)'; const ks = p.kids || ['#f27aa5']; ks.forEach((c, i) => { const x = (i - (ks.length - 1) / 2) * (w - 80) / Math.max(ks.length, 1.6), big = p.front === i ? 1.9 : 1; ell(x, -h / 2 + 200 + 40 * big, 46 * big, 60 * big); g.fillStyle = c; g.fill(); circ(x, -h / 2 + 130 + 10 * big, 32 * big); g.fillStyle = '#f0c29a'; g.fill(); }); g.filter = 'none'; g.restore(); }
+    if (p.label) fitText(p.label, 0, h / 2 - 45, 34, w - 40, OL, 800); g.restore();
+  },
+  album(p, t) {   // open photo album, grid of tiny photos
+    const w = 880, h = 600; rr(-w / 2, -h / 2, w, h, 20); fs(p.color || '#c0476b', 10); rr(-w / 2 + 24, -h / 2 + 24, w / 2 - 34, h - 48, 8); fs('#fbf6ec', 5); rr(10, -h / 2 + 24, w / 2 - 34, h - 48, 8); fs('#fbf6ec', 5);
+    const n = p.n ?? 12, r = rng(3);
+    for (let i = 0; i < n; i++) { const side = i % 2, k = Math.floor(i / 2), x = (side ? 50 : -w / 2 + 64) + (k % 3) * 120, y = -h / 2 + 60 + Math.floor(k / 3) * 160; g.save(); g.translate(x + 50, y + 65); g.rotate((r() - 0.5) * 0.2); rr(-50, -65, 100, 130, 4); fs('#fff', 4); rr(-40, -55, 80, 80, 2); fs(['#f7c4cf', '#bfe3f2', '#ffe1a8'][i % 3], 3); circ(0, -25, 14); fs('#f0c29a', 3); g.restore(); }
+    if (p.label) { rr(-200, h / 2 - 20, 400, 80, 14); fs('#fffaf0', 6); fitText(p.label, 0, h / 2 + 22, 44, 380, OL, 800); }
+  },
+  camera(p, t) { rr(-120, -80, 240, 160, 20); fs('#2b2b33', 8); rr(-70, -110, 70, 40, 8); fs('#2b2b33', 7); circ(20, 0, 58); fs('#555', 8); circ(20, 0, 34); fs('#9fc3e6', 6); circ(30, -10, 10); g.fillStyle = 'rgba(255,255,255,.7)'; g.fill(); rr(70, -70, 30, 18, 4); fs('#ffd23f', 4); },
+  biscuits(p, t) {   // packet of supermarket cookies with a single candle stuck in
+    g.save(); g.rotate(-0.05); rr(-200, -150, 400, 150, 22); fs('#3a6fb0', 8); rr(-160, -125, 320, 70, 12); fs('#ffd23f', 5); fitText('BISCUITS', 0, -88, 44, 300, '#3a2a22', 800);
+    for (let i = 0; i < 3; i++) { circ(-120 + i * 120, -15, 30); fs('#c98b4e', 4); } g.restore();
+    rr(-8, -240, 16, 90, 4); fs('#f27aa5', 5); const f = 1 + Math.sin(t * 20) * 0.15; ell(0, -262, 11 * f, 20 * f); fs('#ffb020', 4);
+  },
+  stool(p, t) { rr(-80, -230, 160, 34, 10); fs('#c98b4e'); line([[-60, -200], [-80, 0]], 14, '#8a5a3a'); line([[60, -200], [80, 0]], 14, '#8a5a3a'); line([[-70, -80], [70, -80]], 10, '#8a5a3a'); },
+  chair(p, t) { rr(-90, -470, 24, 470, 8); fs('#a5703f'); rr(-90, -230, 190, 34, 10); fs('#c98b4e'); line([[90, -200], [90, 0]], 18, '#8a5a3a'); line([[-80, -200], [-80, 0]], 18, '#8a5a3a'); },
+  pizza(p, t) {   // pizza box; p.left = fraction of the pizza still there (0 = empty box with crumbs)
+    rr(-260, -30, 520, 60, 8); fs('#d9b27c', 8); const L = p.left ?? 1;
+    if (L > 0) { g.beginPath(); g.moveTo(0, -40); g.arc(0, -40, 200, -Math.PI / 2, -Math.PI / 2 + L * Math.PI * 2); g.closePath(); fs('#e3a64a', 8); g.save(); g.clip(); circ(0, -40, 168); g.fillStyle = '#d8452f'; g.fill(); for (let i = 0; i < 6; i++) { circ(Math.cos(i * 1.1) * 100, -40 + Math.sin(i * 1.1) * 100, 22); g.fillStyle = '#a8322a'; g.fill(); } g.restore(); }
+    else for (let i = 0; i < 7; i++) { circ(-150 + i * 50, -40 + (i % 2) * 20, 6); fs('#c98b4e', 0); }
+  },
   ring(p, t) { circ(0, 0, 40); fs(null, 12, '#f2c14e'); drawProp({ kind: 'star', x: 0, y: -46, scale: 0.35, color: '#bfe8ff' }, t); },
   crowd(p, t) {   // backs of heads + colourful shoulders, seen from behind (concert audience)
     const w = p.w || 1400, rows = p.rows || 3, r = rng(p.seed || 7), hs = p.size || 70;
