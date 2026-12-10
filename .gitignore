@@ -32,3 +32,5 @@ projects/dernier/input/*.mp3
 output/dernier/
 projects/prenom/input/*.mp3
 output/prenom/
+projects/gaucher/input/*.mp3
+output/gaucher/

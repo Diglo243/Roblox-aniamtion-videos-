@@ -1,0 +1,1700 @@
+{
+ "engine": "flat",
+ "max_shot": 0,
+ "cast": {
+  "toi3": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#e0533b",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#c98a4b"
+    },
+    "height": 0.72
+   }
+  },
+  "toi6": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#e0533b",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#c98a4b"
+    },
+    "height": 0.85
+   }
+  },
+  "toi10": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#e0533b",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#c98a4b"
+    },
+    "height": 1.05
+   }
+  },
+  "toi13": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#e0533b",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#c98a4b"
+    },
+    "height": 0.88
+   }
+  },
+  "toi17": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#ffffff",
+    "pants": "#ffffff",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#c98a4b"
+    },
+    "height": 1.0,
+    "collar": true
+   }
+  },
+  "mamie": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#a58bd6",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bun_top",
+     "color": "#e8e4e0"
+    },
+    "glasses": true
+   }
+  },
+  "prof": {
+   "appearance": {
+    "skin": "#8a5a3a",
+    "shirt": "#8b5a2b",
+    "buttons": true,
+    "pants": "#2f2f3a",
+    "shoes": "#3a2a22",
+    "hair": {
+     "style": "curly",
+     "color": "#2a1a10"
+    }
+   }
+  },
+  "pote1": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "afro",
+     "color": "#1f140c"
+    }
+   }
+  },
+  "pote2": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f3c9a0",
+    "shirt": "#e9e9e9",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "short",
+     "color": "#e0b35a"
+    }
+   }
+  },
+  "pote3": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#b9794a",
+    "shirt": "#ff8fb1",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#2a1a10"
+    },
+    "lashes": true
+   }
+  },
+  "voisin": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#4caf50",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "buzz",
+     "color": "#2a1a10"
+    },
+    "height": 0.85
+   }
+  },
+  "musique": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#2f3445",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#dddddd"
+    },
+    "hat": null,
+    "hatColor": "#efe4c8",
+    "glasses": true,
+    "beard": true
+   }
+  },
+  "ado1": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#7bd389",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "bob",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "height": 0.92
+   }
+  },
+  "ado2": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 0.92
+   }
+  },
+  "adversaire": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#ffd23f",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "buzz",
+     "color": "#2a1a10"
+    },
+    "height": 1.0
+   }
+  },
+  "coach": {
+   "appearance": {
+    "skin": "#e9b183",
+    "shirt": "#2f5d4a",
+    "print": null,
+    "sleeves": "short",
+    "pants": "#d8c49a",
+    "shoes": "#3a6fb0",
+    "hair": {
+     "style": "short",
+     "color": "#6b4226"
+    },
+    "beard": true,
+    "watch": true,
+    "collarColor": "#5fd06b",
+    "hat": "cap",
+    "hatColor": "#ffffff"
+   }
+  }
+ },
+ "sentences": [
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "toi3",
+      "x": 540,
+      "y": 1420,
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "overlay": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "w": 900,
+      "h": 300,
+      "text": "Pourquoi c'est horrible\nd'être gaucher ?",
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22",
+      "size": 80
+     }
+    ]
+   },
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "item": {
+       "kind": "spoon",
+       "food": "#f2c14e",
+       "rot": 0,
+       "dy": -300,
+       "scale": 2.0
+      },
+      "thick": 170,
+      "skin": "#f0c29a"
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 520,
+      "text": "GAUCHE",
+      "w": 620,
+      "size": 90,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "de"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 700,
+      "y": 1420,
+      "emotion": "annoyed",
+      "pose": "point"
+     },
+     {
+      "id": "toi3",
+      "x": 330,
+      "y": 1420,
+      "emotion": "surprised"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       1240,
+       2300
+      ],
+      "to": [
+       650,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "item": {
+       "kind": "spoon",
+       "food": "#f2c14e",
+       "rot": 0,
+       "dy": -300,
+       "scale": 2.0
+      },
+      "thick": 170,
+      "skin": "#f0c29a"
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 520,
+      "text": "DROITE",
+      "w": 620,
+      "size": 90,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "droite"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "toi3",
+      "x": 540,
+      "y": 1420,
+      "emotion": "smirk"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.1,
+      2.184
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   },
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "item": {
+       "kind": "spoon",
+       "food": "#f2c14e",
+       "rot": 0,
+       "dy": -300,
+       "scale": 2.0
+      },
+      "thick": 170,
+      "skin": "#f0c29a"
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 520,
+      "text": "GAUCHE",
+      "w": 620,
+      "size": 90,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "main"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 540,
+      "y": 1420,
+      "emotion": "annoyed",
+      "talk": true,
+      "pose": "hips"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "pote1",
+      "x": 200,
+      "y": 1420,
+      "emotion": "calm",
+      "z": 4
+     },
+     {
+      "id": "toi6",
+      "x": 540,
+      "y": 1420,
+      "emotion": "determined",
+      "z": 4
+     },
+     {
+      "id": "pote3",
+      "x": 880,
+      "y": 1420,
+      "emotion": "calm",
+      "z": 4
+     }
+    ],
+    "props": [
+     {
+      "kind": "desk",
+      "x": 540,
+      "y": 1560,
+      "w": 1200,
+      "z": 8
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": "Écriture"
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "spiral",
+      "x": 560,
+      "y": 1000,
+      "text": "Bonjour",
+      "scale": 1.2,
+      "z": 2
+     },
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "thick": 170,
+      "skin": "#f0c29a"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "toi6",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.0,
+      2.08
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "board": "Écriture"
+    }
+   },
+   {
+    "env": "classroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "thick": 170,
+      "skin": "#6f8fd8"
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 520,
+      "text": "!!",
+      "w": 620,
+      "size": 90,
+      "color": "#2f4a8a",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "main"
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "paper",
+      "x": 560,
+      "y": 900,
+      "w": 520,
+      "h": 360,
+      "torn": true,
+      "rot": 0.1
+     },
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "item": {
+       "kind": "scissors",
+       "dy": -260,
+       "scale": 1.8,
+       "bent": true
+      },
+      "thick": 170,
+      "skin": "#f0c29a"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "prof",
+      "x": 700,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "talk": true,
+      "pose": "point"
+     },
+     {
+      "id": "toi6",
+      "x": 300,
+      "y": 1420,
+      "emotion": "sad"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": "Écriture"
+    }
+   },
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "toi6",
+      "x": 540,
+      "y": 1420,
+      "emotion": "cry"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.1,
+      2.184
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "board": "Écriture"
+    },
+    "cut": "qui"
+   }
+  ],
+  [
+   {
+    "env": "cantine",
+    "actors": [
+     {
+      "id": "toi6",
+      "x": 420,
+      "y": 1420,
+      "emotion": "happy"
+     },
+     {
+      "id": "voisin",
+      "x": 660,
+      "y": 1420,
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1640,
+      "w": 1200,
+      "h": 300,
+      "z": 14
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    }
+   },
+   {
+    "env": "cantine",
+    "actors": [
+     {
+      "id": "toi6",
+      "x": 460,
+      "y": 1420,
+      "emotion": "shock",
+      "action": "shake"
+     },
+     {
+      "id": "voisin",
+      "x": 620,
+      "y": 1420,
+      "emotion": "angry",
+      "action": "shake"
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1640,
+      "w": 1200,
+      "h": 300,
+      "z": 14
+     },
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 820,
+      "text": "BAM !",
+      "size": 130,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "flash": true,
+    "cut": "cognes"
+   }
+  ],
+  [
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 900,
+      "text": "Pendant 5 ans",
+      "w": 760,
+      "size": 86
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 330,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "point"
+     }
+    ],
+    "props": [
+     {
+      "kind": "guitar",
+      "x": 780,
+      "y": 1300,
+      "scale": 0.8,
+      "z": 3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [],
+    "props": [
+     {
+      "kind": "guitar",
+      "x": 540,
+      "y": 1200,
+      "scale": 1.2
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 480,
+      "text": "DROITIERS",
+      "w": 640,
+      "size": 90,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "musique",
+      "x": 540,
+      "y": 1420,
+      "emotion": "smirk",
+      "talk": true,
+      "action": "shrug"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    }
+   },
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 540,
+      "y": 1420,
+      "emotion": "unimpressed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "guitar",
+      "x": 540,
+      "y": 1320,
+      "scale": 0.55,
+      "rot": 3.14,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "cut": "jouer"
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "schooldesk",
+      "x": 460,
+      "y": 1500,
+      "scale": 1.5
+     },
+     {
+      "kind": "sign",
+      "x": 760,
+      "y": 500,
+      "text": "→ À DROITE",
+      "w": 560,
+      "size": 76,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": ""
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "toi13",
+      "x": 460,
+      "y": 1420,
+      "emotion": "annoyed",
+      "rot": 0.25
+     }
+    ],
+    "props": [
+     {
+      "kind": "schooldesk",
+      "x": 460,
+      "y": 1500,
+      "scale": 1.0,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "envOpts": {
+     "board": "Collège"
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [],
+    "props": [
+     {
+      "kind": "spiral",
+      "x": 600,
+      "y": 1060,
+      "text": "Leçon 4",
+      "scale": 1.3,
+      "z": 2
+     },
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#e0533b",
+      "z": 18,
+      "thick": 170,
+      "skin": "#f0c29a"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "toi13",
+      "x": 540,
+      "y": 1420,
+      "emotion": "cry"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 680,
+      "y": 640,
+      "text": "AÏE !",
+      "size": 110,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      820
+     ]
+    },
+    "cut": "dans"
+   }
+  ],
+  [
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "ado1",
+      "x": 200,
+      "y": 1420,
+      "emotion": "surprised",
+      "talk": true
+     },
+     {
+      "id": "toi13",
+      "x": 540,
+      "y": 1420,
+      "emotion": "unimpressed"
+     },
+     {
+      "id": "ado2",
+      "x": 880,
+      "y": 1420,
+      "emotion": "surprised",
+      "talk": true
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "ado1",
+      "x": 540,
+      "y": 1420,
+      "emotion": "surprised",
+      "talk": true,
+      "action": "gesture"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bubble",
+      "x": 540,
+      "y": 560,
+      "text": "Mais comment tu fais ?",
+      "w": 560,
+      "h": 150,
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "cut": "mais"
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "toi17",
+      "x": 540,
+      "y": 1420,
+      "emotion": "determined",
+      "handItem": {
+       "kind": "racket",
+       "scale": 0.55
+      }
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "adversaire",
+      "x": 540,
+      "y": 1420,
+      "emotion": "worried",
+      "action": "shrug"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "adversaire",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock",
+      "pose": "armsup"
+     }
+    ],
+    "props": [
+     {
+      "kind": "tball",
+      "x": 780,
+      "y": 640,
+      "z": 20,
+      "scale": 1.4
+     },
+     {
+      "kind": "symbol",
+      "x": 300,
+      "y": 600,
+      "text": "?",
+      "size": 160,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.6640000000000001
+     ],
+     "at": [
+      540,
+      820
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "toi17",
+      "x": 540,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "fx": [
+     "confetti"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "toi17",
+      "x": 540,
+      "y": 1420,
+      "emotion": "proud",
+      "action": "cheer"
+     }
+    ],
+    "props": [
+     {
+      "kind": "counter",
+      "x": 540,
+      "y": 420,
+      "text": "6-0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "fx": [
+     "confetti"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "trophy",
+      "x": 540,
+      "y": 1300,
+      "scale": 1.8
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 560,
+      "text": "CHAMPION DU CLUB",
+      "w": 860,
+      "size": 80,
+      "color": "#d9a62e"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "ado2",
+      "x": 240,
+      "y": 1400,
+      "emotion": "happy",
+      "z": 6
+     },
+     {
+      "id": "toi17",
+      "x": 540,
+      "y": 1280,
+      "emotion": "joy",
+      "z": 6
+     },
+     {
+      "id": "adversaire",
+      "x": 840,
+      "y": 1480,
+      "emotion": "happy",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "podium",
+      "x": 540,
+      "y": 1660,
+      "z": 8
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ]
+   },
+   {
+    "env": "tennis",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       1240,
+       2300
+      ],
+      "to": [
+       650,
+       1120
+      ],
+      "sleeve": "#2f5d4a",
+      "z": 18,
+      "item": {
+       "kind": "trophy",
+       "dy": -40,
+       "scale": 1.6
+      },
+      "thick": 170,
+      "skin": "#f0c29a"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "tend"
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -160,
+       2300
+      ],
+      "to": [
+       430,
+       1120
+      ],
+      "sleeve": "#ffffff",
+      "z": 18,
+      "item": {
+       "kind": "trophy",
+       "dy": -40,
+       "scale": 1.6
+      },
+      "thick": 170,
+      "skin": "#f0c29a"
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 520,
+      "text": "GAUCHE",
+      "w": 620,
+      "size": 90,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 540,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "fx": [
+     "hearts"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 540,
+      "y": 1420,
+      "emotion": "proud",
+      "talk": true,
+      "action": "nod"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    }
+   },
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "toi17",
+      "x": 540,
+      "y": 1420,
+      "emotion": "laugh"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "cut": "doué"
+   }
+  ],
+  [
+   {
+    "env": "tennis",
+    "actors": [
+     {
+      "id": "toi17",
+      "x": 380,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "hug"
+     },
+     {
+      "id": "mamie",
+      "x": 680,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "hug"
+     }
+    ],
+    "props": [
+     {
+      "kind": "trophy",
+      "x": 540,
+      "y": 1520,
+      "scale": 0.7,
+      "z": 14
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "fx": [
+     "confetti"
+    ]
+   }
+  ]
+ ]
+}

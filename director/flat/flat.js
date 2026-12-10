@@ -500,6 +500,29 @@ const MORE = {
     circ(w / 2 - 80, h / 2 - 80, 46); fs('#e0533b', 6);
     if (p.typo) { ell(0, 0, w * 0.36, 52); fs(null, 7, '#e0533b'); text('?!', w / 2 - 60, -60, 60, '#e0533b', 800); }
   },
+  spoon(p, t) { line([[0, 40], [0, 220]], 22, '#b8c2cc'); line([[0, 40], [0, 220]], 10, '#dfe6ec'); ell(0, -20, 50, 70); fs('#dfe6ec', 8); if (p.food) { ell(0, -24, 34, 44); fs(p.food, 0); } },
+  scissors(p, t) {   // school scissors with round tips; p.bent shows them failing to cut
+    for (const s of [-1, 1]) { g.save(); g.rotate(s * (p.bent ? 0.05 : 0.18)); line([[0, 0], [s * 10, -260]], 22, '#b8c2cc'); g.restore(); }
+    for (const s of [-1, 1]) { ell(s * 60, 90, 52, 44); fs(null, 22, p.color || '#3a6fb0'); }
+    circ(0, 0, 12); fs('#555', 4);
+  },
+  paper(p, t) { const w = p.w || 420, h = p.h || 300; g.save(); g.rotate(p.rot || 0); rr(-w / 2, -h / 2, w, h, 4); fs('#fff', 6); if (p.torn) { g.beginPath(); g.moveTo(-w / 2 + 40, -h / 2); for (let i = 0; i < 8; i++) g.lineTo(-w / 2 + 60 + i * 20 + (i % 2) * 30, -h / 2 + i * 40); g.lineWidth = 6; g.strokeStyle = OL; g.stroke(); } if (p.text) fitText(p.text, 0, 0, 50, w - 40, p.textColor || '#2f4a8a', 700); g.restore(); },
+  guitar(p, t) {   // acoustic guitar body; p.flip mirrors it (left-handed)
+    g.save(); if (p.flip) g.scale(-1, 1); g.rotate(-0.5);
+    rr(-22, -640, 44, 420, 10); fs('#6b4426', 7); rr(-34, -720, 68, 100, 14); fs('#3a2414', 7);
+    ell(0, -120, 150, 130); fs('#e0a04a', 9); ell(0, 40, 190, 170); fs('#e0a04a', 9); circ(0, -60, 50); fs('#3a2414', 6); rr(-60, 70, 120, 26, 6); fs('#3a2414', 5);
+    for (let i = 0; i < 4; i++) line([[-15 + i * 10, -700], [-15 + i * 10, 80]], 2, '#eee');
+    g.restore();
+  },
+  racket(p, t) { g.save(); g.rotate(p.rot || -0.3); line([[0, 0], [0, 260]], 26, '#3a2a22'); line([[0, 0], [0, 260]], 14, p.grip || '#e0533b'); ell(0, -170, 120, 160); fs(null, 18, p.color || '#3a6fb0'); g.save(); ell(0, -170, 112, 152); g.clip(); for (let i = -6; i <= 6; i++) { line([[i * 20, -340], [i * 20, 0]], 2, '#ddd'); line([[-130, -170 + i * 26], [130, -170 + i * 26]], 2, '#ddd'); } g.restore(); g.restore(); },
+  tball(p, t) { circ(0, 0, p.r || 34); fs('#d7ef3a', 6); g.beginPath(); g.arc(-(p.r || 34) * 0.9, 0, (p.r || 34) * 0.8, -0.9, 0.9); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke(); },
+  trophy(p, t) { rr(-90, -40, 180, 40, 6); fs('#6b4426', 7); rr(-26, -130, 52, 90, 6); fs('#f2c14e', 7); g.beginPath(); g.moveTo(-130, -380); g.lineTo(130, -380); g.quadraticCurveTo(120, -140, 0, -130); g.quadraticCurveTo(-120, -140, -130, -380); fs('#f2c14e', 8); for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 140, -300, 50, s > 0 ? -1.6 : 1.6 - Math.PI, s > 0 ? 1.4 : -1.4 - Math.PI, s < 0); g.lineWidth = 16; g.strokeStyle = '#d9a62e'; g.stroke(); } ell(-50, -300, 14, 40); g.fillStyle = 'rgba(255,255,255,.6)'; g.fill(); if (p.label) fitText(p.label, 0, -20, 26, 160, '#fff', 800); },
+  podium(p, t) { const cols = ['#c0c7d0', '#f2c14e', '#d9935b'], hs = [260, 380, 180]; for (let i = 0; i < 3; i++) { rr(-450 + i * 300, -hs[i], 300, hs[i], 6); fs(cols[i], 9); text(String([2, 1, 3][i]), -300 + i * 300, -hs[i] + 90, 100, '#fff', 800); } },
+  spiral(p, t) { const w = p.w || 520, h = p.h || 680; rr(-w / 2, -h / 2, w, h, 10); fs('#fff', 8); for (let i = 0; i < 9; i++) line([[-w / 2 + 40, -h / 2 + 100 + i * 64], [w / 2 - 30, -h / 2 + 100 + i * 64]], 3, '#a8c4e6'); line([[-w / 2 + 80, -h / 2], [-w / 2 + 80, h / 2]], 3, '#f2a0a0'); for (let i = 0; i < 12; i++) { g.beginPath(); g.ellipse(-w / 2, -h / 2 + 40 + i * 54, 26, 14, 0, 0, Math.PI * 2); g.lineWidth = 7; g.strokeStyle = '#8a8f9a'; g.stroke(); } if (p.text) fitText(p.text, 20, -40, 54, w - 120, '#2f4a8a', 700); },
+  schooldesk(p, t) {   // amphitheatre chair with a writing tablet on the RIGHT side
+    rr(-140, -260, 280, 40, 10); fs('#c98b4e'); rr(-140, -560, 36, 320, 10); fs('#a5703f'); line([[-120, -220], [-120, 0]], 16, '#555'); line([[120, -220], [120, 0]], 16, '#555');
+    rr(60, -400, 260, 40, 10); fs('#e3c48e', 8); line([[160, -360], [130, -240]], 14, '#555');
+  },
   ring(p, t) { circ(0, 0, 40); fs(null, 12, '#f2c14e'); drawProp({ kind: 'star', x: 0, y: -46, scale: 0.35, color: '#bfe8ff' }, t); },
   crowd(p, t) {   // backs of heads + colourful shoulders, seen from behind (concert audience)
     const w = p.w || 1400, rows = p.rows || 3, r = rng(p.seed || 7), hs = p.size || 70;
@@ -830,6 +853,15 @@ function fx(kind, t) {
 // ------------------------------------------------------------------ shot
 window.setupShot = function setupShot(spec, cast) { SPEC = spec; CAST = cast || {}; return true; };
 
+Object.assign(ENVS, {
+  tennis(o) {   // outdoor tennis court seen from the baseline, green surround
+    wall('#bfe3f2'); rr(-1200, 360, 3480, 400, 0); fs('#8cc48a', 0);
+    for (let i = 0; i < 5; i++) circ(-40 + i * 300, 420, 160), fs('#6fae6b', 8);
+    rr(-1200, 700, 3480, 1400, 0); fs(o.surface || '#c8704a', 0);
+    line([[60, 760], [1020, 760]], 10, '#fff'); line([[60, 760], [-200, 1920]], 10, '#fff'); line([[1020, 760], [1280, 1920]], 10, '#fff'); line([[540, 900], [540, 1500]], 8, '#fff'); line([[150, 1100], [930, 1100]], 8, '#fff');
+    rr(-100, 850, 1280, 130, 0); g.save(); g.globalAlpha = 0.45; g.fillStyle = '#222'; for (let i = 0; i < 64; i++) g.fillRect(-100 + i * 20, 850, 3, 130); for (let j = 0; j < 7; j++) g.fillRect(-100, 850 + j * 20, 1280, 3); g.restore(); rr(-100, 840, 1280, 16, 4); fs('#fff', 4);
+  },
+});
 function camAt(t) {
   const c = SPEC.camera || {}; const d = SPEC.duration || 2;
   const k = c.ease === false ? Math.min(1, t / d) : ease(t / d) * 0.5 + Math.min(1, t / d) * 0.5;
