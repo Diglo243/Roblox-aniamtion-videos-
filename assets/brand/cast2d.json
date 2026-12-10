@@ -269,5 +269,38 @@
   "lashes": true,
   "glasses": true,
   "eyeStyle": "sclera"
+ },
+ "karim": {
+  "name": "Karim",
+  "skin": "#d9a273",
+  "shirt": "#e53950",
+  "design": "hoodie",
+  "trim": "#ffffff",
+  "pants": "#2a2a40",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "short",
+   "color": "#1b1410"
+  },
+  "beard": true,
+  "browColor": "#1b1410",
+  "eyeStyle": "sclera"
+ },
+ "mere_karim": {
+  "name": "Mama Zohra",
+  "skin": "#d9a273",
+  "shirt": "#2ec4a0",
+  "design": "cardigan",
+  "trim": "#ffd23f",
+  "dress": true,
+  "pants": "#7b3fe4",
+  "shoes": "#8a4b2a",
+  "hair": {
+   "style": "bun",
+   "color": "#3a2a22"
+  },
+  "lashes": true,
+  "glasses": true,
+  "eyeStyle": "sclera"
  }
 }

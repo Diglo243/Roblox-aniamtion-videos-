@@ -42,3 +42,5 @@ projects/economiser/input/*.mp3
 output/economiser/
 projects/diaspora2/input/*.mp3
 output/diaspora2/
+projects/algerie/input/*.mp3
+output/algerie/
