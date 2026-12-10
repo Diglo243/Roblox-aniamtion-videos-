@@ -82,6 +82,7 @@ function drawHead(a, ex, t, seed, talk, hs) {
   // head-local coordinates: centre (0,0), half-width 150, half-height 140 (scaled by hs)
   g.save(); g.scale(hs, hs);
   const hw = 150, hh = 142, skin = a.skin, hc = a.hair.color, st = a.hair.style;
+  if (a.veil) { g.save(); g.globalAlpha = 0.55; g.beginPath(); g.moveTo(-120, -150); g.quadraticCurveTo(-260, 120, -230, 380); g.lineTo(230, 380); g.quadraticCurveTo(260, 120, 120, -150); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.restore(); circ(0, -150, 30); fs('#ffffff', 5); }
   backHair(st, hc);
   // ears
   ell(-hw + 4, 10, 26, 32); fs(skin); ell(hw - 4, 10, 26, 32); fs(skin);
@@ -152,8 +153,11 @@ function drawHead(a, ex, t, seed, talk, hs) {
 
 function backHair(st, hc) {
   if (st === 'bob' || st === 'long' || st === 'braid' || st === 'ponytail_long') {
-    const len = st === 'long' ? 260 : st === 'bob' ? 150 : 120;
-    g.beginPath(); g.moveTo(-170, -40); g.bezierCurveTo(-190, -200, 190, -200, 170, -40); g.lineTo(175, len); g.quadraticCurveTo(0, len + 30, -175, len); g.closePath(); fs(hc);
+    // two side curtains hanging past the jaw (open in the middle, so neck and shoulders stay visible)
+    const len = st === 'long' ? 250 : st === 'bob' ? 150 : 110, w = st === 'long' ? 182 : 178;
+    g.beginPath(); g.moveTo(-w + 8, -30); g.bezierCurveTo(-w - 20, -215, w + 20, -215, w - 8, -30);
+    g.lineTo(w, len - 20); g.quadraticCurveTo(w, len, w - 20, len); g.lineTo(112, len); g.quadraticCurveTo(100, 140, 80, 100);
+    g.lineTo(-80, 100); g.quadraticCurveTo(-100, 140, -112, len); g.lineTo(-w + 20, len); g.quadraticCurveTo(-w, len, -w, len - 20); g.closePath(); fs(hc);
   }
   if (st === 'buns') { circ(-150, -40, 58); fs(hc); circ(150, -40, 58); fs(hc); }
   if (st === 'ponytail') { g.beginPath(); g.moveTo(110, -90); g.bezierCurveTo(260, -140, 270, 40, 200, 120); g.bezierCurveTo(230, 20, 190, -40, 110, -30); g.closePath(); fs(hc); }
@@ -163,11 +167,12 @@ function backHair(st, hc) {
 }
 function frontHair(st, hc, a) {
   const cap = (yEdge, fringe) => {
-    g.beginPath(); g.moveTo(-158, yEdge);
-    g.bezierCurveTo(-170, -175, 170, -175, 158, yEdge);
-    if (fringe === 'side') { g.quadraticCurveTo(130, -95, 40, -88); g.quadraticCurveTo(-60, -80, -100, -40); g.quadraticCurveTo(-130, -20, -158, yEdge); }
-    else if (fringe === 'part') { g.quadraticCurveTo(120, -110, 10, -100); g.quadraticCurveTo(-110, -110, -158, yEdge); }
-    else { g.quadraticCurveTo(0, -105, -158, yEdge); }
+    const c = (-150 - 0.25 * yEdge) / 0.75;   // control height so the crown sits just over the head outline
+    g.beginPath(); g.moveTo(-160, yEdge);
+    g.bezierCurveTo(-172, c, 172, c, 160, yEdge);
+    if (fringe === 'side') { g.quadraticCurveTo(130, -95, 40, -88); g.quadraticCurveTo(-60, -80, -100, -40); g.quadraticCurveTo(-130, -20, -160, yEdge); }
+    else if (fringe === 'part') { g.quadraticCurveTo(150, -80, 70, -96); g.quadraticCurveTo(20, -104, 10, -86); g.quadraticCurveTo(-40, -108, -110, -86); g.quadraticCurveTo(-150, -60, -160, yEdge); }
+    else { g.quadraticCurveTo(0, -105, -160, yEdge); }
     g.closePath(); fs(hc);
   };
   switch (st) {
@@ -266,6 +271,7 @@ function drawCharacter(act, t) {
   if (a.print === 'palm') { for (const [px, py] of [[-55, 90], [50, 140], [-30, 230], [60, 260]]) { line([[px, shY + py], [px, shY + py + 34]], 5, '#c9e07a'); for (const k of [-1, 1]) line([[px, shY + py], [px + k * 18, shY + py + 8]], 5, '#c9e07a'); } }
   if (a.print === 'heart') { g.save(); g.translate(0, shY + 150); g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-60, -10, -30, -50, 0, -20); g.bezierCurveTo(30, -50, 60, -10, 0, 30); fs('#ff5d7a', 6); g.restore(); }
   if (a.print === 'stripes') for (let i = 0; i < 4; i++) line([[-110, shY + 90 + i * 70], [110, shY + 90 + i * 70]], 14, shade(shirt, 0.35));
+  if (a.tie) { g.beginPath(); g.moveTo(-14, shY + 12); g.lineTo(14, shY + 12); g.lineTo(22, shY + 190); g.lineTo(0, shY + 220); g.lineTo(-22, shY + 190); g.closePath(); fs(a.tie, 6); }
   if (a.apron) { rr(-80, shY + 120, 160, 260, 20); fs(a.apron, 6); }
   // held item between hands (drawn before arms for 'hold')
   const P = pose;
@@ -440,6 +446,15 @@ const PAL = ['#ff5d7a', '#4fc3f7', '#ffd23f', '#7bd389', '#a58bd6', '#ff7a1a', '
 const HAIRS = ['#2a1a10', '#4a2e1a', '#6b4226', '#8a5a2b', '#e0b35a', '#1f140c', '#a0522d'];
 const SKINS = ['#f3c9a0', '#e2a873', '#b9794a', '#7a4a2c', '#f0c29a'];
 const MORE = {
+  swing(p, t) {   // A-frame swing; the seat swings (set p.still to stop it)
+    for (const s of [-1, 1]) { line([[s * 260, 0], [s * 200, -900]], 22, '#c0392b'); line([[s * 260, 0], [s * 200, -900]], 10, '#e0533b'); }
+    line([[-230, -900], [230, -900]], 24, '#c0392b');
+    const a = p.still ? 0 : Math.sin(t * 2.6) * 0.35; g.save(); g.translate(0, -890); g.rotate(a);
+    line([[-80, 0], [-80, 620]], 6, '#555'); line([[80, 0], [80, 620]], 6, '#555'); rr(-110, 610, 220, 30, 8); fs('#f7c948', 6); g.restore();
+  },
+  carton(p, t) { rr(-150, -220, 300, 220, 6); fs('#c9955e'); line([[-150, -170], [150, -170]], 6, '#a8743f'); rr(-40, -220, 80, 60, 0); fs('#e2c08a', 5); if (p.text) fitText(p.text, 0, -90, 40, 260, '#6b4426', 800); },
+  robot(p, t) { if (p.broken) { g.save(); g.rotate(0.5); } rr(-60, -170, 120, 110, 16); fs('#8fb8de'); circ(-25, -120, 14); fs('#fff', 4); circ(25, -120, 14); fs('#fff', 4); line([[0, -170], [0, -210]], 6, OL); circ(0, -215, 10); fs('#e0533b', 4); if (p.broken) g.restore(); rr(-70, -60, 140, 60, 12); fs('#5a86b8'); if (p.broken) { line([[-20, -160], [10, -110], [-10, -80]], 6, OL); } },
+  ring(p, t) { circ(0, 0, 40); fs(null, 12, '#f2c14e'); drawProp({ kind: 'star', x: 0, y: -46, scale: 0.35, color: '#bfe8ff' }, t); },
   crowd(p, t) {   // backs of heads + colourful shoulders, seen from behind (concert audience)
     const w = p.w || 1400, rows = p.rows || 3, r = rng(p.seed || 7), hs = p.size || 70;
     for (let row = 0; row < rows; row++) {

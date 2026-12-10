@@ -1,0 +1,2468 @@
+{
+ "engine": "flat",
+ "max_shot": 0,
+ "cast": {
+  "bebe": {
+   "appearance": {
+    "age": "baby",
+    "skin": "#eba66e",
+    "swaddle": "#7bd389",
+    "bow": false
+   }
+  },
+  "maman": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#c0476b",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "bob",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "hat": "bun"
+   }
+  },
+  "maman_lit": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#dfe9f0",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "bob",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "hat": "bun"
+   }
+  },
+  "papa": {
+   "appearance": {
+    "skin": "#e9b183",
+    "shirt": "#e9a03b",
+    "print": null,
+    "sleeves": "short",
+    "pants": "#d8c49a",
+    "shoes": "#3a6fb0",
+    "hair": {
+     "style": "short",
+     "color": "#6b4226"
+    },
+    "beard": true,
+    "watch": true,
+    "collarColor": "#5fd06b"
+   }
+  },
+  "toi4": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#4a2e1a"
+    }
+   }
+  },
+  "toi10": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#4a2e1a"
+    },
+    "height": 1.12
+   }
+  },
+  "toi13": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 0.85,
+    "print": "stripes"
+   }
+  },
+  "toi15": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 0.95,
+    "zip": true
+   }
+  },
+  "toi18": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 1.0,
+    "zip": true
+   }
+  },
+  "toi_marie": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#2f3445",
+    "pants": "#2f3445",
+    "shoes": "#222",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 1.0,
+    "tie": "#c0476b",
+    "collarColor": "#ffffff"
+   }
+  },
+  "frere2": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#4caf50",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    },
+    "height": 0.7
+   }
+  },
+  "frere4": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#4caf50",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    },
+    "height": 0.85
+   }
+  },
+  "frere6": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#4caf50",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    }
+   }
+  },
+  "frere12": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    },
+    "print": "stripes",
+    "height": 1.18
+   }
+  },
+  "frere15": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#4caf50",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    },
+    "height": 0.95,
+    "hat": "cap",
+    "hatColor": "#ffd23f"
+   }
+  },
+  "frere18": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#4caf50",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    },
+    "height": 1.0
+   }
+  },
+  "frere_adulte": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#4a5568",
+    "pants": "#4a5568",
+    "shoes": "#222",
+    "hair": {
+     "style": "curly",
+     "color": "#4a2e1a"
+    },
+    "height": 1.02,
+    "tie": "#4caf50",
+    "collarColor": "#ffffff"
+   }
+  },
+  "mariee": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#ffffff",
+    "pocket": true,
+    "zip": true,
+    "pants": "#f3c9a0",
+    "shoes": "#ffffff",
+    "hair": {
+     "style": "bun_top",
+     "color": "#8a5a2b"
+    },
+    "lashes": true,
+    "height": 0.98,
+    "dress": true,
+    "veil": true
+   }
+  },
+  "invite1": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#a58bd6",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bun_top",
+     "color": "#e8e4e0"
+    },
+    "glasses": true
+   }
+  },
+  "invite2": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#8fa9c9",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#dddddd"
+    },
+    "hat": null,
+    "hatColor": "#efe4c8",
+    "glasses": true
+   }
+  },
+  "invite3": {
+   "appearance": {
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "braid",
+     "color": "#1f140c"
+    },
+    "lashes": true,
+    "height": 0.92
+   }
+  },
+  "invite4": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#e0533b",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 0.92,
+    "glasses": true
+   }
+  },
+  "moniteur": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#8a8f9a",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#dddddd"
+    },
+    "hat": null,
+    "hatColor": "#efe4c8",
+    "glasses": true
+   }
+  }
+ },
+ "sentences": [
+  [
+   {
+    "env": "maternity",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 540,
+      "y": 1180,
+      "emotion": "sleep"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 540,
+      "y": 1830,
+      "z": 2
+     },
+     {
+      "kind": "bar",
+      "x": 540,
+      "y": 935,
+      "w": 1400,
+      "color": "#7bd389",
+      "z": 12
+     },
+     {
+      "kind": "crib_front",
+      "x": 540,
+      "y": 1830,
+      "z": 15,
+      "card": {
+       "day": "1",
+       "month": "FRÈRE",
+       "color": "#7bd389",
+       "icon": false
+      }
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.78
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "envOpts": {
+     "window": false,
+     "door": false,
+     "wall": "#e6efe0"
+    },
+    "overlay": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "w": 900,
+      "h": 230,
+      "text": "Pourquoi c'est horrible d'être l'aîné ?",
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22",
+      "size": 64
+     }
+    ]
+   },
+   {
+    "env": "hospital",
+    "actors": [
+     {
+      "id": "maman_lit",
+      "x": 330,
+      "y": 1420,
+      "emotion": "calm",
+      "pose": "hold"
+     },
+     {
+      "id": "bebe",
+      "x": 330,
+      "y": 1000,
+      "scale": 0.3,
+      "emotion": "sleep",
+      "lying": "left",
+      "z": 12,
+      "hands": false
+     },
+     {
+      "id": "toi4",
+      "x": 740,
+      "y": 1420,
+      "emotion": "surprised"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bed",
+      "x": 300,
+      "y": 1500,
+      "scale": 0.85,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": "Bienvenue !"
+    },
+    "cut": "arrive"
+   }
+  ],
+  [
+   {
+    "env": "hospital",
+    "actors": [
+     {
+      "id": "maman_lit",
+      "x": 400,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "hold"
+     },
+     {
+      "id": "bebe",
+      "x": 400,
+      "y": 1000,
+      "scale": 0.3,
+      "emotion": "sleep",
+      "lying": "left",
+      "z": 12,
+      "hands": false
+     },
+     {
+      "id": "toi4",
+      "x": 740,
+      "y": 1420,
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bed",
+      "x": 300,
+      "y": 1500,
+      "scale": 0.85,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      560,
+      1050
+     ]
+    },
+    "envOpts": {
+     "board": "Bienvenue !"
+    }
+   },
+   {
+    "env": "hospital",
+    "actors": [
+     {
+      "id": "maman_lit",
+      "x": 540,
+      "y": 1420,
+      "emotion": "happy",
+      "talk": true,
+      "pose": "hold"
+     },
+     {
+      "id": "bebe",
+      "x": 540,
+      "y": 1000,
+      "scale": 0.3,
+      "emotion": "calm",
+      "lying": "left",
+      "z": 12,
+      "hands": false
+     }
+    ],
+    "props": [
+     {
+      "kind": "bed",
+      "x": 300,
+      "y": 1500,
+      "scale": 0.85,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "board": "Bienvenue !"
+    },
+    "cut": "maintenant"
+   }
+  ],
+  [
+   {
+    "env": "hospital",
+    "actors": [
+     {
+      "id": "toi4",
+      "x": 540,
+      "y": 1420,
+      "emotion": "unimpressed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bed",
+      "x": 300,
+      "y": 1500,
+      "scale": 0.85,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      2.3,
+      2.392
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "board": "Bienvenue !"
+    }
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "toi4",
+      "x": 300,
+      "y": 1420,
+      "emotion": "happy"
+     }
+    ],
+    "props": [
+     {
+      "kind": "frame",
+      "x": 820,
+      "y": 500
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   },
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "bebe",
+      "x": 700,
+      "y": 1100,
+      "scale": 0.45,
+      "emotion": "sleep",
+      "z": 5
+     },
+     {
+      "id": "toi4",
+      "x": 300,
+      "y": 1420,
+      "emotion": "shock"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crib",
+      "x": 700,
+      "y": 1500,
+      "scale": 0.45,
+      "z": 4
+     },
+     {
+      "kind": "crib_front",
+      "x": 700,
+      "y": 1500,
+      "scale": 0.45,
+      "z": 6
+     },
+     {
+      "kind": "balloon",
+      "x": 950,
+      "y": 1450,
+      "color": "#7bd389"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night",
+    "cut": "devient"
+   },
+   {
+    "env": "mairie",
+    "actors": [
+     {
+      "id": "toi4",
+      "x": 540,
+      "y": 1500,
+      "emotion": "sleep",
+      "z": 3
+     }
+    ],
+    "props": [
+     {
+      "kind": "desk",
+      "x": 540,
+      "y": 1700,
+      "w": 700,
+      "z": 8
+     },
+     {
+      "kind": "plant",
+      "x": 900,
+      "y": 1450,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1150
+     ]
+    },
+    "fx": [
+     "zzz"
+    ],
+    "time": "night",
+    "cut": "et"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi4",
+      "x": 300,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": "robot"
+     },
+     {
+      "id": "frere2",
+      "x": 720,
+      "y": 1420,
+      "emotion": "happy"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi4",
+      "x": 300,
+      "y": 1420,
+      "emotion": "shock"
+     },
+     {
+      "id": "frere2",
+      "x": 720,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "hold",
+      "hold": {
+       "kind": "robot",
+       "broken": true
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 760,
+      "y": 700,
+      "text": "CRAC !",
+      "size": 110,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "flash": true,
+    "cut": "casse"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 540,
+      "y": 1420,
+      "emotion": "calm",
+      "talk": true,
+      "pose": "hips"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi4",
+      "x": 540,
+      "y": 1420,
+      "emotion": "angry",
+      "pose": "cross"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.2,
+      2.2880000000000003
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "cut": "il"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 300,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": "console"
+     },
+     {
+      "id": "frere4",
+      "x": 720,
+      "y": 1420,
+      "emotion": "smirk"
+     }
+    ],
+    "props": [
+     {
+      "kind": "tv",
+      "x": 540,
+      "y": 1000,
+      "scale": 0.8,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 300,
+      "y": 1420,
+      "emotion": "shock"
+     },
+     {
+      "id": "frere4",
+      "x": 720,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "hold",
+      "hold": {
+       "kind": "console",
+       "rot": 30
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 760,
+      "y": 700,
+      "text": "CRAC !",
+      "size": 110,
+      "color": "#e0533b",
+      "z": 20
+     },
+     {
+      "kind": "tv",
+      "x": 540,
+      "y": 1000,
+      "scale": 0.8,
+      "z": 1,
+      "screen": "#222"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "flash": true,
+    "cut": "casse"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 540,
+      "y": 1420,
+      "emotion": "annoyed",
+      "talk": true,
+      "pose": "point"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 540,
+      "y": 1420,
+      "emotion": "angry"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.0,
+      2.08
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "cut": "tu"
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "daycard",
+      "x": 540,
+      "y": 900,
+      "top": "MERCREDI",
+      "day": "14 h",
+      "bottom": "TU LE GARDES",
+      "color": "#3a6fb0"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 300,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "pose": "cross"
+     },
+     {
+      "id": "frere6",
+      "x": 720,
+      "y": 1090,
+      "emotion": "joy",
+      "scale": 0.9,
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "swing",
+      "x": 720,
+      "y": 1480,
+      "z": 3,
+      "still": false
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "le"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 300,
+      "y": 1420,
+      "emotion": "neutral"
+     },
+     {
+      "id": "frere6",
+      "x": 720,
+      "y": 1090,
+      "emotion": "joy",
+      "scale": 0.9,
+      "z": 6,
+      "action": "cheer"
+     }
+    ],
+    "props": [
+     {
+      "kind": "swing",
+      "x": 720,
+      "y": 1480,
+      "z": 3,
+      "still": false
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 300,
+      "y": 1420,
+      "emotion": "shock"
+     },
+     {
+      "id": "frere6",
+      "x": 760,
+      "y": 1500,
+      "emotion": "cry",
+      "rot": 80,
+      "noShadow": true,
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "swing",
+      "x": 720,
+      "y": 1480,
+      "z": 3,
+      "still": true
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "flash": true,
+    "cut": "la"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi10",
+      "x": 540,
+      "y": 1420,
+      "emotion": "cry"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 500,
+      "text": "PUNI",
+      "size": 120
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "toi13",
+      "x": 540,
+      "y": 1420,
+      "emotion": "proud",
+      "pose": "hips"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "fx": [
+     "sparkle"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 900,
+      "text": "Un an plus tard",
+      "w": 760,
+      "size": 86
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "school_gate",
+    "actors": [
+     {
+      "id": "frere12",
+      "x": 540,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "hips"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "cut": "il"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi15",
+      "x": 360,
+      "y": 1420,
+      "emotion": "annoyed"
+     },
+     {
+      "id": "maman",
+      "x": 720,
+      "y": 1420,
+      "emotion": "angry",
+      "talk": true,
+      "pose": "point"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi15",
+      "x": 540,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "wave"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      950
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 330,
+      "y": 1420,
+      "emotion": "annoyed",
+      "pose": "cross",
+      "talk": true
+     },
+     {
+      "id": "maman",
+      "x": 720,
+      "y": 1420,
+      "emotion": "annoyed",
+      "pose": "cross",
+      "talk": true
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "frere15",
+      "x": 540,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "wave"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      950
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 330,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "wave",
+      "talk": true
+     },
+     {
+      "id": "maman",
+      "x": 720,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "wave",
+      "talk": true
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1420,
+      "emotion": "angry",
+      "action": "shrug",
+      "talk": true
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 540,
+      "y": 1420,
+      "emotion": "smirk",
+      "talk": true,
+      "action": "gesture"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "time": "night"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 760,
+      "y": 1420,
+      "emotion": "determined",
+      "z": 5
+     },
+     {
+      "id": "moniteur",
+      "x": 960,
+      "y": 1420,
+      "emotion": "neutral",
+      "z": 4
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "bikes": false,
+      "trunk": false,
+      "color": "#e0533b",
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "poster",
+      "x": 540,
+      "y": 950,
+      "title": "PERMIS",
+      "text": "✗  ✗",
+      "titleColor": "#3a6fb0"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1420,
+      "emotion": "cry"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "bikes": false,
+      "trunk": false,
+      "color": "#e0533b",
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "cut": "deux"
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "frere18",
+      "x": 540,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "wave",
+      "handItem": {
+       "kind": "poster",
+       "title": "PERMIS",
+       "text": "✓",
+       "titleColor": "#3a6fb0",
+       "scale": 0.35,
+       "y": -120
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 360,
+      "y": 1360,
+      "bikes": false,
+      "trunk": false,
+      "color": "#7bd389",
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "confetti"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 330,
+      "y": 1420,
+      "emotion": "happy",
+      "action": "gesture",
+      "talk": true
+     },
+     {
+      "id": "frere18",
+      "x": 740,
+      "y": 1420,
+      "emotion": "neutral"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "x": 540,
+      "y": 1360,
+      "bikes": false,
+      "trunk": false,
+      "color": "#7bd389",
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "papa",
+      "x": 170,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer",
+      "z": 4
+     },
+     {
+      "id": "maman",
+      "x": 380,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer",
+      "z": 4
+     },
+     {
+      "id": "frere18",
+      "x": 620,
+      "y": 1420,
+      "emotion": "proud",
+      "z": 5
+     },
+     {
+      "id": "toi18",
+      "x": 900,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "pose": "cross",
+      "z": 4
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "confetti"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "toi18",
+      "x": 540,
+      "y": 1420,
+      "emotion": "sad",
+      "pose": "hold",
+      "hold": {
+       "kind": "carton",
+       "text": "MES AFFAIRES",
+       "scale": 0.8
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "carton",
+      "x": 220,
+      "y": 1560,
+      "z": 6
+     },
+     {
+      "kind": "carton",
+      "x": 900,
+      "y": 1560,
+      "z": 6
+     },
+     {
+      "kind": "carton",
+      "x": 900,
+      "y": 1340,
+      "scale": 0.8,
+      "z": 6
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "frere18",
+      "x": 540,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     }
+    ],
+    "props": [
+     {
+      "kind": "speaker",
+      "x": 900,
+      "y": 1460,
+      "scale": 0.45,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "notes"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 900,
+      "text": "Des années plus tard",
+      "w": 820,
+      "size": 80
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi_marie",
+      "x": 380,
+      "y": 1600,
+      "emotion": "joy",
+      "z": 8
+     },
+     {
+      "id": "mariee",
+      "x": 680,
+      "y": 1600,
+      "emotion": "joy",
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    },
+    "fx": [
+     "hearts"
+    ],
+    "cut": "tu"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "invite1",
+      "x": 140,
+      "y": 1500,
+      "emotion": "happy",
+      "z": 6
+     },
+     {
+      "id": "toi_marie",
+      "x": 380,
+      "y": 1600,
+      "emotion": "happy",
+      "z": 8
+     },
+     {
+      "id": "mariee",
+      "x": 680,
+      "y": 1600,
+      "emotion": "happy",
+      "z": 8
+     },
+     {
+      "id": "invite2",
+      "x": 930,
+      "y": 1500,
+      "emotion": "happy",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "frere_adulte",
+      "x": 540,
+      "y": 1560,
+      "emotion": "worried",
+      "pose": "hold",
+      "hold": {
+       "kind": "receipt",
+       "lines": [
+        "Discours"
+       ],
+       "h": 300,
+       "rot": 0
+      },
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    },
+    "cut": "ton"
+   },
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "arm",
+      "x": 0,
+      "y": 0,
+      "from": [
+       -100,
+       2400
+      ],
+      "to": [
+       400,
+       1300
+      ],
+      "sleeve": "#4a5568",
+      "z": 18,
+      "thick": 170
+     },
+     {
+      "kind": "receipt",
+      "x": 560,
+      "y": 900,
+      "scale": 1.5,
+      "lines": [
+       "Discours",
+       "pour mon",
+       "grand frère"
+      ],
+      "hl": 0
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.0
+     ],
+     "at": [
+      540,
+      960
+     ],
+     "shake": 5
+    },
+    "envOpts": {
+     "color": "#f3e8dc"
+    },
+    "cut": "qui"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "frere_adulte",
+      "x": 540,
+      "y": 1560,
+      "emotion": "tearful",
+      "talk": true,
+      "pose": "hold",
+      "hold": {
+       "kind": "receipt",
+       "lines": [
+        "Discours"
+       ],
+       "h": 300
+      },
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.6640000000000001
+     ],
+     "at": [
+      540,
+      900
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi_marie",
+      "x": 540,
+      "y": 1600,
+      "emotion": "surprised",
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "at": [
+      540,
+      900
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    },
+    "cut": "c'est"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "frere_adulte",
+      "x": 540,
+      "y": 1560,
+      "emotion": "smirk",
+      "talk": true,
+      "pose": "hold",
+      "hold": {
+       "kind": "receipt",
+       "lines": [
+        "Discours"
+       ],
+       "h": 300
+      },
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.6,
+      1.6640000000000001
+     ],
+     "at": [
+      540,
+      900
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "invite1",
+      "x": 140,
+      "y": 1500,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 6
+     },
+     {
+      "id": "invite3",
+      "x": 360,
+      "y": 1500,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 6
+     },
+     {
+      "id": "invite4",
+      "x": 640,
+      "y": 1500,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 6
+     },
+     {
+      "id": "invite2",
+      "x": 900,
+      "y": 1500,
+      "emotion": "laugh",
+      "action": "shake",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "invite1",
+      "x": 140,
+      "y": 1500,
+      "emotion": "cry",
+      "z": 6
+     },
+     {
+      "id": "invite3",
+      "x": 360,
+      "y": 1500,
+      "emotion": "cry",
+      "z": 6
+     },
+     {
+      "id": "invite4",
+      "x": 640,
+      "y": 1500,
+      "emotion": "tearful",
+      "z": 6
+     },
+     {
+      "id": "invite2",
+      "x": 900,
+      "y": 1500,
+      "emotion": "cry",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    },
+    "cut": "puis"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi_marie",
+      "x": 540,
+      "y": 1600,
+      "emotion": "cry",
+      "pose": "wipe",
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "at": [
+      540,
+      900
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi_marie",
+      "x": 380,
+      "y": 1600,
+      "emotion": "joy",
+      "pose": "hug",
+      "z": 8
+     },
+     {
+      "id": "frere_adulte",
+      "x": 680,
+      "y": 1600,
+      "emotion": "joy",
+      "pose": "hug",
+      "z": 8
+     }
+    ],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1820,
+      "w": 1300,
+      "h": 420,
+      "color": "#ffffff",
+      "z": 12
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1400,
+      "scale": 0.6,
+      "tiers": 2,
+      "color": "#fff5e6",
+      "icing": "#f9e2c8",
+      "candles": 0,
+      "z": 13
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "at": [
+      540,
+      1050
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#f3e8dc"
+    },
+    "fx": [
+     "hearts"
+    ]
+   }
+  ]
+ ]
+}
