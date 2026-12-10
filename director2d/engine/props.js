@@ -395,8 +395,8 @@ function drawBackpack(c, p) {
 // bedroom door that slams at slamAt (BAM)
 function drawDoor(c, p, t, lt) {
   const w = 300, h = 600; rect(c, -w / 2 - 22, -h - 22, w + 44, h + 22, 8, '#ffffff', 6);
-  const u = p.slamAt === undefined ? 1 : clamp01((lt - p.slamAt + 0.18) / 0.18); const open = 1 - easeIn(u);
-  c.fillStyle = '#1d1a2e'; c.fillRect(-w / 2, -h, w, h);
+  const u = p.slamAt === undefined ? 1 : clamp01((lt - p.slamAt + 0.18) / 0.18); let open = 1 - easeIn(u); if (p.openAt !== undefined) open = lt < p.openAt ? 0 : backOut(clamp01((lt - p.openAt) / 0.5));
+  c.fillStyle = p.openAt !== undefined ? '#fff3b0' : '#1d1a2e'; c.fillRect(-w / 2, -h, w, h);
   c.save(); c.translate(-w / 2, 0); c.scale(1 - 0.75 * open, 1); rect(c, 0, -h, w, h, 6, p.color || '#c98a5a', 6); rect(c, 30, -h + 40, w - 60, 220, 8, null, 4); rect(c, 30, -h + 300, w - 60, 240, 8, null, 4); ell(c, w - 40, -h / 2, 16, 16, '#ffd23f', 4); c.restore();
 }
 
@@ -451,6 +451,46 @@ function drawNum(c, p, t) {
   ell(c, 0, 0, r * 0.82, r * 0.82, null, 0);
   c.beginPath(); c.arc(0, 0, r * 0.8, Math.PI * 1.1, Math.PI * 1.5); c.lineWidth = 10; c.strokeStyle = 'rgba(255,255,255,0.35)'; c.stroke();
   text(c, String(p.text), 0, 6, r * 1.25, '#ffd23f', { outline: 12, weight: 900 });
+}
+
+// ---- national flags (w x h, top-left at 0,0). country: 'cd' (RD Congo), 'cg' (Congo-Brazzaville), 'fr'
+function drawFlagShape(c, country, w, h) {
+  c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip();
+  if (country === 'fr') {
+    c.fillStyle = '#0055a4'; c.fillRect(0, 0, w / 3 + 1, h); c.fillStyle = '#ffffff'; c.fillRect(w / 3, 0, w / 3 + 1, h); c.fillStyle = '#ef4135'; c.fillRect(2 * w / 3, 0, w / 3, h);
+  } else if (country === 'cg') {
+    c.fillStyle = '#009543'; c.beginPath(); c.moveTo(0, 0); c.lineTo(w * 0.7, 0); c.lineTo(0, h); c.closePath(); c.fill();
+    c.fillStyle = '#dc241f'; c.beginPath(); c.moveTo(w, 0); c.lineTo(w, h); c.lineTo(w * 0.3, h); c.closePath(); c.fill();
+    c.strokeStyle = '#fbde4a'; c.lineWidth = h * 0.36; c.beginPath(); c.moveTo(w * 0.5 + h * 0.05, -h * 0.1); c.lineTo(w * 0.5 - h * 0.65, h * 1.1); c.stroke();
+  } else { // RD Congo: sky blue, red diagonal edged in yellow, yellow star
+    c.fillStyle = '#007fff'; c.fillRect(0, 0, w, h);
+    c.lineCap = 'butt';
+    c.strokeStyle = '#f7d618'; c.lineWidth = h * 0.34; c.beginPath(); c.moveTo(-w * 0.05, h * 1.05); c.lineTo(w * 1.05, -h * 0.05); c.stroke();
+    c.strokeStyle = '#ce1021'; c.lineWidth = h * 0.24; c.beginPath(); c.moveTo(-w * 0.05, h * 1.05); c.lineTo(w * 1.05, -h * 0.05); c.stroke();
+    const sx = w * 0.14, sy = h * 0.22, R = h * 0.15; c.fillStyle = '#f7d618'; c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * 0.4 : R; c.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
+    c.closePath(); c.fill();
+  }
+  c.restore();
+}
+// waving flag: vertical strips shifted by a travelling sine wave, with shading
+function drawWavingFlag(c, country, x, y, w, h, t, amp = 18, strips = 48) {
+  const sw = w / strips;
+  for (let i = 0; i < strips; i++) {
+    const u = i / strips, ph = u * 7 - t * 3.2, dy = Math.sin(ph) * amp * (0.25 + u);
+    c.save(); c.beginPath(); c.rect(x + i * sw - 0.6, y + dy - 2, sw + 1.2, h + 4); c.clip();
+    c.translate(x, y + dy); drawFlagShape(c, country, w, h);
+    c.fillStyle = `rgba(${Math.cos(ph) > 0 ? '255,255,255' : '0,0,0'},${Math.abs(Math.cos(ph)) * 0.12})`; c.fillRect(i * sw - 1, -2, sw + 2, h + 4);
+    c.restore();
+  }
+}
+// small flag on a pole (world prop): country, w
+function drawFlagPole(c, p, t) {
+  const w = p.w || 240, h = w * 0.66;
+  rect(c, -8, -h - 300, 16, h + 300, 6, '#cfd6e6', 5);
+  ell(c, 0, -h - 306, 14, 14, '#ffd23f', 4);
+  drawWavingFlag(c, p.country || 'cd', 8, -h - 290, w, h, t, 8, 24);
+  c.strokeStyle = OL; c.lineWidth = 5; c.strokeRect(8, -h - 290, w, h);
 }
 
 function drawScreen(c, p, t, lt) {

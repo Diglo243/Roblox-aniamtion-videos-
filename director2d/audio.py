@@ -170,6 +170,11 @@ def effects_v2(tl):
                     add("bloop_down" if lv[-1][1] < lv[0][1] else "bloop_up", t0 + lv[1][0] - 0.3 if lv[1][0] > 0.4 else t0 + 0.2, -28)
             elif ty == "glass" and p.get("dropAt") is not None:
                 add("plink", t0 + p["dropAt"] + 0.42, -23)
+            elif ty == "door" and p.get("openAt") is not None:
+                add("swish", t0 + p["openAt"], -24)
+                add("sparkle", t0 + p["openAt"] + 0.1, -28)
+            elif ty == "flagcard":
+                add("pop", t0 + p.get("in", 0), -22)
             elif ty == "door" and p.get("slamAt") is not None:
                 add("slam", t0 + p["slamAt"], -19)
             elif ty == "days":

@@ -513,6 +513,13 @@ function drawHeld(c, item, p, side, t, A) {
     for (let i = 0; i < 4; i++) line(c, [[-24, -80 + i * 18], [24, -80 + i * 18]], 3, '#9ab');
   } else if (item && item.kind === 'sign') {
     rect(c, -120, -150, 240, 110, 16, item.color || '#ffffff', 6); text(c, item.text, 0, -95, item.size || 40, item.textColor || '#2b201d', { weight: 900 });
+  } else if (item === 'mop') {
+    c.rotate(side * 0.25); line(c, [[0, -170], [0, 150]], 16, OL); line(c, [[0, -170], [0, 150]], 9, '#c98d57');
+    rect(c, -60, 140, 120, 30, 10, '#2f6db5', 5); for (let i = 0; i < 7; i++) { const sx = -54 + i * 18; line(c, [[sx, 168], [sx + Math.sin(t * 8 + i) * 6, 205]], 9, '#f2f2f2'); }
+  } else if (item === 'diploma') {
+    c.rotate(side * -0.3); rect(c, -70, -26, 140, 52, 24, '#fff8ec', 5); ell(c, -70, 0, 14, 26, '#efe2c8', 4); rect(c, -12, -27, 24, 54, 0, '#e53950', 4); ell(c, 0, 34, 14, 14, '#ffd23f', 4);
+  } else if (item === 'bills') {
+    c.rotate(side * -0.15); for (let i = 0; i < 3; i++) { rect(c, -60 + i * 8, -40 - i * 10, 120, 64, 8, '#9be7a8', 5); text(c, '€', i * 8, -8 - i * 10, 40, '#2e7d4f', { weight: 900 }); }
   } else if (item === 'bigcake') {
     drawCake(c, { tiers: 5, w: 230, text: '', candles: 5, base: 0 }, t, 0, -10);
   } else if (item === 'cake') {

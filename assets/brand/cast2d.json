@@ -221,5 +221,53 @@
   "glasses": true,
   "lashes": true,
   "eyeStyle": "sclera"
+ },
+ "jo": {
+  "name": "Jonathan",
+  "skin": "#6b4128",
+  "shirt": "#ffd23f",
+  "design": "tee",
+  "sleeves": "short",
+  "pants": "#2a2a40",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "buzz",
+   "color": "#151010"
+  },
+  "beard": true,
+  "browColor": "#151010",
+  "eyeStyle": "sclera"
+ },
+ "grace": {
+  "name": "Grâce",
+  "skin": "#5e3a24",
+  "shirt": "#ff7a1a",
+  "design": "cardigan",
+  "trim": "#ffd23f",
+  "dress": true,
+  "pants": "#7b3fe4",
+  "shoes": "#7b3fe4",
+  "hair": {
+   "style": "braids",
+   "color": "#151010"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "maman_jo": {
+  "name": "Maman Odette",
+  "skin": "#5a3824",
+  "shirt": "#2ec4a0",
+  "design": "buttons",
+  "dress": true,
+  "pants": "#ff7a1a",
+  "shoes": "#8a4b2a",
+  "hair": {
+   "style": "topbun",
+   "color": "#151010"
+  },
+  "lashes": true,
+  "glasses": true,
+  "eyeStyle": "sclera"
  }
 }

@@ -36,3 +36,5 @@ projects/souvenir/input/*.mp3
 output/souvenir/
 projects/amoureuse/input/*.mp3
 output/amoureuse/
+projects/diaspora/input/*.mp3
+output/diaspora/

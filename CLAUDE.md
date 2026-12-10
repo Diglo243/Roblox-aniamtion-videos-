@@ -18,3 +18,7 @@
 - La transcription automatique n'est pas disponible dans le conteneur : demander le texte de la voix off.
 - **À chaque vidéo livrée** : donner un titre TikTok + 4 hashtags, et les écrire dans
   `projects/<p>/output/publication.txt` (et `output/<p>/publication.txt`).
+- **Vidéo qui parle d'un pays (depuis le 10/12/2026) : toujours le drapeau du pays concerné en fond, derrière les personnages, dans tous les plans.**
+  Pour ça, utiliser le décor `"flag"` avec `setOpts={"country": "cd"}` (`cd` = RD Congo, `cg` = Congo-Brazzaville, `fr` = France). Le drapeau flotte sur environ 55 % du haut de l'écran.
+  Pour les scènes d'intérieur, utiliser `office` avec `{"flag": "cd"}` : le drapeau fait office de mur.
+  Accessoires disponibles : `flagcard` (petit drapeau qui pope) et `flagpole` (drapeau sur un mât).

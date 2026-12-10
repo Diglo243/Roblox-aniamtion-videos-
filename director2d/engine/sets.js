@@ -109,10 +109,17 @@ const SETS = {
     rect(c, -720, -360, 30, 130, 6, '#7a6a5a', 4); poly(c, [[-760, -380], [-650, -380], [-680, -440], [-730, -440]], '#ffd23f', 5);
   },
   office(c, o, t) {
+    if (o.flag) { // national flag as the wall: same screen-space banner as the 'flag' set, then the office floor
+      SETS.flag(c, { country: o.flag, floor: false, dim: o.night ? 'rgba(20,15,60,0.32)' : 'rgba(255,255,255,0.12)' }, t);
+      woodFloor(c, '#c9a27a'); baseboard(c, '#ffffff');
+      c.save(); c.translate(800, 0); drawFurniture(c, 'plant', {}, t); c.restore();
+      return;
+    }
     wallpaper(c, o.wall || '#d6ecf7', 'stripes', shade(o.wall || '#d6ecf7', -0.04));
     woodFloor(c, '#c9a27a'); baseboard(c, '#ffffff');
     windowFrame(c, 520, -800, 300, 360, o.night, { curtains: '#a8d8b9' });
-    for (const [x, y] of [[-760, -900], [-560, -900]]) { rect(c, x - 80, y - 60, 160, 120, 6, '#e0a85e', 6); rect(c, x - 62, y - 44, 124, 88, 3, '#fffaf0', 3); ell(c, x, y + 20, 14, 14, '#ffd23f', 3); }
+    if (o.flag) { rect(c, -800, -1010, 330, 230, 8, '#ffffff', 6); drawWavingFlag(c, o.flag, -785, -995, 300, 200, t, 5, 20); }
+    else for (const [x, y] of [[-760, -900], [-560, -900]]) { rect(c, x - 80, y - 60, 160, 120, 6, '#e0a85e', 6); rect(c, x - 62, y - 44, 124, 88, 3, '#fffaf0', 3); ell(c, x, y + 20, 14, 14, '#ffd23f', 3); }
     shelf(c, -650, -560, 380); shelf(c, -650, -330, 380);
     c.save(); c.translate(800, 0); drawFurniture(c, 'plant', {}, t); c.restore();
     clock(c, 180, -1000, 60, t);
@@ -152,6 +159,23 @@ const SETS = {
     const r = o.r || 640, cx = o.cx || 0, cy = o.cy === undefined ? -430 : o.cy;
     c.fillStyle = o.disc || shade(col, 0.42); c.beginPath(); c.arc(cx, cy, r * (1 + 0.006 * Math.sin(t * 2)), 0, 7); c.fill();
     if (o.floor) { c.fillStyle = shade(col, -0.1); c.fillRect(X0, 0, X1 - X0, YB); }
+  },
+  // full-screen waving national flag (o.country), softened so characters stay readable
+  flag(c, o, t) {
+    // drawn in SCREEN space so the whole flag (star included) reads in every framing:
+    // a big waving banner across the top 55% of the frame, deep blue gradient below.
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    const SW = 1080, SH = 1920, country = o.country || 'cd';
+    const base = country === 'fr' ? '#16306e' : country === 'cg' ? '#0d3b25' : '#0b3f8a';
+    c.fillStyle = vgrad(c, 0, SH, shade(base, 0.25), shade(base, -0.35)); c.fillRect(0, 0, SW, SH);
+    const k = 1 + 0.02 * Math.sin(t * 0.5), w = 1420 * k, h = w * 0.68;
+    drawWavingFlag(c, country, -60, -40 + (o.top || 0), w, h, t, o.amp || 26, 60);
+    // soft fade of the banner's lower edge into the background
+    const g = c.createLinearGradient(0, h - 380, 0, h - 10); g.addColorStop(0, 'rgba(11,30,80,0)'); g.addColorStop(1, shade(base, 0.05)); c.fillStyle = g; c.fillRect(0, h - 380, SW, 380 + 200);
+    c.fillStyle = o.dim || 'rgba(255,255,255,0.10)'; c.fillRect(0, 0, SW, SH);
+    const v = c.createRadialGradient(SW / 2, SH * 0.55, 300, SW / 2, SH * 0.55, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,5,40,0.45)'); c.fillStyle = v; c.fillRect(0, 0, SW, SH);
+    c.restore();
+    if (o.floor !== false) { c.fillStyle = 'rgba(5,10,40,0.35)'; c.beginPath(); c.ellipse(0, 20, 760, 80, 0, 0, 7); c.fill(); }
   },
   // dark background with slowly turning rays (dramatic / mysterious)
   burst(c, o, t) {

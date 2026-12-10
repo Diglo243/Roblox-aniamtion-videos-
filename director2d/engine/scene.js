@@ -62,7 +62,7 @@ function drawItem(c, it, shot, lt) {
   c.translate(x, y); if (it.rot) c.rotate(it.rot);
   let s = (it.s || 1) * k;
   // overlays (bubbles, texts, symbols) keep a constant on-screen size whatever the camera zoom
-  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought', 'gauge', 'num'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
+  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought', 'gauge', 'num', 'flagcard'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
   c.scale(s * (it.flip ? -1 : 1), s);
   const t = lt - (it.in || 0);
   switch (it.type) {
@@ -94,6 +94,10 @@ function drawItem(c, it, shot, lt) {
     case 'screen': drawScreen(c, it, t, lt); break;
     case 'chat': drawChat(c, it, t, lt); break;
     case 'num': drawNum(c, it, t); break;
+    case 'flagpole': drawFlagPole(c, it, lt); break;
+    case 'flagcard': { const w = it.w || 300, h = w * 0.66; c.rotate(Math.sin(lt * 2) * 0.03); rect(c, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 14, '#ffffff', 6); drawWavingFlag(c, it.country || 'cd', -w / 2, -h / 2, w, h, lt, 6, 24); break; }
+    case 'bucket': rect(c, -60, -110, 120, 110, 14, it.color || '#2f6db5', 6); ell(c, 0, -110, 62, 16, shade(it.color || '#2f6db5', -0.3), 5); c.beginPath(); c.arc(0, -110, 60, Math.PI, 0); c.lineWidth = 6; c.strokeStyle = OL; c.stroke(); for (let i = 0; i < 3; i++) { const k = (lt * 0.5 + i / 3) % 1; ell(c, -30 + i * 30, -140 - k * 80, 12 * (1 - k * 0.5), 12 * (1 - k * 0.5), 'rgba(255,255,255,0.8)', 3); } break;
+    case 'suitcase': rect(c, -90, -150, 180, 150, 18, it.color || '#ff7a1a', 6); rect(c, -36, -186, 72, 40, 12, null, 6); line(c, [[-50, -150], [-50, 0]], 5); line(c, [[50, -150], [50, 0]], 5); ell(c, -60, 4, 12, 12, '#2b2b3a', 4); ell(c, 60, 4, 12, 12, '#2b2b3a', 4); break;
     case 'pacifier': ell(c, 0, 0, 40, 30, '#7fd0ff', 5); ell(c, 0, 0, 16, 16, '#ffffff', 4); break;
     default: drawFurniture(c, it.type, it, lt);
   }
