@@ -47,3 +47,5 @@ output/algerie/
 projects/*/output/capcut/
 projects/apparence/input/*.mp3
 output/apparence/
+projects/langue/input/*.mp3
+output/langue/

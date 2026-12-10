@@ -302,5 +302,19 @@
   "lashes": true,
   "glasses": true,
   "eyeStyle": "sclera"
+ },
+ "amani": {
+  "name": "Amani",
+  "skin": "#6b4128",
+  "shirt": "#2ec4a0",
+  "design": "tee",
+  "sleeves": "short",
+  "pants": "#3b4a7a",
+  "shoes": "#ff5d5d",
+  "hair": {
+   "style": "curly",
+   "color": "#151010"
+  },
+  "eyeStyle": "sclera"
  }
 }

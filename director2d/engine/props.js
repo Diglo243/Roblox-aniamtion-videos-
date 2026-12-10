@@ -466,6 +466,11 @@ function drawFlagShape(c, country, w, h) {
     const sx = cx + R * 0.45, sy = cy, SR = R * 0.42; c.fillStyle = '#d21034'; c.beginPath();
     for (let i = 0; i < 10; i++) { const a = Math.PI + i * Math.PI / 5, r = i % 2 ? SR * 0.4 : SR; c.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
     c.closePath(); c.fill();
+  } else if (country === 'ma') { // Maroc: red, green pentagram outline
+    c.fillStyle = '#c1272d'; c.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, R = h * 0.3; c.strokeStyle = '#006233'; c.lineWidth = Math.max(2, h * 0.05); c.lineJoin = 'miter'; c.beginPath();
+    for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); }
+    c.closePath(); c.stroke();
   } else if (country === 'fr') {
     c.fillStyle = '#0055a4'; c.fillRect(0, 0, w / 3 + 1, h); c.fillStyle = '#ffffff'; c.fillRect(w / 3, 0, w / 3 + 1, h); c.fillStyle = '#ef4135'; c.fillRect(2 * w / 3, 0, w / 3, h);
   } else if (country === 'cg') {
@@ -665,6 +670,24 @@ function drawIcon(c, kind, t, size = 160, color) {
   } else if (kind === 'cracked') {
     rect(c, -90, -190, 180, 190, 14, '#ffffff', 6); c.fillStyle = '#9aa6c4'; c.fillRect(-76, -146, 152, 120); c.strokeStyle = OL; c.lineWidth = 4; c.strokeRect(-76, -146, 152, 120);
     line(c, [[-60, -150], [-20, -100], [-40, -70], [10, -40], [0, -20]], 6, '#2b201d'); line(c, [[-20, -100], [40, -120], [70, -140]], 5, '#2b201d');
+  } else if (kind === 'abc') {
+    rect(c, -100, -140, 100, 130, 8, '#ffffff', 6); rect(c, 0, -140, 100, 130, 8, '#ffffff', 6); rect(c, -6, -146, 12, 142, 4, C || '#7b3fe4', 4);
+    text(c, 'A', -50, -100, 44, '#e53950', { weight: 900 }); text(c, 'B', 50, -100, 44, '#2f6db5', { weight: 900 }); text(c, 'C', 50, -46, 36, '#3ccf6e', { weight: 900 });
+    for (let i = 0; i < 3; i++) line(c, [[-80, -60 + i * 16], [-20, -60 + i * 16]], 4, '#cfd6e6');
+  } else if (kind === 'speech') {
+    const k = Math.floor(t * 3) % 3;
+    rect(c, -110, -170, 140, 80, 30, C || '#ffffff', 6); poly(c, [[-80, -92], [-96, -60], [-56, -92]], C || '#ffffff', 5);
+    rect(c, -10, -110, 120, 70, 30, '#ffd23f', 6); poly(c, [[70, -42], [88, -14], [50, -42]], '#ffd23f', 5);
+    for (let i = 0; i < 3; i++) ell(c, -68 + i * 28, -130, 8, 8, i === k ? '#7b3fe4' : '#cfd6e6', 0);
+    for (let i = 0; i < 3; i++) ell(c, 22 + i * 28, -75, 7, 7, '#2b201d', 0);
+  } else if (kind === 'tree') {
+    rect(c, -16, -80, 32, 80, 8, '#8a5a3a', 6); line(c, [[0, -60], [-40, -100]], 8, '#8a5a3a'); line(c, [[0, -70], [40, -110]], 8, '#8a5a3a');
+    for (const [x, y, r] of [[0, -150, 58], [-60, -120, 44], [60, -126, 46]]) ell(c, x, y + Math.sin(t * 2 + x) * 3, r, r, C || '#3ccf6e', 6);
+    for (const [x, y] of [[-20, -160], [30, -140], [-60, -110]]) ell(c, x, y, 9, 9, '#e53950', 3);
+  } else if (kind === 'ball') {
+    c.translate(0, -Math.abs(Math.sin(t * 5)) * 18 - 60); c.rotate(t * 3); ell(c, 0, 0, 60, 60, '#ffffff', 6);
+    poly(c, [[0, -20], [19, -6], [12, 16], [-12, 16], [-19, -6]], '#2b201d', 3);
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; line(c, [[Math.cos(a) * 22, Math.sin(a) * 22], [Math.cos(a) * 58, Math.sin(a) * 58]], 4); }
   } else if (kind === 'family') {
     for (const [x, r, col] of [[-50, 34, '#5a3824'], [50, 34, '#6b4128'], [0, 24, '#5e3a24']]) { ell(c, x, -60 - r, r, r, col, 5); rect(c, x - r, -60, r * 2, 60, r, ['#2ec4a0', '#ffd23f', '#ff7a1a'][[-50, 50, 0].indexOf(x)], 5); }
     drawSymbol(c, 'heart', t, 50); 
