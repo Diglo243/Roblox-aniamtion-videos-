@@ -18,7 +18,10 @@
 - La transcription automatique n'est pas disponible dans le conteneur : demander le texte de la voix off.
 - **À chaque vidéo livrée** : donner un titre TikTok + 4 hashtags, et les écrire dans
   `projects/<p>/output/publication.txt` (et `output/<p>/publication.txt`).
-- **Vidéo qui parle d'un pays (depuis le 10/12/2026) : toujours le drapeau du pays concerné en fond, derrière les personnages, dans tous les plans.**
-  Pour ça, utiliser le décor `"flag"` avec `setOpts={"country": "cd"}` (`cd` = RD Congo, `cg` = Congo-Brazzaville, `fr` = France). Le drapeau flotte sur environ 55 % du haut de l'écran.
-  Pour les scènes d'intérieur, utiliser `office` avec `{"flag": "cd"}` : le drapeau fait office de mur.
-  Accessoires disponibles : `flagcard` (petit drapeau qui pope) et `flagpole` (drapeau sur un mât).
+- **Vidéo qui parle d'un pays (précisé le 10/12/2026) : le drapeau du pays apparaît seulement dans l'INTRODUCTION.** Il est accroché au mur derrière les personnages, avec le prop `{"type": "wallflag", "country": "cd", "x", "y", "w"}` (`cd` = RD Congo, `cg` = Congo-Brazzaville, `fr` = France), par exemple dans le décor `living`.
+  Ne pas mettre le drapeau en fond pendant toute la vidéo. Ailleurs, un petit `flagcard` qui pope reste possible quand le pays est cité.
+- **Vidéos jamais statiques (demande du 10/12/2026).** Chaque plan doit bouger :
+  - **Personnages :** au moins 2 changements de pose ou d'expression calés sur les mots, des regards qui suivent les éléments, des marches (`path`), des `hop`, des `tremble`.
+  - **Éléments illustratifs :** des icônes pour ce qui est dit, avec le prop `icon` (`plane`, `building`, `tower`, `mall`, `house`, `bus`, `bill`, `cap`, `coin`, `briefcase`, `stairs`, `cv`, `family`). Les faire flotter (`float`, `wob`, `spin`) ou les faire arriver avec un `path`.
+  - **Effets vidéo :** `punch`, `ring`, `shake`, `speedlines`, `confetti`, `memory`, transitions `whip`.
+  - **Son :** bruitages à volume bas.

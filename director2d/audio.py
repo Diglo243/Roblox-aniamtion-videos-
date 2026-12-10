@@ -173,6 +173,10 @@ def effects_v2(tl):
             elif ty == "door" and p.get("openAt") is not None:
                 add("swish", t0 + p["openAt"], -24)
                 add("sparkle", t0 + p["openAt"] + 0.1, -28)
+            elif ty == "icon":
+                if p.get("path"):
+                    add("whoosh" if p.get("kind") == "plane" else "swish", t0 + p["path"][0][0] + 0.05, -27)
+                add("pop", t0 + p.get("in", 0) + 0.02, -23)
             elif ty == "flagcard":
                 add("pop", t0 + p.get("in", 0), -22)
             elif ty == "door" and p.get("slamAt") is not None:

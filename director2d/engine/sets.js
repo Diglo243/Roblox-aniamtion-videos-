@@ -109,12 +109,6 @@ const SETS = {
     rect(c, -720, -360, 30, 130, 6, '#7a6a5a', 4); poly(c, [[-760, -380], [-650, -380], [-680, -440], [-730, -440]], '#ffd23f', 5);
   },
   office(c, o, t) {
-    if (o.flag) { // national flag as the wall: same screen-space banner as the 'flag' set, then the office floor
-      SETS.flag(c, { country: o.flag, floor: false, dim: o.night ? 'rgba(20,15,60,0.32)' : 'rgba(255,255,255,0.12)' }, t);
-      woodFloor(c, '#c9a27a'); baseboard(c, '#ffffff');
-      c.save(); c.translate(800, 0); drawFurniture(c, 'plant', {}, t); c.restore();
-      return;
-    }
     wallpaper(c, o.wall || '#d6ecf7', 'stripes', shade(o.wall || '#d6ecf7', -0.04));
     woodFloor(c, '#c9a27a'); baseboard(c, '#ffffff');
     windowFrame(c, 520, -800, 300, 360, o.night, { curtains: '#a8d8b9' });

@@ -37,6 +37,15 @@ def shot(i0, i1, set_, cam, actors=(), props=(), fx=(), **kw):
     acts = [a(t0) if callable(a) else a for a in actors]
     prps = [p(t0) if callable(p) else p for p in props]
     fxs = [f(t0) if callable(f) else f for f in fx]
+    lift = kw.pop("lift", 0)
+    if lift:  # move overlays / icons / tags placed in world space (above the floor) when the framing changes
+        for it in prps + fxs:
+            if it.get("attach") or it.get("type") in ("desk", "bucket", "suitcase", "door"):
+                continue
+            if isinstance(it.get("y"), (int, float)) and it["y"] < 0:
+                it["y"] += lift
+            if it.get("path"):
+                it["path"] = [[q[0], [q[1][0], q[1][1] + lift if q[1][1] < 0 else q[1][1]]] for q in it["path"]]
     d = {"t0": round(t0, 3), "t1": round(t1, 3), "set": set_, "cam": cam, "actors": acts, "props": prps, "fx": fxs}
     d.update(kw)
     SHOTS.append(d)
@@ -163,166 +172,258 @@ def H(i, x, y, **kw):  # floating head
 
 
 MEM = {"type": "memory"}
-FL = {"country": "cd"}                                # RD Congo flag behind every shot
-FLD = {"country": "cd", "dim": "rgba(20,15,60,0.30)"}  # darker version for the serious / emotional beats
-BURSTF = {"country": "cd", "dim": "rgba(25,20,70,0.40)"}
 UNI = {"shirt": "#2f6db5", "design": "buttons", "collar": "#7fd0ff", "pants": "#253055", "shoes": "#2b2b3a"}
 SUIT = {"shirt": "#ffffff", "design": "buttons", "collar": "#ffd23f", "pants": "#2a2a40", "shoes": "#2b2b3a"}
-WIDE = push(view(0, -150, 1500), view(0, -150, 1400))
-DUOA = push(view(0, -150, 1350), view(0, -150, 1250))
+JOM = push(view(0, 0, 1250), view(0, 0, 1150))          # Jo medium with headroom for icons
+JOC = push(view(0, 20, 900), view(0, 10, 800))           # closer push-in
+WIDE = push(view(-40, 0, 1500), view(40, 0, 1380))
+DUOA = push(view(0, 40, 1200), view(0, 40, 1100))
 NEURO = push(view(0, -140, 900), view(0, -140, 820))
-NIGHTOFF = {"night": True, "flag": "cd"}
+NIGHTOFF = {"night": True}
+BURST = {"color": "#23205a"}
 
 
 def J(x=0, y=340, **kw):
     return A("jo", x, y, **kw)
 
 
-def num(n, t_in=0.08, who="jo", dy=-30, dx=-165):
-    return {"type": "num", "text": n, "attach": who, "dx": dx, "dy": dy, "in": t_in, "r": 105, "z": 9.6e5}
+def num(n, t_in=0.08, who="jo", dy=-30, dx=-175):
+    return {"type": "num", "text": n, "attach": who, "dx": dx, "dy": dy, "in": t_in, "r": 105, "z": 9.6e5, "wob": 0.08}
 
 
-def low(text, t_in, color="#ffd23f", size=54, y=250, **kw):  # tag placed under the caption in medium shots
+def low(text, t_in, color="#ffd23f", size=52, y=300, **kw):
     return tag(text, t_in, y=y, color=color, size=size, **kw)
 
 
-def mop(ex=None, **kw):
-    return J(pose="hold", holdItems={"R": "mop"}, app=UNI, **kw)
+def ic(kind, t_in, x, y, size=150, **kw):
+    d = {"type": "icon", "kind": kind, "x": x, "y": y, "in": t_in, "size": size, "float": 12, "wob": 0.06, "seed": x * 0.013, "z": 9.4e5}
+    d.update(kw)
+    return d
 
 
+def fly(kind, t_in, p0, p1, dur=0.7, size=140, **kw):  # icon travelling from p0 to p1
+    d = {"type": "icon", "kind": kind, "in": t_in, "size": size, "path": [[t_in, p0], [t_in + dur, p1]], "z": 9.4e5, "wob": 0.1}
+    d.update(kw)
+    return d
+
+
+def speed(t=0.0, d=0.55):
+    return {"type": "speedlines", "from": t, "to": t + d}
+
+
+# ---------------- INTRO (drapeau de la RDC accroché au mur, derrière Jonathan) ----------------
 # Pourquoi beaucoup de Congolais de la diaspora travaillent dans le nettoyage en France ?
-shot(0, 13, "flag", MED, [mop(expr="confused", look=0.2)],
-     [lambda t0: sym("?", rt(s(0)) + 0.1, 150, -80, 110, attach="jo"),
-      lambda t0: low("DIASPORA CONGOLAISE", rt(s(3)), size=50),
-      lambda t0: low("LE NETTOYAGE ?", rt(s(10)), color="#a8e6ff", y=360)], setOpts=FL)
+shot(0, 13, "living", push(view(40, -60, 1300), view(40, -70, 1150)),
+     [lambda t0: J(0, 340, path=[[0, [420, 340]], [1.3, [40, 340]]], app=UNI, holdItems={"R": "mop"},
+                   pose=[[0, "hold"], [rt(s(7)), "think"], [rt(s(10)), "holdUp"]], expr=[[0, "happy"], [rt(s(7)), "confused"], [rt(s(10)), "awkward"]],
+                   look=[[0, -0.4], [1.4, 0.0], [rt(s(7)), 0.3]])],
+     [{"type": "wallflag", "country": "cd", "x": 40, "y": -600, "w": 500, "z": -900},
+      {"type": "bucket", "x": 330, "y": 360, "z": 900},
+      lambda t0: sym("?", rt(s(7)), 160, -80, 110, attach="jo"),
+      lambda t0: low("DIASPORA CONGOLAISE", rt(s(3)), size=48, y=270, trot=-0.04),
+      lambda t0: low("LE NETTOYAGE ?", rt(s(10)), color="#a8e6ff", y=380, trot=0.04)],
+     fx=[lambda t0: {"type": "punch", "at": rt(s(10)), "amt": 0.06}])
 
-# Tu arrives en France avec des rêves plein la tête. Tu imagines un bon salaire, un bureau, une belle carrière
-shot(13, 23, "flag", WIDE,
-     [lambda t0: J(0, 340, path=[[0, [-520, 340]], [1.6, [-60, 340]]], expr="joy", pose=[[0, "idle"], [1.7, "waveBoth"]])],
-     [lambda t0: {"type": "suitcase", "path": [[0, [-400, 340]], [1.6, [60, 340]]], "z": 500},
-      lambda t0: {"type": "flagcard", "country": "fr", "x": 230, "y": -560, "in": rt(s(15)), "w": 240},
-      lambda t0: tag("BIENVENUE EN FRANCE", rt(s(16)), y=-740, color="#ffd23f", size=50)], setOpts=FL, trans="whip")
-shot(23, 33, "flag", MED, [J(pose="think", expr="sweet", look=-0.3)],
-     [lambda t0: {"type": "thought", "bulb": True, "attach": "jo", "dx": 140, "dy": -150, "in": 0.2, "w": 200, "h": 150},
-      lambda t0: low("BON SALAIRE", rt(s(27)), color="#9be7a8", y=150, trot=-0.05),
-      lambda t0: low("UN BUREAU", rt(s(29)), color="#a8e6ff", y=260, trot=0.04),
-      lambda t0: low("BELLE CARRIÈRE", rt(s(32)), color="#ffd23f", y=370, trot=-0.03)], setOpts=FL)
+# Tu arrives en France avec des rêves plein la tête.
+shot(13, 23, "disc", WIDE,
+     [lambda t0: J(0, 340, path=[[0, [-560, 340]], [1.5, [-80, 340]]], pose=[[0, "idle"], [1.6, "waveBoth"], [rt(s(20)), "think"]],
+                   expr=[[0, "joy"], [rt(s(20)), "sweet"]], hop=[[1.6, 2.1]])],
+     [lambda t0: fly("plane", 0.05, [-700, -800], [700, -930], 1.6, 170),
+      lambda t0: {"type": "suitcase", "path": [[0, [-430, 340]], [1.5, [50, 340]]], "z": 500},
+      lambda t0: {"type": "flagcard", "country": "fr", "x": 250, "y": -620, "in": rt(s(15)), "w": 230, "float": 10},
+      lambda t0: tag("BIENVENUE EN FRANCE", rt(s(16)), y=-760, color="#ffd23f", size=50),
+      lambda t0: {"type": "thought", "text": "Des rêves !", "attach": "jo", "dx": 150, "dy": -180, "in": rt(s(19)), "size": 40, "w": 300, "h": 170, "z": 9e5},
+      lambda t0: sym("sparkle", rt(s(21)), -150, -150, 70, attach="jo")], setOpts=DISC(SKY), trans="whip", lift=250)
 
-# (...) et une vie complètement différente de celle que tu as quittée au Congo.
-shot(33, 41, "office", push(view(0, -180, 1350), view(0, -180, 1250)),
-     [J(-100, 340, pose="hips", expr="proud", app=SUIT, look=0.3)],
-     [{"type": "desk", "x": 220, "y": 420, "w": 380, "z": 9e4},
-      lambda t0: {"type": "rays", "attach": "jo", "dy": 0, "in": 0.2, "z": -100, "s": 1.2},
-      lambda t0: tag("LA VIE IDÉALE", rt(s(36)), y=-760, color="#ffd23f", size=60)], setOpts={"flag": "cd"}, fx=[MEM])
-shot(41, 46, "flag", MED, [J(pose="cross", expr="sweet", look=0.3)],
-     [lambda t0: {"type": "flagcard", "country": "cd", "attach": "jo", "dx": 200, "dy": -90, "in": rt(s(44)), "w": 210},
-      lambda t0: low("LE CONGO", rt(s(45)), color="#ffd23f")], setOpts=FLD)
+# Tu imagines un bon salaire, un bureau, une belle carrière
+shot(23, 33, "disc", JOM,
+     [lambda t0: J(pose=[[0, "think"], [rt(s(27)), "pointL"], [rt(s(29)), "point"], [rt(s(32)), "cheer"]],
+                   expr=[[0, "sweet"], [rt(s(27)), "happy"], [rt(s(32)), "joy"]], look=[[0, 0], [rt(s(27)), -0.6], [rt(s(29)), 0.6], [rt(s(32)), 0]],
+                   hop=[[rt(s(32)), rt(s(32)) + 0.5]])],
+     [lambda t0: ic("coin", rt(s(26)), -200, -640, 150), lambda t0: tag("SALAIRE", rt(s(27)), x=-200, y=-500, size=38, color="#9be7a8"),
+      lambda t0: ic("tower", rt(s(28)), 200, -600, 150), lambda t0: tag("BUREAU", rt(s(29)), x=200, y=-480, size=38, color="#a8e6ff"),
+      lambda t0: ic("stairs", rt(s(31)), 0, -680, 150), lambda t0: tag("CARRIÈRE", rt(s(32)), x=0, y=-590, size=38, color="#ffd23f")],
+     setOpts=DISC(VAN), lift=300)
 
-# Mais quelques mois plus tard, tu te retrouves parfois à nettoyer des bureaux, des immeubles ou des centres commerciaux.
-shot(46, 56, "office", push(view(0, -180, 1350), view(0, -180, 1250)),
-     [lambda t0: J(0, 340, pose="hold", holdItems={"R": "mop"}, app=UNI, expr="tired", path=[[0, [-140, 340]], [rt(cut(56)), [120, 340]]], pathEase="linear", look=0.2)],
-     [{"type": "bucket", "x": 260, "y": 360, "z": 900},
-      lambda t0: tag("QUELQUES MOIS PLUS TARD", rt(s(47)), y=-760, color="#ffd23f", size=48),
-      lambda t0: tag("NETTOYAGE", rt(s(56)) - 0.6, y=-640, color="#a8e6ff", size=54)], setOpts=NIGHTOFF, fx=DARK[:0], trans="whip")
-shot(56, 65, "flag", MED, [mop(expr="neutral", look=-0.2)],
-     [{"type": "bucket", "x": 230, "y": 360, "z": 900, "world": True},
-      lambda t0: low("BUREAUX", rt(s(58)), color="#a8e6ff", y=150, trot=-0.05),
-      lambda t0: low("IMMEUBLES", rt(s(60)), color="#c7a6ff", y=260, trot=0.04),
-      lambda t0: low("CENTRES COMMERCIAUX", rt(s(63)), color="#ffd23f", y=370, size=46, trot=-0.03)], setOpts=FL)
+# et une vie complètement différente
+shot(33, 41, "office", push(view(-60, 20, 1300), view(0, 20, 1180)),
+     [lambda t0: J(0, 340, path=[[0, [-420, 340]], [1.2, [-80, 340]]], app=SUIT, holdItems={"L": "phone"}, pose=[[0, "idle"], [1.3, "phone"], [rt(s(36)) + 0.2, "hips"]],
+                   expr=[[0, "happy"], [rt(s(36)) + 0.2, "proud"]], look=0.3)],
+     [{"type": "desk", "x": 260, "y": 420, "w": 380, "z": 9e4},
+      lambda t0: {"type": "rays", "attach": "jo", "dy": 0, "in": rt(s(36)), "z": -100, "s": 1.2},
+      lambda t0: ic("briefcase", rt(s(36)) + 0.2, 300, -560, 130),
+      lambda t0: sym("sparkle", rt(s(37)), 160, -120, 80, attach="jo"),
+      lambda t0: tag("LA VIE IDÉALE", rt(s(36)), y=-780, color="#ffd23f", size=60)], fx=[MEM], lift=300)
 
+# de celle que tu as quittée au Congo.
+shot(41, 46, "disc", JOM,
+     [lambda t0: J(pose=[[0, "cross"], [rt(s(44)), "wave"]], expr=[[0, "neutral"], [rt(s(44)), "sweet"]], look=[[0, 0.2], [rt(s(43)), -0.7]])],
+     [lambda t0: ic("family", rt(s(43)), -200, -620, 150),
+      lambda t0: {"type": "flagcard", "country": "cd", "x": -270, "y": -430, "in": rt(s(45)), "w": 170, "float": 8},
+      lambda t0: fly("plane", rt(s(42)), [300, -900], [-700, -760], 1.4, 120, flip=True)], setOpts=DISC(PEACH), lift=300)
+
+# ---------------- LA RÉALITÉ ----------------
+# Mais quelques mois plus tard, tu te retrouves parfois à nettoyer
+shot(46, 56, "office", push(view(0, 20, 1300), view(0, 20, 1180)),
+     [lambda t0: J(0, 340, holdItems={"R": "mop"}, app=UNI, pose="hold", expr=[[0, "neutral"], [rt(s(53)), "tired"]],
+                   path=[[0, [-200, 340]], [1.6, [60, 340]], [3.0, [-120, 340]], [rt(cut(56)), [80, 340]]], look=[[0, 0.3], [1.6, -0.3], [3.0, 0.3]])],
+     [{"type": "bucket", "x": 300, "y": 360, "z": 900},
+      lambda t0: {"type": "text", "text": "QUELQUES MOIS PLUS TARD...", "x": 0, "y": -700, "in": rt(s(47)), "out": rt(s(51)), "size": 58, "color": "#ffd23f"},
+      lambda t0: sym("sparkle", rt(s(55)), -170, 300, 60, attach=None, x=-150, y=330),
+      lambda t0: tag("NETTOYAGE", rt(s(56)) - 0.7, y=-700, color="#a8e6ff", size=56)],
+     setOpts=NIGHTOFF, trans="whip", lift=300)
+# des bureaux, des immeubles ou des centres commerciaux.
+shot(56, 65, "disc", JOM,
+     [lambda t0: J(holdItems={"R": "mop"}, app=UNI, pose=[[0, "hold"], [rt(s(63)), "shrug"]], expr=[[0, "neutral"], [rt(s(63)), "tired"]],
+                   look=[[0, 0], [rt(s(58)), -0.6], [rt(s(60)), 0.6], [rt(s(63)), 0]], tremble=[[rt(s(64)), rt(s(64)) + 0.5]])],
+     [lambda t0: ic("tower", rt(s(58)), -280, -620, 140), lambda t0: tag("BUREAUX", rt(s(58)), x=-200, y=-490, size=36, color="#a8e6ff"),
+      lambda t0: ic("building", rt(s(60)), 200, -620, 140), lambda t0: tag("IMMEUBLES", rt(s(60)), x=200, y=-490, size=36, color="#c7a6ff"),
+      lambda t0: ic("mall", rt(s(63)), 0, -760, 150), lambda t0: tag("CENTRES COMMERCIAUX", rt(s(63)), x=0, y=-640, size=34, color="#ffd23f"),
+      {"type": "bucket", "x": 250, "y": 360, "z": 900}],
+     fx=[lambda t0: {"type": "punch", "at": rt(s(63)), "amt": 0.05}], setOpts=DISC(LAV), lift=300)
 # Et tu n'es pas seul. Beaucoup de Congolais connaissent cette réalité.
-shot(65, 76, "flag", push(view(0, -150, 1500), view(0, -150, 1400)),
-     [J(-270, 345, pose="cross", expr="neutral", app=UNI, look=0.3), A("grace", -90, 330, pose="hold", holdItems={"R": "mop"}, app=UNI, expr="tired"),
-      A("prof", 90, 330, pose="idle", app=dict(UNI, glasses=False), expr="neutral"), A("sami", 270, 345, pose="hold", holdItems={"R": "mop"}, app=dict(UNI, age="adult"), expr="deadpan", look=-0.3)],
-     [lambda t0: tag("TU N'ES PAS SEUL", rt(s(66)), y=-760, color="#ffd23f", size=56),
-      lambda t0: tag("UNE RÉALITÉ", rt(s(74)), y=-640, color="#a8e6ff", size=52)], setOpts=FL)
+shot(65, 76, "disc", push(view(0, 0, 1500), view(0, 0, 1380)),
+     [J(0, 345, pose=[[0, "cross"], [0.9, "hips"]], expr="neutral", app=UNI),
+      lambda t0: A("grace", -260, 330, path=[[0, [-800, 330]], [1.0, [-260, 330]]], pose=[[0, "idle"], [1.1, "wave"]], app=UNI, expr="happy", look=0.4),
+      lambda t0: A("prof", 260, 330, path=[[0.2, [800, 330]], [1.2, [260, 330]]], pose=[[0, "idle"], [1.3, "cross"]], app=dict(UNI, glasses=False), expr="neutral", look=-0.4),
+      lambda t0: A("sami", -470, 345, path=[[0.5, [-900, 345]], [1.6, [-470, 345]]], holdItems={"R": "mop"}, pose="hold", app=dict(UNI, age="adult"), expr="deadpan", look=0.4),
+      lambda t0: A("maman_jo", 470, 345, path=[[0.7, [900, 345]], [1.8, [470, 345]]], pose=[[0, "idle"], [1.9, "hips"]], app=UNI, expr="tired", look=-0.4)],
+     [lambda t0: tag("TU N'ES PAS SEUL", rt(s(66)), y=-780, color="#ffd23f", size=58),
+      lambda t0: tag("UNE RÉALITÉ", rt(s(74)), y=-660, color="#a8e6ff", size=52)],
+     fx=[lambda t0: {"type": "ring", "at": rt(s(69)), "x": 0, "y": -500}], setOpts=DISC(MINT), lift=170)
 
 # Mais pourquoi ce secteur attire-t-il autant de personnes de la diaspora congolaise ?
-shot(76, 88, "flag", NEURO, [A("neuro", 0, 80, pose="shrug", expr="confused", look=0.2)],
-     [{"type": "sym", "kind": "?", "x": -260, "y": -330, "in": 0.2, "size": 120},
-      lambda t0: tag("POURQUOI CE SECTEUR ?", rt(s(79)), y=-500, color="#ffd23f", size=50)], setOpts=BURSTF, trans="whip")
+shot(76, 88, "burst", NEURO,
+     [lambda t0: A("neuro", 0, 80, pose=[[0, "shrug"], [rt(s(81)), "think"], [rt(s(86)), "pointUp"]], expr=[[0, "confused"], [rt(s(86)), "smug"]],
+                   look=[[0, 0.3], [rt(s(81)), -0.3]], talk=[[0.1, 0.9]])],
+     [{"type": "sym", "kind": "?", "x": -260, "y": -330, "in": 0.2, "size": 120, "float": 16},
+      lambda t0: {"type": "sym", "kind": "?", "x": 270, "y": -250, "in": rt(s(80)), "size": 90, "float": 16},
+      lambda t0: ic("building", rt(s(83)), 200, -470, 110),
+      lambda t0: tag("POURQUOI CE SECTEUR ?", rt(s(79)), y=-500, color="#ffd23f", size=50)], setOpts=BURST, trans="whip")
 
-# Première raison : l'accès à l'emploi. (...) recrutent sans exiger de longues expériences ou des diplômes français.
-shot(88, 93, "flag", MED, [J(pose="pointUp", expr="happy")],
-     [num(1), lambda t0: low("L'ACCÈS À L'EMPLOI", rt(s(90)), size=52)],
-     fx=[lambda t0: {"type": "ring", "at": 0.12, "x": -165, "y": -380}], setOpts=FL, trans="whip")
+# ---------------- RAISON 1 ----------------
+shot(88, 93, "disc", JOM, [lambda t0: J(pose=[[0, "pointUp"], [rt(s(91)), "explain"]], expr="happy", app=UNI)],
+     [num(1), lambda t0: tag("L'ACCÈS À L'EMPLOI", rt(s(90)), y=-720, size=54), lambda t0: ic("cv", rt(s(91)), 200, -560, 130)],
+     fx=[{"type": "ring", "at": 0.12, "x": -175, "y": -420}, speed()], setOpts=DISC(VAN), trans="whip", lift=300)
+# Dans le nettoyage, certaines entreprises recrutent sans exiger de longues expériences ou des diplômes français.
 shot(93, 108, "office", DUOA,
-     [lambda t0: A("maman", -180, 340, pose="hold", holdItems={"L": "clipboard"}, expr="happy", look=0.6, talk=[[rt(s(98)), rt(e(99))]]),
-      J(180, 340, pose="idle", expr="neutral", look=-0.6)],
+     [lambda t0: A("maman", -190, 340, pose=[[0, "hold"], [rt(s(98)), "pointUp"], [rt(s(103)), "hold"]], holdItems={"L": "clipboard"}, expr="happy", look=0.6, talk=[[rt(s(98)), rt(e(99))]]),
+      lambda t0: J(190, 340, path=[[0, [600, 340]], [1.0, [190, 340]]], app=UNI, pose=[[0, "idle"], [rt(s(103)), "shrug"], [rt(s(107)), "cheer"]],
+                   expr=[[0, "neutral"], [rt(s(103)), "worried"], [rt(s(107)), "joy"]], look=-0.6, hop=[[rt(s(107)), rt(s(107)) + 0.5]])],
      [lambda t0: bub("On recrute !", rt(s(98)), "maman", 40, -170, 40),
-      lambda t0: tag("EXPÉRIENCE", rt(s(102)), x=-150, y=-720, color="#ffc4dc", size=46, xAt=0.5),
-      lambda t0: tag("DIPLÔME FRANÇAIS", rt(s(106)), x=120, y=-600, color="#a8e6ff", size=46, xAt=0.5)], setOpts={"flag": "cd"})
+      lambda t0: tag("EXPÉRIENCE", rt(s(102)), x=-150, y=-740, color="#ffc4dc", size=46, xAt=0.45),
+      lambda t0: tag("DIPLÔME FRANÇAIS", rt(s(106)), x=110, y=-620, color="#a8e6ff", size=46, xAt=0.45),
+      lambda t0: sym("check", rt(s(107)) + 0.2, 150, -90, 100, attach="jo")], lift=330)
 # Pour quelqu'un qui vient d'arriver, cela peut représenter une première porte d'entrée sur le marché du travail.
-shot(108, 125, "flag", WIDE,
-     [lambda t0: J(0, 340, path=[[0, [-360, 340]], [rt(s(118)), [-360, 340]], [rt(s(122)), [-60, 340]]], pose=[[0, "idle"], [rt(s(118)), "idle"]], expr=[[0, "neutral"], [rt(s(118)), "joy"]], app=UNI)],
-     [lambda t0: {"type": "door", "x": 180, "y": 340, "z": -50, "openAt": rt(s(118)), "color": "#7b3fe4"},
-      lambda t0: tag("1ʳᵉ PORTE D'ENTRÉE", rt(s(117)), y=-820, color="#ffd23f", size=52),
-      lambda t0: tag("LE TRAVAIL", rt(s(124)), y=-700, color="#9be7a8", size=50)], setOpts=FL)
+shot(108, 125, "disc", WIDE,
+     [lambda t0: J(0, 340, app=UNI, path=[[0, [-560, 340]], [1.3, [-300, 340]], [rt(s(118)) + 0.5, [-300, 340]], [rt(s(122)), [-20, 340]]],
+                   pose=[[0, "idle"], [1.4, "think"], [rt(s(118)), "cheer"], [rt(s(119)), "idle"]], expr=[[0, "neutral"], [rt(s(118)), "joy"]])],
+     [lambda t0: {"type": "suitcase", "path": [[0, [-660, 340]], [1.3, [-400, 340]]], "z": 500},
+      lambda t0: {"type": "door", "x": 230, "y": 340, "z": -50, "openAt": rt(s(118)), "color": "#7b3fe4"},
+      lambda t0: tag("1ʳᵉ PORTE D'ENTRÉE", rt(s(117)), y=-860, color="#ffd23f", size=52),
+      lambda t0: ic("tower", rt(s(122)), 200, -560, 130), lambda t0: tag("LE TRAVAIL", rt(s(123)), y=-720, color="#9be7a8", size=50)],
+     fx=[lambda t0: {"type": "ring", "at": rt(s(118)) + 0.1, "x": 230, "y": -300}], setOpts=DISC(MINT), lift=250)
 
-# Deuxième raison : les diplômes. Certains arrivent avec des études universitaires,
-shot(125, 129, "flag", MED, [J(pose="pointUp", expr="neutral")],
-     [num(2), lambda t0: low("LES DIPLÔMES", rt(s(127)))], fx=[lambda t0: {"type": "ring", "at": 0.12, "x": -165, "y": -380}], setOpts=FL, trans="whip")
-shot(129, 135, "flag", PUSHC, [J(pose="holdUp", holdItems={"R": "diploma"}, expr="proud", app=SUIT)],
-     [lambda t0: sym("sparkle", rt(s(133)), 150, -120, 90, attach="jo"),
-      lambda t0: low("ÉTUDES UNIVERSITAIRES", rt(s(133)), size=48)], setOpts=FL)
+# ---------------- RAISON 2 ----------------
+shot(125, 129, "disc", JOM, [lambda t0: J(pose=[[0, "pointUp"], [rt(s(128)), "holdUp"]], holdItems={"R": "diploma"}, expr="neutral")],
+     [num(2), lambda t0: tag("LES DIPLÔMES", rt(s(127)), y=-720, size=56), lambda t0: ic("cap", rt(s(128)), 200, -580, 130, spin=0)],
+     fx=[{"type": "ring", "at": 0.12, "x": -175, "y": -420}, speed()], setOpts=DISC(SKY), trans="whip", lift=300)
+# Certains arrivent avec des études universitaires,
+shot(129, 135, "disc", JOC, [lambda t0: J(pose=[[0, "idle"], [rt(s(131)), "holdUp"]], holdItems={"R": "diploma"}, expr=[[0, "happy"], [rt(s(131)), "proud"]], app=SUIT, hop=[[rt(s(133)), rt(s(133)) + 0.5]])],
+     [lambda t0: fly("cap", rt(s(132)), [-500, -900], [0, -560], 0.6, 130),
+      lambda t0: sym("sparkle", rt(s(133)), 160, -120, 90, attach="jo"),
+      lambda t0: low("ÉTUDES UNIVERSITAIRES", rt(s(133)), size=48, y=260)],
+     fx=[lambda t0: {"type": "confetti", "from": rt(s(133)), "n": 50}], setOpts=DISC(VAN), lift=330)
 # mais découvrent que leurs qualifications ne sont pas toujours immédiatement reconnues.
 shot(135, 146, "office", DUOA,
-     [A("maman", -180, 340, pose="hold", holdItems={"L": "clipboard"}, expr="annoyed", look=0.6),
-      lambda t0: J(180, 340, pose="hold", holdItems={"R": "diploma"}, app=SUIT, expr=[[0, "happy"], [rt(s(145)), "sad"]], look=-0.6)],
-     [lambda t0: tag("QUALIFICATIONS", rt(s(139)), y=-700, color="#ffd23f", size=50, xAt=rt(s(145)) - rt(s(139))),
-      lambda t0: tag("NON RECONNUES", rt(s(145)), y=-580, color="#ff8f8f", size=46)], setOpts={"flag": "cd"})
-# Alors, en attendant de trouver mieux, ils acceptent des emplois qui ne correspondent pas à leur formation.
-shot(146, 152, "flag", MED, [J(pose="think", expr="worried", app=UNI, look=0.3)],
-     [lambda t0: nth("Bac + 5...", 0.2, 120, -200, 44, 300, 170) | {"attach": "jo"},
-      lambda t0: low("EN ATTENDANT MIEUX", rt(s(148)), color="#a8e6ff", size=50)], setOpts=FLD)
-shot(152, 163, "office", push(view(0, -180, 1350), view(0, -180, 1250)),
-     [lambda t0: J(0, 340, pose="hold", holdItems={"R": "mop"}, app=UNI, expr="tired", path=[[0, [120, 340]], [rt(cut(163)), [-120, 340]]], pathEase="linear", look=-0.2)],
-     [{"type": "bucket", "x": -280, "y": 360, "z": 900},
-      lambda t0: tag("≠ SA FORMATION", rt(s(161)), y=-700, color="#ff8f8f", size=56)], setOpts=NIGHTOFF)
+     [lambda t0: A("maman", -190, 340, pose=[[0, "hold"], [rt(s(143)), "cross"]], holdItems={"L": "clipboard"}, expr=[[0, "neutral"], [rt(s(143)), "annoyed"]],
+                   look=[[0, 0.6], [rt(s(143)), 0.2], [rt(s(143)) + 0.25, 0.8], [rt(s(143)) + 0.5, 0.2], [rt(s(143)) + 0.75, 0.6]]),
+      lambda t0: J(190, 340, pose=[[0, "holdOut"], [rt(s(145)), "idle"]], holdItems={"R": "diploma"}, app=SUIT, expr=[[0, "happy"], [rt(s(145)), "sad"]], look=-0.6)],
+     [lambda t0: tag("QUALIFICATIONS", rt(s(139)), y=-720, color="#ffd23f", size=50, xAt=rt(s(145)) - rt(s(139))),
+      lambda t0: tag("NON RECONNUES", rt(s(145)), y=-600, color="#ff8f8f", size=46),
+      lambda t0: sym("drop", rt(s(145)) + 0.2, -140, -60, 70, attach="jo")],
+     fx=[lambda t0: {"type": "shake", "from": rt(s(145)), "to": rt(s(145)) + 0.35, "amt": 5}], lift=330)
+# Alors, en attendant de trouver mieux,
+shot(146, 152, "disc", JOM, [lambda t0: J(pose=[[0, "think"], [rt(s(150)), "cross"]], expr=[[0, "worried"], [rt(s(150)), "neutral"]], app=UNI, look=[[0, 0.4], [rt(s(150)), -0.3]])],
+     [lambda t0: nth("Bac + 5...", 0.2, 140, -200, 44, 300, 170) | {"attach": "jo"},
+      {"type": "bigclock", "x": -270, "y": -620, "r": 80, "speed": 6, "z": 9e5, "in": 0.3},
+      lambda t0: low("EN ATTENDANT MIEUX", rt(s(148)), color="#a8e6ff", size=50)], setOpts=DISC(LAV), lift=300)
+# ils acceptent des emplois qui ne correspondent pas à leur formation.
+shot(152, 163, "office", push(view(0, 20, 1300), view(0, 20, 1180)),
+     [lambda t0: J(0, 340, holdItems={"R": "mop"}, app=UNI, pose="hold", expr=[[0, "neutral"], [rt(s(159)), "tired"]],
+                   path=[[0, [160, 340]], [1.5, [-100, 340]], [3.0, [100, 340]], [rt(cut(163)), [-60, 340]]], look=[[0, -0.3], [1.5, 0.3], [3.0, -0.3]])],
+     [{"type": "bucket", "x": -300, "y": 360, "z": 900},
+      lambda t0: ic("cap", rt(s(158)), 200, -640, 130),
+      lambda t0: {"type": "sym", "kind": "cross", "x": 230, "y": -640, "in": rt(s(161)), "size": 130},
+      lambda t0: tag("≠ SA FORMATION", rt(s(161)), y=-820, color="#ff8f8f", size=56)], setOpts=NIGHTOFF, lift=300)
 
-# Troisième raison : les responsabilités. Le loyer, les transports, les factures
-shot(163, 167, "flag", MED, [J(pose="pointUp", expr="worried")],
-     [num(3), lambda t0: low("LES RESPONSABILITÉS", rt(s(165)), size=50)], fx=[lambda t0: {"type": "ring", "at": 0.12, "x": -165, "y": -380}], setOpts=FL, trans="whip")
-shot(167, 173, "flag", MED, [lambda t0: J(pose="face", expr="shock", app=UNI, tremble=[[rt(s(172)), 9]])],
-     [lambda t0: low("LOYER", rt(s(168)), color="#ffc4dc", y=150, trot=-0.05),
-      lambda t0: low("TRANSPORTS", rt(s(170)), color="#a8e6ff", y=260, trot=0.04),
-      lambda t0: low("FACTURES", rt(s(172)), color="#ffd23f", y=370, trot=-0.03)], setOpts=FL)
-# et parfois l'argent envoyé à la famille au Congo ne peuvent pas attendre.
-shot(173, 182, "flag", DUOA,
-     [J(-180, 340, pose="holdOut", holdItems={"R": "bills"}, app=UNI, expr="sweet", look=0.6),
-      lambda t0: A("maman_jo", 180, 340, pose=[[0, "idle"], [rt(s(179)), "cheer"]], expr="joy", look=-0.6, hop=[[rt(s(179)), rt(s(179)) + 0.5]])],
-     [lambda t0: {"type": "sym", "kind": "heart", "attach": "maman_jo", "dx": 130, "dy": -60, "in": rt(s(179)), "size": 90},
-      lambda t0: tag("LA FAMILLE AU CONGO", rt(s(179)), y=-720, color="#ffd23f", size=50)], setOpts=FL)
-shot(182, 186, "flag", MED, [J(pose="cross", expr="worried", app=UNI, look=0.2)],
-     [{"type": "bigclock", "attach": "jo", "dx": 190, "dy": -60, "r": 85, "speed": 8, "z": 9e5},
-      lambda t0: low("ÇA N'ATTEND PAS", rt(s(184)), color="#ff8f8f")], setOpts=FL)
+# ---------------- RAISON 3 ----------------
+shot(163, 167, "disc", JOM, [lambda t0: J(pose=[[0, "pointUp"], [rt(s(166)), "face"]], expr=[[0, "neutral"], [rt(s(166)), "worried"]])],
+     [num(3), lambda t0: tag("LES RESPONSABILITÉS", rt(s(165)), y=-720, size=52)],
+     fx=[{"type": "ring", "at": 0.12, "x": -175, "y": -420}, speed()], setOpts=DISC(PEACH), trans="whip", lift=300)
+# Le loyer, les transports, les factures
+shot(167, 173, "disc", JOM,
+     [lambda t0: J(pose=[[0, "cross"], [rt(s(170)), "face"]], expr=[[0, "worried"], [rt(s(172)), "shock"]], app=UNI, tremble=[[rt(s(172)), rt(s(173)) + 0.4]],
+                   look=[[0, -0.5], [rt(s(170)), 0.5], [rt(s(172)), 0]])],
+     [lambda t0: fly("house", rt(s(168)), [-300, -1100], [-280, -600], 0.4, 140), lambda t0: tag("LOYER", rt(s(168)) + 0.3, x=-200, y=-470, size=38, color="#ffc4dc"),
+      lambda t0: fly("bus", rt(s(170)), [700, -620], [280, -620], 0.4, 140), lambda t0: tag("TRANSPORTS", rt(s(170)) + 0.3, x=200, y=-470, size=36, color="#a8e6ff"),
+      lambda t0: fly("bill", rt(s(172)), [0, -1100], [0, -740], 0.4, 140), lambda t0: tag("FACTURES", rt(s(172)) + 0.3, x=0, y=-590, size=38, color="#ffd23f")],
+     fx=[lambda t0: {"type": "punch", "at": rt(s(172)) + 0.35, "amt": 0.06}], setOpts=DISC(PEACH), lift=300)
+# et parfois l'argent envoyé à la famille au Congo
+shot(173, 182, "disc", DUOA,
+     [lambda t0: J(-190, 340, pose=[[0, "idle"], [rt(s(175)), "holdOut"]], holdItems={"R": "bills"}, app=UNI, expr="sweet", look=0.6),
+      lambda t0: A("maman_jo", 200, 340, pose=[[0, "idle"], [rt(s(179)), "cheer"]], expr=[[0, "happy"], [rt(s(179)), "joy"]], look=-0.6, hop=[[rt(s(179)), rt(s(179)) + 0.5]])],
+     [lambda t0: fly("coin", rt(s(176)), [-130, -380], [180, -560], 0.7, 90), lambda t0: fly("coin", rt(s(176)) + 0.25, [-130, -380], [240, -520], 0.7, 80),
+      lambda t0: fly("coin", rt(s(176)) + 0.5, [-130, -380], [140, -500], 0.7, 80),
+      lambda t0: {"type": "sym", "kind": "heart", "attach": "maman_jo", "dx": 130, "dy": -60, "in": rt(s(179)), "size": 90},
+      lambda t0: {"type": "flagcard", "country": "cd", "x": 200, "y": -740, "in": rt(s(181)), "w": 160, "float": 8},
+      lambda t0: tag("LA FAMILLE", rt(s(179)), y=-880, color="#ffd23f", size=50)], setOpts=DISC(MINT), lift=330)
+# ne peuvent pas attendre.
+shot(182, 186, "disc", JOC, [lambda t0: J(pose="face", expr="worried", app=UNI, tremble=[[0.2, 9]])],
+     [{"type": "bigclock", "attach": "jo", "dx": 200, "dy": -80, "r": 90, "speed": 14, "z": 9e5, "in": 0.05},
+      lambda t0: low("ÇA N'ATTEND PAS", rt(s(184)), color="#ff8f8f", y=260)],
+     fx=[lambda t0: {"type": "shake", "from": rt(s(185)), "to": rt(s(186)) + 0.3, "amt": 5}], setOpts=DISC(ROSE), lift=330)
 # Il faut travailler, même si ce n'était pas le métier imaginé au départ.
-shot(186, 199, "flag", PUSHC, [lambda t0: J(pose=[[0, "fist"], [rt(s(193)), "cross"]], holdItems=None, expr=[[0, "angry"], [rt(s(193)), "sad"]], app=UNI)],
-     [lambda t0: low("IL FAUT TRAVAILLER", rt(s(187)), size=50),
-      lambda t0: tag("LE MÉTIER RÊVÉ", rt(s(195)), y=360, color="#c7a6ff", size=46, xAt=rt(s(198)) - rt(s(195)))], setOpts=FL)
+shot(186, 199, "disc", JOM,
+     [lambda t0: J(pose=[[0, "fist"], [rt(s(189)), "hold"], [rt(s(196)), "cross"]], holdItems=[[0, None], [rt(s(189)), {"R": "mop"}]],
+                   expr=[[0, "angry"], [rt(s(189)), "neutral"], [rt(s(196)), "sad"]], app=UNI, look=[[0, 0], [rt(s(194)), 0.6]])],
+     [lambda t0: tag("IL FAUT TRAVAILLER", rt(s(187)), y=-720, size=52),
+      lambda t0: ic("briefcase", rt(s(194)), 200, -560, 130),
+      lambda t0: tag("LE MÉTIER RÊVÉ", rt(s(195)), x=200, y=-430, color="#c7a6ff", size=40, xAt=rt(s(198)) - rt(s(195)))],
+     fx=[lambda t0: {"type": "punch", "at": rt(s(188)), "amt": 0.06}], setOpts=DISC(SKY), lift=300)
 
-# Et le plus important, c'est que derrière chaque uniforme, il y a parfois un diplômé, un ancien commerçant
-# ou quelqu'un qui avait complètement imaginé sa vie autrement.
-shot(199, 208, "flag", push(frame(0, 340, "adult", "medium", 1.0, 0.3), frame(0, 340, "adult", "close", 1.0, 0.3)), [J(pose="idle", expr="neutral", app=UNI)],
-     [lambda t0: low("DERRIÈRE L'UNIFORME", rt(s(205)), size=50)], setOpts=FLD, trans="whip")
-shot(208, 214, "flag", MED, [J(pose="holdUp", holdItems={"R": "diploma"}, expr="proud", app=SUIT)],
-     [lambda t0: low("UN DIPLÔMÉ", rt(s(213)))], fx=[MEM], setOpts=FL)
-shot(214, 217, "flag", MED, [A("prof", 0, 340, pose="holdOut", holdItems={"R": "bills"}, app={"glasses": False, "shirt": "#ff7a1a", "design": "plaid", "collar": None}, expr="proud")],
-     [lambda t0: low("UN COMMERÇANT", rt(s(215)))], fx=[MEM], setOpts=FL)
-shot(217, 226, "flag", PUSHC, [J(pose="cross", expr="sweet", app=UNI, look=0.2)],
-     [lambda t0: nth("Une autre vie...", rt(s(221)), 120, -200, 42, 330, 170) | {"attach": "jo"},
-      lambda t0: low("SA VIE AUTREMENT", rt(s(224)), color="#c7a6ff", size=50)], setOpts=FLD)
+# ---------------- DERRIÈRE L'UNIFORME ----------------
+shot(199, 208, "spot", push(view(0, 20, 1350), view(0, 0, 1000)),
+     [lambda t0: J(pose=[[0, "idle"], [rt(s(205)), "hips"]], expr=[[0, "neutral"], [rt(s(205)), "proud"]], app=UNI)],
+     [lambda t0: tag("DERRIÈRE L'UNIFORME...", rt(s(205)), y=-760, size=52)], setOpts={"x": 0}, trans="whip", lift=300)
+shot(208, 214, "disc", JOM, [lambda t0: J(pose=[[0, "idle"], [rt(s(212)), "holdUp"]], holdItems={"R": "diploma"}, expr="proud", app=SUIT, hop=[[rt(s(213)), rt(s(213)) + 0.5]])],
+     [lambda t0: ic("cap", rt(s(212)), 200, -620, 140), lambda t0: tag("UN DIPLÔMÉ", rt(s(213)), y=-760, size=56)], fx=[MEM], setOpts=DISC(VAN), lift=300)
+shot(214, 217, "disc", JOM,
+     [lambda t0: A("prof", 0, 340, pose=[[0, "explain"], [rt(s(216)), "holdOut"]], holdItems={"R": "bills"}, app={"glasses": False, "shirt": "#ff7a1a", "design": "plaid"}, expr="proud", talk=[[0.1, 1.2]])],
+     [lambda t0: ic("mall", rt(s(215)), 200, -620, 140), lambda t0: tag("UN COMMERÇANT", rt(s(215)), y=-760, size=54)], fx=[MEM], setOpts=DISC(PEACH), lift=300)
+shot(217, 226, "disc", JOC, [lambda t0: J(pose=[[0, "cross"], [rt(s(222)), "think"]], expr=[[0, "neutral"], [rt(s(222)), "sweet"]], app=UNI, look=[[0, -0.2], [rt(s(222)), 0.4]])],
+     [lambda t0: nth("Une autre vie...", rt(s(221)), 140, -200, 42, 330, 170) | {"attach": "jo"},
+      lambda t0: fly("plane", rt(s(223)), [-700, -900], [700, -1000], 1.6, 120),
+      lambda t0: low("SA VIE AUTREMENT", rt(s(224)), color="#c7a6ff", size=50, y=260)], setOpts=DISC(LAV), lift=330)
 
-# Mais dis-moi : est-ce que travailler dans le nettoyage en France représente un échec pour un immigré africain,
-# ou simplement une étape pour construire son avenir ?
-shot(226, 236, "flag", NEURO, [A("neuro", 0, 80, pose="pointUp", expr="smug", look=0.2, talk=[[0.1, 1.2]])],
-     [lambda t0: tag("DIS-MOI", rt(s(227)), y=-500, color="#ffd23f", size=60)], setOpts=BURSTF, trans="whip")
-shot(236, 243, "flag", MED, [J(pose="hold", holdItems={"R": "mop"}, app=UNI, expr="sad")],
-     [lambda t0: sym("cross", rt(s(238)), 160, -80, 110, attach="jo"), lambda t0: low("UN ÉCHEC ?", rt(s(238)), color="#ff8f8f", size=60)], setOpts=FLD)
-shot(243, None, "flag", PUSHC, [lambda t0: J(pose=[[0, "idle"], [rt(s(246)), "hips"]], app=UNI, expr=[[0, "neutral"], [rt(s(246)), "proud"]])],
+# ---------------- QUESTION FINALE ----------------
+shot(226, 236, "burst", NEURO,
+     [lambda t0: A("neuro", 0, 80, pose=[[0, "pointUp"], [rt(s(230)), "think"], [rt(s(234)), "point"]], expr=[[0, "smug"], [rt(s(230)), "confused"]], look=0.2, talk=[[0.1, 1.2]])],
+     [lambda t0: tag("DIS-MOI", rt(s(227)), y=-500, color="#ffd23f", size=60),
+      lambda t0: ic("mop" if False else "building", rt(s(232)), -260, -420, 110)], setOpts=BURST, trans="whip")
+shot(236, 243, "disc", JOM,
+     [lambda t0: J(holdItems={"R": "mop"}, app=UNI, pose=[[0, "hold"], [rt(s(238)), "hold"]], expr=[[0, "neutral"], [rt(s(238)), "sad"]], look=[[0, 0], [rt(s(238)), -0.4]])],
+     [lambda t0: {"type": "sym", "kind": "cloud", "attach": "jo", "dx": 0, "dy": -230, "in": rt(s(238)), "size": 140},
+      lambda t0: tag("UN ÉCHEC ?", rt(s(238)), y=-720, color="#ff8f8f", size=60)],
+     fx=[lambda t0: {"type": "vignette", "color": "rgba(20,20,60,0.4)"}], setOpts=DISC(SKY), lift=300)
+shot(243, None, "disc", JOM,
+     [lambda t0: J(0, 340, pose=[[0, "idle"], [rt(s(246)), "cheer"], [rt(s(249)), "hips"]], app=UNI, expr=[[0, "neutral"], [rt(s(246)), "joy"], [rt(s(249)), "proud"]],
+                   hop=[[rt(s(246)), rt(s(246)) + 0.5]])],
      [lambda t0: {"type": "rays", "attach": "jo", "dy": 0, "in": rt(s(246)), "z": -100, "s": 1.2},
-      lambda t0: sym("check", rt(s(246)), 160, -80, 110, attach="jo"),
-      lambda t0: low("UNE ÉTAPE ?", rt(s(246)), color="#9be7a8", size=60)], setOpts=FL)
+      lambda t0: ic("stairs", rt(s(246)), 200, -600, 150),
+      lambda t0: sym("check", rt(s(247)), -170, -90, 110, attach="jo"),
+      lambda t0: tag("UNE ÉTAPE ?", rt(s(246)), y=-760, color="#9be7a8", size=60)],
+     fx=[lambda t0: {"type": "confetti", "from": rt(s(248)), "n": 60}], setOpts=DISC(MINT), lift=300)
 
 KEY = [3, 10, 12, 19, 27, 29, 32, 45, 56, 58, 60, 64, 69, 75, 79, 92, 103, 106, 118, 124, 128, 134, 145, 151, 162, 166, 168, 170, 172, 179, 185, 188, 195, 207, 213, 216, 225, 233, 238, 246, 250]
 

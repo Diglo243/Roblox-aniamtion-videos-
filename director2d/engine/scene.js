@@ -59,10 +59,13 @@ function drawItem(c, it, shot, lt) {
     const a = (shot.actors || []).find(q => q.id === it.attach || q.key === it.attach);
     if (a) { const app = Object.assign({}, CAST[a.id] || {}, a.app || {}); const p = actorPos(a, lt); const s = a.s || 1; const hp = headPoint(a, app); x = p[0] + (hp[0] + (it.dx || 0)) * s; y = p[1] + (hp[1] + (it.dy || -260)) * s; }
   }
+  if (it.float) y += Math.sin(lt * (it.floatSpeed || 3) + (it.seed || x * 0.01)) * it.float;
   c.translate(x, y); if (it.rot) c.rotate(it.rot);
+  if (it.wob) c.rotate(Math.sin(lt * (it.wobSpeed || 4) + (it.seed || 0)) * it.wob);
+  if (it.spin) c.rotate(lt * it.spin);
   let s = (it.s || 1) * k;
   // overlays (bubbles, texts, symbols) keep a constant on-screen size whatever the camera zoom
-  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought', 'gauge', 'num', 'flagcard'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
+  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought', 'gauge', 'num', 'flagcard', 'icon'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : it.type === 'icon' ? 2.0 : 1) / CUR_ZOOM;
   c.scale(s * (it.flip ? -1 : 1), s);
   const t = lt - (it.in || 0);
   switch (it.type) {
@@ -95,6 +98,8 @@ function drawItem(c, it, shot, lt) {
     case 'chat': drawChat(c, it, t, lt); break;
     case 'num': drawNum(c, it, t); break;
     case 'flagpole': drawFlagPole(c, it, lt); break;
+    case 'wallflag': drawWallFlag(c, it, lt); break;
+    case 'icon': drawIcon(c, it.kind, t, it.size || 160, it.color); break;
     case 'flagcard': { const w = it.w || 300, h = w * 0.66; c.rotate(Math.sin(lt * 2) * 0.03); rect(c, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 14, '#ffffff', 6); drawWavingFlag(c, it.country || 'cd', -w / 2, -h / 2, w, h, lt, 6, 24); break; }
     case 'bucket': rect(c, -60, -110, 120, 110, 14, it.color || '#2f6db5', 6); ell(c, 0, -110, 62, 16, shade(it.color || '#2f6db5', -0.3), 5); c.beginPath(); c.arc(0, -110, 60, Math.PI, 0); c.lineWidth = 6; c.strokeStyle = OL; c.stroke(); for (let i = 0; i < 3; i++) { const k = (lt * 0.5 + i / 3) % 1; ell(c, -30 + i * 30, -140 - k * 80, 12 * (1 - k * 0.5), 12 * (1 - k * 0.5), 'rgba(255,255,255,0.8)', 3); } break;
     case 'suitcase': rect(c, -90, -150, 180, 150, 18, it.color || '#ff7a1a', 6); rect(c, -36, -186, 72, 40, 12, null, 6); line(c, [[-50, -150], [-50, 0]], 5); line(c, [[50, -150], [50, 0]], 5); ell(c, -60, 4, 12, 12, '#2b2b3a', 4); ell(c, 60, 4, 12, 12, '#2b2b3a', 4); break;

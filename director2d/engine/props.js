@@ -493,6 +493,65 @@ function drawFlagPole(c, p, t) {
   c.strokeStyle = OL; c.lineWidth = 5; c.strokeRect(8, -h - 290, w, h);
 }
 
+// flag hung on a wall with two pins, fabric gently waving (world prop; x,y = top centre)
+function drawWallFlag(c, p, t) {
+  const w = p.w || 520, h = w * 0.66;
+  c.fillStyle = 'rgba(30,20,60,0.18)'; c.fillRect(-w / 2 + 14, 16, w, h);
+  drawWavingFlag(c, p.country || 'cd', -w / 2, 0, w, h, t, p.amp || 7, 36);
+  c.strokeStyle = OL; c.lineWidth = 5; c.strokeRect(-w / 2, 0, w, h);
+  for (const sx of [-w / 2 + 18, w / 2 - 18]) { ell(c, sx, 14, 13, 13, '#e53950', 4); ell(c, sx - 4, 10, 4, 4, 'rgba(255,255,255,0.7)', 0); }
+}
+
+// illustrative icons (brand style, ~size px tall): plane, building, mall, tower, house, bus, bill, cap, coin, briefcase, stairs, cv
+function drawIcon(c, kind, t, size = 160, color) {
+  const s = size / 160; c.save(); c.scale(s, s);
+  const C = color;
+  if (kind === 'plane') {
+    c.rotate(-0.12);
+    rect(c, -95, -18, 190, 36, 18, C || '#ffffff', 6);
+    poly(c, [[-10, -10], [40, -10], [-30, -75], [-55, -75]], '#7b3fe4', 6); poly(c, [[-10, 10], [40, 10], [-30, 75], [-55, 75]], '#7b3fe4', 6);
+    poly(c, [[-95, -10], [-70, -10], [-90, -50], [-105, -50]], '#ffd23f', 5);
+    for (let i = 0; i < 4; i++) ell(c, 10 + i * 20, -3, 6, 6, '#7fd0ff', 3);
+  } else if (kind === 'building') {
+    rect(c, -60, -150, 120, 150, 6, C || '#9aa6c4', 6);
+    for (let r = 0; r < 5; r++) for (let q = 0; q < 3; q++) rect(c, -44 + q * 32, -136 + r * 26, 22, 16, 3, (r + q + Math.floor(t * 2)) % 4 ? '#ffe9a8' : '#5a6a99', 3);
+    rect(c, -14, -26, 28, 26, 3, '#5b3b2a', 4);
+  } else if (kind === 'tower') {
+    rect(c, -50, -170, 100, 170, 6, C || '#7fb3ff', 6); for (let r = 0; r < 7; r++) line(c, [[-50, -150 + r * 22], [50, -150 + r * 22]], 4, '#cfe6ff');
+    line(c, [[0, -170], [0, -200]], 6); ell(c, 0, -204, 7, 7, '#ff5252', 3);
+  } else if (kind === 'mall') {
+    rect(c, -95, -110, 190, 110, 8, C || '#ff9ec4', 6); poly(c, [[-105, -110], [105, -110], [85, -150], [-85, -150]], '#ffd23f', 6);
+    text(c, 'SHOP', 0, -130, 30, '#2b201d', { weight: 900 });
+    for (const x of [-60, 60]) rect(c, x - 26, -84, 52, 40, 4, '#cfe6ff', 4); rect(c, -24, -60, 48, 60, 4, '#7fd0ff', 4);
+  } else if (kind === 'house') {
+    poly(c, [[-80, -80], [0, -150], [80, -80]], '#e53950', 6); rect(c, -64, -84, 128, 84, 4, C || '#ffe3b3', 6);
+    rect(c, -18, -50, 36, 50, 4, '#c98a5a', 4); rect(c, 26, -66, 26, 24, 3, '#7fd0ff', 3);
+  } else if (kind === 'bus') {
+    rect(c, -95, -100, 190, 90, 18, C || '#ffd23f', 6); for (let i = 0; i < 4; i++) rect(c, -80 + i * 42, -88, 32, 30, 4, '#cfe6ff', 3);
+    ell(c, -55, -8, 18, 18, '#2b2b3a', 5); ell(c, 55, -8, 18, 18, '#2b2b3a', 5);
+  } else if (kind === 'bill') {
+    c.rotate(0.06); rect(c, -60, -150, 120, 150, 6, '#ffffff', 6); text(c, 'FACTURE', 0, -122, 22, '#e53950', { weight: 900 });
+    for (let i = 0; i < 4; i++) line(c, [[-40, -94 + i * 20], [40, -94 + i * 20]], 4, '#cfd6e6'); text(c, '€€€', 10, -20, 30, '#2b201d', { weight: 900 });
+  } else if (kind === 'cap') {
+    poly(c, [[-100, -60], [0, -100], [100, -60], [0, -20]], C || '#2b2550', 6); rect(c, -50, -50, 100, 40, 10, C || '#2b2550', 6);
+    line(c, [[70, -62], [78, 0]], 5, '#ffd23f'); ell(c, 78, 6, 10, 12, '#ffd23f', 4);
+  } else if (kind === 'coin') {
+    c.scale(Math.cos(t * 4), 1); ell(c, 0, -60, 60, 60, C || '#ffd23f', 6); ell(c, 0, -60, 44, 44, null, 4); text(c, '€', 0, -58, 56, '#b8860b', { weight: 900 });
+  } else if (kind === 'briefcase') {
+    rect(c, -80, -110, 160, 110, 12, C || '#8a5a3a', 6); rect(c, -30, -136, 60, 30, 10, null, 6); line(c, [[-80, -64], [80, -64]], 5); rect(c, -12, -74, 24, 20, 4, '#ffd23f', 4);
+  } else if (kind === 'stairs') {
+    for (let i = 0; i < 4; i++) rect(c, -100 + i * 50, -40 - i * 40, 50, 40 + i * 40, 4, C || '#9be7a8', 5);
+    c.save(); c.translate(65, -205 + Math.sin(t * 5) * 4); poly(c, [[0, -30], [24, 0], [8, 0], [8, 26], [-8, 26], [-8, 0], [-24, 0]], '#ffd23f', 5); c.restore();
+  } else if (kind === 'cv') {
+    rect(c, -60, -150, 120, 150, 6, '#ffffff', 6); ell(c, -26, -118, 16, 16, '#c7a6ff', 4); text(c, 'CV', 24, -118, 30, '#7b3fe4', { weight: 900 });
+    for (let i = 0; i < 4; i++) line(c, [[-40, -80 + i * 20], [40, -80 + i * 20]], 4, '#cfd6e6');
+  } else if (kind === 'family') {
+    for (const [x, r, col] of [[-50, 34, '#5a3824'], [50, 34, '#6b4128'], [0, 24, '#5e3a24']]) { ell(c, x, -60 - r, r, r, col, 5); rect(c, x - r, -60, r * 2, 60, r, ['#2ec4a0', '#ffd23f', '#ff7a1a'][[-50, 50, 0].indexOf(x)], 5); }
+    drawSymbol(c, 'heart', t, 50); 
+  }
+  c.restore();
+}
+
 function drawScreen(c, p, t, lt) {
   const w = p.w || 520, h = p.h || 340;
   rect(c, -w / 2 - 22, -h - 22, w + 44, h + 44, 22, '#2b3346', 7);
