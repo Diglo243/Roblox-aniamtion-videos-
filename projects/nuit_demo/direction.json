@@ -1,0 +1,433 @@
+{
+ "music_db": -27,
+ "sfx_db": -30,
+ "sentences": [
+  {
+   "text": "S'il te répond toujours en deux secondes, ce n'est pas un hasard.",
+   "scene": {
+    "env": "street",
+    "tint": "warm",
+    "chars": [
+     {
+      "id": "lui",
+      "type": "boy",
+      "x": 380,
+      "pose": "phone",
+      "expr": "happy",
+      "phase": 0
+     },
+     {
+      "id": "elle",
+      "type": "girl",
+      "x": 705,
+      "face": -1,
+      "pose": "stand",
+      "expr": "neutral",
+      "phase": 1.7
+     }
+    ]
+   },
+   "ui": [
+    {
+     "type": "title",
+     "cat": "Psychologie",
+     "l1": "IL TE RÉPOND",
+     "l2": "EN 2 SECONDES ?",
+     "on": "start",
+     "off": 1.0
+    },
+    {
+     "type": "icon",
+     "kind": "heart",
+     "at": "lui",
+     "dy": -120,
+     "on": "secondes",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Tu crois peut-être qu'il n'a rien d'autre à faire.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "pose": "chin",
+     "expr": "think"
+    }
+   ],
+   "ui": [
+    {
+     "type": "icon",
+     "kind": "?",
+     "at": "elle",
+     "dy": -125,
+     "on": "crois",
+     "off": "end"
+    },
+    {
+     "type": "bubble",
+     "style": "dark",
+     "text": "Il s'ennuie ?",
+     "x": 540,
+     "y": 470,
+     "on": "rien",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "En réalité, c'est tout l'inverse.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "pose": "stand",
+     "expr": "shock"
+    },
+    {
+     "id": "lui",
+     "on": "réalité",
+     "pose": "chest",
+     "expr": "shy",
+     "heart": "end"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "label": "En réalité",
+     "value": "L'inverse",
+     "x": 540,
+     "y": 470,
+     "w": 340,
+     "on": "réalité",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Quand un garçon s'intéresse à toi, son téléphone ne quitte jamais sa main.",
+   "scene": {
+    "env": "room",
+    "tint": "warm",
+    "clock": {
+     "x": 150,
+     "y": 380,
+     "start": 1290
+    },
+    "sofa": {
+     "x": 470,
+     "w": 560
+    },
+    "windowX": 610,
+    "chars": [
+     {
+      "id": "lui",
+      "type": "boy",
+      "x": 500,
+      "pose": "sitPhone",
+      "expr": "happy"
+     }
+    ]
+   },
+   "ui": [
+    {
+     "type": "card",
+     "label": "Temps de réponse",
+     "value": "2 SEC",
+     "sub": "Intéressé",
+     "on": "téléphone",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Il relit ton message trois fois avant de répondre.",
+   "ui": [
+    {
+     "type": "phone",
+     "name": "léa",
+     "on": "start",
+     "off": "end",
+     "msgs": [
+      {
+       "from": "them",
+       "text": "Tu fais quoi ce soir ?",
+       "on": "start"
+      }
+     ],
+     "typing": {
+      "text": "Rien de prévu, et toi ?",
+      "on": "trois",
+      "off": "répondre"
+     }
+    }
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "Mais attention, s'il répond vite avec un seul mot, c'est un piège.",
+   "scene": {
+    "env": "room",
+    "tint": "pink",
+    "clock": {
+     "x": 930,
+     "y": 380,
+     "start": 1300
+    },
+    "sofa": {
+     "x": 600,
+     "w": 560
+    },
+    "windowX": 70,
+    "chars": [
+     {
+      "id": "elle",
+      "type": "girl",
+      "x": 640,
+      "face": -1,
+      "pose": "sitPhone",
+      "expr": "happy"
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "mot",
+     "expr": "worried"
+    }
+   ],
+   "ui": [
+    {
+     "type": "tag",
+     "label": "Attention",
+     "value": "Un piège",
+     "x": 540,
+     "y": 470,
+     "on": "attention",
+     "off": "vite"
+    },
+    {
+     "type": "phone",
+     "name": "lucas",
+     "on": "vite",
+     "off": "scene",
+     "msgs": [
+      {
+       "from": "me",
+       "text": "Coucou ! Tu fais quoi ce soir ?",
+       "on": "vite"
+      },
+      {
+       "from": "them",
+       "text": "ok",
+       "on": "seul"
+      }
+     ],
+     "stamp": {
+      "text": "PIÈGE",
+      "on": "piège"
+     }
+    }
+   ],
+   "pause": 1.1
+  },
+  {
+   "text": "Le vrai signe, c'est quand il te pose des questions.",
+   "scene": {
+    "env": "lockers",
+    "tint": "warm",
+    "chars": [
+     {
+      "id": "lui",
+      "type": "boy",
+      "x": 370,
+      "pose": "relax",
+      "expr": "happy"
+     },
+     {
+      "id": "elle",
+      "type": "girl",
+      "x": 715,
+      "face": -1,
+      "pose": "hip",
+      "expr": "neutral",
+      "phase": 1.7
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "lui",
+     "on": "questions",
+     "pose": "shrug",
+     "expr": "laugh"
+    }
+   ],
+   "ui": [
+    {
+     "type": "heart",
+     "num": 1,
+     "label": "Signe",
+     "x": 540,
+     "y": 560,
+     "on": "signe",
+     "off": "quand",
+     "tEnd": "scene"
+    },
+    {
+     "type": "bubble",
+     "text": "Et toi, t'aimes quoi ?",
+     "at": "lui",
+     "dx": 40,
+     "dy": -150,
+     "on": "questions",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Il veut que la conversation ne s'arrête jamais.",
+   "act": [
+    {
+     "id": "lui",
+     "on": "start",
+     "pose": "chest",
+     "expr": "love",
+     "heart": "end"
+    },
+    {
+     "id": "elle",
+     "on": "conversation",
+     "expr": "shy",
+     "pose": "shy"
+    }
+   ],
+   "ui": [
+    {
+     "type": "chart",
+     "label": "Son intérêt pour toi",
+     "y": 330,
+     "on": "start",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Et le soir, c'est toujours lui qui écrit en premier.",
+   "scene": {
+    "env": "room",
+    "tint": "pink",
+    "clock": {
+     "x": 930,
+     "y": 380,
+     "start": 1320
+    },
+    "sofa": {
+     "x": 600,
+     "w": 560
+    },
+    "windowX": 70,
+    "chars": [
+     {
+      "id": "elle",
+      "type": "girl",
+      "x": 640,
+      "face": -1,
+      "pose": "sitPhone",
+      "expr": "neutral"
+     }
+    ]
+   },
+   "act": [
+    {
+     "id": "elle",
+     "on": "lui",
+     "expr": "love",
+     "heart": "end"
+    }
+   ],
+   "ui": [
+    {
+     "type": "card",
+     "label": "Le soir",
+     "value": "22:00",
+     "on": "soir",
+     "off": "end",
+     "steps": [
+      {
+       "on": "lui",
+       "value": "22:01",
+       "sub": "Il écrit en premier"
+      }
+     ]
+    },
+    {
+     "type": "thought",
+     "at": "elle",
+     "dx": 230,
+     "dy": -250,
+     "side": -1,
+     "on": "toujours",
+     "off": "end",
+     "mini": {
+      "type": "boy",
+      "pose": "phone",
+      "expr": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Mais si c'est toi qui réponds trop vite, tout peut basculer.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "vite",
+     "expr": "shock",
+     "pose": "sitSlump"
+    }
+   ],
+   "lampOff": [
+    {
+     "on": "basculer",
+     "off": "scene"
+    }
+   ],
+   "ui": [
+    {
+     "type": "xmark",
+     "at": "elle",
+     "dx": -150,
+     "dy": 220,
+     "size": 80,
+     "on": "vite",
+     "off": "end"
+    }
+   ]
+  },
+  {
+   "text": "Je t'explique tout dans la prochaine vidéo.",
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "expr": "sad",
+     "pose": "sitPhone"
+    }
+   ],
+   "ui": [
+    {
+     "type": "endcard",
+     "kicker": "À suivre",
+     "l1": "LA SUITE DANS LA",
+     "l2": "PROCHAINE VIDÉO",
+     "y": 560,
+     "on": "explique"
+    }
+   ]
+  }
+ ]
+}

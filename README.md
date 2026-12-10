@@ -15,6 +15,21 @@ python3 director/run.py projects/<mon_projet>
 → output/<mon_projet>/final_tiktok_video.mp4            (copie)
 ```
 
+## Style « Nuit » (bonhommes blancs sous la lampe)
+
+Second style de la chaîne, mémorisé à partir de 3 vidéos de référence : **`STYLE_NUIT.md`** décrit tout
+(éclairage, décors, personnages, habillage, sous-titres, son). Moteur 2D Canvas dédié :
+
+```
+python3 director/nuit/build.py projects/nuit_demo            # → projects/nuit_demo/output/final_tiktok_video.mp4
+python3 director/nuit/build.py projects/nuit_demo --stills 2,10,20   # aperçus rapides
+```
+`direction.json` = liste de phrases ; chacune peut ouvrir un décor (`scene` : `street` / `room` / `lockers`,
+teinte `warm` / `pink`, horloge, canapé, personnages), animer les personnages (`act` : pose, expression,
+déplacement, cœur sur la poitrine) et afficher l'habillage (`ui` : `title`, `card`, `tag`, `phone`, `stamp`,
+`bubble`, `icon`, `xmark`, `heart`, `signs`, `chart`, `thought`, `endcard`), calé sur un mot prononcé.
+Sans `input/voiceover.*` + `input/timings.json`, une voix française est synthétisée localement (espeak-ng).
+
 ## Ce que fait le pipeline
 
 | Étape | Fichier | Rôle |
