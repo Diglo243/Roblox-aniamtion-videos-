@@ -392,12 +392,12 @@
       "x": 540,
       "y": 330,
       "w": 900,
-      "h": 230,
-      "text": "Pourquoi c'est horrible d'être l'aîné ?",
+      "h": 300,
+      "text": "Pourquoi c'est horrible\nd'être l'aîné ?",
       "color": "#fffaf0",
       "textColor": "#3a2a22",
       "border": "#3a2a22",
-      "size": 64
+      "size": 84
      }
     ]
    },
@@ -1145,7 +1145,7 @@
      {
       "kind": "symbol",
       "x": 540,
-      "y": 500,
+      "y": 640,
       "text": "PUNI",
       "size": 120
      }

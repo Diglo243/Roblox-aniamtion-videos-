@@ -32,7 +32,7 @@ C = cast(
     invite4=dict(LOOKS["ado_g"], shirt="#e0533b", glasses=True),
     moniteur=dict(LOOKS["papy"], hat=None, glasses=True, shirt="#8a8f9a"),
 )
-TITRE = {"kind": "sign", "x": 540, "y": 330, "w": 900, "h": 230, "text": "Pourquoi c'est horrible d'être l'aîné ?", "color": "#fffaf0", "textColor": "#3a2a22", "border": "#3a2a22", "size": 64}
+TITRE = {"kind": "sign", "x": 540, "y": 330, "w": 900, "h": 300, "text": "Pourquoi c'est horrible\nd'être l'aîné ?", "color": "#fffaf0", "textColor": "#3a2a22", "border": "#3a2a22", "size": 84}
 NIGHT = dict(time="night")
 
 
@@ -93,7 +93,7 @@ D = {"engine": "flat", "max_shot": 0, "cast": C, "sentences": [
     [parc([A("toi10", 300, emotion="neutral"), A("frere6", 720, 1090, emotion="joy", scale=0.9, z=6, action="cheer")]),
      dict(parc([A("toi10", 300, emotion="shock"), A("frere6", 760, 1500, emotion="cry", rot=80, noShadow=True, z=6)], still=True, flash=True), cut="la")],
     # 11 C'est toi qui es puni.
-    [salon([A("toi10", 540, emotion="cry")], [P("symbol", 540, 500, text="PUNI", size=120)], c=KID_CU(540, 1.9), **NIGHT)],
+    [salon([A("toi10", 540, emotion="cry")], [P("symbol", 540, 640, text="PUNI", size=120)], c=KID_CU(540, 1.9), **NIGHT)],
     # 12 Au collège, tu portes des vêtements neufs.
     [S("school_gate", [A("toi13", 540, emotion="proud", pose="hips")], [], MED(540, 1050, 1.3), fx=["sparkle"])],
     # 13 Un an plus tard, il porte les mêmes.

@@ -403,7 +403,8 @@ function drawProp(p, t) {
     case 'sign': {   // chalkboard sign / title card
       const w = p.w || 560, h = p.h || 200;
       rr(-w / 2, -h / 2, w, h, 12); fs(p.color || '#2f5d4a', 12, p.border || '#2a2a22');
-      fitText(p.text || '', 0, 4, p.size || 80, w - 60, p.textColor || '#f5f1e6', 800);
+      const L = String(p.text || '').split('\n'), lh = (p.size || 80) * 1.15;
+      L.forEach((t, i) => fitText(t, 0, 4 + (i - (L.length - 1) / 2) * lh, p.size || 80, w - 60, p.textColor || '#f5f1e6', 800));
       break;
     }
     case 'poster': {   // paper card with title + big number (LOYER 720 €)
