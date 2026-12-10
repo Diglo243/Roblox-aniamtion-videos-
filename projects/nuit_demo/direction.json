@@ -19,7 +19,7 @@
      {
       "id": "elle",
       "type": "girl",
-      "x": 705,
+      "x": 1260,
       "face": -1,
       "pose": "stand",
       "expr": "neutral",
@@ -44,6 +44,33 @@
      "on": "secondes",
      "off": "end"
     }
+   ],
+   "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "x": 705,
+     "dur": 1.6
+    },
+    {
+     "id": "lui",
+     "on": "te",
+     "pose": "wave",
+     "expr": "laugh",
+     "talk": "secondes"
+    },
+    {
+     "id": "lui",
+     "on": "secondes",
+     "pose": "phone",
+     "expr": "happy"
+    },
+    {
+     "id": "elle",
+     "on": "hasard",
+     "pose": "hip",
+     "expr": "smug"
+    }
    ]
   },
   {
@@ -54,6 +81,18 @@
      "on": "start",
      "pose": "chin",
      "expr": "think"
+    },
+    {
+     "id": "lui",
+     "on": "rien",
+     "pose": "phoneUp",
+     "expr": "neutral"
+    },
+    {
+     "id": "elle",
+     "on": "faire",
+     "pose": "shrug",
+     "expr": "bored"
     }
    ],
    "ui": [
@@ -82,7 +121,7 @@
     {
      "id": "elle",
      "on": "start",
-     "pose": "stand",
+     "pose": "shock",
      "expr": "shock"
     },
     {
@@ -91,6 +130,12 @@
      "pose": "chest",
      "expr": "shy",
      "heart": "end"
+    },
+    {
+     "id": "elle",
+     "on": "inverse",
+     "pose": "stand",
+     "expr": "happy"
     }
    ],
    "ui": [
@@ -139,6 +184,18 @@
      "sub": "Intéressé",
      "on": "téléphone",
      "off": "end"
+    }
+   ],
+   "act": [
+    {
+     "id": "lui",
+     "on": "intéresse",
+     "expr": "love"
+    },
+    {
+     "id": "lui",
+     "on": "jamais",
+     "expr": "happy"
     }
    ]
   },
@@ -193,6 +250,12 @@
     ]
    },
    "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "expr": "happy",
+     "talk": "attention"
+    },
     {
      "id": "elle",
      "on": "mot",
@@ -261,9 +324,22 @@
    "act": [
     {
      "id": "lui",
+     "on": "signe",
+     "pose": "wave",
+     "expr": "happy"
+    },
+    {
+     "id": "lui",
      "on": "questions",
      "pose": "shrug",
-     "expr": "laugh"
+     "expr": "laugh",
+     "talk": "end"
+    },
+    {
+     "id": "elle",
+     "on": "questions",
+     "pose": "chin",
+     "expr": "think"
     }
    ],
    "ui": [
@@ -303,6 +379,12 @@
      "on": "conversation",
      "expr": "shy",
      "pose": "shy"
+    },
+    {
+     "id": "elle",
+     "on": "jamais",
+     "expr": "laugh",
+     "talk": "end"
     }
    ],
    "ui": [
@@ -344,9 +426,15 @@
    "act": [
     {
      "id": "elle",
+     "on": "toujours",
+     "expr": "think"
+    },
+    {
+     "id": "elle",
      "on": "lui",
      "expr": "love",
-     "heart": "end"
+     "heart": "end",
+     "pose": "sitBack"
     }
    ],
    "ui": [
@@ -383,6 +471,12 @@
   {
    "text": "Mais si c'est toi qui réponds trop vite, tout peut basculer.",
    "act": [
+    {
+     "id": "elle",
+     "on": "start",
+     "pose": "sitPhone",
+     "expr": "neutral"
+    },
     {
      "id": "elle",
      "on": "vite",

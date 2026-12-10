@@ -184,9 +184,11 @@ def build(pdir, stills=None, workers=None):
         se = sc['t1']
         for a in s.get('act', []):
             ch = next(c for c in sc['chars'] if c['id'] == a['id'])
-            k = {kk: v for kk, v in a.items() if kk not in ('id', 'on')}
+            k = {kk: v for kk, v in a.items() if kk not in ('id', 'on', 'talk', 'heart')}
             k['t'] = R.t(a.get('on', 'start'))
             ch['keys'].append(k)
+            if 'talk' in a:
+                ch.setdefault('talk', []).append({'t0': k['t'], 't1': R.t(a['talk'], k['t'], se) if a['talk'] != True else s['t1']})
             if 'heart' in a:
                 ch.setdefault('heart', []).append({'t0': k['t'], 't1': R.t(a['heart'], k['t'], se) if a['heart'] != True else se})
         for e in s.get('ui', []):

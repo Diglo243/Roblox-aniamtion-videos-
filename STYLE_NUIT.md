@@ -29,18 +29,30 @@ Analysé sur 3 vidéos de référence TikTok (« Elle t'a donné son Insta ? » 
    **horloge murale** blanche (aiguilles qui tournent), **canapé** gris-bleu `#3b3e52` avec coussin.
 3. **Couloir à casiers** : rangée de casiers gris-bleu foncé avec aérations et poignées.
 
-## Personnages
-* Bonhommes **tout blancs** (`#f4f5f8`), fin contour sombre `#141724`, ombrage léger gris-lavande.
-* **Grosse tête ronde** (≈ 15 % de la hauteur du perso), visage minimaliste : petits yeux ovales noirs,
-  sourcils fins, petite bouche, joues roses quand content / gêné, yeux en cœur amoureux, yeux `^ ^` rieurs,
-  goutte de sueur bleue, clignements.
-* Membres = **gros traits arrondis** articulés (coude, genou), torse fin, pas de mains/pieds détaillés.
-* **Elle** : queue de cheval sur le côté + **nœud rouge** `#ff3d5a`, **robe blanche trapèze**.
-* Variantes : casquette rouge, lunettes rondes.
-* Accessoire roi : **le téléphone** (rectangle bleu lumineux `#4fb8ff` qui éclaire le visage).
-* Animation : respiration, balancement doux, transitions de pose souples (≈ 0,35 s), marche,
-  coucou, main au menton, main sur la hanche, épaules haussées, assis sur le canapé, cœur qui bat
-  sur la poitrine, tremblement de stress.
+## Personnages (vérifié en gros plan sur la référence)
+* Construction **« pantin découpé »** : chaque segment (bras, avant-bras, cuisse, mollet) est une **gélule
+  blanche séparée avec son propre contour noir** (~4–5 px en 1080), donc les **coudes et genoux montrent une
+  jointure**. Torse = rectangle blanc fin (≈ 40 px de large), un peu plus large aux épaules. Pas de mains ni de pieds.
+* Proportions (1080×1920, perso ≈ 575 px) : tête ronde Ø ≈ 160 px (≈ 28 % de la hauteur), contour ≈ 7 px,
+  posée sur le haut du torse sans cou ; torse ≈ 172 ; jambes 2×124 ; bras 96 + 92 ; membres ≈ 25 px.
+* **Blanc pur et plat** (`#ffffff`), membres arrière gris très clair `#e8e9ef`, contour `#15161d`. Aucun
+  dégradé ni teinte de lampe sur les personnages : ils doivent ressortir nets et lumineux.
+* Posture de repos en **léger déhanché** : genoux un peu rentrés, une jambe pliée, bras écartés du corps.
+* **Visage** : yeux ovales verticaux noirs bien espacés (≈ 58 px), **sourcils = petits traits épais** au-dessus,
+  petite bouche fine. Content : yeux `^ ^` + **joues = ovales GRIS foncé** (`#3b3d4a`, pas roses) ; rire :
+  bouche ouverte en D noire avec **langue rose** qui bouge ; amoureux : yeux en cœurs rouges + joues roses ;
+  choc : yeux plus grands, sourcils hauts, petite bouche en « o » ; inquiet : bouche ondulée + goutte bleue ;
+  blasé / agacé : paupières en traits ; triste : sourcils en accent, bouche à l'envers ; larmes.
+* **Elle** : **queue de cheval blanche en goutte** qui part de l'arrière-haut de la tête et pend sur le côté
+  (elle se balance), **bande noire épaisse de cheveux** sur l'arrière du crâne, **un seul pompon rouge** à la
+  racine, **robe trapèze courte** avec **fines bretelles**, les bras passent par-dessus la robe.
+* Variantes : casquette rouge à visière, lunettes rondes fines.
+* **Téléphone** : petit rectangle bleu clair dégradé très lumineux, halo bleu sur le visage.
+* **Animation** (jamais figée) : respiration, balancement continu du bassin et de la tête, **petit rebond de
+  réaction** à chaque changement d'expression ou de pose (avec léger dépassement), **bouche qui bouge**
+  quand le perso parle / rit, clignements, **marche** avec rebond et balancier des bras (entrées par le côté
+  de l'écran), coucou avec la main qui s'agite, cœur qui bat sur la poitrine. Les persos changent de geste
+  toutes les 1–2 secondes.
 
 ## Habillage (UI « motion design »)
 Police **Poppins** partout.

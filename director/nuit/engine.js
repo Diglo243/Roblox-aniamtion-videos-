@@ -104,7 +104,7 @@ function buildLight(sc) {
   // cone + halo + floor pool, pre-rendered (static)
   const L = layer(), c = L.getContext('2d'), tint = TINTS[sc.tint || 'warm'];
   const lx = sc.lampX ?? 540, ly = sc.lampY ?? 420, spread = sc.spread ?? 470;
-  c.save(); c.filter = 'blur(18px)';
+  c.save(); c.filter = 'blur(7px)';
   const cg = c.createLinearGradient(0, ly, 0, GROUND);
   cg.addColorStop(0, rgba(tint, 0.34)); cg.addColorStop(0.6, rgba(tint, 0.16)); cg.addColorStop(1, rgba(tint, 0.10));
   c.fillStyle = cg; c.beginPath();
@@ -184,44 +184,51 @@ function drawSofa(c, x, w, tint) {
 }
 
 // ---------- characters ----------
+// Paper-cut puppet like the references: every limb segment is its own white capsule with a crisp dark
+// outline (seams visible at elbows / knees), slim rectangular torso, big flat-white round head overlapping
+// the torso, no hands or feet. Flat colours, no tint: characters must read pure white and clear.
+const CW = '#ffffff', CB = '#e8e9ef', CI = '#15161d';
 const POSES = {
-  stand:     { lean: 0, head: 0, aF: [8, 4], aB: [-8, -4], lF: [3, -2], lB: [-3, 2] },
-  relax:     { lean: -2, head: 3, aF: [12, 10], aB: [-14, -18], lF: [8, -6], lB: [-4, 3] },
-  wave:      { lean: -2, head: -4, aF: [150, 25], aB: [-8, -4], lF: [3, -2], lB: [-3, 2], waveArm: 1 },
-  phone:     { lean: 2, head: 10, aF: [22, 125], aB: [-8, -4], lF: [3, -2], lB: [-3, 2], phone: 1 },
-  phoneUp:   { lean: 0, head: 2, aF: [40, 110], aB: [-8, -4], lF: [3, -2], lB: [-3, 2], phone: 1 },
-  give:      { lean: 4, head: 4, aF: [72, 8], aB: [-8, -4], lF: [6, -2], lB: [-5, 2], phone: 1 },
-  chin:      { lean: 0, head: -8, aF: [28, 150], aB: [-12, 60], lF: [3, -2], lB: [-3, 2] },
-  hip:       { lean: -3, head: 6, aF: [10, 6], aB: [-38, 95], lF: [10, -4], lB: [-4, 2] },
-  shrug:     { lean: 0, head: 10, aF: [48, 85], aB: [-48, -85], lF: [4, -2], lB: [-4, 2] },
-  point:     { lean: 2, head: 0, aF: [88, 0], aB: [-8, -4], lF: [4, -2], lB: [-4, 2] },
-  excited:   { lean: -4, head: -8, aF: [155, 15], aB: [-155, -15], lF: [6, -2], lB: [-6, 2] },
-  sad:       { lean: 8, head: 18, aF: [3, 2], aB: [-3, -2], lF: [2, -1], lB: [-2, 1] },
-  chest:     { lean: -2, head: 5, aF: [18, 135], aB: [-8, -4], lF: [3, -2], lB: [-3, 2] },
-  facepalm:  { lean: 6, head: 16, aF: [22, 168], aB: [-6, -3], lF: [3, -2], lB: [-3, 2] },
-  shy:       { lean: 4, head: 14, aF: [-16, 40], aB: [16, -40], lF: [6, -10], lB: [-6, 10] },
-  sit:       { sit: 1, lean: -6, head: 4, aF: [40, 50], aB: [30, 45], lF: [94, -94], lB: [86, -86] },
-  sitPhone:  { sit: 1, lean: 2, head: 14, aF: [26, 128], aB: [34, 48], lF: [94, -94], lB: [86, -86], phone: 1 },
-  sitSlump:  { sit: 1, lean: 14, head: 22, aF: [32, 58], aB: [26, 52], lF: [94, -94], lB: [86, -86] },
+  stand:     { lean: 0, head: 0, aF: [7, 6], aB: [-6, -5], lF: [4, -9], lB: [-2, 6] },
+  relax:     { lean: -2, head: 4, aF: [10, 14], aB: [-10, -12], lF: [9, -14], lB: [-3, 4] },
+  wave:      { lean: -3, head: -5, aF: [132, 36], aB: [-6, -5], lF: [5, -10], lB: [-2, 6], waveArm: 1 },
+  phone:     { lean: 2, head: 9, aF: [18, 128], aB: [-6, -5], lF: [4, -9], lB: [-2, 6], phone: 1 },
+  phoneUp:   { lean: 0, head: 0, aF: [42, 105], aB: [-6, -5], lF: [4, -9], lB: [-2, 6], phone: 1 },
+  give:      { lean: 5, head: 4, aF: [70, 14], aB: [-6, -5], lF: [6, -9], lB: [-4, 6], phone: 1 },
+  reach:     { lean: 5, head: 4, aF: [70, 14], aB: [-6, -5], lF: [6, -9], lB: [-4, 6] },
+  chin:      { lean: -1, head: -8, aF: [22, 152], aB: [-4, 70], lF: [4, -9], lB: [-2, 6] },
+  hip:       { lean: -3, head: 7, aF: [8, 10], aB: [-36, 96], lF: [11, -14], lB: [-3, 4] },
+  shrug:     { lean: 0, head: 10, aF: [44, 88], aB: [-44, -88], lF: [4, -9], lB: [-2, 6] },
+  point:     { lean: 3, head: 0, aF: [86, 2], aB: [-6, -5], lF: [5, -9], lB: [-3, 6] },
+  excited:   { lean: -4, head: -8, aF: [160, 10], aB: [-160, -10], lF: [7, -6], lB: [-7, 6] },
+  sad:       { lean: 9, head: 20, aF: [2, 3], aB: [-2, -3], lF: [3, -6], lB: [-1, 4] },
+  chest:     { lean: -2, head: 6, aF: [16, 138], aB: [-6, -5], lF: [6, -12], lB: [-2, 6] },
+  shock:     { lean: -6, head: -6, aF: [24, 132], aB: [-14, -20], lF: [3, -4], lB: [-5, 4] },
+  facepalm:  { lean: 7, head: 17, aF: [20, 168], aB: [-5, -4], lF: [4, -9], lB: [-2, 6] },
+  shy:       { lean: 4, head: 14, aF: [-10, 36], aB: [12, -34], lF: [10, -18], lB: [-8, 14] },
+  sit:       { sit: 1, lean: -6, head: 4, aF: [38, 52], aB: [30, 46], lF: [92, -90], lB: [86, -86] },
+  sitPhone:  { sit: 1, lean: 3, head: 13, aF: [24, 130], aB: [32, 50], lF: [92, -90], lB: [86, -86], phone: 1 },
+  sitSlump:  { sit: 1, lean: 15, head: 22, aF: [32, 58], aB: [26, 52], lF: [92, -90], lB: [86, -86] },
   sitBack:   { sit: 1, lean: -14, head: -6, aF: [150, 165], aB: [-30, -30], lF: [92, -60], lB: [84, -84] },
 };
-const LEN = { thigh: 132, shin: 132, torso: 150, upper: 104, lower: 100, head: 78 };
+const LEN = { thigh: 124, shin: 124, torso: 172, upper: 96, lower: 92, R: 80 };
+const LW = 25, OL = 4.6;   // limb width, outline thickness
 function poseAt(ch, t) {
-  // interpolate between keyed poses (0.35 s blend)
   let cur = POSES[ch.pose || 'stand'], prev = cur, k = 1;
-  let px = ch.x, x = ch.x, mv = null, face = ch.face ?? 1, expr = ch.expr || 'neutral';
+  let x = ch.x, mv = null, face = ch.face ?? 1, expr = ch.expr || 'neutral', react = -9;
   for (const key of ch.keys || []) {
     if (key.t > t) break;
-    if (key.pose) { prev = blend(prev, cur, k); cur = POSES[key.pose]; k = clamp((t - key.t) / 0.35); }
-    if (key.expr) expr = key.expr;
+    if (key.pose && POSES[key.pose] !== cur) { prev = blend(prev, cur, k); cur = POSES[key.pose]; k = clamp((t - key.t) / 0.32); react = key.t; }
+    if (key.expr && key.expr !== expr) { expr = key.expr; react = key.t; }
     if (key.face !== undefined) face = key.face;
-    if (key.x !== undefined) { mv = { x0: x, x1: key.x, t0: key.t, t1: key.t + (key.dur ?? Math.abs(key.x - x) / 260) }; x = key.x; }
+    if (key.x !== undefined) { mv = { x0: x, x1: key.x, t0: key.t, t1: key.t + (key.dur ?? Math.abs(key.x - x) / 240) }; x = key.x; }
   }
-  if (k < 1) k = ease(k);
+  if (k < 1) k = backOut(k) * 0.35 + ease(k) * 0.65;   // slight overshoot, like the references' rig
   const p = blend(prev, cur, k);
   let walking = 0, cx = x;
-  if (mv && t < mv.t1) { const u = clamp((t - mv.t0) / (mv.t1 - mv.t0)); cx = lerp(mv.x0, mv.x1, ease(u)); walking = Math.sin(u * Math.PI); }
-  return { p, x: cx, face, expr, walking };
+  if (mv && t < mv.t1) { const u = clamp((t - mv.t0) / (mv.t1 - mv.t0)); cx = lerp(mv.x0, mv.x1, u); walking = Math.min(1, Math.min(u, 1 - u) * 8); }
+  const talking = (ch.talk || []).some(r => t >= r.t0 && t <= r.t1);
+  return { p, x: cx, face, expr, walking, talking, react: t - react };
 }
 function blend(a, b, k) {
   if (k >= 1) return b;
@@ -235,150 +242,192 @@ function blend(a, b, k) {
 function seg(x, y, ang, len, face) { const a = ang * Math.PI / 180; return [x + Math.sin(a) * len * face, y + Math.cos(a) * len]; }
 function skeleton(ch, t, st) {
   const { p, face, walking } = st;
-  const ph = (ch.phase || 0), breath = Math.sin(t * 2.1 + ph) * 3, sway = Math.sin(t * 1.1 + ph) * 1.6;
+  const ph = (ch.phase || 0);
+  const breath = Math.sin(t * 2.0 + ph) * 2.2;
+  const sway = Math.sin(t * 1.15 + ph) * 1.8 + Math.sin(t * 0.53 + ph * 2) * 1.2;
   const s = ch.scale || 1;
-  const wl = walking ? Math.sin(t * 11 + ph) * 26 * walking : 0;
-  const sitDrop = (p.sit || 0) * (2 * LEN.thigh + 0 - 140 + 12);
-  const hip = [0, -(LEN.thigh + LEN.shin) + sitDrop - Math.abs(wl) * 0.15];
+  const cyc = t * 9.5 + ph, wl = walking ? Math.sin(cyc) * 24 * walking : 0;
+  // reaction hop: quick up-and-settle when pose / expression changes
+  const r = st.react, hop = r >= 0 && r < 0.42 ? Math.sin(r / 0.42 * Math.PI) * 16 * (1 - r / 0.42 * 0.4) : 0;
+  const bob = walking ? Math.abs(Math.cos(cyc)) * 9 * walking : 0;
+  const sitDrop = (p.sit || 0) * (LEN.thigh + LEN.shin - 156);
+  const hip = [Math.sin(t * 1.15 + ph) * 2.5 * (1 - (p.sit || 0)), -(LEN.thigh + LEN.shin - 6) + sitDrop - hop - bob + Math.abs(breath) * 0.3];
   const lean = p.lean + sway;
-  const neck = seg(hip[0], hip[1], 180 - lean, LEN.torso + breath * 0.5, face);
-  const shoulder = seg(hip[0], hip[1], 180 - lean, LEN.torso - 16 + breath * 0.5, face);
+  const neck = seg(hip[0], hip[1], 180 - lean, LEN.torso + breath * 0.6, face);
+  const shoulder = seg(hip[0], hip[1], 180 - lean, LEN.torso - 18 + breath * 0.6, face);
   const limb = (base, ang, l1, l2, add = [0, 0]) => {
     const j = seg(base[0], base[1], ang[0] + add[0], l1, face);
     const e = seg(j[0], j[1], ang[0] + ang[1] + add[0] + add[1], l2, face);
     return [base, j, e];
   };
-  const waveOsc = p.waveArm ? Math.sin(t * 9 + ph) * 22 * p.waveArm : 0;
-  const armSw = walking ? -wl * 0.8 : 0;
-  const aF = limb(shoulder, p.aF, LEN.upper, LEN.lower, [armSw, waveOsc]);
-  const aB = limb(shoulder, p.aB, LEN.upper, LEN.lower, [-armSw, 0]);
-  const lF = limb(hip, p.lF, LEN.thigh, LEN.shin, [wl, wl < 0 ? -wl * 1.2 : 0]);
-  const lB = limb(hip, p.lB, LEN.thigh, LEN.shin, [-wl, wl > 0 ? wl * 1.2 : 0]);
-  const hd = seg(neck[0], neck[1], 180 - lean - p.head * 0.3, LEN.head - 6, face);
-  return { s, hip, neck, shoulder, aF, aB, lF, lB, head: hd, headTilt: p.head * face, p };
+  const waveOsc = p.waveArm ? Math.sin(t * 10 + ph) * 24 * p.waveArm : 0;
+  const armSw = walking ? -wl * 0.7 : 0;
+  // hands lift a touch when reacting
+  const aF = limb(shoulder, p.aF, LEN.upper, LEN.lower, [armSw + hop * 0.6, waveOsc + hop * 0.8]);
+  const aB = limb(shoulder, p.aB, LEN.upper, LEN.lower, [-armSw - hop * 0.6, -hop * 0.8]);
+  const lF = limb(hip, p.lF, LEN.thigh, LEN.shin, [wl, wl < 0 ? -wl * 1.3 : 0]);
+  const lB = limb(hip, p.lB, LEN.thigh, LEN.shin, [-wl, wl > 0 ? wl * 1.3 : 0]);
+  const tilt = p.head + Math.sin(t * 0.9 + ph * 1.7) * 2.5 + (st.talking ? Math.sin(t * 7) * 2 : 0);
+  const hd = seg(neck[0], neck[1], 180 - lean * 0.6, LEN.R - 14, face);
+  return { s, hip, neck, shoulder, aF, aB, lF, lB, head: hd, headTilt: tilt * face, p };
 }
+function capsule(c, a, b, w, fill) {
+  c.lineCap = 'round';
+  c.strokeStyle = CI; c.lineWidth = w + OL * 2; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+  c.strokeStyle = fill; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+}
+function limbDraw(c, L, fill) { capsule(c, L[0], L[1], LW, fill); capsule(c, L[1], L[2], LW, fill); }
 function strokePath(c, pts, w, col) {
   c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round';
   c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.stroke();
 }
+function drawTorso(c, sk) {
+  // slim rounded rectangle, slightly wider at the shoulders
+  const [hx, hy] = sk.hip, [nx, ny] = sk.neck, ang = Math.atan2(nx - hx, -(ny - hy)), len = Math.hypot(nx - hx, ny - hy);
+  c.save(); c.translate(hx, hy); c.rotate(ang);
+  c.beginPath(); c.moveTo(-17, 8); c.lineTo(-20, -len); c.lineTo(20, -len); c.lineTo(17, 8); c.closePath();
+  c.lineJoin = 'round'; c.fillStyle = CW; c.strokeStyle = CI; c.lineWidth = OL * 2; c.stroke(); c.fill();
+  c.restore();
+}
 function drawCharacter(c, ch, t, st, opts = {}) {
-  const sk = skeleton(ch, t, st), face = st.face, girl = ch.type === 'girl';
+  const sk = skeleton(ch, t, st), girl = ch.type === 'girl';
   c.save(); c.translate(st.x, opts.groundY ?? GROUND); c.scale(sk.s, sk.s);
-  const LW = 20, OW = LW + 7;
-  const torso = [sk.hip, sk.neck];
-  // outline pass
-  for (const pth of [sk.lB, sk.lF, torso, sk.aB]) strokePath(c, pth, OW, INK);
-  strokePath(c, sk.lB, LW, SHADE); strokePath(c, sk.aB, LW, SHADE);
-  strokePath(c, sk.lF, LW, WHITE); strokePath(c, torso, LW - 1, WHITE);
-  if (girl) drawDress(c, sk, face);
-  // head
-  drawHead(c, ch, t, st, sk);
-  strokePath(c, sk.aF, OW, INK); strokePath(c, sk.aF, LW, WHITE);
-  if (sk.p.phone > 0.5 || ch.phoneAlways) drawPhoneProp(c, sk.aF[2], face, t, ch);
-  if (st.heart) drawChestHeart(c, sk, t);
+  // back side first (very light grey to separate depth, like the references)
+  limbDraw(c, sk.lB, CB);
+  limbDraw(c, sk.aB, CB);
+  limbDraw(c, sk.lF, CW);
+  drawTorso(c, sk);
+  if (girl) drawDress(c, sk, st.face);
+  if (ch.chestHeart !== false && st.heart) drawChestHeart(c, sk, t);
+  const raised = sk.aF[2][1] < sk.neck[1] - 30;     // hand above shoulder -> draw arm over head
+  if (!raised) { drawHead(c, ch, t, st, sk); limbDraw(c, sk.aF, CW); }
+  else { limbDraw(c, sk.aF, CW); drawHead(c, ch, t, st, sk); }
+  if (sk.p.phone > 0.5 || ch.phoneAlways) drawPhoneProp(c, sk.aF[2], st.face, t, ch);
   c.restore();
 }
 function drawDress(c, sk, face) {
   const [nx, ny] = sk.neck, [hx, hy] = sk.hip;
-  const top = [lerp(nx, hx, 0.18), lerp(ny, hy, 0.18)];
-  c.fillStyle = WHITE; c.strokeStyle = INK; c.lineWidth = 6; c.lineJoin = 'round';
+  const top = [lerp(nx, hx, 0.30), lerp(ny, hy, 0.30)];
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  // straps
+  c.strokeStyle = CI; c.lineWidth = 3.5;
+  for (const dx of [-15, 15]) { c.beginPath(); c.moveTo(nx + dx, ny + 4); c.lineTo(top[0] + dx * 1.3, top[1]); c.stroke(); }
+  c.fillStyle = CW; c.strokeStyle = CI; c.lineWidth = OL * 1.6;
   c.beginPath();
-  c.moveTo(top[0] - 24, top[1]); c.lineTo(top[0] + 24, top[1]);
-  c.lineTo(hx + 78, hy + 62); c.quadraticCurveTo(hx, hy + 74, hx - 78, hy + 62); c.closePath();
-  c.fill(); c.stroke();
+  c.moveTo(top[0] - 26, top[1]); c.lineTo(top[0] + 26, top[1]);
+  c.lineTo(hx + 72, hy + 46); c.lineTo(hx - 72, hy + 46); c.closePath();
+  c.stroke(); c.fill();
 }
 function drawHead(c, ch, t, st, sk) {
-  const [hx, hy] = sk.head, R = 78, face = st.face, girl = ch.type === 'girl';
+  const [hx, hy] = sk.head, R = LEN.R, face = st.face, girl = ch.type === 'girl';
   c.save(); c.translate(hx, hy); c.rotate(sk.headTilt * Math.PI / 180 * 0.6);
-  if (girl) { // ponytail behind
-    c.fillStyle = WHITE; c.strokeStyle = INK; c.lineWidth = 6;
-    c.beginPath(); c.moveTo(-face * 52, -50);
-    c.bezierCurveTo(-face * 120, -40, -face * 118, 40, -face * 92, 86 + Math.sin(t * 3 + (ch.phase || 0)) * 4);
-    c.bezierCurveTo(-face * 96, 30, -face * 80, -10, -face * 62, -12); c.closePath(); c.fill(); c.stroke();
+  if (girl) {
+    // ponytail: white teardrop hanging from the back-top of the head
+    const sw = Math.sin(t * 2.6 + (ch.phase || 0)) * 5 + (st.walking ? Math.sin(t * 9.5) * 7 : 0);
+    c.fillStyle = CW; c.strokeStyle = CI; c.lineWidth = OL * 1.7; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(-face * 50, -60);
+    c.bezierCurveTo(-face * 112, -58, -face * 120, 20, -face * (96 + sw * 0.3), 92 + sw);
+    c.bezierCurveTo(-face * 84, 40, -face * 74, 0, -face * 66, -24); c.closePath(); c.stroke(); c.fill();
   }
-  c.fillStyle = WHITE; c.strokeStyle = INK; c.lineWidth = 7;
+  c.fillStyle = CW; c.strokeStyle = CI; c.lineWidth = 7.5;
   c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.fill(); c.stroke();
-  // subtle shading
-  const sg = c.createRadialGradient(face * 22, -26, 10, 0, 0, R);
-  sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(160,165,190,0.22)');
-  c.fillStyle = sg; c.beginPath(); c.arc(0, 0, R - 3, 0, Math.PI * 2); c.fill();
-  if (girl) { // red bow
-    c.fillStyle = RED; c.beginPath(); c.arc(-face * 40, -64, 12, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.arc(-face * 58, -60, 9, 0, Math.PI * 2); c.fill();
+  if (girl) {
+    // hairline: thick dark band on the back-top of the head
+    c.strokeStyle = CI; c.lineWidth = 13; c.lineCap = 'round';
+    c.beginPath(); face > 0 ? c.arc(0, 0, R - 2, Math.PI * 1.05, Math.PI * 1.55) : c.arc(0, 0, R - 2, Math.PI * 1.45, Math.PI * 1.95); c.stroke();
+    c.fillStyle = RED; c.beginPath(); c.arc(-face * 52, -60, 13, 0, Math.PI * 2); c.fill();
   }
   if (ch.cap) {
-    c.fillStyle = ch.cap; c.strokeStyle = INK; c.lineWidth = 6;
-    c.beginPath(); c.arc(0, -8, R + 2, Math.PI * 1.05, Math.PI * 1.95); c.closePath(); c.fill(); c.stroke();
-    rr(c, face > 0 ? 10 : -98, -30, 88, 18, 9); c.fill(); c.stroke();
+    c.fillStyle = ch.cap; c.strokeStyle = CI; c.lineWidth = 6; c.lineJoin = 'round';
+    c.beginPath(); c.arc(0, -6, R + 1, Math.PI * 1.02, Math.PI * 1.98); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(face * 20, -14); c.lineTo(face * 102, -20); c.lineTo(face * 100, -4); c.lineTo(face * 20, -2); c.closePath(); c.fill(); c.stroke();
   }
-  drawFace(c, st.expr, t, ch, face);
+  drawFace(c, st, t, ch, face);
   if (ch.glasses) {
-    c.strokeStyle = INK; c.lineWidth = 5;
-    for (const ex of [-22, 26]) { c.beginPath(); c.arc(ex + face * 10, 0, 19, 0, Math.PI * 2); c.stroke(); }
-    c.beginPath(); c.moveTo(-3 + face * 10, 0); c.lineTo(7 + face * 10, 0); c.stroke();
+    c.strokeStyle = CI; c.lineWidth = 4.5; const ox = face * 10;
+    for (const ex of [-29, 29]) { c.beginPath(); c.arc(ex + ox, -2, 21, 0, Math.PI * 2); c.stroke(); }
+    c.beginPath(); c.moveTo(-8 + ox, -4); c.lineTo(8 + ox, -4); c.stroke();
   }
   c.restore();
 }
-function drawFace(c, expr, t, ch, face) {
-  const ox = face * 12, ph = ch.phase || 0;
-  const bl = ((t + ph * 1.3) % 3.4) < 0.12 ? 0.12 : 1;
-  c.fillStyle = INK; c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 5;
-  const eyes = (sy = 1, sz = 1) => { for (const ex of [-22, 26]) { c.beginPath(); c.ellipse(ex + ox, 0, 6.5 * sz, 9 * sy * sz * bl, 0, 0, Math.PI * 2); c.fill(); } };
-  const arcEyes = () => { for (const ex of [-22, 26]) { c.beginPath(); c.arc(ex + ox, 4, 10, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); } };
-  const brows = (inner, outer, y = -24) => { for (const [ex, sd] of [[-22, -1], [26, 1]]) { c.beginPath(); c.moveTo(ex + ox + sd * 13, y + outer); c.lineTo(ex + ox - sd * 7, y + inner); c.stroke(); } };
-  const blush = (a = 0.55) => { c.fillStyle = `rgba(255,120,150,${a})`; for (const ex of [-40, 44]) { c.beginPath(); c.ellipse(ex + ox, 24, 13, 7, 0, 0, Math.PI * 2); c.fill(); } c.fillStyle = INK; };
+function drawFace(c, st, t, ch, face) {
+  const expr = st.expr, ox = face * 10, ph = ch.phase || 0, girl = ch.type === 'girl';
+  const cyc = (t + ph * 1.37) % 3.6, bl = cyc < 0.11 ? 0.1 : 1;
+  const E = 29;                                            // half eye spacing
+  const talk = st.talking ? (0.25 + 0.75 * Math.abs(Math.sin(t * 13 + ph))) : 0;
+  c.fillStyle = CI; c.strokeStyle = CI; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 5.5;
+  const eyes = (sy = 1, sz = 1, dy = 0, look = 0) => { for (const ex of [-E, E]) { c.beginPath(); c.ellipse(ex + ox + look, -2 + dy, 7 * sz, 10 * sy * sz * bl, 0, 0, Math.PI * 2); c.fill(); } };
+  const happyEyes = () => { c.lineWidth = 5.5; for (const ex of [-E, E]) { c.beginPath(); c.arc(ex + ox, 4, 11, Math.PI * 1.18, Math.PI * 1.82); c.stroke(); } };
+  const lidEyes = (y = 0) => { c.lineWidth = 5.5; for (const ex of [-E, E]) { c.beginPath(); c.moveTo(ex + ox - 10, y); c.lineTo(ex + ox + 10, y); c.stroke(); } };
+  // brows: inner/outer heights (negative = up)
+  const brows = (inner, outer, y = -30, len = 13) => { c.lineWidth = 5; for (const sd of [-1, 1]) { const ex = sd * E + ox; c.beginPath(); c.moveTo(ex + sd * len, y + outer); c.lineTo(ex - sd * len * 0.7, y + inner); c.stroke(); } };
+  const blush = (col = '#3b3d4a', a = 1) => { c.save(); c.globalAlpha = a; c.fillStyle = col; for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * (E + 16) + ox, 20, 12, 7.5, 0, 0, Math.PI * 2); c.fill(); } c.restore(); };
+  const openMouth = (w = 18, h = 16, y = 26) => {
+    c.fillStyle = CI; c.beginPath(); c.moveTo(ox - w, y); c.quadraticCurveTo(ox, y + 2, ox + w, y); c.quadraticCurveTo(ox + w * 0.8, y + h * 1.6, ox, y + h * 1.4); c.quadraticCurveTo(ox - w * 0.8, y + h * 1.6, ox - w, y); c.fill();
+    c.fillStyle = '#ff6f8e'; c.beginPath(); c.ellipse(ox, y + h * 1.05, w * 0.5, h * 0.35, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = CI;
+  };
   const mouth = (kind) => {
-    c.beginPath();
-    if (kind === 'smile') c.arc(ox + 2, 22, 15, Math.PI * 0.15, Math.PI * 0.85);
-    else if (kind === 'big') { c.arc(ox + 2, 20, 20, 0, Math.PI); c.closePath(); c.fill(); c.fillStyle = '#ff7f98'; c.beginPath(); c.arc(ox + 2, 33, 9, Math.PI, 0); c.fill(); c.fillStyle = INK; return; }
-    else if (kind === 'frown') c.arc(ox + 2, 44, 15, Math.PI * 1.2, Math.PI * 1.8);
-    else if (kind === 'o') { c.ellipse(ox + 2, 32, 8, 11, 0, 0, Math.PI * 2); c.fill(); return; }
-    else if (kind === 'flat') { c.moveTo(ox - 10, 32); c.lineTo(ox + 14, 32); }
-    else if (kind === 'wavy') { c.moveTo(ox - 14, 33); c.quadraticCurveTo(ox - 7, 26, ox, 33); c.quadraticCurveTo(ox + 7, 40, ox + 14, 33); }
-    else if (kind === 'smirk') { c.moveTo(ox - 10, 30); c.quadraticCurveTo(ox + 6, 34, ox + 18, 22); }
+    if (talk > 0 && kind !== 'o' && kind !== 'big') { openMouth(13 + talk * 3, 4 + talk * 9, 24); return; }
+    c.lineWidth = 5; c.beginPath();
+    if (kind === 'smile') c.arc(ox, 14, 15, Math.PI * 0.2, Math.PI * 0.8);
+    else if (kind === 'big') { openMouth(19, 14 + Math.abs(Math.sin(t * 11)) * 5, 22); return; }
+    else if (kind === 'frown') c.arc(ox, 44, 14, Math.PI * 1.22, Math.PI * 1.78);
+    else if (kind === 'o') { c.ellipse(ox, 32, 7, 9, 0, 0, Math.PI * 2); c.fill(); return; }
+    else if (kind === 'flat') { c.moveTo(ox - 11, 30); c.lineTo(ox + 11, 30); }
+    else if (kind === 'wavy') { c.moveTo(ox - 15, 32); c.quadraticCurveTo(ox - 8, 25, ox, 32); c.quadraticCurveTo(ox + 8, 39, ox + 15, 32); }
+    else if (kind === 'smirk') { c.moveTo(ox - 12, 30); c.quadraticCurveTo(ox + 4, 34, ox + 16, 23); }
     c.stroke();
   };
-  const heartEye = (x, y, s) => { c.fillStyle = RED; c.beginPath(); c.moveTo(x, y + 8 * s); c.bezierCurveTo(x - 16 * s, y - 4 * s, x - 8 * s, y - 16 * s, x, y - 6 * s); c.bezierCurveTo(x + 8 * s, y - 16 * s, x + 16 * s, y - 4 * s, x, y + 8 * s); c.fill(); c.fillStyle = INK; };
+  const heartEye = (x, y, s) => { c.fillStyle = RED; heartPath(c, x, y, 13 * s); c.fill(); c.fillStyle = CI; };
   switch (expr) {
-    case 'happy': arcEyes(); mouth('smile'); blush(0.5); break;
-    case 'laugh': arcEyes(); mouth('big'); blush(0.6); break;
-    case 'love': { const s = 1.1 + Math.sin(t * 8) * 0.1; heartEye(-22 + ox, 2, s); heartEye(26 + ox, 2, s); mouth('smile'); blush(0.7); break; }
-    case 'sad': eyes(0.9); brows(-6, 4); mouth('frown'); break;
-    case 'worried': eyes(1); brows(-7, 3); mouth('wavy'); drawSweat(c, ox, t); break;
-    case 'shock': eyes(1.25, 1.1); brows(-10, -8, -30); mouth('o'); break;
-    case 'smug': c.lineWidth = 5; for (const ex of [-22, 26]) { c.beginPath(); c.moveTo(ex + ox - 9, 2); c.lineTo(ex + ox + 9, 2); c.stroke(); } brows(-2, -6); mouth('smirk'); break;
-    case 'annoyed': for (const ex of [-22, 26]) { c.beginPath(); c.ellipse(ex + ox, 3, 6.5, 6 * bl, 0, 0, Math.PI * 2); c.fill(); } brows(4, -4); mouth('flat'); break;
-    case 'shy': c.lineWidth = 5; for (const ex of [-22, 26]) { c.beginPath(); c.moveTo(ex + ox - 8, 4); c.lineTo(ex + ox + 8, 4); c.stroke(); } mouth('smile'); blush(0.8); break;
-    case 'think': for (const ex of [-22, 26]) { c.beginPath(); c.ellipse(ex + ox + face * 4, -5, 6.5, 9 * bl, 0, 0, Math.PI * 2); c.fill(); } mouth('flat'); break;
-    default: eyes(); mouth('smile');
+    case 'happy': happyEyes(); brows(-2, -2, -34); mouth('smile'); if (!girl) blush(); break;
+    case 'laugh': happyEyes(); brows(-4, -4, -36); mouth('big'); blush(); break;
+    case 'love': { const s = 1.15 + Math.sin(t * 8) * 0.12; heartEye(-E + ox, 0, s); heartEye(E + ox, 0, s); mouth('smile'); blush('#ff7c99', 0.75); break; }
+    case 'sad': eyes(0.9, 1, 4); brows(-9, 3, -28); mouth('frown'); break;
+    case 'cry': eyes(0.8, 1, 4); brows(-9, 3, -28); mouth('frown'); drawTears(c, ox, E, t); break;
+    case 'worried': eyes(1, 1, 2); brows(-8, 2); mouth('wavy'); drawSweat(c, ox, t); break;
+    case 'shock': eyes(1.15, 1.08, -2); brows(-6, -6, -40); mouth('o'); break;
+    case 'smug': lidEyes(2); brows(0, -6); mouth('smirk'); break;
+    case 'annoyed': lidEyes(4); brows(6, -2, -26); mouth('flat'); break;
+    case 'shy': happyEyes(); brows(-6, 0, -32); mouth('smile'); blush(girl ? '#ff8fa8' : '#3b3d4a', girl ? 0.8 : 1); break;
+    case 'think': eyes(1, 1, -6, face * 6); brows(-2, 4, -36); mouth('flat'); break;
+    case 'bored': lidEyes(6); brows(2, 2, -26); mouth('flat'); break;
+    case 'confident': eyes(1, 1, 0); brows(2, -6, -32); mouth('smirk'); break;
+    default: eyes(); brows(0, 0, -32); mouth('smile');
   }
 }
+function drawTears(c, ox, E, t) {
+  c.fillStyle = '#7cc6ff';
+  for (const sd of [-1, 1]) { const y = 14 + ((t * 60 + sd * 13) % 46); c.beginPath(); c.ellipse(sd * E + ox, y, 5, 8, 0, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = CI;
+}
 function drawSweat(c, ox, t) {
-  const y = -30 + ((t * 30) % 20);
-  c.save(); c.fillStyle = '#7cc6ff'; c.beginPath(); c.moveTo(66 + ox * 0.2, y - 18); c.quadraticCurveTo(80, y + 4, 66, y + 6); c.quadraticCurveTo(52, y + 4, 66, y - 18); c.fill(); c.restore();
-  c.fillStyle = INK;
+  const y = -40 + ((t * 26) % 22);
+  c.save(); c.fillStyle = '#6fc2ff'; c.beginPath(); c.moveTo(72, y - 20); c.quadraticCurveTo(86, y + 2, 72, y + 6); c.quadraticCurveTo(58, y + 2, 72, y - 20); c.fill(); c.restore();
+  c.fillStyle = CI;
 }
 function drawPhoneProp(c, hand, face, t, ch) {
   const [x, y] = hand;
-  c.save(); c.translate(x + face * 4, y - 12); c.rotate(face * 0.18);
-  const g = c.createRadialGradient(0, 0, 0, 0, 0, 120); g.addColorStop(0, 'rgba(90,170,255,0.30)'); g.addColorStop(1, 'rgba(90,170,255,0)');
-  c.fillStyle = g; c.fillRect(-120, -120, 240, 240);
-  c.shadowColor = 'rgba(90,180,255,0.9)'; c.shadowBlur = 24;
-  rr(c, -15, -30, 30, 56, 7); c.fillStyle = '#7fd0ff'; c.fill(); c.shadowBlur = 0;
-  c.strokeStyle = '#1b5d9a'; c.lineWidth = 3; c.stroke();
+  c.save(); c.translate(x + face * 2, y - 16); c.rotate(face * 0.12);
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, 130); g.addColorStop(0, 'rgba(90,175,255,0.32)'); g.addColorStop(1, 'rgba(90,175,255,0)');
+  c.fillStyle = g; c.fillRect(-130, -130, 260, 260);
+  c.shadowColor = 'rgba(100,185,255,1)'; c.shadowBlur = 26;
+  const pg = c.createLinearGradient(0, -32, 0, 30); pg.addColorStop(0, '#9fdcff'); pg.addColorStop(1, '#4da8f5');
+  rr(c, -16, -32, 32, 60, 7); c.fillStyle = pg; c.fill(); c.shadowBlur = 0;
   c.restore();
 }
 function drawChestHeart(c, sk, t) {
-  const [x, y] = [lerp(sk.hip[0], sk.neck[0], 0.75), lerp(sk.hip[1], sk.neck[1], 0.75)];
-  const s = 1 + Math.max(0, Math.sin(t * 7)) * 0.25;
-  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = 'rgba(255,80,120,0.9)'; c.shadowBlur = 22;
-  heartPath(c, 0, 0, 19); c.fillStyle = '#ff5c82'; c.fill(); c.restore();
+  const [x, y] = [lerp(sk.hip[0], sk.neck[0], 0.72), lerp(sk.hip[1], sk.neck[1], 0.72)];
+  const s = 1 + Math.max(0, Math.sin(t * 7)) * 0.22;
+  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = 'rgba(255,70,110,1)'; c.shadowBlur = 26;
+  heartPath(c, 0, 0, 20); c.fillStyle = '#ff5c82'; c.fill(); c.restore();
 }
 function heartPath(c, x, y, r) {
   c.beginPath(); c.moveTo(x, y + r * 0.9);
   c.bezierCurveTo(x - r * 1.5, y - r * 0.1, x - r * 0.75, y - r * 1.25, x, y - r * 0.45);
   c.bezierCurveTo(x + r * 0.75, y - r * 1.25, x + r * 1.5, y - r * 0.1, x, y + r * 0.9); c.closePath();
 }
+
 function headPos(sc, id, t) {
   const ch = sc.chars.find(c => c.id === id); if (!ch) return [540, 700];
   const st = poseAt(ch, t), sk = skeleton(ch, t, st), s = sk.s;
@@ -641,9 +690,7 @@ function renderAt(t) {
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   ctx.drawImage(actorsLayer, 0, 0);
   // light wash on actors (lamp tint)
-  ctx.globalAlpha = lamp * 0.05; ctx.globalCompositeOperation = 'multiply';
-  ctx.fillStyle = rgba(TINTS[sc.tint || 'warm'], 1); ctx.fillRect(0, 0, W, GROUND); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-  if (lamp > 0.05) { ctx.globalAlpha = lamp; drawDust(ctx, sc, t); ctx.globalAlpha = 1; }
+    if (lamp > 0.05) { ctx.globalAlpha = lamp; drawDust(ctx, sc, t); ctx.globalAlpha = 1; }
   // darkness when lamp is off
   if (lamp < 1) { ctx.fillStyle = `rgba(0,0,3,${(1 - lamp) * 0.72})`; ctx.fillRect(0, 0, W, H); }
   ctx.restore();
