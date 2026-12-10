@@ -132,6 +132,10 @@ function drawSymbol(c, kind, t, size = 90, color) {
   else if (kind === 'check') { const s = size / 90; c.scale(s, s); for (const [w, col] of [[26, OL], [14, color || '#3ccf6e']]) line(c, [[-34, 0], [-8, 26], [38, -30]], w, col); }
   else if (kind === 'cross') { const s = size / 90; c.scale(s, s); for (const [w, col] of [[26, OL], [14, color || '#ff4d4d']]) { line(c, [[-30, -30], [30, 30]], w, col); line(c, [[30, -30], [-30, 30]], w, col); } }
   else if (kind === 'bolt') { const s = size / 90; c.scale(s, s); c.rotate(Math.sin(t * 8) * 0.06); poly(c, [[-6, -50], [26, -50], [8, -10], [30, -10], [-18, 52], [-4, 6], [-26, 6]], color || '#ffd23f', 6); }
+  else if (kind === 'cloud') { const s = size / 90; c.scale(s, s); c.translate(0, -Math.sin(t * 6) * 6);
+    c.strokeStyle = '#7fd0ff'; c.lineWidth = 6; c.lineCap = 'round'; for (let i = 0; i < 4; i++) { const ph = (t * 2.2 + i * 0.27) % 1; c.beginPath(); c.moveTo(-36 + i * 24 - ph * 8, 28 + ph * 50); c.lineTo(-42 + i * 24 - ph * 8, 40 + ph * 50); c.stroke(); }
+    blob(c, [[-60, 20], [-66, -6], [-40, -30], [-10, -46], [26, -40], [52, -22], [64, 4], [50, 22]], color || '#8f98b5', 6);
+    poly(c, [[2, 6], [22, 6], [8, 30], [26, 30], [-6, 70], [2, 40], [-14, 40]], '#ffd23f', 4); }
   else if (kind === 'loop') { const s = size / 90; c.scale(s, s); c.rotate(t * 3); c.lineCap = 'round';
     for (const [w, col] of [[16, OL], [8, color || '#5ec8ff']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(0, 0, 34, 0.3, Math.PI * 1.75); c.stroke(); }
     poly(c, [[34 * Math.cos(0.3) - 16, 34 * Math.sin(0.3) - 2], [34 * Math.cos(0.3) + 16, 34 * Math.sin(0.3) - 2], [34 * Math.cos(0.3), 34 * Math.sin(0.3) + 20]].map(([x, y]) => [x, y - 6]), color || '#5ec8ff', 5); }
@@ -337,4 +341,61 @@ function drawWhiteboard(c, p, t) {
   (p.lines || []).forEach((s, i) => { const wa = p.writeAts ? p.writeAts[i] : (p.writeAt === undefined ? undefined : p.writeAt + i * 0.4); const k = wa === undefined ? 1 : clamp01((t - wa) / 0.4); if (k > 0) text(c, s.slice(0, Math.ceil(s.length * k)), 0, -h + 90 + i * 100, p.size || 64, ['#3e6fb5', '#e04848', '#2eb872'][i % 3], { weight: 900 }); });
   if (p.strike !== undefined && t > p.strike) { const k = clamp01((t - p.strike) / 0.3); line(c, [[-w * 0.4, -h + 90], [-w * 0.4 + w * 0.8 * k, -h + 90]], 12, '#e04848'); }
   if (p.brain) { c.save(); c.translate(0, -h * 0.42); blob(c, [[-120, 0], [-100, -80], [-20, -110], [60, -100], [120, -50], [115, 30], [40, 60], [-60, 55]], '#ffb8c8'); line(c, [[0, -100], [-10, -40], [10, 0], [0, 50]], 5); line(c, [[-70, -50], [-30, -30]], 5); line(c, [[50, -60], [80, -20]], 5); c.restore(); }
+}
+
+// ---- DA v2 props ------------------------------------------------------------------------------
+// vertical gauge (patience, stress...) whose level follows a track; green -> orange -> red
+function drawGauge(c, p, t, lt) {
+  const lv = clamp01(track(p.level, lt)); const w = 70, h = 300;
+  const col = lv > 0.55 ? '#46c86a' : lv > 0.25 ? '#ffb23f' : '#ff4d4d';
+  rect(c, -w / 2, -h, w, h, w / 2, '#2b3346', 7);
+  if (lv > 0.02) { c.save(); c.beginPath(); rrPath(c, -w / 2 + 9, -h + 9, w - 18, h - 18, (w - 18) / 2); c.clip(); c.fillStyle = col; const hh = (h - 18) * lv; c.fillRect(-w / 2, -9 - hh, w, hh + 2); c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-w / 2 + 16, -h, 10, h); c.restore(); }
+  if (p.label) text(c, p.label, 0, 34, 30, '#ffffff', { outline: 7, weight: 900 });
+}
+// glass that fills with water; overflows (splash drops) once level > 1
+function drawGlass(c, p, t, lt) {
+  const lv = track(p.level, lt); const w = 220, h = 300;
+  const shape = () => { c.beginPath(); c.moveTo(-w / 2, -h); c.lineTo(w / 2, -h); c.lineTo(w / 2 - 26, 0); c.lineTo(-w / 2 + 26, 0); c.closePath(); };
+  shape(); fillStroke(c, 'rgba(220,240,255,0.55)', 0);
+  c.save(); shape(); c.clip();
+  const hl = h * Math.min(1, lv) - 6; const wob = Math.sin(lt * 5) * 6;
+  c.fillStyle = '#5ec8ff'; c.beginPath(); c.moveTo(-w, -hl + wob); c.quadraticCurveTo(0, -hl - wob * 1.5, w, -hl + wob); c.lineTo(w, 10); c.lineTo(-w, 10); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(-w / 2 + 30, -h, 18, h); c.restore();
+  shape(); fillStroke(c, null, 7);
+  if (lv > 1) { const k = clamp01((lv - 1) * 4); for (const sd of [-1, 1]) { c.fillStyle = '#5ec8ff'; c.beginPath(); c.moveTo(sd * w / 2, -h); c.quadraticCurveTo(sd * (w / 2 + 30), -h + 40, sd * (w / 2 + 14), -h + 40 + 220 * k); c.lineTo(sd * (w / 2 + 2), -h + 40 + 200 * k); c.quadraticCurveTo(sd * (w / 2 + 10), -h + 30, sd * (w / 2 - 20), -h); c.fill(); }
+    for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.4; const r = 60 + 160 * k; ell(c, Math.cos(a) * r, -h + Math.sin(a) * r * 0.6, 12, 16, '#5ec8ff', 4); } }
+  if (p.dropAt !== undefined) { const u = (lt - p.dropAt) / 0.45; if (u > 0 && u < 1) { c.save(); c.translate(0, -h - 380 + 380 * easeIn(u)); drawSymbol(c, 'drop', 0, 110, '#5ec8ff'); c.restore(); } }
+}
+// grid of tiny people icons (a big sample: "310 adolescents")
+function drawCrowdGrid(c, p, t, lt) {
+  const cols = p.cols || 12, rows = p.rows || 14, gap = p.gap || 70, n = cols * rows;
+  const palette = ['#7b3fe4', '#2ec4a0', '#5ec8ff', '#ff7a1a', '#ff5d8f', '#ffd23f'];
+  const show = p.revealDur ? clamp01(lt / p.revealDur) : 1;
+  for (let i = 0; i < n * show; i++) {
+    const x = (i % cols - (cols - 1) / 2) * gap, y = (Math.floor(i / cols) - (rows - 1) / 2) * gap;
+    const col = palette[Math.floor(hash(i * 1.7) * palette.length)];
+    ell(c, x, y - 14, 13, 13, '#f2c9a0', 3); c.beginPath(); c.moveTo(x - 20, y + 22); c.quadraticCurveTo(x, y - 12, x + 20, y + 22); c.closePath(); fillStroke(c, col, 3);
+  }
+}
+// row of N day boxes ticked one after another
+function drawDays(c, p, t, lt) {
+  const n = p.n || 10, gap = p.gap || 92, t0 = p.tickFrom || 0, dt = p.tickEvery || 0.18;
+  for (let i = 0; i < n; i++) {
+    const x = (i - (n - 1) / 2) * gap; rect(c, x - 38, -38, 76, 76, 12, '#ffffff', 6);
+    text(c, String(i + 1), x, -62, 26, '#ffffff', { outline: 6, weight: 900 });
+    const u = (lt - t0 - i * dt) / 0.18; if (u > 0) { c.save(); c.translate(x, 0); c.scale(backOut(u) * 0.75, backOut(u) * 0.75); drawSymbol(c, 'check', 0, 90); c.restore(); }
+  }
+}
+function drawBackpack(c, p) {
+  const col = p.color || '#ff5d8f';
+  rect(c, -90, -190, 180, 190, 40, col, 6); rect(c, -60, -100, 120, 80, 18, shade(col, -0.12), 5);
+  c.beginPath(); c.arc(0, -190, 40, Math.PI, 0); c.lineWidth = 14; c.strokeStyle = OL; c.stroke(); c.lineWidth = 6; c.strokeStyle = shade(col, -0.2); c.stroke();
+  line(c, [[-60, -70], [60, -70]], 4);
+}
+// bedroom door that slams at slamAt (BAM)
+function drawDoor(c, p, t, lt) {
+  const w = 300, h = 600; rect(c, -w / 2 - 22, -h - 22, w + 44, h + 22, 8, '#ffffff', 6);
+  const u = p.slamAt === undefined ? 1 : clamp01((lt - p.slamAt + 0.18) / 0.18); const open = 1 - easeIn(u);
+  c.fillStyle = '#1d1a2e'; c.fillRect(-w / 2, -h, w, h);
+  c.save(); c.translate(-w / 2, 0); c.scale(1 - 0.75 * open, 1); rect(c, 0, -h, w, h, 6, p.color || '#c98a5a', 6); rect(c, 30, -h + 40, w - 60, 220, 8, null, 4); rect(c, 30, -h + 300, w - 60, 240, 8, null, 4); ell(c, w - 40, -h / 2, 16, 16, '#ffd23f', 4); c.restore();
 }

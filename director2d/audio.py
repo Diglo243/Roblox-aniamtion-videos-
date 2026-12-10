@@ -164,6 +164,19 @@ def effects_v2(tl):
                     add("bloop_up", t0 + 0.25, -27)
                 elif isinstance(lv, list) and len(lv) > 1 and lv[-1][1] < lv[0][1]:
                     add("bloop_down", t0 + 0.25, -28)
+            elif ty == "gauge":
+                lv = p.get("level")
+                if isinstance(lv, list) and len(lv) > 1:
+                    add("bloop_down" if lv[-1][1] < lv[0][1] else "bloop_up", t0 + lv[1][0] - 0.3 if lv[1][0] > 0.4 else t0 + 0.2, -28)
+            elif ty == "glass" and p.get("dropAt") is not None:
+                add("plink", t0 + p["dropAt"] + 0.42, -23)
+            elif ty == "door" and p.get("slamAt") is not None:
+                add("slam", t0 + p["slamAt"], -19)
+            elif ty == "days":
+                for i in range(p.get("n", 10)):
+                    add("tick", t0 + p.get("tickFrom", 0) + i * p.get("tickEvery", 0.18), -27)
+            elif ty == "crowdgrid":
+                add("sparkle", t0 + 0.05, -29)
             elif ty == "bigclock":
                 add("ticktock", t0 + 0.05, -31, dur=max(0.5, min(4.0, t1 - t0 - 0.1)))
             elif ty == "phonebuzz":
