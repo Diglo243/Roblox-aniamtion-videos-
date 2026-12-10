@@ -414,6 +414,45 @@ function drawTimeline(c, p, t, lt) {
   text(c, p.icon || '!', 0, -34, 60, '#ffffff', { outline: 6, weight: 900 }); c.restore();
 }
 // TV / monitor replaying a scene (laughing heads + replay arrow)
+// big phone showing a DM conversation; msgs: [[t, 'L'|'R', text, (kind)]] where kind 'video' draws a play thumbnail
+function drawChat(c, p, t, lt) {
+  const w = p.w || 420, h = p.h || 760;
+  rect(c, -w / 2 - 18, -h - 18, w + 36, h + 36, 56, '#2b2550', 7);
+  c.save(); c.beginPath(); rrPath(c, -w / 2, -h, w, h, 42); c.clip();
+  c.fillStyle = p.bg || '#f4efff'; c.fillRect(-w / 2, -h, w, h);
+  c.fillStyle = '#7b3fe4'; c.fillRect(-w / 2, -h, w, 120);
+  ell(c, -w / 2 + 70, -h + 64, 32, 32, p.avatar || '#2ec4a0', 4);
+  text(c, p.name || 'Léa', -w / 2 + 120, -h + 64, 38, '#ffffff', { align: 'left', weight: 900 });
+  if (p.typingFrom !== undefined && lt >= p.typingFrom && (p.typingTo === undefined || lt < p.typingTo)) text(c, 'écrit…', -w / 2 + 120, -h + 100, 24, '#ffd23f', { align: 'left', weight: 800 });
+  let y = -h + 150;
+  for (const m of (p.msgs || [])) {
+    if (lt < m[0]) continue;
+    const k = backOut(clamp01((lt - m[0]) / 0.3));
+    const right = m[1] === 'R';
+    c.font = '800 30px Poppins';
+    const bw = m[3] === 'video' ? 250 : Math.min(w - 70, c.measureText(m[2]).width + 46), bh = m[3] === 'video' ? 170 : 64;
+    const bx = right ? w / 2 - 24 - bw : -w / 2 + 24;
+    c.save(); c.translate(bx + bw / 2, y + bh / 2); c.scale(k, k);
+    rect(c, -bw / 2, -bh / 2, bw, bh, 26, right ? '#c7a6ff' : '#ffffff', 5);
+    if (m[3] === 'video') { rect(c, -bw / 2 + 14, -bh / 2 + 14, bw - 28, bh - 28, 16, '#3a3f86', 4); c.beginPath(); c.moveTo(-18, -26); c.lineTo(28, 0); c.lineTo(-18, 26); c.closePath(); fillStroke(c, '#ffd23f', 5); }
+    else text(c, m[2], 0, 2, 30, '#2b201d', { weight: 800 });
+    c.restore();
+    y += bh + 22;
+  }
+  c.restore();
+}
+
+// big numbered badge for list videos ("1", "2"...), with a little wobble
+function drawNum(c, p, t) {
+  const r = p.r || 120;
+  c.rotate(Math.sin(t * 3) * 0.05);
+  ell(c, 0, 10, r, r, '#23205a', 0);
+  ell(c, 0, 0, r, r, p.color || '#7b3fe4', 9);
+  ell(c, 0, 0, r * 0.82, r * 0.82, null, 0);
+  c.beginPath(); c.arc(0, 0, r * 0.8, Math.PI * 1.1, Math.PI * 1.5); c.lineWidth = 10; c.strokeStyle = 'rgba(255,255,255,0.35)'; c.stroke();
+  text(c, String(p.text), 0, 6, r * 1.25, '#ffd23f', { outline: 12, weight: 900 });
+}
+
 function drawScreen(c, p, t, lt) {
   const w = p.w || 520, h = p.h || 340;
   rect(c, -w / 2 - 22, -h - 22, w + 44, h + 44, 22, '#2b3346', 7);

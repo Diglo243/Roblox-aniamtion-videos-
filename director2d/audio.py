@@ -179,6 +179,13 @@ def effects_v2(tl):
                 add("swish", t0 + 0.3, -28)
             elif ty == "screen":
                 add("blip", t0 + 0.1, -27)
+            elif ty == "chat":
+                for m in p.get("msgs", []):
+                    if t0 + m[0] < t1:
+                        add("blip", t0 + m[0], -24)
+            elif ty == "num":
+                add("pop", t0 + p.get("in", 0), -21)
+                add("sparkle", t0 + p.get("in", 0) + 0.05, -29)
             elif ty == "crowdgrid":
                 add("sparkle", t0 + 0.05, -29)
             elif ty == "bigclock":

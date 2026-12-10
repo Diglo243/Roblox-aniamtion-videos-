@@ -62,7 +62,7 @@ function drawItem(c, it, shot, lt) {
   c.translate(x, y); if (it.rot) c.rotate(it.rot);
   let s = (it.s || 1) * k;
   // overlays (bubbles, texts, symbols) keep a constant on-screen size whatever the camera zoom
-  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought', 'gauge'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
+  if (['bubble', 'text', 'haha', 'sym', 'tag', 'battery', 'thought', 'gauge', 'num'].includes(it.type) && !it.world) s *= (it.type === 'sym' ? 1.4 : it.type === 'bubble' ? 1.4 : 1) / CUR_ZOOM;
   c.scale(s * (it.flip ? -1 : 1), s);
   const t = lt - (it.in || 0);
   switch (it.type) {
@@ -92,6 +92,8 @@ function drawItem(c, it, shot, lt) {
     case 'door': drawDoor(c, it, t, lt); break;
     case 'timeline': drawTimeline(c, it, t, lt); break;
     case 'screen': drawScreen(c, it, t, lt); break;
+    case 'chat': drawChat(c, it, t, lt); break;
+    case 'num': drawNum(c, it, t); break;
     case 'pacifier': ell(c, 0, 0, 40, 30, '#7fd0ff', 5); ell(c, 0, 0, 16, 16, '#ffffff', 4); break;
     default: drawFurniture(c, it.type, it, lt);
   }
