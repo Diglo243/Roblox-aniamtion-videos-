@@ -67,3 +67,36 @@ contours épais et des joues roses.
   - `captions(..., keywords=[indices ou mots])` met les mots-clés en jaune.
   - `captionStyle` reçoit `{"hl": "#ffd23f"}`.
 - **Conseil :** utiliser `cast2d.json` de `assets/brand/` (le copier dans le projet).
+
+## Son, effets vidéo et animations (v2)
+- **Audio par défaut :** voix off au premier plan, plus des **bruitages cartoon à volume bas**
+  (environ -20 dB sous la voix, baissés pendant la parole). **Pas de musique** (option `--with-music`).
+- **Bruitages automatiques** selon ce qui apparaît à l'écran :
+
+  | À l'écran | Bruitage |
+  |---|---|
+  | pop d'icône, étiquette | `pop` |
+  | `?` | `boing` |
+  | bulle | `blip` |
+  | texte géant | `slam` |
+  | coche / croix | `ding` / `wrong` |
+  | goutte | `plink` |
+  | éclair | `zap` |
+  | horloge | `ticktock` |
+  | téléphone | `buzz` |
+  | tableau | `scribble` (marqueur) |
+  | batterie | `bloop_down` / `bloop_up` |
+  | confettis | `tada` |
+  | transition `whip` | `swish` |
+  | `punch` | `whoosh` |
+  | `shake` | `rumble` |
+  | `ring` | `slam` |
+  | saut (`hop`) | `boing` |
+
+- **Effets vidéo :**
+  - `cutPop` : pop de zoom à chaque coupe.
+  - `punch` : coup de zoom.
+  - `ring` : onde de choc blanche.
+  - `shake`, `flash`, `confetti`, `speedlines`, `vignette`.
+- **Animations :** `tremble` (personnage qui tremble), `hop`, poses interpolées, lip-sync, clignements,
+  respiration, icônes qui rebondissent.

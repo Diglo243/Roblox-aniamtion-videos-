@@ -10,7 +10,8 @@
   "hair": {
    "style": "spiky",
    "color": "#ff7a1a"
-  }
+  },
+  "eyeStyle": "sclera"
  },
  "papa": {
   "name": "Papa Bruno",
@@ -25,7 +26,8 @@
    "color": "#5d3a1a",
    "capColor": "#ff7a1a"
   },
-  "beard": true
+  "beard": true,
+  "eyeStyle": "sclera"
  },
  "maman": {
   "name": "Maman Sofia",
@@ -38,7 +40,8 @@
    "style": "bob",
    "color": "#6b3f22"
   },
-  "lashes": true
+  "lashes": true,
+  "eyeStyle": "sclera"
  },
  "mamie": {
   "name": "Mamie Rose",
@@ -55,7 +58,8 @@
   },
   "glasses": true,
   "lashes": true,
-  "browColor": "#b9b0aa"
+  "browColor": "#b9b0aa",
+  "eyeStyle": "sclera"
  },
  "max": {
   "name": "Max",
@@ -68,7 +72,8 @@
   "hair": {
    "style": "side",
    "color": "#f2d16b"
-  }
+  },
+  "eyeStyle": "sclera"
  },
  "lila": {
   "name": "Lila",
@@ -84,7 +89,8 @@
    "color": "#1b1b1b"
   },
   "glasses": true,
-  "lashes": true
+  "lashes": true,
+  "eyeStyle": "sclera"
  },
  "sami": {
   "name": "Sami",
@@ -97,7 +103,8 @@
   "hair": {
    "style": "curly",
    "color": "#2a1a12"
-  }
+  },
+  "eyeStyle": "sclera"
  },
  "kid1": {
   "name": "Jade",
@@ -111,7 +118,8 @@
    "style": "pigtails",
    "color": "#7a4a2a"
   },
-  "lashes": true
+  "lashes": true,
+  "eyeStyle": "sclera"
  },
  "kid2": {
   "name": "Tom",
@@ -124,7 +132,8 @@
   "hair": {
    "style": "buzz",
    "color": "#2a1a12"
-  }
+  },
+  "eyeStyle": "sclera"
  },
  "kid3": {
   "name": "Inès",
@@ -137,14 +146,15 @@
    "style": "braids",
    "color": "#1b1b1b"
   },
-  "lashes": true
+  "lashes": true,
+  "eyeStyle": "sclera"
  },
  "psy": {
   "name": "Dr Claire",
   "skin": "#f2c9a0",
   "shirt": "#ffffff",
   "design": "buttons",
-  "collar": "#bfe3ff",
+  "collar": "#c7a6ff",
   "trim": "#cfd6e6",
   "pants": "#3b4a7a",
   "shoes": "#5b3b2a",
@@ -153,6 +163,46 @@
    "color": "#3a2a22"
   },
   "glasses": true,
-  "lashes": true
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "neuro": {
+  "name": "Neuro",
+  "kind": "brain",
+  "body": "#c7a6ff",
+  "trim": "#ffd23f",
+  "shoes": "#ffd23f"
+ },
+ "lea": {
+  "name": "Léa",
+  "skin": "#c68a5e",
+  "shirt": "#2ec4a0",
+  "design": "hoodie",
+  "trim": "#ffffff",
+  "pants": "#2a2a40",
+  "shoes": "#ffd23f",
+  "hair": {
+   "style": "long",
+   "color": "#3a2010"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "prof": {
+  "name": "Pr Malik",
+  "skin": "#b97a50",
+  "shirt": "#ffffff",
+  "design": "buttons",
+  "collar": "#bfe3ff",
+  "trim": "#cfd6e6",
+  "pants": "#3b4a7a",
+  "shoes": "#2b2b3a",
+  "hair": {
+   "style": "buzz",
+   "color": "#9e9e9e"
+  },
+  "glasses": true,
+  "browColor": "#8a8a8a",
+  "eyeStyle": "sclera"
  }
 }

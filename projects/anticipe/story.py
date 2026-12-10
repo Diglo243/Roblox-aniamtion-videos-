@@ -177,9 +177,10 @@ shot(64, 68, "living", push(frame2(-230, 230, 340, "adult", "two", 1.0, 0.3), fr
      [lambda t0: {"type": "haha", "text": "HA HA !", "x": -170, "y": -380, "in": 0.2, "size": 90}], fx=[FLASH], blur=3)
 
 # 5. Et parfois, tu finis par ressentir du stress pour une situation qui n'existe même pas encore.
-shot(68, 76, "plain", MC, [lambda t0: N(pose=[[0, "idle"], [rt(s(74)), "fist"]], expr=[[0, "worried"], [rt(s(74)), "desperate"]])],
+shot(68, 76, "plain", MC, [lambda t0: N(pose=[[0, "idle"], [rt(s(74)), "fist"]], expr=[[0, "worried"], [rt(s(74)), "desperate"]], tremble=[[rt(s(75)), 9]])],
      [lambda t0: tag("STRESS", rt(s(75)), color="#ff8f8f", size=70, trot=-0.08)],
-     fx=[lambda t0: {"type": "shake", "from": rt(s(75)), "to": 9, "amt": 5}, lambda t0: {"type": "punch", "at": rt(s(75)), "amt": 0.08}], setOpts=PLAIN)
+     fx=[lambda t0: {"type": "shake", "from": rt(s(75)), "to": 9, "amt": 5}, lambda t0: {"type": "punch", "at": rt(s(75)), "amt": 0.08},
+         lambda t0: {"type": "ring", "at": rt(s(75)), "x": 0, "y": -380}], setOpts=PLAIN)
 shot(76, 84, "plain", MED, [N(pose="think", expr="desperate", look=-0.2)],
      [lambda t0: nth("0/20", 0.1, size=56, w=260, h=160),
       lambda t0: tag("ÇA N'EXISTE PAS !", rt(s(80)), y=-90, color="#9be7a8", size=50, trot=0.05)], setOpts=PLAIN)
@@ -195,7 +196,7 @@ shot(93, 104, "plain", push(frame(0, 340, "adult", "medium", 1.0, 0.3), frame(0,
      [lambda t0: tag("FUTUR ->", rt(s(103)), x=0, y=-330, color="#a8e6ff")], setOpts=PLAIN2)
 shot(104, 112, "plain", MED, [N(pose="think", expr="worried", look=-0.3)],
      [lambda t0: sym("loop", 0.3, 150, -110, 130), lambda t0: sym("loop", 0.7, -160, -60, 90, color="#ff8fb8")], setOpts=PLAIN)
-shot(112, 116, "plain", MED, [N(pose="face", expr="desperate")],
+shot(112, 116, "plain", MED, [N(pose="face", expr="desperate", tremble=[[0, 9]])],
      [lambda t0: tag("RISQUE !", rt(s(113)), x=-130, y=-290, color="#ff8f8f", trot=-0.1),
       lambda t0: tag("DANGER !", rt(s(114)), x=140, y=-180, color="#ff8f8f", trot=0.08),
       lambda t0: tag("ÉCHEC !", rt(s(115)), x=-60, y=-70, color="#ff8f8f", trot=-0.05)],
@@ -212,7 +213,7 @@ shot(121, 126, "office", OC, [A("psy", -170, 340, pose="pointUp", expr="happy", 
 shot(126, 132, "bedroom", MED, [lambda t0: N(pose=[[0, "idle"], [0.3, "hips"]], expr="proud")],
      [{"type": "rays", "attach": "nino", "dy": 0, "in": 0.3, "z": 100, "s": 1.2}, lambda t0: tag("PRÊT !", rt(s(130)), color="#9be7a8")],
      setOpts=ROOM, blur=4)
-shot(132, 138, "plain", MC, [lambda t0: N(pose=[[0, "idle"], [rt(s(135)), "face"]], expr="desperate")],
+shot(132, 138, "plain", MC, [lambda t0: N(pose=[[0, "idle"], [rt(s(135)), "face"]], expr="desperate", tremble=[[rt(s(135)), 9]])],
      [lambda t0: nth("LE PIRE", rt(s(137)), size=50, w=300, h=170),
       lambda t0: sym("scribble", rt(s(134)), -180, -60, 80), lambda t0: sym("scribble", rt(s(135)), -120, -200, 70)],
      fx=[{"type": "vignette", "color": "rgba(20,10,60,0.45)"}], setOpts=PLAIN)
@@ -227,7 +228,7 @@ shot(146, 153, "office", frame(0, 340, "adult", "close"),
      [A("psy", 0, 340, pose=[[0, "idle"], [0.15, "face"]], expr="surprised")],
      [{"type": "sym", "kind": "!", "attach": "psy", "dx": 140, "dy": -60, "in": 0.15, "size": 100},
       {"type": "rays", "attach": "psy", "dy": 0, "in": 0.15, "z": 100, "s": 1.2}],
-     fx=[{"type": "punch", "at": 0.15, "amt": 0.1}], blur=6, trans="whip")
+     fx=[{"type": "punch", "at": 0.15, "amt": 0.1}, {"type": "ring", "at": 0.15, "x": 0, "y": -420}], blur=6, trans="whip")
 shot(153, 163, "bedroom", push(frame(-100, 340, "adult", "full"), frame(-100, 340, "adult", "medium", 1.0, 0.3)),
      [N(-100, 340, pose="think", expr="worried", holdItems={"L": "clipboard"}, look=0.3)],
      [{"type": "bigclock", "x": 140, "y": -330, "r": 85, "speed": 10, "z": 9e5},
@@ -253,7 +254,7 @@ shot(185, 193, "plain", push(frame(0, 340, "adult", "full"), frame(0, 340, "adul
 shot(193, 204, "plain", push(frame(0, 340, "adult", "medium", 1.0, 0.3), frame(0, 340, "adult", "close", 1.0, 0.3)),
      [lambda t0: N(pose=[[0, "cheer"], [rt(s(195)), "idle"], [rt(s(198)), "face"]], expr=[[0, "joy"], [rt(s(195)), "surprised"], [rt(s(198)), "worried"]])],
      [lambda t0: nth("et demain ?", rt(s(195))), lambda t0: sym("scribble", rt(s(200)), -170, -60, 80)],
-     fx=[lambda t0: {"type": "punch", "at": rt(s(195)), "amt": 0.08}], setOpts=PLAIN)
+     fx=[lambda t0: {"type": "punch", "at": rt(s(195)), "amt": 0.08}, lambda t0: {"type": "ring", "at": rt(s(195)), "x": 0, "y": -420}], setOpts=PLAIN)
 
 # 12. Une chose peut aider : distinguer les faits de tes suppositions.
 #     Demande-toi ce que tu sais réellement, et ce que tu es simplement en train d'imaginer.
@@ -276,9 +277,12 @@ shot(241, None, "plain", MC, [lambda t0: N(pose=[[0, "idle"], [rt(s(246)), "face
      [lambda t0: tag("JAMAIS ARRIVÉ", rt(s(247)), color="#b9c3cf"), lambda t0: sym("?", rt(s(248)) + 0.2, 160, -80, 120)],
      setOpts=PLAIN2)
 
+KEY = [4, 9, 16, 28, 31, 35, 50, 55, 60, 75, 91, 92, 103, 114, 120, 137, 145, 155, 159, 168, 184, 195, 210, 213, 219, 228, 235, 237, 247]
+
 for i in range(1, len(SHOTS)):
     SHOTS[i - 1]["t1"] = SHOTS[i]["t0"]
 SHOTS[-1]["t1"] = DUR
-tl = {"duration": DUR, "cast": cast, "shots": SHOTS, "captions": captions(V.w, DUR), "captionStyle": {"y": 0.635, "size": 68, "outline": 9}}
+tl = {"duration": DUR, "cast": cast, "shots": SHOTS, "cutPop": 0.045,
+      "captions": captions(V.w, DUR, keywords=KEY), "captionStyle": {"y": 0.635, "size": 68, "outline": 9, "hl": "#ffd23f"}}
 json.dump(tl, open(os.path.join(HERE, "work", "timeline.json"), "w"), ensure_ascii=False, indent=0)
 print(f"{len(SHOTS)} shots, {len(tl['captions'])} captions, {DUR}s; avg shot {DUR / len(SHOTS):.2f}s")

@@ -20,6 +20,9 @@ function camAt(shot, lt) {
   if (Array.isArray(cam[0])) v = track(cam, lt, ease);
   else { const push = shot.push === undefined ? 0.05 : shot.push; const u = lt / Math.max(0.1, shot.t1 - shot.t0); v = [cam[0] + (shot.drift || 0) * u, cam[1], cam[2] * (1 + push * smooth(Math.min(1.2, u)))]; }
   let [x, y, z] = v;
+  // DA v2: every cut lands with a small zoom "pop" (snappy edit like the references)
+  const cp = shot.cutPop !== undefined ? shot.cutPop : (TL.cutPop || 0);
+  if (cp && lt < 0.32) z *= 1 + cp * (1 - easeOut(lt / 0.32));
   for (const f of shot.fx || []) {
     if (f.type === 'punch' && lt >= f.at) { const k = (lt - f.at) / 0.35; if (k < 1) z *= 1 + (f.amt || 0.12) * Math.sin(Math.min(1, k * 2.5) * Math.PI * 0.5) * (1 - easeIn(k)); }
     if (f.type === 'shake' && lt >= f.from && lt < f.to) { const a = f.amt || 12; x += Math.sin(lt * 61) * a; y += Math.cos(lt * 53) * a; }
@@ -91,7 +94,8 @@ function drawActor(c, a, shot, lt) {
   const k = popScale(a, lt); if (k <= 0) return;
   const app = Object.assign({}, CAST[a.id] || {}, a.app || {});
   const p = actorPos(a, lt); const wk = walkState(a, lt);
-  c.save(); c.translate(p[0], p[1]); if (a.rot) c.rotate(a.rot);
+  c.save(); c.translate(p[0], p[1]);
+  if (a.tremble && inWindows(a.tremble, lt)) c.translate(Math.sin(lt * 70) * 5, Math.cos(lt * 57) * 3); if (a.rot) c.rotate(a.rot);
   const s = (a.s || 1) * k; c.scale(s * (a.flip ? -1 : 1), s);
   // auto look direction while walking
   const a2 = Object.assign({}, a);
@@ -115,6 +119,9 @@ function renderShot(c, shot, lt) {
   for (const it of shot.props || []) items.push({ z: it.z !== undefined ? it.z : (it.attach ? 1e5 : (it.y || 0)), f: () => drawItem(c, it, shot, lt) });
   items.sort((p, q) => p.z - q.z);
   for (const it of items) it.f();
+  for (const f of shot.fx || []) if (f.type === 'ring' && lt >= f.at && lt < f.at + 0.45) { // impact shockwave
+    const k = (lt - f.at) / 0.45; c.save(); c.globalAlpha = 1 - k; c.lineWidth = 22 * (1 - k) + 4; c.strokeStyle = f.color || '#ffffff';
+    c.beginPath(); c.arc(f.x || 0, f.y || -300, 60 + (f.r || 420) * easeOut(k), 0, Math.PI * 2); c.stroke(); c.restore(); }
   for (const f of shot.fx || []) if (f.type === 'confetti' && lt >= (f.from || 0)) drawConfetti(c, lt - (f.from || 0) + 2, f.seed || 1, [cam[0] - 700, cam[1] - 1100, 1400, 2200], f.n || 80);
   // screen space fx
   c.setTransform(1, 0, 0, 1, 0, 0);

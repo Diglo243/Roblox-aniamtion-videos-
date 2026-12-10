@@ -235,6 +235,111 @@ LIBRARY = {"pad": pad, "hum": hum, "steps": steps, "creak": creak, "birds": bird
            "riser": riser, "cheer": cheer}
 
 
+# ---- cartoon UI sounds (DA v2: short, soft, placed at low level) -------------------------------
+def _sine_sweep(f0, f1, d, decay=8.0, shape=1.0):
+    t = _t(d)
+    f = f0 + (f1 - f0) * (t / d) ** shape
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * decay)
+
+
+def boing(d=0.5, seed=23):
+    t = _t(d)
+    f = 220 + 160 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 5) + 120 * np.exp(-t * 8)
+    return _norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * _env(len(t), 0.003, 0.08))
+
+
+def blip(d=0.14, seed=24):
+    return _norm(_sine_sweep(600, 1400, d, 14, 0.6) * _env(int(SR * d), 0.002, 0.04))
+
+
+def swish(d=0.28, seed=25):
+    n = int(SR * d)
+    sweep = np.linspace(0.05, 0.5, n)
+    x = _lp(_noise(n, seed), sweep) - _lp(_noise(n, seed), 0.01)
+    return _norm(x * np.sin(np.linspace(0, np.pi, n)) ** 3)
+
+
+def slam(d=0.45, seed=26):
+    t = _t(d)
+    body = np.sin(2 * np.pi * np.cumsum(110 * np.exp(-t * 9) + 55) / SR) * np.exp(-t * 11)
+    click = _noise(len(t), seed) * np.exp(-t * 90) * 0.6
+    return _norm(body + click)
+
+
+def tick(d=0.06, seed=27):
+    t = _t(d)
+    x = np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 160) + _noise(len(t), seed) * np.exp(-t * 300) * 0.3
+    return _norm(x)
+
+
+def ticktock(d=2.0, seed=28):
+    x = np.zeros(int(SR * d))
+    for k in range(int(d * 2)):
+        s = tick(0.06, seed + k) * (1.0 if k % 2 == 0 else 0.7)
+        if k % 2:
+            s = _norm(np.sin(2 * np.pi * 1700 * _t(0.06)) * np.exp(-_t(0.06) * 160)) * 0.7
+        o = int(k * 0.5 * SR)
+        x[o:o + len(s)] += s[: len(x) - o]
+    return _norm(x)
+
+
+def zap(d=0.35, seed=29):
+    t = _t(d)
+    f = 1800 * np.exp(-t * 10) + 200
+    sq = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR))
+    return _norm(_lp(sq, 0.25) * np.exp(-t * 9))
+
+
+def plink(d=0.35, seed=30):
+    return _norm(_sine_sweep(1500, 2600, d, 12, 0.3) + 0.4 * _sine_sweep(3000, 5200, d, 20, 0.3))
+
+
+def buzz(d=0.5, seed=31):
+    t = _t(d)
+    x = np.sign(np.sin(2 * np.pi * 150 * t)) * 0.6 + np.sin(2 * np.pi * 300 * t) * 0.4
+    gate = (np.sin(2 * np.pi * 14 * t) > -0.2).astype(float)
+    return _norm(_lp(x, 0.2) * gate * _env(len(t), 0.005, 0.08))
+
+
+def wrong(d=0.45, seed=32):
+    t = _t(d)
+    x = np.sign(np.sin(2 * np.pi * 180 * t)) + np.sign(np.sin(2 * np.pi * 185 * t))
+    return _norm(_lp(x, 0.15) * _env(len(t), 0.005, 0.12))
+
+
+def scribble(d=0.8, seed=33):
+    n = int(SR * d)
+    x = _lp(_noise(n, seed), 0.6) - _lp(_noise(n, seed), 0.05)
+    am = 0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 7 * _t(d)))
+    return _norm(x * am * _env(n, 0.02, 0.1))
+
+
+def bloop_down(d=0.6, seed=34):
+    return _norm(_sine_sweep(700, 180, d, 4, 0.8) * _env(int(SR * d), 0.005, 0.15))
+
+
+def bloop_up(d=0.5, seed=35):
+    return _norm(_sine_sweep(300, 1000, d, 4, 0.7) * _env(int(SR * d), 0.005, 0.12))
+
+
+def tada(d=1.2, seed=36):
+    x = np.zeros(int(SR * d))
+    for k, f in enumerate((1047, 1319, 1568)):
+        s = ding(0.9, f)
+        o = int(k * 0.07 * SR)
+        x[o:o + len(s)] += s[: len(x) - o] * 0.8
+    return _norm(x)
+
+
+def gulp(d=0.3, seed=37):
+    return _norm(_sine_sweep(500, 150, d, 9, 0.5) + _sine_sweep(260, 520, d, 14, 1.5) * 0.5)
+
+
+LIBRARY.update({"boing": boing, "blip": blip, "swish": swish, "slam": slam, "tick": tick, "ticktock": ticktock,
+                "zap": zap, "plink": plink, "buzz": buzz, "wrong": wrong, "scribble": scribble,
+                "bloop_down": bloop_down, "bloop_up": bloop_up, "tada": tada, "gulp": gulp})
+
+
 def write_wav(path, x):
     x = np.clip(x, -1, 1)
     st = np.stack([x, x], axis=1)

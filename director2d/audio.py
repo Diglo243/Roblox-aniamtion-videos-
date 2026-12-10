@@ -1,8 +1,8 @@
 """Soundtrack for 2D videos: procedural light-hearted music bed (plucks + marimba + bass + shaker),
 sound effects placed from the timeline (pops on appearances, whooshes on whip transitions, dings),
 mixed UNDER the untouched voice-over, then muxed with the rendered picture.
-usage: python3 director2d/audio.py <timeline.json> <voiceover> <video.mp4> <out.mp4> [--with-music]
-Default output: voice-over only (no music, no sound effects)."""
+usage: python3 director2d/audio.py <timeline.json> <voiceover> <video.mp4> <out.mp4> [--voice-only | --with-music]
+Default output (DA v2): voice-over + cartoon sound effects at LOW level (no music)."""
 import json
 import os
 import subprocess
@@ -123,6 +123,101 @@ def effects(tl):
     return ev
 
 
+# ---- DA v2: cartoon sound effects derived from what appears on screen -------------------------
+SYM_SFX = {"?": ("boing", -25), "!": ("pop", -21), "!?": ("boing", -23), "heart": ("bloop_up", -26), "note": ("blip", -27),
+           "anger": ("buzz", -29), "sparkle": ("sparkle", -28), "loop": ("swish", -28), "scribble": ("scribble", -31),
+           "drop": ("plink", -24), "check": ("ding", -23), "cross": ("wrong", -26), "bolt": ("zap", -25)}
+
+
+def effects_v2(tl):
+    ev = []
+
+    def add(name, t, gain, **kw):
+        if t >= 0:
+            ev.append(dict(name=name, t=round(t, 3), gain=gain, **kw))
+
+    for s in tl["shots"]:
+        t0, t1 = s["t0"], s["t1"]
+        if s.get("trans") == "whip":
+            add("swish", t0 - 0.12, -24)
+        for p in s.get("props", []):
+            ty = p["type"]
+            pin = p.get("in")
+            t = t0 + (pin if pin is not None and pin >= 0 else 0)
+            fresh = pin is not None and pin >= 0
+            if ty == "sym" and fresh:
+                name, g = SYM_SFX.get(p.get("kind"), ("pop", -23))
+                add(name, t, g)
+            elif ty == "bubble" and fresh:
+                add("blip", t, -22)
+            elif ty == "thought" and fresh:
+                add("ding" if p.get("bulb") else "blip", t, -25 if p.get("bulb") else -24)
+            elif ty == "tag" and fresh:
+                add("pop", t, -22)
+                if p.get("xAt") is not None:
+                    add("wrong", t + p["xAt"], -27)
+            elif ty in ("text", "haha") and fresh:
+                add("slam", t, -22)
+            elif ty == "battery":
+                lv = p.get("level")
+                if p.get("charging"):
+                    add("bloop_up", t0 + 0.25, -27)
+                elif isinstance(lv, list) and len(lv) > 1 and lv[-1][1] < lv[0][1]:
+                    add("bloop_down", t0 + 0.25, -28)
+            elif ty == "bigclock":
+                add("ticktock", t0 + 0.05, -31, dur=max(0.5, min(4.0, t1 - t0 - 0.1)))
+            elif ty == "phonebuzz":
+                add("buzz", t0 + 0.1, -28)
+            elif ty == "whiteboard":
+                ats = p.get("writeAts") or ([p["writeAt"] + 0.4 * i for i in range(len(p.get("lines", [])))] if p.get("writeAt") is not None else [])
+                for i, a in enumerate(ats):
+                    if a is not None and a > 0 and i < len(p.get("lines", [])) and p["lines"][i]:
+                        add("scribble", t0 + a, -30, dur=0.45)
+            elif ty == "rays" and fresh:
+                add("swish", t, -30)
+        for f in s.get("fx", []):
+            if f["type"] == "confetti":
+                add("tada", t0 + f.get("from", 0), -26)
+            elif f["type"] == "punch":
+                add("whoosh", t0 + f["at"] - 0.06, -27)
+            elif f["type"] == "flash":
+                add("zap", t0 + f["at"], -27)
+            elif f["type"] == "shake":
+                add("rumble", t0 + f.get("from", 0), -33, dur=max(1.3, min(2.0, min(f.get("to", 9), t1 - t0) - f.get("from", 0))))
+            elif f["type"] == "ring":
+                add("slam", t0 + f["at"], -24)
+            elif f["type"] == "speedlines":
+                add("whoosh", t0 + f.get("from", 0), -26)
+        for a in s.get("actors", []):
+            for w in a.get("hop") or []:
+                add("boing", t0 + w[0], -27)
+        for e in s.get("sfx", []):  # explicit cues written in story.py
+            add(e["name"], t0 + e.get("at", 0), e.get("gain", -24), **({"dur": e["dur"]} if e.get("dur") else {}))
+    ev.sort(key=lambda e: e["t"])
+    out = []
+    for e in ev:  # no machine-gun: same sound within 0.12 s is merged
+        if out and out[-1]["name"] == e["name"] and e["t"] - out[-1]["t"] < 0.12:
+            continue
+        out.append(e)
+    return out
+
+
+def voice_sfx(tl_path, voice, video, out):
+    """default (DA v2): voice-over on top + cartoon sound effects, low and lightly ducked under the voice"""
+    tl = json.load(open(tl_path))
+    work = os.path.dirname(os.path.abspath(tl_path))
+    fxp = os.path.join(work, "sfx.wav")
+    ev = effects_v2(tl)
+    sfx.render_bed(ev, tl["duration"], fxp, default_gain_db=-26)
+    filt = ("[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11,asplit=2[v][vs];"
+            "[1:a]aresample=48000[f];[f][vs]sidechaincompress=threshold=0.08:ratio=2.5:attack=15:release=250[fd];"
+            "[v][fd]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", fxp, "-i", video,
+                    "-filter_complex", filt, "-map", "2:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-movflags", "+faststart", "-shortest", out], check=True)
+    print("-> %s (%d sound effects)" % (out, len(ev)))
+
+
 def write(path, x):
     x = np.clip(x, -1, 1)
     with wave.open(path, "wb") as w:
@@ -159,8 +254,11 @@ def main(tl_path, voice, video, out):
 
 
 if __name__ == "__main__":
-    # default = voice only (the user's choice); pass --with-music to add the music bed and sound effects
+    # default = voice + low cartoon sound effects; --voice-only = narration alone; --with-music = old music mix
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--with-music" in sys.argv:
-        main(*[a for a in sys.argv[1:] if a != "--with-music"][:4])
+        main(*args[:4])
+    elif "--voice-only" in sys.argv:
+        voice_only(args[1], args[2], args[3])
     else:
-        voice_only(sys.argv[2], sys.argv[3], sys.argv[4])
+        voice_sfx(*args[:4])
