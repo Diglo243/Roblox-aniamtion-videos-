@@ -237,20 +237,47 @@ def effects_v2(tl):
     return out
 
 
+def _lufs(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    return float(r.rsplit("I:", 1)[1].split("LUFS")[0])
+
+
 def voice_sfx(tl_path, voice, video, out):
-    """default (DA v2): voice-over on top + cartoon sound effects, low and lightly ducked under the voice"""
+    """default (DA v2): voice-over on top + cartoon sound effects, low and lightly ducked under the voice.
+    CapCut-friendly master (10/12/2026): no dynamic loudnorm (it rides the gain and makes CapCut's
+    speed x1.1 sound robotic), high-quality resampling, stereo 48 kHz AAC 320k, a single static gain
+    + true-peak limiter. Also writes stems (voice / sfx / silent video) in <out dir>/capcut/."""
     tl = json.load(open(tl_path))
     work = os.path.dirname(os.path.abspath(tl_path))
     fxp = os.path.join(work, "sfx.wav")
     ev = effects_v2(tl)
     sfx.render_bed(ev, tl["duration"], fxp, default_gain_db=-26)
-    filt = ("[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11,asplit=2[v][vs];"
-            "[1:a]aresample=48000[f];[f][vs]sidechaincompress=threshold=0.08:ratio=2.5:attack=15:release=250[fd];"
-            "[v]apad[vp];[fd]apad[fp];[vp][fp]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", fxp, "-i", video,
-                    "-filter_complex", filt, "-map", "2:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-movflags", "+faststart", "-t", "%.3f" % tl["duration"], out], check=True)
-    print("-> %s (%d sound effects)" % (out, len(ev)))
+    rs = "aresample=48000:resampler=soxr:precision=28"
+    vg = -16 - _lufs(voice)  # static voice gain to -16 LUFS
+    vox = os.path.join(work, "voice_clean.wav")
+    fxd = os.path.join(work, "sfx_ducked.wav")
+    mix = os.path.join(work, "mix.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", fxp, "-filter_complex",
+                    "[0:a]%s,highpass=f=60,volume=%.2fdB,pan=stereo|c0=c0|c1=c0,asplit=3[v][vs][vm];"
+                    "[1:a]%s,pan=stereo|c0=c0|c1=c0[f];[f][vs]sidechaincompress=threshold=0.08:ratio=2:attack=30:release=400[fd];"
+                    "[fd]asplit=2[fd1][fd2];[vm]apad[vp];[fd1]apad[fp];[vp][fp]amix=inputs=2:normalize=0:duration=longest[m]" % (rs, vg, rs),
+                    "-map", "[v]", "-c:a", "pcm_s24le", "-t", "%.3f" % tl["duration"], vox,
+                    "-map", "[fd2]", "-c:a", "pcm_s24le", "-t", "%.3f" % tl["duration"], fxd,
+                    "-map", "[m]", "-c:a", "pcm_s24le", "-t", "%.3f" % tl["duration"], mix], check=True)
+    g = -14 - _lufs(mix)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mix, "-i", video,
+                    "-filter_complex", "[0:a]volume=%.2fdB,alimiter=limit=0.84:attack=5:release=80:level=disabled[a]" % g,
+                    "-map", "1:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k",
+                    "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", "%.3f" % tl["duration"], out], check=True)
+    cc = os.path.join(os.path.dirname(os.path.abspath(out)), "capcut")
+    os.makedirs(cc, exist_ok=True)
+    for src, name in ((vox, "voix_seule.wav"), (fxd, "bruitages_seuls.wav")):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "volume=%.2fdB" % g,
+                        "-c:a", "pcm_s16le", os.path.join(cc, name)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-c:v", "copy", "-an",
+                    "-movflags", "+faststart", os.path.join(cc, "video_sans_son.mp4")], check=True)
+    print("-> %s (%d sound effects, CapCut stems in %s)" % (out, len(ev), cc))
 
 
 def write(path, x):
