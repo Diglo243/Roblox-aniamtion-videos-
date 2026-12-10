@@ -1,0 +1,1888 @@
+{
+ "engine": "flat",
+ "max_shot": 0,
+ "cast": {
+  "toi7": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#f08a2c",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#3a2414"
+    },
+    "height": 0.85
+   }
+  },
+  "toi12": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f0c29a",
+    "shirt": "#f08a2c",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#3a2414"
+    },
+    "height": 1.1
+   }
+  },
+  "toi16": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#f08a2c",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "curly",
+     "color": "#3a2414"
+    },
+    "height": 0.98
+   }
+  },
+  "maman": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#4fc3f7",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "braid",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "sleeves": "short",
+    "hat": "sunglasses"
+   }
+  },
+  "prof": {
+   "appearance": {
+    "skin": "#8a5a3a",
+    "shirt": "#8b5a2b",
+    "buttons": true,
+    "pants": "#2f2f3a",
+    "shoes": "#3a2a22",
+    "hair": {
+     "style": "curly",
+     "color": "#2a1a10"
+    }
+   }
+  },
+  "pote1": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "afro",
+     "color": "#1f140c"
+    }
+   }
+  },
+  "pote2": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#f3c9a0",
+    "shirt": "#e9e9e9",
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "short",
+     "color": "#e0b35a"
+    }
+   }
+  },
+  "pote3": {
+   "appearance": {
+    "age": "kid",
+    "skin": "#b9794a",
+    "shirt": "#ff8fb1",
+    "pants": "#3a3f55",
+    "shoes": "#fff",
+    "hair": {
+     "style": "ponytail",
+     "color": "#2a1a10"
+    },
+    "lashes": true
+   }
+  },
+  "dame": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#ffffff",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bun_top",
+     "color": "#e8e4e0"
+    },
+    "glasses": true,
+    "apron": "#8fc1ea",
+    "hat": null
+   }
+  },
+  "coach": {
+   "appearance": {
+    "skin": "#e9b183",
+    "shirt": "#2f5d4a",
+    "print": null,
+    "sleeves": "short",
+    "pants": "#d8c49a",
+    "shoes": "#3a6fb0",
+    "hair": {
+     "style": "short",
+     "color": "#6b4226"
+    },
+    "beard": true,
+    "watch": true,
+    "collarColor": "#5fd06b",
+    "hat": "cap",
+    "hatColor": "#e0533b"
+   }
+  },
+  "directeur": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#4a5568",
+    "pants": "#d8d0bd",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bald",
+     "color": "#dddddd"
+    },
+    "hat": null,
+    "hatColor": "#efe4c8",
+    "glasses": true,
+    "tie": "#c0392b",
+    "collarColor": "#ffffff"
+   }
+  },
+  "mamie": {
+   "appearance": {
+    "skin": "#f3d2b4",
+    "shirt": "#a58bd6",
+    "buttons": true,
+    "pants": "#7a6a8a",
+    "shoes": "#7a5a3a",
+    "hair": {
+     "style": "bun_top",
+     "color": "#e8e4e0"
+    },
+    "glasses": true
+   }
+  },
+  "ado1": {
+   "appearance": {
+    "skin": "#f3c9a0",
+    "shirt": "#7bd389",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "bob",
+     "color": "#6b4226"
+    },
+    "lashes": true,
+    "height": 0.92
+   }
+  },
+  "ado2": {
+   "appearance": {
+    "skin": "#f0c29a",
+    "shirt": "#3a6fb0",
+    "pants": "#2f3445",
+    "shoes": "#fff",
+    "hair": {
+     "style": "side",
+     "color": "#3a2a1a"
+    },
+    "height": 0.92
+   }
+  },
+  "ado3": {
+   "appearance": {
+    "skin": "#7a4a2c",
+    "shirt": "#ffd23f",
+    "pocket": true,
+    "zip": true,
+    "pants": "#2f4a6e",
+    "shoes": "#fff",
+    "hair": {
+     "style": "braid",
+     "color": "#1f140c"
+    },
+    "lashes": true,
+    "height": 0.92
+   }
+  }
+ },
+ "sentences": [
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "toi7",
+      "x": 540,
+      "y": 1420,
+      "emotion": "neutral"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    },
+    "overlay": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "w": 900,
+      "h": 300,
+      "text": "Pourquoi c'est horrible\nd'avoir un prénom difficile ?",
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22",
+      "size": 72
+     }
+    ]
+   },
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 790,
+      "text": "Ghyslhan",
+      "w": 900,
+      "h": 260,
+      "size": 150,
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22"
+     },
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 1060,
+      "text": "8 lettres",
+      "size": 90,
+      "color": "#3a6fb0"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#f3e8dc"
+    },
+    "overlay": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "w": 900,
+      "h": 300,
+      "text": "Pourquoi c'est horrible\nd'avoir un prénom difficile ?",
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22",
+      "size": 72
+     }
+    ],
+    "cut": "huit"
+   },
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 790,
+      "text": "Ghyslhan",
+      "w": 900,
+      "h": 260,
+      "size": 150,
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22"
+     },
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 1060,
+      "text": "dont 3 muettes",
+      "size": 90,
+      "color": "#e0533b"
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#f3e8dc"
+    },
+    "overlay": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "w": 900,
+      "h": 300,
+      "text": "Pourquoi c'est horrible\nd'avoir un prénom difficile ?",
+      "color": "#fffaf0",
+      "textColor": "#3a2a22",
+      "border": "#3a2a22",
+      "size": 72
+     }
+    ],
+    "cut": "dont"
+   }
+  ],
+  [
+   {
+    "env": "pool",
+    "actors": [
+     {
+      "id": "maman",
+      "x": 540,
+      "y": 1420,
+      "emotion": "love",
+      "pose": "hold",
+      "hold": {
+       "kind": "book",
+       "color": "#3a6fb0"
+      }
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "fx": [
+     "hearts"
+    ]
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "prof",
+      "x": 300,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "hold",
+      "hold": {
+       "kind": "form",
+       "scale": 0.3,
+       "title": "L'APPEL"
+      }
+     },
+     {
+      "id": "pote1",
+      "x": 180,
+      "y": 1420,
+      "emotion": "surprised",
+      "z": 9
+     },
+     {
+      "id": "pote2",
+      "x": 420,
+      "y": 1420,
+      "emotion": "shock",
+      "z": 9
+     },
+     {
+      "id": "toi7",
+      "x": 860,
+      "y": 1420,
+      "emotion": "neutral",
+      "z": 9
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    }
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "form",
+      "title": "L'APPEL",
+      "sub": "CP – classe de Mme Martin",
+      "label": "Élève n°12 :",
+      "value": "Ghyslhan",
+      "x": 540,
+      "y": 880,
+      "scale": 1.3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#f1e7c9"
+    }
+   },
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "prof",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock",
+      "pose": "hold",
+      "hold": {
+       "kind": "form",
+       "scale": 0.3,
+       "title": "L'APPEL"
+      }
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    },
+    "cut": "et"
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "prof",
+      "x": 540,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "pose": "hold",
+      "hold": {
+       "kind": "form",
+       "scale": 0.3,
+       "title": "L'APPEL"
+      },
+      "flip": true
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    }
+   },
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "form",
+      "title": "L'APPEL",
+      "sub": "CP – classe de Mme Martin",
+      "label": "Élève n°12 :",
+      "value": "Ghyslhan",
+      "x": 540,
+      "y": 880,
+      "scale": 1.35
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#f1e7c9"
+    },
+    "cut": "la"
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "prof",
+      "x": 540,
+      "y": 1420,
+      "emotion": "worried",
+      "talk": true,
+      "pose": "think"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "prof",
+      "x": 540,
+      "y": 1420,
+      "emotion": "unimpressed",
+      "talk": true,
+      "pose": "point"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    }
+   }
+  ],
+  [
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "pote1",
+      "x": 180,
+      "y": 1420,
+      "emotion": "surprised",
+      "z": 9
+     },
+     {
+      "id": "pote2",
+      "x": 420,
+      "y": 1420,
+      "emotion": "shock",
+      "z": 9
+     },
+     {
+      "id": "pote3",
+      "x": 900,
+      "y": 1420,
+      "emotion": "surprised",
+      "z": 9
+     },
+     {
+      "id": "toi7",
+      "x": 660,
+      "y": 1420,
+      "emotion": "worried",
+      "z": 9
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    }
+   },
+   {
+    "env": "classroom",
+    "actors": [
+     {
+      "id": "toi7",
+      "x": 540,
+      "y": 1420,
+      "emotion": "worried"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.2,
+      2.2880000000000003
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "board": "L'appel"
+    },
+    "cut": "vers"
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi7",
+      "x": 300,
+      "y": 1420,
+      "emotion": "happy",
+      "pose": "reach"
+     }
+    ],
+    "props": [
+     {
+      "kind": "keychains",
+      "x": 760,
+      "y": 1150,
+      "scale": 0.8,
+      "z": 4
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "keychains",
+      "x": 540,
+      "y": 1000,
+      "scale": 1.15
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "at": [
+      540,
+      900
+     ]
+    },
+    "envOpts": {
+     "color": "#fbe3ea"
+    }
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi7",
+      "x": 540,
+      "y": 1420,
+      "emotion": "sad"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      2.2,
+      2.2880000000000003
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "cantine",
+    "actors": [
+     {
+      "id": "toi7",
+      "x": 300,
+      "y": 1420,
+      "emotion": "neutral",
+      "pose": "hold",
+      "hold": "plate"
+     },
+     {
+      "id": "dame",
+      "x": 760,
+      "y": 1420,
+      "emotion": "annoyed",
+      "talk": true,
+      "pose": "point"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 700,
+      "y": 640,
+      "text": "DUPONT !",
+      "size": 100,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "driveway",
+    "actors": [
+     {
+      "id": "coach",
+      "x": 760,
+      "y": 1420,
+      "emotion": "happy",
+      "talk": true,
+      "action": "gesture"
+     },
+     {
+      "id": "toi12",
+      "x": 300,
+      "y": 1420,
+      "emotion": "annoyed"
+     }
+    ],
+    "props": [
+     {
+      "kind": "ball",
+      "x": 470,
+      "y": 1600,
+      "z": 12
+     },
+     {
+      "kind": "symbol",
+      "x": 700,
+      "y": 560,
+      "text": "« LE NOUVEAU ! »",
+      "size": 80,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   },
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 900,
+      "text": "3 ans plus tard",
+      "w": 760,
+      "size": 86
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "depuis"
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "toi12",
+      "x": 540,
+      "y": 1420,
+      "emotion": "annoyed",
+      "pose": "phone",
+      "talk": true
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "hand_phone",
+      "x": 540,
+      "y": 1050,
+      "sleeve": "#f08a2c",
+      "msgs": [
+       {
+        "t": "Votre prénom ?"
+       },
+       {
+        "t": "G-H-Y-S-L-H-A-N",
+        "me": true
+       },
+       {
+        "t": "Pardon ??"
+       }
+      ],
+      "scale": 1.05
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#fff4cf"
+    }
+   },
+   {
+    "env": "hospital",
+    "actors": [
+     {
+      "id": "toi12",
+      "x": 300,
+      "y": 1420,
+      "emotion": "annoyed",
+      "talk": true,
+      "action": "gesture"
+     },
+     {
+      "id": "prof",
+      "x": 760,
+      "y": 1420,
+      "emotion": "worried",
+      "pose": "hold",
+      "hold": {
+       "kind": "form",
+       "scale": 0.3,
+       "title": "PATIENT"
+      }
+     }
+    ],
+    "props": [
+     {
+      "kind": "bed",
+      "x": 300,
+      "y": 1500,
+      "scale": 0.85,
+      "z": 1
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "chez"
+   },
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi12",
+      "x": 300,
+      "y": 1420,
+      "emotion": "annoyed",
+      "talk": true,
+      "action": "gesture"
+     },
+     {
+      "id": "dame",
+      "x": 760,
+      "y": 1420,
+      "emotion": "worried"
+     }
+    ],
+    "props": [
+     {
+      "kind": "receipt",
+      "x": 760,
+      "y": 1050,
+      "lines": [
+       "Commande",
+       "Gislin ?"
+      ],
+      "h": 360,
+      "z": 12
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "cut": "à"
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi12",
+      "x": 540,
+      "y": 1420,
+      "emotion": "annoyed",
+      "talk": true,
+      "pose": "point"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 720,
+      "y": 680,
+      "text": "Y",
+      "size": 200,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "shop",
+    "actors": [
+     {
+      "id": "toi12",
+      "x": 540,
+      "y": 1420,
+      "emotion": "angry",
+      "talk": true,
+      "action": "shake"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 360,
+      "y": 680,
+      "text": "Y",
+      "size": 200,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "diploma",
+      "x": 540,
+      "y": 880,
+      "name": "Ghislan",
+      "typo": true,
+      "scale": 1.3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#e6efe0"
+    }
+   }
+  ],
+  [
+   {
+    "env": "kitchen",
+    "actors": [],
+    "props": [
+     {
+      "kind": "table",
+      "x": 540,
+      "y": 1900,
+      "w": 1300,
+      "h": 520,
+      "check": "#f4c7c7"
+     },
+     {
+      "kind": "cake",
+      "x": 540,
+      "y": 1380,
+      "scale": 2.0,
+      "candles": 5,
+      "label": "Joyeux anniv Gislène",
+      "z": 8
+     },
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 650,
+      "text": "?!",
+      "size": 150,
+      "color": "#e0533b",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "at": [
+      540,
+      1150
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "toi16",
+      "x": 540,
+      "y": 1420,
+      "emotion": "determined",
+      "pose": "hips"
+     }
+    ],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 520,
+      "text": "Appelle-moi MAX",
+      "w": 760,
+      "size": 78,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "bedroom",
+    "actors": [
+     {
+      "id": "toi16",
+      "x": 540,
+      "y": 1420,
+      "emotion": "smirk",
+      "pose": "point"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 820,
+      "y": 600,
+      "text": "MAX",
+      "size": 140,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      800
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "directeur",
+      "x": 540,
+      "y": 1440,
+      "emotion": "happy",
+      "z": 6
+     }
+    ],
+    "props": [
+     {
+      "kind": "stage",
+      "x": 540,
+      "y": 1720,
+      "w": 1200,
+      "z": 3
+     },
+     {
+      "kind": "microphone",
+      "x": 640,
+      "y": 1180,
+      "scale": 1.4,
+      "z": 8
+     },
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "text": "Remise des diplômes",
+      "w": 880,
+      "size": 70,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "directeur",
+      "x": 540,
+      "y": 1420,
+      "emotion": "proud",
+      "pose": "mic",
+      "talk": true
+     }
+    ],
+    "props": [
+     {
+      "kind": "sign",
+      "x": 540,
+      "y": 330,
+      "text": "Remise des diplômes",
+      "w": 880,
+      "size": 70,
+      "z": 2
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "cut": "le"
+   }
+  ],
+  [
+   {
+    "env": "plain",
+    "actors": [],
+    "props": [
+     {
+      "kind": "diploma",
+      "x": 540,
+      "y": 880,
+      "name": "Ghyslhan",
+      "scale": 1.3
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "color": "#e6efe0"
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "directeur",
+      "x": 540,
+      "y": 1420,
+      "emotion": "worried",
+      "pose": "mic",
+      "talk": true
+     }
+    ],
+    "props": [
+     {
+      "kind": "bubble",
+      "x": 540,
+      "y": 380,
+      "text": "Gisèle ?",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "directeur",
+      "x": 540,
+      "y": 1420,
+      "emotion": "worried",
+      "pose": "mic",
+      "talk": true,
+      "action": "shake"
+     }
+    ],
+    "props": [
+     {
+      "kind": "bubble",
+      "x": 540,
+      "y": 380,
+      "text": "Ghislaine ?",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "cut": "trompe"
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "directeur",
+      "x": 540,
+      "y": 1420,
+      "emotion": "shock",
+      "pose": "mic",
+      "talk": true
+     }
+    ],
+    "props": [
+     {
+      "kind": "bubble",
+      "x": 540,
+      "y": 380,
+      "text": "Guy… Slane ?",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      2.05,
+      2.1319999999999997
+     ],
+     "at": [
+      540,
+      780
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "cut": "trois"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "ado1",
+      "x": 130,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake"
+     },
+     {
+      "id": "ado2",
+      "x": 380,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake"
+     },
+     {
+      "id": "ado3",
+      "x": 650,
+      "y": 1420,
+      "emotion": "laugh",
+      "action": "shake"
+     },
+     {
+      "id": "mamie",
+      "x": 920,
+      "y": 1420,
+      "emotion": "worried"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi16",
+      "x": 540,
+      "y": 1420,
+      "emotion": "sleep"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.9,
+      1.976
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "fx": []
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "ado1",
+      "x": 130,
+      "y": 1420,
+      "emotion": "surprised"
+     },
+     {
+      "id": "ado2",
+      "x": 380,
+      "y": 1420,
+      "emotion": "surprised"
+     },
+     {
+      "id": "ado3",
+      "x": 650,
+      "y": 1420,
+      "emotion": "surprised"
+     },
+     {
+      "id": "mamie",
+      "x": 920,
+      "y": 1420,
+      "emotion": "determined",
+      "action": "jump"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 540,
+      "y": 1420,
+      "emotion": "determined",
+      "pose": "armsup"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "at": [
+      540,
+      950
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "cut": "ta"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "mamie",
+      "x": 540,
+      "y": 1420,
+      "emotion": "proud",
+      "talk": true,
+      "pose": "mic"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 560,
+      "text": "GHYSLHAN !",
+      "size": 72,
+      "color": "#3a6fb0",
+      "z": 20
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.9
+     ],
+     "at": [
+      540,
+      820
+     ],
+     "shake": 5
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    }
+   }
+  ],
+  [
+   {
+    "env": "bokeh",
+    "actors": [],
+    "props": [
+     {
+      "kind": "photo",
+      "x": 540,
+      "y": 820,
+      "scale": 2.2,
+      "kids": [
+       "#8a6a46"
+      ],
+      "label": "Ghyslhan, 1931",
+      "rot": -0.03
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi16",
+      "x": 540,
+      "y": 1420,
+      "emotion": "tearful"
+     }
+    ],
+    "props": [
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 420,
+      "text": "MAX",
+      "size": 150,
+      "color": "#3a6fb0",
+      "z": 20
+     },
+     {
+      "kind": "symbol",
+      "x": 540,
+      "y": 420,
+      "text": "✗",
+      "size": 260,
+      "color": "#e0533b",
+      "z": 21
+     }
+    ],
+    "camera": {
+     "zoom": [
+      1.8,
+      1.872
+     ],
+     "at": [
+      540,
+      800
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    }
+   },
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "toi16",
+      "x": 380,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "hug"
+     },
+     {
+      "id": "mamie",
+      "x": 680,
+      "y": 1420,
+      "emotion": "joy",
+      "pose": "hug"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "at": [
+      540,
+      1000
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "fx": [
+     "hearts"
+    ],
+    "cut": "tu"
+   }
+  ],
+  [
+   {
+    "env": "livingroom",
+    "actors": [
+     {
+      "id": "ado1",
+      "x": 130,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     },
+     {
+      "id": "toi16",
+      "x": 380,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     },
+     {
+      "id": "mamie",
+      "x": 650,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     },
+     {
+      "id": "ado2",
+      "x": 920,
+      "y": 1420,
+      "emotion": "joy",
+      "action": "cheer"
+     }
+    ],
+    "props": [],
+    "camera": {
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": [
+      540,
+      960
+     ]
+    },
+    "envOpts": {
+     "bunting": true,
+     "wall": "#e9eef0"
+    },
+    "fx": [
+     "confetti"
+    ]
+   }
+  ]
+ ]
+}

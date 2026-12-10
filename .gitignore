@@ -30,3 +30,5 @@ projects/aine/input/*.mp3
 output/aine/
 projects/dernier/input/*.mp3
 output/dernier/
+projects/prenom/input/*.mp3
+output/prenom/

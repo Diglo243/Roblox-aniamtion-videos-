@@ -488,6 +488,18 @@ const MORE = {
     if (L > 0) { g.beginPath(); g.moveTo(0, -40); g.arc(0, -40, 200, -Math.PI / 2, -Math.PI / 2 + L * Math.PI * 2); g.closePath(); fs('#e3a64a', 8); g.save(); g.clip(); circ(0, -40, 168); g.fillStyle = '#d8452f'; g.fill(); for (let i = 0; i < 6; i++) { circ(Math.cos(i * 1.1) * 100, -40 + Math.sin(i * 1.1) * 100, 22); g.fillStyle = '#a8322a'; g.fill(); } g.restore(); }
     else for (let i = 0; i < 7; i++) { circ(-150 + i * 50, -40 + (i % 2) * 20, 6); fs('#c98b4e', 0); }
   },
+  keychains(p, t) {   // souvenir-shop rack of name keyrings
+    const names = p.names || ['LUCAS', 'LÉA', 'HUGO', 'EMMA', 'NOAH', 'JADE', 'LOUIS', 'CHLOÉ', 'TOM'], cols = ['#8fc1ea', '#f7c4cf', '#ffd23f', '#a7dca0'];
+    rr(-330, -520, 660, 1040, 20); fs('#f5efe4', 10); line([[0, -520], [0, -600]], 12, OL);
+    names.forEach((n, i) => { const x = -200 + (i % 3) * 200, y = -400 + Math.floor(i / 3) * 300, sw = Math.sin(t * 2 + i) * 0.05; g.save(); g.translate(x, y); g.rotate(sw); circ(0, 0, 14); fs(null, 6, '#999'); line([[0, 14], [0, 50]], 5, '#999'); rr(-80, 50, 160, 160, 26); fs(cols[i % 4], 7); fitText(n, 0, 132, 40, 140, OL, 800); g.restore(); });
+  },
+  diploma(p, t) {   // rolled-flat diploma; p.typo circles the misspelt name in red
+    const w = p.w || 640, h = p.h || 460; rr(-w / 2, -h / 2, w, h, 10); fs('#fffaf0', 8); rr(-w / 2 + 20, -h / 2 + 20, w - 40, h - 40, 6); fs(null, 4, '#d9b46a');
+    fitText(p.title || 'DIPLÔME', 0, -h / 2 + 85, 60, w - 100, '#2f4a8a', 800); fitText(p.name || 'Xyhlrhiane', 0, 0, 52, w - 140, OL, 700);
+    for (let i = 0; i < 2; i++) line([[-w / 2 + 80, 70 + i * 40], [w / 2 - 80, 70 + i * 40]], 4, '#ddd');
+    circ(w / 2 - 80, h / 2 - 80, 46); fs('#e0533b', 6);
+    if (p.typo) { ell(0, 0, w * 0.36, 52); fs(null, 7, '#e0533b'); text('?!', w / 2 - 60, -60, 60, '#e0533b', 800); }
+  },
   ring(p, t) { circ(0, 0, 40); fs(null, 12, '#f2c14e'); drawProp({ kind: 'star', x: 0, y: -46, scale: 0.35, color: '#bfe8ff' }, t); },
   crowd(p, t) {   // backs of heads + colourful shoulders, seen from behind (concert audience)
     const w = p.w || 1400, rows = p.rows || 3, r = rng(p.seed || 7), hs = p.size || 70;
