@@ -132,10 +132,17 @@ function drawCharacter(c, actor, app, t, extra = {}) {
 
   c.save();
   // ground shadow
-  c.fillStyle = 'rgba(60,40,30,0.16)';
-  c.beginPath(); c.ellipse(0, 4, A.tw * 0.62, 16, 0, 0, Math.PI * 2); c.fill();
+  if (!actor.headOnly) { c.fillStyle = 'rgba(60,40,30,0.16)';
+  c.beginPath(); c.ellipse(0, 4, A.tw * 0.62, 16, 0, 0, Math.PI * 2); c.fill(); }
   c.translate(0, bob);
 
+  if (app.kind === 'brain') { drawBrain(c, app, actor, t, expr, exprName, breath, pose, arms); c.restore(); return; }
+  if (actor.headOnly) {
+    const R0 = A.R; const look = track(actor.look, t) || 0;
+    const tilt = (track(actor.tilt, t) || 0) + Math.sin(t * 0.9 + s * 3.1) * 0.04;
+    c.translate(0, -R0 - breath * 4); c.rotate(tilt);
+    drawHead(c, R0, app, actor, t, expr, exprName, look); c.restore(); return;
+  }
   if (app.age === 'baby') { drawBaby(c, A, app, actor, t, expr, exprName, breath); c.restore(); return; }
 
   const hipY = -A.leg, topY = hipY - A.torso;
@@ -341,9 +348,21 @@ function drawFace(c, R, app, actor, t, expr, exprName, look) {
     }
     if (eyes === 'squint') { line(c, [[x - sd * rx * 1.2, y - ry * 0.6], [x + sd * rx * 0.9, y], [x - sd * rx * 1.2, y + ry * 0.6]], 6); continue; }
     if (eyes === 'shock') {
+      if (app.eyeStyle === 'sclera') { ell(c, x, y, R * 0.25 * er, R * 0.28 * er, '#fff', 5); ell(c, x + look * 4, y, rx * 0.5, ry * 0.4, OL, 0); continue; }
       ell(c, x, y, rx * 1.9, ry * 1.5, '#fff', 5); ell(c, x + look * 4, y, rx * 0.55, ry * 0.45, OL, 0); continue;
     }
     const k = eyes === 'wide' ? 1.22 : 1;
+    if (app.eyeStyle === 'sclera') { // brand look: white eyeball + small pupil
+      const sx = R * 0.2 * er * k, sy = R * 0.235 * er * k;
+      ell(c, x, y, sx, sy, '#ffffff', 5);
+      const px = x + look * sx * 0.35, py = y + sy * 0.12;
+      ell(c, px, py, sx * 0.5, sy * 0.48, '#231816', 0);
+      ell(c, px - sx * 0.16, py - sy * 0.18, sx * 0.17, sx * 0.17, '#fff', 0);
+      if (app.lashes) { line(c, [[x + sd * sx * 0.7, y - sy * 0.75], [x + sd * sx * 1.2, y - sy * 1.05]], 4); }
+      if (eyes === 'half') { c.save(); c.beginPath(); c.ellipse(x, y, sx, sy, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = app.skin; c.fillRect(x - sx, y - sy, sx * 2, sy * 1.05); c.restore(); line(c, [[x - sx * 1.05, y + sy * 0.05], [x + sx * 1.05, y + sy * 0.05]], 5); }
+      else if (blink > 0) { c.save(); c.beginPath(); c.ellipse(x, y, sx, sy, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = app.skin; c.fillRect(x - sx, y - sy, sx * 2, sy * 2 * blink); c.restore(); }
+      continue;
+    }
     ell(c, x, y, rx * k, ry * k, '#231816', 0);
     // highlight
     ell(c, x - rx * 0.3 + look * 2, y - ry * 0.4, rx * 0.38 * k, rx * 0.38 * k, '#fff', 0);
@@ -513,4 +532,84 @@ function drawBaby(c, A, app, actor, t, expr, exprName, breath) {
   c.translate(0, -R * 1.65 - breath * 1.5);
   drawHead(c, R, app, actor, t, expr, exprName, track(actor.look, t) || 0);
   c.restore();
+}
+
+
+// ---------------------------------------------------------------------------
+// Brand mascot: a lavender brain with a yellow lightning antenna, sneakers and noodle arms.
+function drawBrain(c, app, actor, t, expr, exprName, breath, pose, arms) {
+  const s = actor._seed || 0;
+  const col = app.body || '#c7a6ff', dark = shade(col, -0.32);
+  const look = track(actor.look, t) || 0;
+  const bw = 175, bh = 135, legH = 70;
+  const cy = -legH - bh * 0.9 - breath * 4;
+  // legs + sneakers
+  for (const sd of [-1, 1]) {
+    limb(c, [[sd * 45, cy + bh * 0.7], [sd * 48, -14]], 22, dark);
+    c.save(); c.translate(sd * 52, -6); c.beginPath(); c.moveTo(-28, 6); c.quadraticCurveTo(-28, -16, 0, -17); c.quadraticCurveTo(30, -16, 31, 6); c.closePath(); fillStroke(c, app.shoes || '#ffd23f', 5); c.restore();
+  }
+  // arms (shoulders on the sides of the brain)
+  const armL = 95;
+  const hands = [];
+  for (const sd of [-1, 1]) {
+    const key = sd < 0 ? 'L' : 'R';
+    const [a1, a2] = arms[key];
+    const sh = [sd * bw * 0.92, cy + bh * 0.25];
+    const el = [sh[0] + sd * Math.sin(a1) * armL * 0.55, sh[1] + Math.cos(a1) * armL * 0.55];
+    const a3 = a1 - a2;
+    const hd = [el[0] + sd * Math.sin(a3) * armL * 0.5, el[1] + Math.cos(a3) * armL * 0.5];
+    limb(c, [sh, el, hd], 20, dark); hands.push(hd);
+  }
+  // body: two hemispheres
+  c.save(); c.translate(0, cy); c.scale(1 + breath * 0.012, 1 - breath * 0.012);
+  // puffy cloud outline: stroke every lobe, fill every lobe, then fill the core
+  const lobes = [];
+  for (let i = 0; i <= 8; i++) { const a = Math.PI * (0.92 + i * 1.16 / 8); lobes.push([Math.cos(a) * bw * 0.78, Math.sin(a) * bh * 0.72, 58 + 6 * Math.sin(i * 2.3)]); }
+  lobes.push([-bw * 0.55, bh * 0.35, 70], [bw * 0.55, bh * 0.35, 70], [0, bh * 0.45, 80]);
+  const shape = () => { c.beginPath(); for (const [x, y, r] of lobes) { c.moveTo(x + r, y); c.arc(x, y, r, 0, Math.PI * 2); } c.moveTo(bw * 0.85, 0); c.ellipse(0, 0, bw * 0.85, bh * 0.8, 0, 0, Math.PI * 2); };
+  c.lineJoin = 'round'; shape(); c.lineWidth = 12; c.strokeStyle = OL; c.stroke(); shape(); c.fillStyle = col; c.fill();
+  // folds
+  c.save(); shape(); c.clip();
+  c.strokeStyle = dark; c.lineWidth = 8; c.lineCap = 'round';
+  const sq = (x0, y0, len, amp, ang) => { c.beginPath(); for (let k = 0; k <= 16; k++) { const u = k / 16; const px = u * len, py = Math.sin(u * Math.PI * 2.2) * amp; const X = x0 + Math.cos(ang) * px - Math.sin(ang) * py, Y = y0 + Math.sin(ang) * px + Math.cos(ang) * py; k ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); };
+  line(c, [[0, -bh * 1.1], [4, -bh * 0.75], [-4, -bh * 0.5], [0, -bh * 0.38]], 7, dark);
+  sq(-bw * 0.9, -bh * 0.45, bw * 0.6, 12, -0.35); sq(bw * 0.3, -bh * 0.66, bw * 0.6, 12, 0.35);
+  sq(-bw * 0.75, -bh * 0.8, bw * 0.45, 9, 0.15); sq(bw * 0.3, -bh * 0.85, bw * 0.42, 9, -0.1);
+  sq(-bw * 1.0, bh * 0.1, bw * 0.28, 9, -0.6); sq(bw * 0.75, -bh * 0.05, bw * 0.28, 9, 0.6);
+  c.fillStyle = 'rgba(255,255,255,0.28)'; c.beginPath(); c.ellipse(-bw * 0.45, -bh * 0.62, bw * 0.22, bh * 0.1, -0.3, 0, Math.PI * 2); c.fill();
+  c.restore();
+  // cheeks + face
+  const R = 120;
+  c.save(); c.translate(look * 14, bh * 0.08);
+  c.fillStyle = 'rgba(255,120,160,0.45)'; for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * 95, 34, 20, 12, 0, 0, Math.PI * 2); c.fill(); }
+  const fakeApp = { skin: col, eyeStyle: 'sclera', hair: { color: '#4a2f7a' }, browColor: shade(col, -0.45), lashes: app.lashes };
+  // eyes / brows / mouth reuse the human face (no nose)
+  const blink = blinking(actor, t);
+  const eyes = expr.eyes;
+  for (const sd of [-1, 1]) {
+    const x = sd * 48, y = -10;
+    const sx = 30, sy = 35;
+    if (eyes === 'happy' || eyes === 'closed') { c.beginPath(); if (eyes === 'happy') c.arc(x, y + 8, 20, Math.PI * 1.1, Math.PI * 1.9); else c.arc(x, y - 4, 20, Math.PI * 0.15, Math.PI * 0.85); c.lineWidth = 7; c.strokeStyle = OL; c.lineCap = 'round'; c.stroke(); continue; }
+    if (eyes === 'squint') { line(c, [[x - sd * 22, y - 18], [x + sd * 16, y], [x - sd * 22, y + 18]], 7); continue; }
+    const k = eyes === 'wide' || eyes === 'shock' ? 1.18 : 1;
+    ell(c, x, y, sx * k, sy * k, '#fff', 5);
+    const pr = eyes === 'shock' ? 0.3 : 0.5;
+    ell(c, x + look * 9, y + 4, sx * pr, sy * pr, '#231816', 0); ell(c, x + look * 9 - 5, y - 4, 5, 5, '#fff', 0);
+    if (eyes === 'half') { c.save(); c.beginPath(); c.ellipse(x, y, sx, sy, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = col; c.fillRect(x - sx, y - sy, sx * 2, sy * 1.05); c.restore(); line(c, [[x - sx, y + 2], [x + sx, y + 2]], 5); }
+    else if (blink > 0) { c.save(); c.beginPath(); c.ellipse(x, y, sx, sy, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = col; c.fillRect(x - sx, y - sy, sx * 2, sy * 2 * blink); c.restore(); }
+  }
+  const by = -58 - expr.brows * 16;
+  for (const sd of [-1, 1]) { let inner = 0, outer = 0; if (expr.browsTilt === 'angry') { inner = 12; outer = -5; } if (expr.browsTilt === 'sad') { inner = -10; outer = 5; } line(c, [[sd * 30, by + inner], [sd * 66, by + outer]], 8, shade(col, -0.5)); }
+  drawMouth(c, R, 0, 52, expr.mouth, talkOpen(actor, t));
+  if (expr.sweat) { c.save(); c.translate(120, -60 + Math.sin(t * 3) * 3); c.beginPath(); c.moveTo(0, -18); c.quadraticCurveTo(12, 0, 0, 7); c.quadraticCurveTo(-12, 0, 0, -18); fillStroke(c, '#9fe0ff', 4); c.restore(); }
+  if (expr.tears) { const tt = (t * 0.9) % 1; ell(c, -48, 20 + tt * 50, 6, 9, '#7fd0ff', 3); ell(c, 48, 20 + ((tt + 0.5) % 1) * 50, 6, 9, '#7fd0ff', 3); }
+  c.restore();
+  // lightning antenna
+  c.save(); c.translate(0, -bh - 2); c.rotate(Math.sin(t * 3 + s) * 0.12);
+  line(c, [[0, 0], [0, -34]], 7, OL);
+  poly(c, [[-4, -30], [20, -30], [6, -58], [28, -58], [-6, -100], [2, -68], [-18, -68]], app.trim || '#ffd23f', 5);
+  c.restore();
+  c.restore();
+  // hands on top
+  for (const hd of hands) ell(c, hd[0], hd[1], 17, 17, col, 5);
 }

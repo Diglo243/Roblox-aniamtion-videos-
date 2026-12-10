@@ -136,9 +136,17 @@ function drawCaption(c, T) {
   c.save(); c.translate(W / 2, H * (st.y || 0.635)); c.scale(k, k);
   const size = st.size || 68;
   c.font = `800 ${size}px Poppins`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-  c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillText(cap.text, 3, 6);
-  c.lineWidth = st.outline || 9; c.strokeStyle = '#1d1512'; c.strokeText(cap.text, 0, 0);
-  c.fillStyle = '#ffffff'; c.fillText(cap.text, 0, 0);
+  // keywords are wrapped in *stars* and drawn in the highlight colour
+  const segs = cap.text.split('*'); const plain = segs.join('');
+  const total = c.measureText(plain).width; let x = -total / 2;
+  c.textAlign = 'left';
+  segs.forEach((sg, i) => {
+    if (!sg) return; const w = c.measureText(sg).width;
+    c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillText(sg, x + 3, 6);
+    c.lineWidth = st.outline || 9; c.strokeStyle = st.outlineColor || '#1d1512'; c.strokeText(sg, x, 0);
+    c.fillStyle = i % 2 ? (st.hl || '#ffd23f') : (st.color || '#ffffff'); c.fillText(sg, x, 0);
+    x += w;
+  });
   c.restore();
 }
 

@@ -10,6 +10,8 @@ class Words:
     def __init__(self, align_path):
         a = json.load(open(align_path))
         self.w = a["words"]
+        for i, w in enumerate(self.w):
+            w["i"] = i
         self.duration = a["duration"]
 
     def s(self, i):
@@ -61,8 +63,10 @@ def actor(id, x, y, age=None, s=1.0, **kw):
     return a
 
 
-def captions(words, t_end, max_words=3, max_chars=15):
-    """1-3 word captions, punctuation kept, French spacing before ? ! :"""
+def captions(words, t_end, max_words=3, max_chars=15, keywords=None):
+    """1-3 word captions, punctuation kept, French spacing before ? ! :
+    keywords: word indices (int) or lowercase words (str) drawn in the highlight colour."""
+    kw = set(keywords or [])
     groups, cur = [], []
     for i, w in enumerate(words):
         cur.append(w)
@@ -82,7 +86,10 @@ def captions(words, t_end, max_words=3, max_chars=15):
         parts = []
         for w in g:
             p = w["punct"]
-            d = w["word"] + ((" " + p) if p and p[0] in "?!:;" else p)
+            wd = w["word"]
+            if w.get("i") in kw or wd.lower() in kw:
+                wd = "*" + wd + "*"
+            d = wd + ((" " + p) if p and p[0] in "?!:;" else p)
             parts.append(d)
         out.append({"t0": round(t0, 3), "t1": round(t1, 3), "text": " ".join(parts).replace("  ", " ")})
     return out

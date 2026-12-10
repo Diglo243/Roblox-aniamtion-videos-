@@ -132,5 +132,58 @@ const SETS = {
     SETS.plain(c, { color: o.color || '#cdb8ff', pattern: 'dots' }, t);
     drawPhoneInsert(c, o, t);
   },
+  // ---- brand sets (DA v2) -------------------------------------------------
+  // flat pastel colour + a big lighter disc behind the subject
+  disc(c, o, t) {
+    const col = o.color || '#cfe6ff';
+    c.fillStyle = col; c.fillRect(X0, YT, X1 - X0, YB - YT);
+    const r = o.r || 640, cx = o.cx || 0, cy = o.cy === undefined ? -430 : o.cy;
+    c.fillStyle = o.disc || shade(col, 0.42); c.beginPath(); c.arc(cx, cy, r * (1 + 0.006 * Math.sin(t * 2)), 0, 7); c.fill();
+    if (o.floor) { c.fillStyle = shade(col, -0.1); c.fillRect(X0, 0, X1 - X0, YB); }
+  },
+  // dark background with slowly turning rays (dramatic / mysterious)
+  burst(c, o, t) {
+    const col = o.color || '#23205a', ray = o.ray || shade(col, 0.12);
+    c.fillStyle = col; c.fillRect(X0, YT, X1 - X0, YB - YT);
+    const cx = o.cx || 0, cy = o.cy === undefined ? -420 : o.cy, n = 18, a0 = t * 0.12;
+    c.fillStyle = ray;
+    for (let i = 0; i < n; i++) { const a = a0 + i / n * Math.PI * 2, b = a + Math.PI / n; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * 4000, cy + Math.sin(a) * 4000); c.lineTo(cx + Math.cos(b) * 4000, cy + Math.sin(b) * 4000); c.closePath(); c.fill(); }
+    const g = c.createRadialGradient(cx, cy, 50, cx, cy, 1300); g.addColorStop(0, 'rgba(255,255,255,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0.25)'); c.fillStyle = g; c.fillRect(X0, YT, X1 - X0, YB - YT);
+  },
+  // dark stage with a spotlight cone on the subject
+  spot(c, o, t) {
+    const col = o.color || '#2c2550';
+    c.fillStyle = col; c.fillRect(X0, YT, X1 - X0, -YT);
+    c.fillStyle = shade(col, 0.18); c.fillRect(X0, 0, X1 - X0, YB); line(c, [[X0, 0], [X1, 0]], 5);
+    if (o.curtains) { for (const sd of [-1, 1]) { c.fillStyle = o.curtains; c.fillRect(sd < 0 ? X0 : 480, YT, 620, -YT); c.fillStyle = shade(o.curtains, -0.18); for (let x = 0; x < 620; x += 90) c.fillRect((sd < 0 ? X0 : 480) + x, YT, 26, -YT); } }
+    const k = 0.92 + 0.08 * Math.sin(t * 1.7);
+    c.fillStyle = `rgba(255,246,200,${0.16 * k})`;
+    c.beginPath(); c.moveTo((o.x || 0) - 70, YT); c.lineTo((o.x || 0) + 70, YT); c.lineTo((o.x || 0) + 300, 0); c.lineTo((o.x || 0) - 300, 0); c.closePath(); c.fill();
+    c.fillStyle = `rgba(255,246,200,${0.22 * k})`; c.beginPath(); c.ellipse(o.x || 0, 10, 300, 46, 0, 0, 7); c.fill();
+  },
+  // research lab: tiled wall, flasks on a shelf, monitor with a graph
+  lab(c, o, t) {
+    const col = o.wall || '#e4edf7';
+    c.fillStyle = col; c.fillRect(X0, YT, X1 - X0, -YT);
+    c.strokeStyle = shade(col, -0.06); c.lineWidth = 4;
+    for (let y = -80; y > YT; y -= 110) { c.beginPath(); c.moveTo(X0, y); c.lineTo(X1, y); c.stroke(); }
+    c.fillStyle = o.floor || '#bfc8d6'; c.fillRect(X0, 0, X1 - X0, YB); line(c, [[X0, 0], [X1, 0]], 5);
+    // shelf + flasks (left)
+    const sx = o.shelfX === undefined ? -330 : o.shelfX, sy = o.shelfY || -660;
+    rect(c, sx - 190, sy, 380, 22, 6, '#ffffff', 5);
+    ['#7b3fe4', '#5ec8ff', '#ff5d8f', '#7ee06a'].forEach((fc, i) => {
+      const x = sx - 135 + i * 90;
+      c.beginPath(); c.moveTo(x - 14, sy - 110); c.lineTo(x + 14, sy - 110); c.lineTo(x + 14, sy - 70); c.lineTo(x + 36, sy - 4); c.lineTo(x - 36, sy - 4); c.lineTo(x - 14, sy - 70); c.closePath();
+      fillStroke(c, '#ffffff', 5);
+      c.save(); c.clip(); c.fillStyle = fc; c.fillRect(x - 40, sy - 48 + Math.sin(t * 2 + i) * 3, 80, 60); c.restore();
+      c.beginPath(); c.moveTo(x - 14, sy - 110); c.lineTo(x + 14, sy - 110); c.lineTo(x + 14, sy - 70); c.lineTo(x + 36, sy - 4); c.lineTo(x - 36, sy - 4); c.lineTo(x - 14, sy - 70); c.closePath(); fillStroke(c, null, 5);
+    });
+    // monitor (right)
+    const mx = o.monitorX === undefined ? 330 : o.monitorX, my = o.monitorY || -720;
+    rect(c, mx - 170, my - 110, 340, 220, 16, '#2b3346', 6); rect(c, mx - 150, my - 92, 300, 184, 8, '#1f8f7a', 0);
+    const pts = []; for (let i = 0; i <= 10; i++) pts.push([mx - 130 + i * 26, my + 40 - 60 * Math.abs(Math.sin(i * 1.3 + t * 1.5)) - i * 4]);
+    line(c, pts, 6, '#b8ffe6');
+    rect(c, mx - 30, my + 110, 60, 50, 4, '#2b3346', 5); rect(c, mx - 90, my + 158, 180, 20, 8, '#2b3346', 5);
+  },
 };
 function drawSet(c, name, opts, t) { (SETS[name] || SETS.plain)(c, opts || {}, t); }

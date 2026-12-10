@@ -1,13 +1,17 @@
 # Consignes permanentes du projet
 
-- **DA à respecter pour toute nouvelle vidéo** : `assets/reference_da/DA.md` (animation 2D cartoon
+- **DA PAR DÉFAUT (depuis le 10/12/2026) : `assets/brand/BRAND.md`.** C'est l'identité propre de la
+  chaîne : montage des références v2 (`assets/reference_da2/`), mais avec nos personnages
+  (`assets/brand/cast2d.json` : mascotte Neuro, Nino, Léa…), des fonds disque, rayons, projecteur ou labo,
+  et les mots-clés des sous-titres en jaune. Ne jamais recopier les personnages des vidéos de référence.
+- Ancienne DA v1 (encore valable pour les bases d'animation) : `assets/reference_da/DA.md` (animation 2D cartoon
   vectorielle « Toi qui… », contours épais, palette pastel, personnages à grosse tête, sous-titres
   mot par mot). Mesures brutes : `assets/reference_da/profile_ref*.json`.
 - Les animations doivent être **fluides** : idle et respiration permanents, clignements, lip-sync,
   poses interpolées, marche balancée, caméra en push-in lent, comme dans les vidéos de référence.
 - L'utilisateur écrit en français : répondre en français.
 - **Moteur à utiliser pour cette DA : `director2d/`** (Canvas 2D dans Chromium, rendu image par image).
-  Un projet = `projects/<p>/cast2d.json` + `projects/<p>/story.py` (plans calés sur `work/align.json`).
+  Un projet = `projects/<p>/cast2d.json` (copie de `assets/brand/cast2d.json`) + `projects/<p>/story.py` (plans calés sur `work/align.json`).
   Chaîne : `director/audio_align.py` (texte + voix) → `story.py` → `node director2d/render2d.js` →
   `python3 director2d/audio.py` (par défaut : **voix off seule, sans musique ni bruitages**, -14 LUFS — demande de l'utilisateur). Exemple complet : `projects/toiqui/`.
 - La transcription automatique n'est pas disponible dans le conteneur : demander le texte de la voix off.
