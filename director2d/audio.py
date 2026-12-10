@@ -211,10 +211,10 @@ def voice_sfx(tl_path, voice, video, out):
     sfx.render_bed(ev, tl["duration"], fxp, default_gain_db=-26)
     filt = ("[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11,asplit=2[v][vs];"
             "[1:a]aresample=48000[f];[f][vs]sidechaincompress=threshold=0.08:ratio=2.5:attack=15:release=250[fd];"
-            "[v][fd]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+            "[v]apad[vp];[fd]apad[fp];[vp][fp]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", fxp, "-i", video,
                     "-filter_complex", filt, "-map", "2:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-movflags", "+faststart", "-shortest", out], check=True)
+                    "-ar", "48000", "-movflags", "+faststart", "-t", "%.3f" % tl["duration"], out], check=True)
     print("-> %s (%d sound effects)" % (out, len(ev)))
 
 
