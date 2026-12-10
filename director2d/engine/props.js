@@ -503,6 +503,9 @@ function drawWallFlag(c, p, t) {
 }
 
 // illustrative icons (brand style, ~size px tall): plane, building, mall, tower, house, bus, bill, cap, coin, briefcase, stairs, cv
+function p_coinDrop(t) { const k = (t % 1.6) / 0.6; return k < 1 ? k : 0; }
+function p_flag(C) { return C === 'full'; }
+function p_label(t) { return '€'; }
 function drawIcon(c, kind, t, size = 160, color) {
   const s = size / 160; c.save(); c.scale(s, s);
   const C = color;
@@ -545,6 +548,50 @@ function drawIcon(c, kind, t, size = 160, color) {
   } else if (kind === 'cv') {
     rect(c, -60, -150, 120, 150, 6, '#ffffff', 6); ell(c, -26, -118, 16, 16, '#c7a6ff', 4); text(c, 'CV', 24, -118, 30, '#7b3fe4', { weight: 900 });
     for (let i = 0; i < 4; i++) line(c, [[-40, -80 + i * 20], [40, -80 + i * 20]], 4, '#cfd6e6');
+  } else if (kind === 'piggy') {
+    ell(c, 0, -70, 90, 66, C || '#ff9ec4', 6); ell(c, 78, -78, 26, 22, shade(C || '#ff9ec4', -0.08), 5); ell(c, 72, -80, 5, 6, OL, 0); ell(c, 84, -80, 5, 6, OL, 0);
+    poly(c, [[-40, -128], [-20, -150], [-10, -124]], C || '#ff9ec4', 5); ell(c, 30, -96, 7, 7, OL, 0);
+    for (const x of [-50, -15, 25, 55]) rect(c, x - 11, -16, 22, 26, 6, C || '#ff9ec4', 5);
+    rect(c, -26, -140, 52, 10, 4, OL, 0);
+    if (p_coinDrop(t)) { const k = p_coinDrop(t); c.save(); c.translate(0, -230 + k * 90); ell(c, 0, 0, 22, 22, '#ffd23f', 4); c.restore(); }
+  } else if (kind === 'wallet') {
+    rect(c, -90, -120, 180, 120, 18, C || '#8a5a3a', 6); rect(c, 30, -86, 70, 50, 14, shade(C || '#8a5a3a', -0.15), 5); ell(c, 64, -61, 10, 10, '#ffd23f', 4);
+    if (!p_flag(C)) { c.save(); c.globalAlpha = 0.85; for (let i = 0; i < 3; i++) { const k = (t * 0.7 + i / 3) % 1; ell(c, -30 + i * 14, -140 - k * 80, 6, 6, 'rgba(200,200,220,0.9)', 2); } c.restore(); }
+  } else if (kind === 'card') {
+    c.rotate(-0.1); rect(c, -100, -130, 200, 126, 16, C || '#7b3fe4', 6); rect(c, -76, -100, 44, 34, 6, '#ffd23f', 4); line(c, [[-76, -40], [70, -40]], 6, 'rgba(255,255,255,0.7)');
+    text(c, '0,00 €', 30, -84, 26, '#ffffff', { weight: 900 });
+  } else if (kind === 'bulb') {
+    ell(c, 0, -100, 62, 62, C || '#ffd23f', 6); rect(c, -28, -46, 56, 40, 8, '#cfd6e6', 5); line(c, [[-20, -110], [-8, -84], [8, -112], [20, -86]], 5, '#ff8f2a');
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + t; line(c, [[Math.cos(a) * 80, -100 + Math.sin(a) * 80], [Math.cos(a) * 98, -100 + Math.sin(a) * 98]], 6, '#ffd23f'); }
+  } else if (kind === 'shield') {
+    c.beginPath(); c.moveTo(0, -160); c.lineTo(80, -130); c.quadraticCurveTo(80, -30, 0, 0); c.quadraticCurveTo(-80, -30, -80, -130); c.closePath(); fillStroke(c, C || '#5ec8ff', 6);
+    line(c, [[-30, -84], [-8, -60], [34, -110]], 12, '#ffffff');
+  } else if (kind === 'cart') {
+    line(c, [[-100, -140], [-70, -140], [-46, -40], [70, -40], [90, -110], [-58, -110]], 8, OL); poly(c, [[-58, -110], [90, -110], [70, -40], [-46, -40]], C || '#9be7a8', 5);
+    for (const [x, col] of [[-20, '#ff5d5d'], [20, '#ffd23f'], [52, '#7fd0ff']]) rect(c, x - 16, -150, 32, 46, 6, col, 4);
+    ell(c, -36, -14, 14, 14, '#2b2b3a', 4); ell(c, 60, -14, 14, 14, '#2b2b3a', 4);
+  } else if (kind === 'medkit') {
+    rect(c, -80, -120, 160, 110, 14, C || '#ffffff', 6); rect(c, -26, -140, 52, 24, 8, null, 5); rect(c, -14, -96, 28, 64, 4, '#e53950', 0); rect(c, -32, -78, 64, 28, 4, '#e53950', 0);
+  } else if (kind === 'school') {
+    poly(c, [[-100, -100], [0, -160], [100, -100]], '#e53950', 6); rect(c, -86, -104, 172, 104, 4, C || '#ffe3b3', 6); rect(c, -16, -50, 32, 50, 4, '#c98a5a', 4);
+    for (const x of [-56, 44]) rect(c, x, -84, 26, 26, 3, '#7fd0ff', 3); ell(c, 0, -112, 14, 14, '#ffffff', 4);
+  } else if (kind === 'shirt') {
+    poly(c, [[-40, -150], [-100, -120], [-80, -80], [-56, -92], [-56, 0], [56, 0], [56, -92], [80, -80], [100, -120], [40, -150], [0, -120]], C || '#7b3fe4', 6);
+    poly(c, [[-14, -132], [14, -132], [6, -70], [-6, -70]], '#ffd23f', 4);
+  } else if (kind === 'gift') {
+    rect(c, -76, -120, 152, 120, 10, C || '#5ec8ff', 6); rect(c, -86, -140, 172, 34, 8, shade(C || '#5ec8ff', 0.1), 6); rect(c, -14, -140, 28, 140, 0, '#ffd23f', 5);
+    ell(c, -30, -152, 30, 18, '#ffd23f', 5); ell(c, 30, -152, 30, 18, '#ffd23f', 5);
+  } else if (kind === 'send') {
+    rect(c, -56, -170, 112, 170, 18, '#2b2b3a', 6); rect(c, -44, -156, 88, 140, 8, '#9be7a8', 0);
+    text(c, '€', 0, -100, 60, '#2e7d4f', { weight: 900 }); const k = (t * 1.2) % 1; c.save(); c.translate(60 + k * 60, -120 - k * 40); poly(c, [[0, -14], [30, 0], [0, 14]], '#ffd23f', 4); c.restore();
+  } else if (kind === 'africa') {
+    const P = [[-30, -170], [20, -168], [60, -150], [70, -120], [100, -110], [80, -80], [60, -60], [55, -20], [30, 10], [10, 30], [0, 10], [-5, -20], [-20, -60], [-40, -80], [-80, -90], [-95, -120], [-80, -150]];
+    poly(c, P, C || '#7ee06a', 6); ell(c, 95, -40, 10, 18, C || '#7ee06a', 4);
+  } else if (kind === 'weight') {
+    c.beginPath(); c.arc(0, -150, 34, Math.PI, 0); c.lineWidth = 16; c.strokeStyle = OL; c.stroke(); c.lineWidth = 9; c.strokeStyle = '#5a5a70'; c.stroke();
+    poly(c, [[-70, -126], [70, -126], [94, 0], [-94, 0]], C || '#3a3a50', 6); text(c, p_label(t), 0, -60, 34, '#ffd23f', { weight: 900 });
+  } else if (kind === 'chartdown') {
+    rect(c, -100, -150, 200, 150, 10, '#ffffff', 6); line(c, [[-80, -120], [-30, -90], [10, -100], [70, -30]], 10, '#e53950'); poly(c, [[70, -30], [44, -38], [66, -60]], '#e53950', 0);
   } else if (kind === 'family') {
     for (const [x, r, col] of [[-50, 34, '#5a3824'], [50, 34, '#6b4128'], [0, 24, '#5e3a24']]) { ell(c, x, -60 - r, r, r, col, 5); rect(c, x - r, -60, r * 2, 60, r, ['#2ec4a0', '#ffd23f', '#ff7a1a'][[-50, 50, 0].indexOf(x)], 5); }
     drawSymbol(c, 'heart', t, 50); 

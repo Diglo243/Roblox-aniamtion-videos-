@@ -1,0 +1,273 @@
+{
+ "nino": {
+  "name": "Nino",
+  "skin": "#f2c9a0",
+  "shirt": "#7b3fe4",
+  "design": "bolt",
+  "trim": "#ffd23f",
+  "pants": "#2a2a40",
+  "shoes": "#ff7a1a",
+  "hair": {
+   "style": "spiky",
+   "color": "#ff7a1a"
+  },
+  "eyeStyle": "sclera"
+ },
+ "papa": {
+  "name": "Papa Bruno",
+  "skin": "#e0a878",
+  "shirt": "#2e9e4f",
+  "design": "plaid",
+  "sleeves": "short",
+  "pants": "#4a3b2a",
+  "shoes": "#3e2723",
+  "hair": {
+   "style": "cap",
+   "color": "#5d3a1a",
+   "capColor": "#ff7a1a"
+  },
+  "beard": true,
+  "eyeStyle": "sclera"
+ },
+ "maman": {
+  "name": "Maman Sofia",
+  "skin": "#f0c7a0",
+  "shirt": "#ff7a1a",
+  "design": "buttons",
+  "pants": "#3b4a7a",
+  "shoes": "#8a4b2a",
+  "hair": {
+   "style": "bob",
+   "color": "#6b3f22"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "mamie": {
+  "name": "Mamie Rose",
+  "skin": "#f5d3b5",
+  "shirt": "#f06292",
+  "design": "cardigan",
+  "trim": "#ffd23f",
+  "dress": true,
+  "pants": "#7b3fe4",
+  "shoes": "#7b3fe4",
+  "hair": {
+   "style": "bun",
+   "color": "#eeeeee"
+  },
+  "glasses": true,
+  "lashes": true,
+  "browColor": "#b9b0aa",
+  "eyeStyle": "sclera"
+ },
+ "max": {
+  "name": "Max",
+  "skin": "#f5d3b5",
+  "shirt": "#1b1b1b",
+  "design": "leather",
+  "trim": "#e53935",
+  "pants": "#3b3b4f",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "side",
+   "color": "#f2d16b"
+  },
+  "eyeStyle": "sclera"
+ },
+ "lila": {
+  "name": "Lila",
+  "skin": "#c98a5a",
+  "shirt": "#ffd23f",
+  "design": "heart",
+  "sleeves": "short",
+  "dress": true,
+  "pants": "#7b3fe4",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "ponytail",
+   "color": "#1b1b1b"
+  },
+  "glasses": true,
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "sami": {
+  "name": "Sami",
+  "skin": "#8d5a3b",
+  "shirt": "#5ec8ff",
+  "design": "hoodie",
+  "trim": "#ffffff",
+  "pants": "#3a3a50",
+  "shoes": "#ff5d5d",
+  "hair": {
+   "style": "curly",
+   "color": "#2a1a12"
+  },
+  "eyeStyle": "sclera"
+ },
+ "kid1": {
+  "name": "Jade",
+  "skin": "#f0c7a0",
+  "shirt": "#ff9ec4",
+  "design": "tee",
+  "sleeves": "short",
+  "pants": "#5a6bb5",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "pigtails",
+   "color": "#7a4a2a"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "kid2": {
+  "name": "Tom",
+  "skin": "#c98a5a",
+  "shirt": "#7ee06a",
+  "design": "stripes",
+  "trim": "#3d8f3d",
+  "pants": "#4a4a60",
+  "shoes": "#2b2b3a",
+  "hair": {
+   "style": "buzz",
+   "color": "#2a1a12"
+  },
+  "eyeStyle": "sclera"
+ },
+ "kid3": {
+  "name": "Inès",
+  "skin": "#6e4530",
+  "shirt": "#ffb23f",
+  "design": "hoodie",
+  "pants": "#3b4a7a",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "braids",
+   "color": "#1b1b1b"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "psy": {
+  "name": "Dr Claire",
+  "skin": "#f2c9a0",
+  "shirt": "#ffffff",
+  "design": "buttons",
+  "collar": "#c7a6ff",
+  "trim": "#cfd6e6",
+  "pants": "#3b4a7a",
+  "shoes": "#5b3b2a",
+  "hair": {
+   "style": "topbun",
+   "color": "#3a2a22"
+  },
+  "glasses": true,
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "neuro": {
+  "name": "Neuro",
+  "kind": "brain",
+  "body": "#c7a6ff",
+  "trim": "#ffd23f",
+  "shoes": "#ffd23f"
+ },
+ "lea": {
+  "name": "Léa",
+  "skin": "#c68a5e",
+  "shirt": "#2ec4a0",
+  "design": "hoodie",
+  "trim": "#ffffff",
+  "pants": "#2a2a40",
+  "shoes": "#ffd23f",
+  "hair": {
+   "style": "long",
+   "color": "#3a2010"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "prof": {
+  "name": "Pr Malik",
+  "skin": "#b97a50",
+  "shirt": "#ffffff",
+  "design": "buttons",
+  "collar": "#bfe3ff",
+  "trim": "#cfd6e6",
+  "pants": "#3b4a7a",
+  "shoes": "#2b2b3a",
+  "hair": {
+   "style": "buzz",
+   "color": "#9e9e9e"
+  },
+  "glasses": true,
+  "browColor": "#8a8a8a",
+  "eyeStyle": "sclera"
+ },
+ "prof_classe": {
+  "name": "Mme Morel",
+  "skin": "#e8b48a",
+  "shirt": "#2e9e8f",
+  "design": "cardigan",
+  "trim": "#ffd23f",
+  "pants": "#3b3b5a",
+  "shoes": "#5b3b2a",
+  "dress": true,
+  "hair": {
+   "style": "bob",
+   "color": "#9c4a2a"
+  },
+  "glasses": true,
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "jo": {
+  "name": "Jonathan",
+  "skin": "#6b4128",
+  "shirt": "#ffd23f",
+  "design": "tee",
+  "sleeves": "short",
+  "pants": "#2a2a40",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "buzz",
+   "color": "#151010"
+  },
+  "beard": true,
+  "browColor": "#151010",
+  "eyeStyle": "sclera"
+ },
+ "grace": {
+  "name": "Grâce",
+  "skin": "#5e3a24",
+  "shirt": "#ff7a1a",
+  "design": "cardigan",
+  "trim": "#ffd23f",
+  "dress": true,
+  "pants": "#7b3fe4",
+  "shoes": "#7b3fe4",
+  "hair": {
+   "style": "braids",
+   "color": "#151010"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "maman_jo": {
+  "name": "Maman Odette",
+  "skin": "#5a3824",
+  "shirt": "#2ec4a0",
+  "design": "buttons",
+  "dress": true,
+  "pants": "#ff7a1a",
+  "shoes": "#8a4b2a",
+  "hair": {
+   "style": "topbun",
+   "color": "#151010"
+  },
+  "lashes": true,
+  "glasses": true,
+  "eyeStyle": "sclera"
+ }
+}
