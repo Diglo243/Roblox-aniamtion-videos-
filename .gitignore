@@ -51,3 +51,5 @@ projects/langue/input/*.mp3
 output/langue/
 projects/envoi/input/*.mp3
 output/envoi/
+projects/tunisie/input/*.mp3
+output/tunisie/

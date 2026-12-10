@@ -54,7 +54,7 @@ const SETS = {
     rect(c, -880, -720, 300, 720, 12, '#f3f6fa', 6); ell(c, -620, -360, 14, 14, '#c0c8d6', 4); rect(c, -840, -660, 220, 260, 10, '#dce8f6', 4);
     rect(c, -560, -960, 420, 110, 20, '#ff9ec4', 6); text(c, 'MATERNITÉ', -350, -905, 62, '#ffffff', { weight: 900, outline: 8 });
     // calendar on the wall
-    c.save(); c.translate(-240, -480); drawCalendar(c, { w: 210, month: 'FÉVRIER', day: o.calDay || 29, mark: o.calMark, markAt: o.calMarkAt }, t); c.restore();
+    if (!o.noCal) { c.save(); c.translate(-240, -480); drawCalendar(c, { w: 210, month: 'FÉVRIER', day: o.calDay || 29, mark: o.calMark, markAt: o.calMarkAt }, t); c.restore(); }
     clock(c, 720, -900, 70, t);
     // IV pole
     line(c, [[760, 0], [760, -640]], 9, '#9aa7b8'); line(c, [[700, -640], [820, -640]], 9, '#9aa7b8'); rect(c, 690, -630, 60, 100, 18, '#d8f1ff', 5);

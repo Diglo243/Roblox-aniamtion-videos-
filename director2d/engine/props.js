@@ -471,6 +471,14 @@ function drawFlagShape(c, country, w, h) {
     const cx = w / 2, cy = h / 2, R = h * 0.3; c.strokeStyle = '#006233'; c.lineWidth = Math.max(2, h * 0.05); c.lineJoin = 'miter'; c.beginPath();
     for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); }
     c.closePath(); c.stroke();
+  } else if (country === 'tn') { // Tunisie: red, white disc, red crescent + star
+    c.fillStyle = '#e70013'; c.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, R = h * 0.25; c.fillStyle = '#ffffff'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+    c.fillStyle = '#e70013'; c.beginPath(); c.arc(cx - R * 0.08, cy, R * 0.75, 0, 7); c.fill();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(cx + R * 0.12, cy, R * 0.6, 0, 7); c.fill();
+    const sx = cx + R * 0.18, sy = cy, SR = R * 0.42; c.fillStyle = '#e70013'; c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = Math.PI + i * Math.PI / 5, r = i % 2 ? SR * 0.4 : SR; c.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
+    c.closePath(); c.fill();
   } else if (country === 'fr') {
     c.fillStyle = '#0055a4'; c.fillRect(0, 0, w / 3 + 1, h); c.fillStyle = '#ffffff'; c.fillRect(w / 3, 0, w / 3 + 1, h); c.fillStyle = '#ef4135'; c.fillRect(2 * w / 3, 0, w / 3, h);
   } else if (country === 'cg') {
@@ -688,6 +696,30 @@ function drawIcon(c, kind, t, size = 160, color) {
     c.translate(0, -Math.abs(Math.sin(t * 5)) * 18 - 60); c.rotate(t * 3); ell(c, 0, 0, 60, 60, '#ffffff', 6);
     poly(c, [[0, -20], [19, -6], [12, 16], [-12, 16], [-19, -6]], '#2b201d', 3);
     for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; line(c, [[Math.cos(a) * 22, Math.sin(a) * 22], [Math.cos(a) * 58, Math.sin(a) * 58]], 4); }
+  } else if (kind === 'couscous') {
+    c.beginPath(); c.moveTo(-70, -60); c.quadraticCurveTo(0, -180 - Math.sin(t * 3) * 4, 70, -60); fillStroke(c, '#f2d58a', 5);
+    for (let i = 0; i < 14; i++) ell(c, -50 + (i * 37) % 100, -80 - (i * 23) % 50, 3, 3, '#d9b35a', 0);
+    ell(c, -20, -100, 16, 12, '#ff8f2a', 4); ell(c, 24, -92, 14, 10, '#3ccf6e', 4); ell(c, 0, -128, 13, 10, '#e53950', 4);
+    c.beginPath(); c.moveTo(-100, -64); c.lineTo(100, -64); c.quadraticCurveTo(90, 0, 0, 0); c.quadraticCurveTo(-90, 0, -100, -64); fillStroke(c, C || '#2f6db5', 6);
+    for (let i = 0; i < 4; i++) ell(c, -54 + i * 36, -34, 8, 8, '#ffd23f', 3);
+    for (let i = 0; i < 3; i++) { const k = (t * 0.6 + i / 3) % 1; ell(c, -30 + i * 30, -170 - k * 50, 8 * (1 - k * 0.5), 8 * (1 - k * 0.5), 'rgba(255,255,255,0.8)', 3); }
+  } else if (kind === 'pasta') {
+    ell(c, 0, -50, 100, 40, '#ffffff', 6);
+    for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(-30 + i * 12, -60, 26 + (i % 3) * 6, Math.PI * 1.1, Math.PI * 1.9); c.strokeStyle = '#f2c94c'; c.lineWidth = 7; c.stroke(); }
+    ell(c, 10, -70, 22, 14, '#e53950', 4);
+  } else if (kind === 'salad') {
+    c.beginPath(); c.moveTo(-90, -70); c.lineTo(90, -70); c.quadraticCurveTo(80, 0, 0, 0); c.quadraticCurveTo(-80, 0, -90, -70); fillStroke(c, C || '#ffffff', 6);
+    c.beginPath(); c.ellipse(0, -72, 86, 22, 0, 0, Math.PI * 2); fillStroke(c, '#d9481f', 5);
+    ell(c, -30, -78, 14, 9, '#3ccf6e', 3); ell(c, 26, -74, 12, 8, '#ffd23f', 3); ell(c, 0, -84, 10, 7, '#ffffff', 3); ell(c, 50, -80, 8, 6, '#2b201d', 0);
+  } else if (kind === 'tv') {
+    rect(c, -110, -170, 220, 140, 14, '#2b2b3a', 6); c.save(); c.beginPath(); c.rect(-96, -156, 192, 112); c.clip();
+    c.fillStyle = '#3ccf6e'; c.fillRect(-96, -156, 192, 112); line(c, [[0, -156], [0, -44]], 4, '#ffffff'); ell(c, 0, -100, 24, 24, null, 4);
+    ell(c, -60 + Math.sin(t * 2.5) * 50, -80, 9, 9, '#ffffff', 3); c.restore();
+    rect(c, -50, -30, 100, 30, 8, '#7b7f8c', 5);
+  } else if (kind === 'ticket') {
+    c.rotate(-0.1); rect(c, -110, -120, 220, 100, 12, C || '#7fd0ff', 6); line(c, [[40, -120], [40, -20]], 4, '#ffffff');
+    text(c, 'BILLET', -36, -84, 30, '#2b201d', { weight: 900 }); text(c, '€€€', -36, -46, 30, '#e53950', { weight: 900 });
+    c.save(); c.translate(76, -70); c.scale(0.3, 0.3); drawIcon(c, 'plane', t, 160); c.restore();
   } else if (kind === 'family') {
     for (const [x, r, col] of [[-50, 34, '#5a3824'], [50, 34, '#6b4128'], [0, 24, '#5e3a24']]) { ell(c, x, -60 - r, r, r, col, 5); rect(c, x - r, -60, r * 2, 60, r, ['#2ec4a0', '#ffd23f', '#ff7a1a'][[-50, 50, 0].indexOf(x)], 5); }
     drawSymbol(c, 'heart', t, 50); 

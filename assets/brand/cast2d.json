@@ -316,5 +316,83 @@
    "color": "#151010"
   },
   "eyeStyle": "sclera"
+ },
+ "yassine": {
+  "name": "Yassine",
+  "skin": "#c98a5a",
+  "shirt": "#e53950",
+  "design": "tee",
+  "sleeves": "short",
+  "pants": "#2a3a6a",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "short",
+   "color": "#1b1410"
+  },
+  "browColor": "#1b1410",
+  "eyeStyle": "sclera"
+ },
+ "papa_tn": {
+  "name": "Papa Hédi",
+  "skin": "#b97c52",
+  "shirt": "#2f6db5",
+  "design": "buttons",
+  "collar": "#7fd0ff",
+  "pants": "#3a3a50",
+  "shoes": "#3e2723",
+  "hair": {
+   "style": "short",
+   "color": "#2a1a12"
+  },
+  "beard": true,
+  "browColor": "#2a1a12",
+  "eyeStyle": "sclera"
+ },
+ "mamie_tn": {
+  "name": "Mamie Fatma",
+  "skin": "#c98a5a",
+  "shirt": "#c7a6ff",
+  "design": "buttons",
+  "dress": true,
+  "pants": "#7b3fe4",
+  "shoes": "#8a4b2a",
+  "hair": {
+   "style": "bun",
+   "color": "#d9d9d9"
+  },
+  "lashes": true,
+  "glasses": true,
+  "eyeStyle": "sclera"
+ },
+ "tata_tn": {
+  "name": "Tata Samia",
+  "skin": "#d9a273",
+  "shirt": "#ff9ec4",
+  "design": "cardigan",
+  "trim": "#ffffff",
+  "dress": true,
+  "pants": "#e53950",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "ponytail",
+   "color": "#2a1a12"
+  },
+  "lashes": true,
+  "eyeStyle": "sclera"
+ },
+ "oncle_tn": {
+  "name": "Oncle Mounir",
+  "skin": "#b97c52",
+  "shirt": "#3ccf6e",
+  "design": "tee",
+  "sleeves": "short",
+  "pants": "#4a3b2a",
+  "shoes": "#ffffff",
+  "hair": {
+   "style": "buzz",
+   "color": "#2a1a12"
+  },
+  "beard": true,
+  "eyeStyle": "sclera"
  }
 }
