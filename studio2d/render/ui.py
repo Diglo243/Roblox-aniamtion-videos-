@@ -312,7 +312,7 @@ def draw_gauge(c, t, out, title, v0, v1, move_t=(0.3, 1.6), x=W / 2, y=330, w=64
     c.restore()
 
 
-def draw_bars(c, t, out, title, values, labels, x=W / 2, y=420, w=740, h=560, red_last=True, step=0.25, vmax=None):
+def draw_bars(c, t, out, title, values, labels, x=W / 2, y=420, w=740, h=560, red_last=True, step=0.25, vmax=None, fmt="{}"):
     """Bar chart: bars grow one after the other, the last one red."""
     a = appear(t, out, 0.1, 0.2)
     if a <= 0:
@@ -342,7 +342,7 @@ def draw_bars(c, t, out, title, values, labels, x=W / 2, y=420, w=740, h=560, re
         if red:
             c.drawRRect(r, fill("red", 0.6, blur=16))
         c.drawRRect(r, fill("red" if red else 0xFFE4E6EA))
-        draw_text(c, str(values[k]), bx + bw * 0.32, base - bh - 16, fv, fill(0xFFFFFFFF, g))
+        draw_text(c, fmt.format(values[k]), bx + bw * 0.32, base - bh - 16, fv, fill(0xFFFFFFFF, g))
     c.restore()
     c.restore()
 
