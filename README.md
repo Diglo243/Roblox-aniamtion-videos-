@@ -111,6 +111,15 @@ python3 director/run.py projects/<mon_projet>
 * **Effets** : flash, zoom-punch, tremblement, lignes de vitesse, vignettage sombre/rouge, pluie,
   confettis, billets, cœurs, étincelles, symboles au-dessus des têtes (! ? 💢 💧 Zz ★).
 
+### Illustrations des mots (cartoon2d/engine/pictos.py, cartoon2d/illustrate.py)
+- Bibliothèque de ~140 dessins vectoriels dans le style maison (nourriture, objets, argent, tech, symboles,
+  animaux, drapeaux…) : voir `docs/bibliotheque_illustrations.png`.
+- Dictionnaire français mot/expression → dessin (`WORDS`, `PHRASES` ; `"a|b|c"` = plusieurs dessins).
+- Chaque mot illustrable devient soit un **plan de coupe** plein écran (fond coloré à rayons, 1 à 3 objets
+  qui apparaissent sur leur mot, légende, croix rouge sur une négation), soit un **sticker** qui pop à côté
+  du personnage. Pas de plan de coupe sur une bulle, une carte info ou l'arrivée d'un personnage.
+- Ajouter un mot : une ligne dans `WORDS`. Ajouter un dessin : une fonction + une entrée dans `PICTOS`.
+
 ## La bande : personnages officiels de la chaîne
 
 `assets/brand/cast.json` définit les personnages récurrents du compte (couleurs signature violet

@@ -17,7 +17,7 @@ import math
 
 import skia
 
-from . import actions, character, decor, overlays
+from . import actions, character, decor, overlays, pictos
 from .gfx import C, H, W, clamp, ease_io, ease_out, fill, pop_scale
 
 
@@ -155,6 +155,13 @@ def draw_actor(cv, a, t, cast):
 
 # ------------------------------------------------------------------ frame
 def draw_frame(cv, scene, t, cast, subs, words, style):
+    ins = [o for o in scene.get("overlays", []) if o.get("type") == "insert" and o["t_in"] <= t < o["t_out"]]
+    if ins:
+        # hard cut to a full-screen illustration (the scene underneath is not drawn)
+        _insert(cv, ins[-1], t)
+        _subtitles(cv, t, subs, words)
+        _vignette(cv)
+        return
     cx, cy, z = camera_at(scene.get("camera", []), t, scene["start"])
     dx, dy = shake_at(scene.get("fx"), t)
     lt = t - scene["start"]
@@ -274,10 +281,98 @@ def _overlay(cv, ov, t, scene, cast, world, cam):
         overlays.strike(cv, ov["text"], ov.get("new", ""), x, y, s, k)
     elif typ == "icon":
         overlays.icon(cv, ov["kind"], x, y, t, s)
+    elif typ == "picto" and not world:
+        _picto(cv, ov, t, scene, cast, cam)
     elif typ == "flash" and not world:
         k = clamp(1 - (t - ov["t_in"]) / ov.get("dur", 0.18))
         if k > 0:
             cv.drawRect(skia.Rect.MakeWH(W, H), fill("#ffffff", 0.75 * k))
+
+
+def _picto(cv, ov, t, scene, cast, cam):
+    """sticker popping next to the character who mentions the object."""
+    s = pop_scale(t, ov["t_in"], ov.get("t_out"), 0.26, 0.14)
+    if s <= 0.01:
+        return
+    a = _find_actor(scene, ov.get("actor"))
+    if a:
+        hx, hy = head_world(a, t, cast)
+        sx, sy = _to_screen(hx, hy, cam)
+    else:
+        sx, sy = 540, 700
+    gap = 250 + 80 * min(cam[2], 2.2)
+    others = [_to_screen(*head_world(o, t, cast), cam)[0] for o in scene.get("actors", [])
+              if o is not a and actor_visible(o, t) > 0.5]
+
+    def clearance(sd):
+        xx = min(max(sx + sd * gap, 190), 890)
+        return min([abs(xx - ox) for ox in others] + [999]) - (0 if 190 < sx + sd * gap < 890 else 120)
+    side = ov.get("side") or max((1, -1), key=lambda sd: (clearance(sd), sd == (1 if sx < 540 else -1)))
+    x = min(max(sx + side * gap, 190), 890)
+    y = min(max(sy + 160, 800), 1170)        # under the label zone, above the subtitles
+    if ov.get("row", 0):
+        x = min(max(sx - side * gap, 190), 890)  # 2nd sticker: other side of the character
+    lt = t - ov["t_in"]
+    bob = 10 * math.sin(lt * 3.2 + ov.get("row", 0))
+    rot = ov.get("rot", 0) + 4 * math.sin(lt * 2.4)
+    pictos.sticker(cv, ov["key"], x, y + bob, 0.95 * s, rot, lt, base=0.95)
+    if ov.get("neg") and lt > 0.35:
+        _red_cross(cv, x, y + bob, 130 * s, clamp((lt - 0.35) / 0.18))
+
+
+def _red_cross(cv, x, y, r, k):
+    for (ax, ay, bx, by) in ((-1, -1, 1, 1), (1, -1, -1, 1)):
+        pts = [(x + ax * r, y + ay * r), (x + ax * r + (bx - ax) * r * k, y + ay * r + (by - ay) * r * k)]
+        p = skia.Path(); p.moveTo(*pts[0]); p.lineTo(*pts[1])
+        cv.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=C("#1d1b22"),
+                                  StrokeWidth=58, StrokeCap=skia.Paint.kRound_Cap))
+        cv.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=C("#e8412c"),
+                                  StrokeWidth=38, StrokeCap=skia.Paint.kRound_Cap))
+
+
+def _insert(cv, ov, t):
+    """full-screen cutaway: coloured sunburst + the objects popping on their words + caption."""
+    lt = t - ov["t_in"]
+    bg = ov.get("bg", "#ffd21f")
+    cv.clear(C(bg))
+    from .gfx import shade
+    light = shade(bg, 1.18)
+    cv.save()
+    cv.translate(540, 900)
+    cv.rotate(lt * 14)
+    n = 18
+    for i in range(n):
+        if i % 2:
+            continue
+        a0 = math.radians(i * 360 / n)
+        a1 = math.radians((i + 1) * 360 / n)
+        p = skia.Path()
+        p.moveTo(0, 0)
+        p.lineTo(2400 * math.cos(a0), 2400 * math.sin(a0))
+        p.lineTo(2400 * math.cos(a1), 2400 * math.sin(a1))
+        p.close()
+        cv.drawPath(p, fill(light))
+    cv.restore()
+    items = ov.get("items", [])
+    m = len(items)
+    lay = {1: [(540, 860, 2.15)], 2: [(310, 800, 1.45), (770, 960, 1.45)],
+           3: [(290, 740, 1.2), (790, 740, 1.2), (540, 1120, 1.2)]}[min(m, 3)]
+    # hard cut lands on the first object with a small punch-in, then a slow push
+    zoom = 1.0 + 0.035 * lt + 0.14 * max(0.0, 1 - lt / 0.22) ** 2
+    for i, it in enumerate(items[:3]):
+        x, y, sc = lay[i]
+        s = 1.0 if i == 0 else pop_scale(t, it["t"], None, 0.24)
+        if s <= 0.01:
+            continue
+        il = t - it["t"]
+        rot = ov.get("rot", 0) * (1 if i % 2 == 0 else -1) + 3 * math.sin(il * 2.2 + i)
+        pictos.sticker(cv, it["key"], x, y + 8 * math.sin(il * 3 + i), sc * s * zoom, rot, il, base=sc)
+    if ov.get("neg") and lt > 0.45 and items:
+        x, y, sc = lay[0]
+        _red_cross(cv, x, y, 140 * sc, clamp((lt - 0.45) / 0.18))
+    if ov.get("caption"):
+        overlays.label(cv, ov["caption"], 540, 330, pop_scale(t, ov["t_in"] - 0.1, None, 0.22),
+                       "white" if bg not in ("#ffffff",) else "black", ov.get("rot", -3), 70)
 
 
 def _subtitles(cv, t, subs, words):

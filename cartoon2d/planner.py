@@ -646,19 +646,26 @@ class Planner:
                         break
                 want = want or ("bedroom" if any(w["c"].startswith("reveill") for w in self.words[:30]) else "living")
             new_scene = scene is None
+            same_place = False
             if want and want != cur_decor:
                 new_scene = True
             if info["time_jump"] and scene is not None:
                 new_scene = True
-            if scene is not None and b["s"] - scene["start"] > self.style.get("max_scene", 11.0) and b["first_of_sent"]:
-                new_scene = True
+            if scene is not None and not new_scene and b["s"] - scene["start"] > self.style.get("max_scene", 11.0) \
+                    and b["first_of_sent"]:
+                new_scene = same_place = True      # long situation: hard cut to another angle of the same place
             if scene is not None and b["s"] - scene["start"] < 2.2 and not info["time_jump"]:
+                if want and want != cur_decor and scene["beats"] and not scene.get("explicit"):
+                    # the place is named right after a cut: the short scene already takes this decor
+                    scene["decor"] = cur_decor = want
                 new_scene = False if scene["beats"] and len(scene["beats"]) < 2 else new_scene
             if new_scene:
                 d = want or self._variant(cur_decor, len(scenes))
                 if scene:
                     scene["end"] = b["s"]
-                scene = {"start": b["s"], "end": None, "decor": d, "beats": [], "night": info["night"]}
+                scene = {"start": b["s"], "end": None, "decor": d, "beats": [], "night": info["night"],
+                         "wall_k": scenes[-1]["wall_k"] if (scenes and d == cur_decor) else len(scenes),
+                         "explicit": bool(want)}
                 scenes.append(scene)
                 cur_decor = d
             if info["night"]:
@@ -684,7 +691,7 @@ class Planner:
                  "kitchen": ["beige", "cream"], "office": ["cream", "grey"], "clinic": ["blue"],
                  "classroom": ["sage", "mint"], "shop": ["mint", "grey"]}
         if dname in walls:
-            opts["wall"] = walls[dname][k % len(walls[dname])]
+            opts["wall"] = walls[dname][sc.get("wall_k", k) % len(walls[dname])]
         if sc.get("night"):
             if dname in ("living", "bedroom"):
                 dname = "night_room"
@@ -727,9 +734,26 @@ class Planner:
         cam_slot = 0
         active_labels = []
 
+        # long single-character scene: the character crosses the set halfway (walk), the camera follows
+        now = [start]
+        if len(actors) == 1 and end - start > 5.0 and dname not in ("bedroom", "night_room"):
+            for b in sc["beats"]:
+                if b["s"] - start > 2.2 and end - b["s"] > 2.0 and not b["info"]["quote"]:
+                    a0 = actors[0]
+                    nx = a0["x"] + 240 if a0["x"] <= 540 else a0["x"] - 240
+                    a0["moves"] = [{"t": b["s"], "x": nx, "dur": 0.9}]
+                    break
+
+        def x_at(a, t):
+            x = a["x"]
+            for m in a.get("moves", []):
+                if t >= m["t"]:
+                    x = m["x"]
+            return x
+
         def actor_cam(cid, mode):
             a = amap.get(cid) or actors[0]
-            x = a["x"]
+            x = x_at(a, now[0])
             if mode == "close":
                 return {"x": x, "y": D.FEET_Y - 610, "zoom": 2.15}
             if mode == "punch":
@@ -791,6 +815,7 @@ class Planner:
         last_cam_mode = None
         for bi, b in enumerate(sc["beats"]):
             info = b["info"]
+            now[0] = b["s"] + 0.5
             cid = b["subject"] if b["subject"] in amap else ids[0]
             a = amap[cid]
             t0, t1 = max(b["s"], start), b["e"]
@@ -913,9 +938,12 @@ class Planner:
                     sfx.append({"name": info["sfx"], "t": act_t})
                 if info["cam"] == "punch":
                     fx.append({"type": "shake", "t": act_t, "dur": 0.35, "amp": 14})
-            elif not info["quote"] and self.chars.get(cid) and bi % 2 == 1:
-                # never frozen: a narration gesture on every other beat
-                a["track"].append([t0, ["talk", "hips", "point", "present", "cross_arms", "idle"][(bi + k) % 6], None])
+            elif not info["quote"] and self.chars.get(cid):
+                # never frozen: a new narration gesture on every beat, a second one on long beats
+                G = ["hips", "point", "present", "cross_arms", "count", "talk", "nod", "proud", "shrug", "point"]
+                a["track"].append([t0, G[(bi * 3 + k) % len(G)], None])
+                if t1 - t0 > 2.2:
+                    a["track"].append([t0 + (t1 - t0) / 2, G[(bi * 3 + k + 4) % len(G)], None])
             # ----- label summarising the key information (references: ~1 label per 2 clauses)
             only_time = info["time_jump"] and not (info["card"] or info["clock"] or info["money"] or info["age"])
             if (not used_overlay or (only_time and t1 - t0 > 2.4)) and not info["quote"] \
@@ -1094,6 +1122,8 @@ class Planner:
 def plan(words, duration, script_text="", style=None, cast_overrides=None, seed=0):
     P = Planner(words, duration, script_text, style, cast_overrides, seed)
     scenes = P.build()
+    from .illustrate import illustrate
+    illustrate(P, scenes, norm, core)
     words_t = P.word_table()
     # label keywords => red highlight
     lab_texts = {o["text"] for s in scenes for o in s["overlays"] if o["type"] == "label"}
