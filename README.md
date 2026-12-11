@@ -1,3 +1,69 @@
+# 🎨 Système d'animation 2D cartoon (voix off → vidéo)
+
+**Déposez une voix off, obtenez une vidéo animée complète** dans le style des références 2D
+(personnages-pantins à contour noir, décors à rayures et parquet, étiquettes qui « poppent »,
+sous-titres mot par mot jaunes, recadrages dynamiques). Analyse détaillée des références :
+[`docs/ANALYSE_REFERENCES.md`](docs/ANALYSE_REFERENCES.md) — comparatif :
+[`docs/comparaison_reference_vs_prototype.jpg`](docs/comparaison_reference_vs_prototype.jpg).
+
+```
+projects2d/<mon_projet>/input/voiceover.mp3      ← la voix off (mp3, wav, m4a, ogg, flac…)
+projects2d/<mon_projet>/input/script.txt         ← optionnel : le texte exact (sinon Whisper transcrit)
+
+python3 cartoon2d/run.py projects2d/<mon_projet>
+```
+
+Sorties dans `projects2d/<mon_projet>/output/` :
+
+| Fichier | Contenu |
+|---|---|
+| `final.mp4` | vidéo complète 1080×1920, 30 img/s, H.264 High + AAC 192k, voix d'origine intacte |
+| `scenes/scene_XX_<décor>.mp4` | chaque scène séparément (avec son) |
+| `assets/characters/*.png` | fiche de chaque personnage (4 poses), `assets/decors/*.png` les décors, `assets/cast.json` |
+| `storyboard.json` | le projet complet, **modifiable** (voir plus bas) |
+| `contact_sheet.jpg`, `qc.json` | planche-contact et contrôle qualité (format, durée, rythme) |
+
+Exemple fourni : `projects2d/demo_kevin` (histoire originale, voix de synthèse) →
+`output/demo_kevin_2d/final.mp4`.
+
+### Chaîne de production (`cartoon2d/`)
+
+| Étape | Module | Rôle |
+|---|---|---|
+| 1. Audio + transcription | `transcribe.py` | Whisper (faster-whisper, mots horodatés) ; ou alignement du `script.txt` sur l'audio (pauses + syllabes) |
+| 2. Découpage | `planner.py` | phrases → propositions (« temps forts » de 1-3 s) ; personnages (« voici X », prénoms, rôles : voisin, mère, médecin, serveur…, pronoms il/elle, « je ») ; lieux → décor (14 décors) ; sauts temporels ; heures, années, âges, prix, nombres, citations « » |
+| 3. Mise en scène | `planner.py` | pour chaque temps fort : action du personnage (réveil, téléphone, colère, choc, rire, danse, réflexion, marche…), icône (Zz, !, ?, ♪, €, cœurs), étiquette résumant l'info, bulle pour les citations, carte « appli » (avis, vues, message, mail, RDV, banque), horloge, prix, compteur, recadrage caméra, bruitage — tout calé sur le mot déclencheur ; gestion de la place à l'écran (pas de chevauchement) |
+| 4. Personnages | `cast.py` | apparence stable dérivée du nom + rôle (même personnage = même look partout) |
+| 5. Rendu | `engine/*`, `render.py` | moteur vectoriel Skia image par image, scènes en parallèle, cache par scène |
+| 6. Montage | `run.py` | assemblage, voix off + bruitages discrets + fond musical très bas, export TikTok, scènes séparées, assets, QC |
+
+Moteur (`cartoon2d/engine/`) : `character.py` (gabarit du personnage, tenues, coiffures, expressions,
+IK des bras), `actions.py` (35 actions animées + clignement, respiration, bouche), `decor.py` (14 décors
++ 50 accessoires), `overlays.py` (étiquettes, bulles, cartes, horloge, prix, barré, icônes, rayons,
+sous-titres), `scene.py` (caméra à images-clés eased, secousse, composition).
+
+### Modifier une vidéo
+
+* `projects2d/<p>/work/storyboard.txt` : lecture rapide du découpage (scènes, temps forts, étiquettes, actions, caméra).
+* `projects2d/<p>/work/storyboard.json` : tout est éditable (décor `decor`/`decor_opts`, position `x`
+  et `track` d'actions des acteurs, `overlays` : texte, couleur, instant `t_in`/`t_out`, caméra
+  `camera` : `t`, `x`, `y`, `zoom`, `dur`…) puis :
+  `python3 cartoon2d/run.py projects2d/<p> --keep-storyboard` (seules les scènes modifiées sont recalculées).
+* `--preview 3.5 12` : images fixes PNG à ces instants, sans rendre la vidéo.
+* `projects2d/<p>/cast.json` : imposer un nom / genre / rôle / look, ex.
+  `{"kevin": {"look": {"top": "suit", "top_color": "#2e3a5f", "hat": null}}}`.
+* `projects2d/<p>/style.json` : `chips` (ex. `[{"text": "PARTIE 1"}, {"text": "11:00", "style": "black"}]`),
+  `sub_words`, `max_scene`, `sfx`, `sfx_gain_db`, `music`, `music_gain_db`.
+
+### Transcription automatique (Whisper)
+
+Sans `script.txt`, la voix off est transcrite par **faster-whisper** (modèle `small` par défaut,
+`WHISPER_MODEL=medium` ou un chemin local pour changer). Le modèle se télécharge depuis
+huggingface.co au premier lancement : il faut donc un accès réseau à ce site (ou un modèle copié
+localement). Avec un `script.txt`, aucun modèle n'est nécessaire.
+
+---
+
 # 🎬 Roblox 3D TikTok Director
 
 Pipeline automatique qui transforme **un script + une voix off + une vidéo de référence** en une

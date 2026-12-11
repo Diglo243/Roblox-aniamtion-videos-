@@ -1,0 +1,9 @@
+{
+ "chips": [],
+ "sub_words": 3,
+ "max_scene": 11.0,
+ "sfx": true,
+ "sfx_gain_db": -27.0,
+ "music": true,
+ "music_gain_db": -40.0
+}

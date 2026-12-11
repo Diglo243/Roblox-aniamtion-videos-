@@ -7,7 +7,9 @@ command -v node >/dev/null || { echo "Node.js >= 18 is required"; exit 1; }
 npm install --no-audit --no-fund
 # Playwright + Chromium (skip download if a Chromium is already provided by the system)
 node -e "require('playwright')" 2>/dev/null || { npm install --no-save playwright && npx playwright install chromium; }
-pip3 install --quiet numpy pillow fonttools brotli
+pip3 install --quiet numpy pillow fonttools brotli skia-python faster-whisper
+# skia needs libEGL at import time (headless Linux)
+python3 -c "import skia" 2>/dev/null || (command -v apt-get >/dev/null && apt-get install -y -q libegl1)
 python3 - <<'PY'
 from fontTools.ttLib import TTFont
 import os
