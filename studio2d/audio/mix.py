@@ -17,7 +17,7 @@ def load(path):
 
 def _env(n, a, r):
     e = np.ones(n, np.float32)
-    na, nr = int(a * SR), int(r * SR)
+    na, nr = min(n, int(a * SR)), min(n, int(r * SR))
     if na:
         e[:na] = np.linspace(0, 1, na) ** 2
     if nr:

@@ -96,6 +96,17 @@ def fuse(timed, text_words):
     (Parakeet words with s/e). difflib alignment on normalised forms; inserted words take the gap
     between their neighbours (or share the neighbours' time)."""
     import difflib
+    merged = []  # standalone punctuation (« » ? …) sticks to its neighbour, never a caption of its own
+    for w in text_words:
+        if not norm(w) and merged:
+            merged[-1] = merged[-1] + ("" if w in ("»", ".", ",") else " ") + w if w != "«" else merged[-1]
+            if w == "«":
+                merged.append("«")
+        elif merged and merged[-1] == "«":
+            merged[-1] = "« " + w
+        else:
+            merged.append(w)
+    text_words = merged
     a = [norm(w["w"]) for w in timed]
     b = [norm(w) for w in text_words]
     out = []
@@ -109,6 +120,8 @@ def fuse(timed, text_words):
         else:
             if i1 > i0:
                 s, e = timed[i0]["s"], timed[i1 - 1]["e"]
+                if j1 - j0 > i1 - i0 and i1 < len(timed):  # more words than the ASR heard: use the silence after
+                    e = max(e, min(timed[i1]["s"] - 0.05, e + 0.32 * (j1 - j0 - (i1 - i0))))
             else:
                 s = timed[i0 - 1]["e"] if i0 > 0 else 0.0
                 e = timed[i0]["s"] if i0 < len(timed) else s + 0.3 * (j1 - j0)

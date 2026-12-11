@@ -364,7 +364,7 @@ def draw_meter(c, t, out, label, level, x, y, n=10, color_hi="red", from_level=N
     c.restore()
 
 
-def draw_list(c, t, out, title, items, highlight=None, x=W / 2, y=300, w=560, move=None):
+def draw_list(c, t, out, title, items, highlight=None, x=W / 2, y=300, w=560, move=None, times=None, ranks=True):
     """Ranking card ('HIS PRIORITIES'); `highlight` index is red; move=(from_idx, to_idx, t0, t1)."""
     a = appear(t, out, 0.1, 0.2)
     if a <= 0:
@@ -389,13 +389,25 @@ def draw_list(c, t, out, title, items, highlight=None, x=W / 2, y=300, w=560, mo
     for i, it in enumerate(items):
         yy = y + 90 + pos[i] * rowh
         hl = highlight == i
+        ia = 1.0
+        if times is not None:
+            if t < times[i]:
+                continue
+            ia = clamp((t - times[i]) / 0.18)
+            c.save()
+            _scaled(c, x, yy + rowh / 2, 0.85 + 0.15 * ease_out_back(ia))
         r = rrect(x - w / 2 + 28, yy, w - 56, rowh - 14, 14)
         c.drawRRect(r, fill(0xFF2A0F15 if hl else 0xFF22242B))
         if hl:
             c.drawRRect(r, stroke("red", 3))
         rank = int(round(pos[i])) + 1
-        draw_text(c, str(rank), x - w / 2 + 70, yy + 46, fi_, fill("red" if hl else 0xFF8C919C))
-        draw_text(c, it.upper(), x - w / 2 + 110, yy + 46, fi_, fill(0xFFFFFFFF), align="left")
+        if ranks:
+            draw_text(c, str(rank), x - w / 2 + 70, yy + 46, fi_, fill("red" if hl else 0xFF8C919C))
+            draw_text(c, it.upper(), x - w / 2 + 110, yy + 46, fi_, fill(0xFFFFFFFF), align="left")
+        else:
+            draw_text(c, it.upper(), x, yy + 46, fi_, fill("red" if hl else 0xFFFFFFFF), spacing=2)
+        if times is not None:
+            c.restore()
     c.restore()
     c.restore()
 
