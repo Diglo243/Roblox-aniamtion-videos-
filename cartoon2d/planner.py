@@ -23,7 +23,7 @@ from .engine import decor as D
 
 
 def norm(w):
-    w = unicodedata.normalize("NFD", w.lower().replace("’", "'"))
+    w = unicodedata.normalize("NFD", w.lower().replace("’", "'").replace("œ", "oe").replace("æ", "ae"))
     w = "".join(c for c in w if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9']", "", w)
 
@@ -84,7 +84,8 @@ DECOR_WORDS = {
     "street": "rue dehors ville quartier trottoir bus metro voiture sort marche",
     "park": "parc jardin balade promenade",
     "beach": "plage mer vacances espagne soleil ete ocean",
-    "terrace": "cafe bar restaurant terrasse serveur resto",
+    "bar": "cafe bar restaurant serveur resto comptoir bistrot",
+    "terrace": "terrasse",
     "stage": "concert scene spectacle",
 }
 DECOR_LEX = {w: d for d, ws in DECOR_WORDS.items() for w in ws.split()}
@@ -105,7 +106,7 @@ ROLE_WORDS = {
     "cliente": ("la cliente", True, None), "caissiere": ("la caissière", True, "cashier"),
     "vendeur": ("le vendeur", False, "cashier"), "grandmere": ("la grand-mère", True, "grandma"),
     "mamie": ("mamie", True, "grandma"), "papi": ("papi", False, "grandpa"), "grandpere": ("le grand-père", False, "grandpa"),
-    "collegue": ("le collègue", False, "worker"), "president": ("le président", False, "politician"),
+    "collegue": ("le collègue", False, "worker"), "collegues": ("les collègues", False, "worker"), "president": ("le président", False, "politician"),
     "maire": ("le maire", False, "politician"), "ministre": ("le ministre", False, "politician"),
     "infirmiere": ("l'infirmière", True, "doctor"), "dentiste": ("le dentiste", False, "doctor"),
     "inconnu": ("un inconnu", False, None), "chauffeur": ("le chauffeur", False, None),
@@ -118,6 +119,12 @@ ROLE_WORDS = {
 ACTION_LEX = [
     (r"^(se)?reveill|^leve$|^debout$", ("stretch", None, "medium", "pop")),
     (r"^dor[mt]|^sieste|^endort", ("sleep", "zz", "medium", None)),
+    (r"^suspend|^refuse$|^rejet|^bloque$", ("shock", "!", "punch", "boom")),
+    (r"^accus|^denonc|^critiqu|^deteste|^traite$|^insupport|^scandal", ("angry", "anger", "close", "boom")),
+    (r"^sourire|^souri|^content|^heureu|^soulag|^ravi", ("cheer", "sparkle", "medium", "sparkle")),
+    (r"^surveill|^verifi|^photo|^selfie|^consult|^actualis|^rafraich", ("look_phone", None, "medium", "pop")),
+    (r"^change$|^esquiv|^evite", ("shrug", None, "medium", None)),
+    (r"^imprim|^document|^justificatif|^dossier|^formulaire|^papier", ("hold", None, "medium", "pop")),
     (r"^cri|^hurl|^enerv|^furieu|^colere|^rage|^engueul|^insult|^vener", ("yell", "anger", "punch", "boom")),
     (r"^pleur|^triste|^deprim|^larme", ("cry", "tear", "close", None)),
     (r"^rigol|^ri[ts]?$|^rire|^mdr|^marr|^drole", ("laugh", None, "medium", None)),
@@ -130,7 +137,7 @@ ACTION_LEX = [
     (r"^peur|^terrifi|^flipp|^stress|^angoiss|^trembl", ("scared", "sweat", "close", None)),
     (r"^amour|^amoureu|^aime|^ador|^coeur|^bisou|^kiff", ("hold", "heart", "medium", "sparkle")),
     (r"^ennui|^ennuy|^attend|^soupir", ("bored", None, "medium", None)),
-    (r"^paye|^paie|^achet|^argent|^euros?$|^balles$|^riche|^salaire|^prix|^coute|^cher$|^factur", ("money", "money", "medium", "cash")),
+    (r"^paye|^paie|^achet|^argent|^euros?$|^balles$|^riche|^salaire|^prix|^coute|^cher$|^factur|^virement|^versement|^paiement|^aides?$|^touche$|^recoit", ("money", "money", "medium", "cash")),
     (r"^travaill|^bosse|^ordi|^ordinateur|^ecri[ts]", ("look_phone", None, "medium", None)),
     (r"^refus|^jamais$|^interdit", ("no", None, "close", None)),
     (r"^montr|^regard", ("point", None, "medium", None)),
@@ -154,6 +161,8 @@ quelque quelques autre autres meme cest demande demandent repond repondent dit d
 etait etre avoir ete fait""".split())
 
 PROP_LEX = {
+    "document": ("paper", "hand"), "justificatif": ("paper", "hand"), "dossier": ("paper", "hand"),
+    "papiers": ("paper", "hand"), "formulaire": ("paper", "hand"), "photo": ("phone", "hand"),
     "poster": ("poster", "wall"), "affiche": ("poster", "wall"), "drapeau": ("flag", "wall"),
     "miroir": ("mirror", "floor"), "chat": ("cat", "floor"), "plante": ("plant", "floor"), "trophee": ("trophy", "floor"),
     "medaille": ("trophy", "floor"), "tele": ("tv", "wall"), "television": ("tv", "wall"), "ordinateur": ("laptop", "hand"),
@@ -162,11 +171,13 @@ PROP_LEX = {
     "enceinte": ("speaker", "floor"), "tableau": ("board", "wall"), "pancarte": ("sign", "hand"),
     "calendrier": ("calendar", "wall"), "horloge": ("clock", "wall"), "lampe": ("floor_lamp", "floor"),
 }
-HAND_PROPS = {"suitcase", "book", "cup", "money", "sign", "phone", "laptop"}
+HAND_PROPS = {"suitcase", "book", "cup", "money", "sign", "phone", "laptop", "paper"}
 
 CARD_LEX = [
     (r"^avis$|^note$|^etoiles?$|^tripadvisor|^google$|^commentaire", "review"),
     (r"^vues$|^views$|^abonnes$|^followers|^likes?$|^tiktok$|^instagram$|^insta$|^youtube$|^viral", "social"),
+    (r"^facebook$|^twitter$|^publie$|^post$|^poste$", "post"),
+    (r"^caf$|^apl$|^rsa$|^dossier$|^virement$|^versement$|^paiement$|^prefecture$|^impots$|^allocation", "admin"),
     (r"^messages?$|^sms$|^whatsapp|^texto", "message"),
     (r"^mails?$|^emails?$|^courrier|^lettre$", "mail"),
     (r"^rendezvous$|^rdv$|^doctolib", "appointment"),
@@ -174,7 +185,9 @@ CARD_LEX = [
 ]
 CARD_RX = [(re.compile(rx), k) for rx, k in CARD_LEX]
 
-COMMON_CAPS = set("non oui mais alors bon bref ok merci pardon trouve vous tu je on".split())
+WEEKDAYS = set("lundi mardi mercredi jeudi vendredi samedi dimanche".split())
+SPEECH_VERBS = set("dit demande repond explique lance crie affirme hurle rappelle ajoute".split())
+COMMON_CAPS = set("pourquoi comment quoi quand heureusement francais francaise anglais".split()) | set("non oui mais alors bon bref ok merci pardon trouve vous tu je on".split())
 LABEL_STYLES_CYCLE = ["white", "red", "blue", "black", "green", "yellow"]
 NEG_WORDS = set("pas jamais rien personne aucun aucune non pire nul nulle perd perdu rate honte peur".split())
 POS_WORDS = set("meilleur meilleure genial parfait gagne reussi bravo excellent super top".split())
@@ -223,12 +236,46 @@ class Planner:
             w["text"] = disp.upper().replace("’", "'")
             if w.get("quote") and (i == 0 or not self.words[i - 1].get("quote")) and not w["text"].startswith("«"):
                 w["text"] = "«" + w["text"]
+        if not any(w.get("quote") for w in self.words):
+            self._infer_quotes()
         for i, w in enumerate(self.words):
             nxt = self.words[i + 1] if i + 1 < len(self.words) else None
             if w.get("quote") and (nxt is None or not nxt.get("quote")) and not w["text"].endswith("»"):
                 w["text"] = w["text"].rstrip(".,!?") + "»" + (w.get("punct", "") if w.get("punct") else "")
             elif w.get("punct") and not w["text"].endswith(w["punct"]):
                 w["text"] += w["punct"] if w["punct"] in ",.!?:…" else ""
+
+    def _infer_quotes(self):
+        """no quotation marks (Whisper): direct speech after a speech verb followed by a capitalised
+        word or ':' ("demande alors Pourquoi ..."), indirect speech "répond que ..." and a sentence
+        announced by "cette phrase." are shown as speech bubbles."""
+        W = self.words
+        n = len(W)
+        i = 0
+        while i < n:
+            w = W[i]
+            start = None
+            if w["c"] in SPEECH_VERBS:
+                j = i + 1
+                while j < n and W[j]["c"] in ("alors", "lui", "leur", "a", "aux", "encore", "simplement") and j < i + 4:
+                    j += 1
+                if j < n and (W[j]["word"][:1].isupper() or ":" in W[j - 1].get("punct", "")) \
+                        and not re.search(r"[.!?…]", W[j - 1].get("punct", "")) and W[j]["c"] not in self.chars:
+                    start = j
+                elif j < n and (W[j]["c"] in ("que", "qu") or W[j]["n"].startswith("qu'")) \
+                        and w["c"] in ("dit", "repond", "explique", "affirme", "crie", "hurle", "rappelle"):
+                    start = j + 1 if W[j]["c"] == "que" else j
+            elif w["c"] == "phrase" and re.search(r"[.:]", w.get("punct", "")) and i + 1 < n:
+                start = i + 1
+            if start is not None:
+                k = start
+                while k < n:
+                    W[k]["quote"] = True
+                    if re.search(r"[.!?…]", W[k].get("punct", "")):
+                        break
+                    k += 1
+                i = k
+            i += 1
 
     # ---------------------------------------------------- sentences / beats
     def segment(self):
@@ -313,7 +360,8 @@ class Planner:
                 if any(norm(raw) == c["id"] for c in self.chars.values()):
                     continue
                 prev = W[i - 1]["c"]
-                if prev in ("a", "en", "au", "aux", "sur", "de", "du", "le", "la", "les"):
+                if prev in ("a", "en", "au", "aux", "sur", "de", "du", "le", "la", "les", "des", "un", "une", "l", "d") \
+                        or w["n"].startswith(("l'", "d'")) or norm(raw).endswith(("ais", "aise", "ois", "oise")):
                     continue   # most likely a place / brand
                 cnt = sum(1 for x in W if x["word"] == raw)
                 if cnt >= 2 or prev in ("et", "avec", "dit", "repond", "appelle"):
@@ -329,7 +377,8 @@ class Planner:
             c = w["c"].replace("-", "")
             if c in ROLE_WORDS:
                 prev = W[i - 1]["c"] if i else ""
-                if prev in ("son", "sa", "le", "la", "un", "une", "mon", "ma", "ton", "ta", "l", "leur", "notre", "ce", "cette") \
+                if prev in ("son", "sa", "le", "la", "un", "une", "mon", "ma", "ton", "ta", "l", "leur", "notre", "ce", "cette",
+                            "ses", "mes", "tes", "nos", "vos", "leurs", "les", "des") \
                         or w["n"].startswith("l'"):
                     lab, fem, role = ROLE_WORDS[c]
                     owner = "mon " if prev == "mon" else "ma " if prev == "ma" else ""
@@ -374,6 +423,13 @@ class Planner:
             elif c in self.chars:
                 cands.append(c)
         if cands:
+            first_idx = next(k for k, w in enumerate(beat["words"])
+                             if norm(w["word"]).replace("'", "") in cands or w["c"].replace("-", "") in cands)
+            for w in beat["words"][:first_idx]:
+                if w["c"] in ("il", "elle") or (w["c"] in ("je", "j") and self.narrator):
+                    fem = w["c"] == "elle"
+                    if prev_subject and prev_subject not in cands and self.chars[prev_subject]["female"] == fem:
+                        return prev_subject, cands
             return cands[0], cands
         for w in beat["words"]:
             if w["c"] in ("je", "j", "moi") and self.narrator:
@@ -409,6 +465,8 @@ class Planner:
                 info["neg"] = True
             if c in POS_WORDS:
                 info["pos"] = True
+            if w.get("quote"):
+                continue
             if c in PROP_LEX and not info["prop"]:
                 info["prop"] = (PROP_LEX[c], w)
             for rx, kind in CARD_RX:
@@ -447,6 +505,16 @@ class Planner:
                 info["count"] = ("× %d" % n, w)
             if c in ("lendemain",):
                 info["time_jump"] = ("LE LENDEMAIN", w)
+            if c in WEEKDAYS and k <= 1:
+                nx = ws[k + 1]["word"].upper() if k + 1 < len(ws) and ws[k + 1]["c"] in ("matin", "soir", "midi", "apres") else ""
+                info["time_jump"] = (("%s %s" % (w["word"].upper(), nx)).strip(), w)
+            if c == "soir" and k <= 2 and "meme" in [x["c"] for x in ws[k:k + 2]]:
+                info["time_jump"] = ("LE SOIR MÊME", w)
+                info["night"] = True
+            if c == "chaque" and k + 1 < len(ws) and ws[k + 1]["c"] in ("mois", "jour", "semaine", "matin", "annee"):
+                info["time_jump"] = ("CHAQUE " + ws[k + 1]["word"].upper(), w)
+            if c == "finalement" and k == 0:
+                info["time_jump"] = ("FINALEMENT", w)
             if c in ("nuit", "minuit", "soir", "soiree", "matin") and c in ("nuit", "minuit"):
                 info["night"] = True
             if c in ("voici", "voila") or w["n"].startswith(("s'appel", "m'appel")):
@@ -468,26 +536,29 @@ class Planner:
         words = [w["word"] for w in ws]
         cores = [w["c"] for w in ws]
         # strip leading function words / subject pronouns
+        charset = set(self.chars) | {c.replace("-", "") for c in ROLE_WORDS}
+        skip = lambda w: w["c"] in STOP or w["c"] in SPEECH_VERBS or w["c"] in ("dit", "fait") \
+            or w["c"].replace("-", "").replace("'", "") in charset or norm(w["word"]).replace("'", "") in charset
         i = 0
-        while i < len(ws) and (cores[i] in STOP or cores[i] in ("dit", "fait")):
+        while i < len(ws) and skip(ws[i]):
             i += 1
         content = ws[i:]
-        content_words = [w for w in content if w["c"] not in STOP]
-        charset = set(self.chars) | {c.replace("-", "") for c in ROLE_WORDS}
-        if not [w for w in content_words if w["c"].replace("-", "").replace("'", "") not in charset]:
+        content_words = [w for w in content if not skip(w)]
+        if not content_words:
             return None   # only "who" + a speech verb: the character on screen already says it
         if len(content) <= 4:
             txt = " ".join(w["word"] for w in content)
         else:
-            # keep the 2-4 most informative consecutive words (around the rarest / longest word)
-            best = max(range(len(content)), key=lambda k: (content[k]["c"] not in STOP) * len(content[k]["c"]))
-            lo = max(0, best - 1)
-            seg = content[lo:lo + 3]
-            while seg and seg[0]["c"] in STOP:
-                seg = seg[1:]
-            while seg and seg[-1]["c"] in STOP:
+            best = max(range(len(content)), key=lambda k: (not skip(content[k])) * len(content[k]["c"]))
+            seg = [content[best]]
+            for w in content[best + 1:best + 3]:
+                if skip(w) and w["c"] not in ("le", "la", "les", "un", "une", "du", "des", "l"):
+                    break
+                seg.append(w)
+            while seg and skip(seg[-1]):
                 seg = seg[:-1]
             txt = " ".join(w["word"] for w in seg)
+        txt = re.sub(r"^(?:d|l|qu|j|n|s)'", "", txt, flags=re.I)
         txt = re.sub(r"[«»\"“”]", "", txt).strip(" ,.;:!?…")
         if len(txt) < 3 or len(txt) > 30:
             return None
@@ -513,7 +584,7 @@ class Planner:
             # ---- decide decor / scene change
             want = info["decor"]
             if bi == 0 and not want:
-                for b2 in self.beats[:4]:
+                for b2 in self.beats[:2]:
                     i2 = self.analyse_beat(b2)
                     if i2["decor"]:
                         want = i2["decor"]
@@ -751,6 +822,8 @@ class Planner:
             if info["quote"]:
                 txt = " ".join(w["word"] for w in b["words"])
                 txt = re.sub(r"[«»\"“”]", "", txt).strip()
+                txt = re.sub(r"^qu'", "", txt, flags=re.I)
+                txt = txt[:1].upper() + txt[1:]
                 speaker = cid
                 for z in live(t0):
                     if z[0] != SLOTS[0]:
@@ -786,7 +859,9 @@ class Planner:
                 # never frozen: a narration gesture on every other beat
                 a["track"].append([t0, ["talk", "hips", "point", "present", "cross_arms", "idle"][(bi + k) % 6], None])
             # ----- label summarising the key information (references: ~1 label per 2 clauses)
-            if not used_overlay and not info["quote"] and (bi % 2 == 0 or info["neg"] or info["pos"]):
+            only_time = info["time_jump"] and not (info["card"] or info["clock"] or info["money"] or info["age"])
+            if (not used_overlay or (only_time and t1 - t0 > 2.4)) and not info["quote"] \
+                    and (bi % 2 == 0 or info["neg"] or info["pos"] or t1 - t0 > 2.4):
                 txt = self.label_text(b)
                 if txt and not any(o.get("text") == txt for o in overlays):
                     st = "red" if info["neg"] else "green" if info["pos"] else LABEL_STYLES_CYCLE[(style_i + bi + k) % 6]
@@ -853,6 +928,18 @@ class Planner:
                 return x["word"]
         return None
 
+    def _next_sentence_text(self, b):
+        """text of the sentence following the beat when it is announced ("avec cette phrase :")."""
+        last = b["words"][-1]["i"]
+        if not (b["words"][-1]["c"] == "phrase" or ":" in b["words"][-1].get("punct", "")):
+            return None
+        out = []
+        for w in self.words[last + 1:last + 30]:
+            out.append(w["word"])
+            if re.search(r"[.!?…]", w.get("punct", "")):
+                break
+        return " ".join(out)
+
     def _card(self, kind, b, t_in, t_out):
         txt = " ".join(w["word"] for w in b["words"])
         txt = re.sub(r"[«»\"“”]", "", txt).strip(" ,.")
@@ -875,6 +962,28 @@ class Planner:
         if kind == "appointment":
             return {"type": "card", "header": "RENDEZ-VOUS", "title": "PREMIER RDV", "body": txt[:50],
                     "color": "#2f6fdc", "t_in": t_in, "t_out": t_out, "y": 240}
+        if kind == "post":
+            net = next((w["word"].upper() for w in b["words"] if w["c"] in ("facebook", "twitter", "instagram", "tiktok")), "RÉSEAU")
+            body = self._next_sentence_text(b)
+            if not body:
+                ks = [k for k, w in enumerate(b["words"]) if w["c"] in ("pour", "que", "qu")]
+                body = " ".join(w["word"] for w in b["words"][ks[0]:]) if ks else txt
+                body = body[:1].upper() + body[1:]
+            return {"type": "card", "header": net, "title": self.chars.get(b["subject"], {}).get("name", "").upper(),
+                    "body": body[:80], "color": "#2f5fb3" if net == "FACEBOOK" else "#1d1b22",
+                    "t_in": t_in, "t_out": t_out, "y": 240}
+        if kind == "admin":
+            org = next((w["word"].upper() for w in b["words"] if w["word"].isupper() and len(w["word"]) >= 3), "MON ESPACE")
+            low = " ".join(w["c"] for w in b["words"])
+            if "suspend" in low or b["info"]["neg"]:
+                status, col = "DOSSIER SUSPENDU", "#d8312a"
+            elif re.search(r"arriv|tomb|recoit|touche|enfin|versement|virement|paiement", low):
+                status, col = "PAIEMENT REÇU", "#2fb36a"
+            else:
+                status, col = "EN COURS…", "#f28a2e"
+            return {"type": "card", "header": org if org != "MON ESPACE" else "MON ESPACE", "title": status,
+                    "body": "", "color": col, "progress": [0.0, 1.0] if col == "#f28a2e" else None,
+                    "t_in": t_in, "t_out": t_out, "y": 240}
         return {"type": "card", "header": "BANQUE", "title": ("%s €" % nums[0]) if nums else "SOLDE", "body": "",
                 "color": "#24479b", "t_in": t_in, "t_out": t_out, "y": 240}
 

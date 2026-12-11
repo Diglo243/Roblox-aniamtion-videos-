@@ -183,7 +183,7 @@ def draw_frame(cv, scene, t, cast, subs, words, style):
             if ic["t_in"] <= t < ic.get("t_out", 1e9) and actor_visible(a, t) > 0.5:
                 off = {"zz": (70, -10), "notes": (110, 120), "!": (80, -20), "?": (80, -20), "!!": (80, -20),
                        "heart": (0, -40), "sweat": (60, 50), "anger": (60, 20), "sparkle": (0, 300),
-                       "money": (0, 200), "tear": (0, 130), "arrow_down": (0, -60)}.get(ic["kind"], (0, -40))
+                       "money": (0, 360), "tear": (0, 130), "arrow_down": (0, -60)}.get(ic["kind"], (0, -40))
                 overlays.icon(cv, ic["kind"], hx + off[0], hy + off[1], t,
                               pop_scale(t, ic["t_in"], ic.get("t_out")))
     for ov in scene.get("overlays", []):

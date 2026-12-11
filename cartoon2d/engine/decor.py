@@ -708,6 +708,21 @@ def d_terrace(cv, t, o):
     cv.drawLine(X0, FLOOR_Y, X1, FLOOR_Y, stroke(INK, 5))
 
 
+@decor("bar")
+def d_bar(cv, t, o):
+    """indoor French café: wood panels, mirror sign, counter in front, pendant lamps."""
+    _room(cv, WALLS[o.get("wall", "peach")], "darkwood", pattern="panels")
+    for lx in (200, 880):
+        p_lamp(cv, lx, 60)
+    shape(cv, rrect(330, 300, 420, 110, 14), "#2f5d46")
+    draw_text(cv, o.get("sign", "CAFÉ"), 540, 378, font(66), "#f7c934", INK, 8)
+    p_frame(cv, -300, 420)
+    p_plant(cv, 1180, FLOOR_Y + 40)
+    for i in range(5):
+        shape(cv, rrect(860 + i * 34, 640, 26, 90, 8), ["#7a4a2a", "#3f8530", "#c8364f", "#e9c46a", "#2f62c9"][i], 4)
+    shape(cv, rect(820, 730, 220, 22), "#8a5a33", 5)
+
+
 @decor("stage")
 def d_stage(cv, t, o):
     _room(cv, (o.get("c1", "#7d2a8a"), o.get("c2", "#71257d")), "darkwood")
@@ -725,6 +740,7 @@ DECOR_FRONT = {
     "kitchen": [{"kind": "table", "x": 230, "y": FEET_Y + 40, "args": {"w": 620}}],
     "office": [{"kind": "desk", "x": 560, "y": FEET_Y + 50, "args": {"w": 460}},
                {"kind": "laptop", "x": 700, "y": FEET_Y - 210}],
+    "bar": [{"kind": "counter", "x": 120, "y": FEET_Y + 40, "args": {"w": 840, "color": "#b5763f"}}],
     "classroom": [{"kind": "desk", "x": 640, "y": FEET_Y + 50, "args": {"w": 400, "color": "#d08a3a"}}],
 }
 SLOTS = {
@@ -733,6 +749,7 @@ SLOTS = {
     "classroom": [[830], [300, 830], [220, 520, 840]],
     "bedroom": [[330], [250, 450], [180, 330, 470]],
     "terrace": [[560], [420, 760], [300, 560, 820]],
+    "bar": [[540], [360, 720], [260, 540, 820]],
 }
 DEFAULT_SLOTS = [[540], [360, 720], [250, 540, 830], [180, 420, 660, 900]]
 

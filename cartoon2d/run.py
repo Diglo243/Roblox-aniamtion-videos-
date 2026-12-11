@@ -193,7 +193,16 @@ def main():
     else:
         script_p = os.path.join(inp, "script.txt")
         script = open(script_p, encoding="utf-8").read() if os.path.exists(script_p) else None
-        words, duration, method, script = transcribe.transcribe(audio, script)
+        import hashlib
+        key = hashlib.md5(open(audio, "rb").read() + (script or "").encode()).hexdigest()
+        cache = load_json(os.path.join(work, "transcript_cache.json"), {})
+        if cache.get("key") == key:
+            words, duration, method, script = cache["words"], cache["duration"], cache["method"] + " (cache)", cache["script"]
+        else:
+            words, duration, method, script = transcribe.transcribe(audio, script)
+            with open(os.path.join(work, "transcript_cache.json"), "w", encoding="utf-8") as f:
+                json.dump({"key": key, "words": words, "duration": duration, "method": method, "script": script}, f,
+                          ensure_ascii=False)
         log(f"transcription: {len(words)} mots, {duration:.2f}s, méthode={method}")
         with open(os.path.join(work, "words.json"), "w", encoding="utf-8") as f:
             json.dump(words, f, ensure_ascii=False, indent=0)

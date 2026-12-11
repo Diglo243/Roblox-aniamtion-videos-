@@ -72,10 +72,19 @@ def build_cast(characters, overrides=None):
     """characters: list of {id, name, female, role}. Returns {id: {name, look, seed, ...}}."""
     overrides = overrides or {}
     cast = {}
+    used = []
     for i, c in enumerate(characters):
         o = overrides.get(c["id"], {})
         female = o.get("female", c.get("female", False))
         look = make_look(c["id"], female, o.get("role", c.get("role")), i)
+        # every character must be recognisable: no two main garments of the same colour
+        if look["top_color"] in used and not o.get("look", {}).get("top_color"):
+            free = [col for col in TOP_COLORS if col not in used]
+            if free:
+                look["top_color"] = free[_h(c["id"], "free") % len(free)]
+                if look.get("top") == "dress":
+                    look["top2"] = look["top_color"]
+        used.append(look["top_color"])
         look.update(o.get("look", {}))
         cast[c["id"]] = {"name": o.get("name", c.get("name", c["id"])), "female": female,
                          "role": o.get("role", c.get("role")), "look": look, "seed": _h(c["id"], "seed") % 1000 / 100,

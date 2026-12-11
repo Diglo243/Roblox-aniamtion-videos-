@@ -22,7 +22,7 @@ def _whisper_model():
         from faster_whisper import WhisperModel
     except Exception:
         return None
-    name = os.environ.get("WHISPER_MODEL", "small")
+    name = os.environ.get("WHISPER_MODEL", "medium")
     try:
         return WhisperModel(name, device="cpu", compute_type="int8")
     except Exception as e:
@@ -34,7 +34,9 @@ def whisper_words(audio, lang="fr"):
     model = _whisper_model()
     if model is None:
         return None
-    segs, _ = model.transcribe(audio, word_timestamps=True, language=os.environ.get("WHISPER_LANG", lang),
+    # decode with ffmpeg ourselves (independent of the PyAV version faster-whisper ships with)
+    pcm = audio_align.load_pcm(audio)          # 16 kHz mono float32
+    segs, _ = model.transcribe(pcm, word_timestamps=True, language=os.environ.get("WHISPER_LANG", lang),
                                vad_filter=True)
     out = []
     for s in segs:
@@ -48,6 +50,12 @@ def whisper_words(audio, lang="fr"):
             if not core:
                 if out and punct:
                     out[-1]["punct"] += punct
+                continue
+            if out and core.startswith("'"):          # Whisper splits elisions: "qu" + "'il"
+                out[-1]["word"] += core
+                out[-1]["display"] += raw.strip("«»\"“”")
+                out[-1]["punct"] = punct
+                out[-1]["end"] = float(w.end)
                 continue
             out.append({"word": core, "display": raw.strip("«»\"“”"), "punct": punct,
                         "start": float(w.start), "end": float(w.end)})

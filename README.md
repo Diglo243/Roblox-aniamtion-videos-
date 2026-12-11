@@ -58,7 +58,7 @@ sous-titres), `scene.py` (caméra à images-clés eased, secousse, composition).
 ### Transcription automatique (Whisper)
 
 Sans `script.txt`, la voix off est transcrite par **faster-whisper** (modèle `small` par défaut,
-`WHISPER_MODEL=medium` ou un chemin local pour changer). Le modèle se télécharge depuis
+`WHISPER_MODEL=small` plus rapide, ou un chemin local). Le modèle se télécharge depuis
 huggingface.co au premier lancement : il faut donc un accès réseau à ce site (ou un modèle copié
 localement). Avec un `script.txt`, aucun modèle n'est nécessaire.
 
