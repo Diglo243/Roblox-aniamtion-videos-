@@ -80,14 +80,22 @@ async function modelAnimal(sub) {
   if (action) action.play();
   const dims = { height: size.y * k, length: Math.max(size.x, size.z) * k, width: Math.min(size.x, size.z) * k };
   if (sub.modelYaw) obj.rotation.y = sub.modelYaw;
+  // anchors are measured on the ANIMATED pose (some clips, e.g. the swimmers' Swim, move the mesh far from its bind pose)
+  if (action) mixer.setTime(0.4);
+  const fishy = (sub.kind || (ref && ref.kind)) === 'fish';
   group.updateMatrixWorld(true); const localBox = new THREE.Box3().setFromObject(obj, true);
   return {
-    group, dims, kind: 'model', species: sub.species, headR: dims.height * 0.15, sp: { kind: sub.kind || (ref && ref.kind) || 'quad' },
+    group, dims, kind: 'model', species: sub.species, headR: fishy ? dims.length * 0.1 : dims.height * 0.15, sp: { kind: sub.kind || (ref && ref.kind) || 'quad' },
     update(t) { if (action) mixer.setTime(t); },
     locomotion(act) { return { walk: 1.4, run: 8, charge: 8, trot: 3, stalk: 0.6 }[act] || 0; },
     anchorsFn() { // bind-pose box (precise, computed once) carried by the group transform
+      group.updateMatrixWorld(true); // placeSubject just moved the group: never aim at last frame's position
       const L = localBox; const w = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(group.matrixWorld);
       const cx = (L.min.x + L.max.x) / 2, cz = (L.min.z + L.max.z) / 2, cy = (L.min.y + L.max.y) / 2, len = L.max.z - L.min.z, hh = L.max.y - L.min.y;
+      if (fishy) { // swimmers: snout on the body axis (the dorsal fin makes max.y useless), no feet
+        const head = w(cx, cy + hh * 0.08, L.min.z + len * 0.84), body = w(cx, cy, cz);
+        return { head, eye: head, mouth: w(cx, cy - hh * 0.04, L.max.z - len * 0.12), body, feet: body.clone(), top: w(cx, L.max.y, cz), tail: w(cx, cy, L.min.z + len * 0.08) };
+      }
       const head = w(cx, L.max.y - hh * 0.18, L.min.z + len * 0.86);
       return { head, eye: head, mouth: w(cx, L.max.y - hh * 0.25, L.max.z), body: w(cx, cy, cz), feet: w(cx, L.min.y, cz), top: w(cx, L.max.y, cz), tail: w(cx, cy, L.min.z) };
     },
@@ -112,6 +120,11 @@ window.setupShot = async (shot) => {
     const k = { xclose: 0.6, close: 1, medium_close: 1.3, medium: 1.8, wide: 3.2, extreme_wide: 5 }[shot.camera?.size] ?? 1.8;
     env.clearing = clamp(big * k + 5, 9, 70);
   }
+  if (env.grassScale === undefined && shot.subjects && shot.subjects.length) {
+    const u = shot.subjects[0]; const sp = SPECIES[u.species] || {};
+    const h = u.height || (u.length ? u.length * 0.35 : 0) || ((sp.leg || (sp.len || 1) * 0.4) + (sp.R || 0.3) * 2 * (sp.sy || 1));
+    env.grassScale = clamp(h / 1.6, 0.3, 1) * (shot.camera?.target === 'feet' ? 0.45 : 1); // paws must stay visible
+  }
   const world = buildWorld(scene, env);
   if (STYLE.smooth && !world.underwater) { scene.environment = envTexture(); scene.environmentIntensity = env.envLight ?? 0.3; }
   const camera = new THREE.PerspectiveCamera(shot.camera?.fov || 38, W / H, 0.08, 2500);
@@ -122,8 +135,8 @@ window.setupShot = async (shot) => {
     const sc = sub.scale || 1; a.group.scale.setScalar(sc);
     a.dims = { height: a.dims.height * sc, length: a.dims.length * sc, width: a.dims.width * sc };
     a.headR = (a.sp && a.sp.head ? a.sp.head[0] : a.headR || a.dims.height * 0.14) * sc;
-    if (a.sp && a.sp.kind === 'fish') a.headR = a.sp.R * sc * 0.9;
-    if (a.sp && a.sp.kind === 'bird') a.headR = a.sp.R * 0.7 * sc;
+    if (a.kind !== 'model' && a.sp && a.sp.kind === 'fish') a.headR = a.sp.R * sc * 0.9;
+    if (a.kind !== 'model' && a.sp && a.sp.kind === 'bird') a.headR = a.sp.R * 0.7 * sc;
     scene.add(a.group);
     const heading = sub.heading ?? 0;
     const speed = sub.moving === false ? 0 : (a.locomotion ? a.locomotion(sub.action) : 0) * (sub.speedMul ?? 1) * sc ** 0.5;
@@ -176,7 +189,10 @@ function placeSubject(s, at, t) {
   const kind = a.sp ? a.sp.kind : 'quad';
   if (s.aquatic || kind === 'fish') {
     if (w.underwater) y = sub.y ?? 3;
-    else { const surf = w.water ? w.water.heightAt(pos.x, pos.z, t) : 0; y = sub.y ?? (surf - a.dims.height * (a.dims.length > 5 ? 0.28 : 0.3)); if (sub.action === 'breach' || sub.action === 'jump') { const p = (at % 3) / 3; y = surf - a.dims.height + Math.sin(p * Math.PI) * a.dims.length * 0.9; } }
+    else { const surf = w.water ? w.water.heightAt(pos.x, pos.z, t) : 0; // procedural swimmers are centred on their origin, GLB models stand on it (bottom at y=0): only the back breaks the surface
+      const sink = a.kind === 'model' ? 0.78 : (a.dims.length > 5 ? 0.28 : 0.3);
+      y = sub.y ?? (surf - a.dims.height * sink);
+      if (sub.action === 'breach' || sub.action === 'jump') { const p = (at % 3) / 3; y = surf - a.dims.height + Math.sin(p * Math.PI) * a.dims.length * (a.dims.length > 5 ? 0.38 : 0.9); } }
   } else if (s.flying) y = sub.y ?? 8 + Math.sin(t * 0.6 + s.phase) * 0.3;
   else { y = w.height(pos.x, pos.z); if (w.water && !w.underwater && y < w.water.level - 0.4 && kind !== 'penguin') y = Math.max(y, w.water.level - a.dims.height * 0.5); }
   pos.y = y + (sub.lift || 0);
@@ -199,8 +215,12 @@ window.renderAt = (t) => {
   }
   const anc = focus ? (focus.a.anchorsFn ? focus.a.anchorsFn() : anchors(focus.a)) : { body: new THREE.Vector3(0, 1, 0), head: new THREE.Vector3(0, 1.5, 0), eye: new THREE.Vector3(0, 1.5, 0), feet: new THREE.Vector3(), top: new THREE.Vector3(0, 2, 0) };
   const heading = focus ? focus.heading : 0;
+  // at the surface (ocean, river) the water is opaque from above: aim at what breaks the surface, not at the submerged head
+  if (world.water && !world.underwater && focus) { const lv = world.water.level + 0.12; for (const k in anc) if (anc[k] && anc[k].isVector3 && anc[k].y < lv) anc[k].y = lv; }
   const shake = (focus && focus.a._shake ? focus.a._shake * 0.5 : 0) + (S.fx.has('shake') ? 0.35 * Math.max(0, Math.sin(t * 3)) : 0) + (S.fx.has('stomp') && focus ? Math.max(0, Math.sin(at * 2 * Math.PI * 0.55)) ** 8 * 0.6 : 0);
   const p = rig.pose(t, anc, focus ? focus.a : { dims: { height: 1, length: 1, width: 1 } }, heading, { shake });
+  // underwater haze follows the framing distance: a 12 m whale filmed from 40 m must not vanish in the murk
+  if (world.underwater && S.scene.fog && S.scene.fog.isFogExp2) S.scene.fog.density = clamp(0.7 / Math.max(p.dist, 1), 0.007, 0.028);
   // transitions (in / out): whip pan or zoom punch with motion blur
   let whipYaw = 0, zoomBlur = 0, whip = 0, flash = 0;
   const ti = shot.trans_in, to = shot.trans_out;

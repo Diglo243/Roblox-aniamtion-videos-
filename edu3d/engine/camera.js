@@ -38,7 +38,7 @@ export class CameraRig {
     const side = s.side ?? 1;
     const angleDeg = { front: 8, three_quarter: 38, side: 88, back: 165, rear_three_quarter: 140 }[s.angle || 'three_quarter'] ?? 38;
     let az = heading + side * angleDeg * DEG; // camera azimuth around subject (0 = in front of the animal)
-    let elev = { eye: 6, low: -6, ground: -14, high: 26, top: 72 }[s.elev || 'eye'] ?? 6;
+    let elev = { eye: 6, low: -6, ground: -14, high: 26, top: 72 }[(this.world && this.world.underwater && s.elev === 'ground') ? 'low' : (s.elev || 'eye')] ?? 6;
     let fov = this.fov0;
     let size = s.size || 'medium';
     let targetKey = s.target || (size === 'xclose' ? 'eye' : size === 'close' ? 'head' : 'body');

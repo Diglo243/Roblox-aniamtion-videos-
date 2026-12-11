@@ -63,10 +63,13 @@ class AssetLibrary:
         for d in dirs:
             if not d or not os.path.isdir(d):
                 continue
+            # every assets.json in the tree describes the files below it (keys relative to its own folder)
             meta = {}
-            mp = os.path.join(d, "assets.json")
-            if os.path.exists(mp):
-                meta = json.load(open(mp, encoding="utf-8"))
+            for mp in sorted(glob.glob(os.path.join(d, "**", "assets.json"), recursive=True)):
+                base = os.path.dirname(mp)
+                for k, v in json.load(open(mp, encoding="utf-8")).items():
+                    meta[os.path.relpath(os.path.join(base, k), d).replace(os.sep, "/")] = v
+                    meta.setdefault(os.path.basename(k), v)
             for f in sorted(glob.glob(os.path.join(d, "**", "*"), recursive=True)):
                 ext = os.path.splitext(f)[1].lower()
                 info = _tags_from_name(f)

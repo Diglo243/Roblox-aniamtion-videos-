@@ -25,7 +25,7 @@ def parse_markup(raw):
         out.append(seg); clean_len += len(seg)
         kind, val = m.group(1).upper(), m.group(2).strip()
         kind = {"RING": "CIRCLE", "NO": "X", "CROSS": "X", "OK": "CHECK", "YES": "CHECK"}.get(kind, kind)
-        tag = {"kind": kind, "pos": clean_len, "after_end": bool(re.search(r"[.!?…]\s*$", "".join(out)))}
+        tag = {"kind": kind, "pos": clean_len, "after_end": kind != "SCENE" and bool(re.search(r"[.!?…]\s*$", "".join(out)))}
         if kind == "SCENE":
             tag["value"] = dict(kv.split("=", 1) for kv in val.split() if "=" in kv)
         elif kind == "BOX":
@@ -193,8 +193,8 @@ def analyze(words, tags=()):
         golden = any(x in GOLDEN for x in nw)
         compare = bool(sp and len({k for _, k in sp}) >= 2) or (any(x in ("comme", "than", "fois", "equivalent", "equivaut") for x in nw) and bool(facts))
         question = "?" in "".join(w["punct"] for w in ws)
-        s_tags = [t for t in tags if ws[0].get("pos", 0) <= t["pos"] <= ws[-1].get("pos", 0) + len(ws[-1]["word"]) + 3 or
-                  (si == 0 and t["pos"] < ws[0].get("pos", 0))]
+        # a tag belongs to the sentence holding the word it is attached to (see the word assignment above)
+        s_tags = [t for t in tags if t.get("word") in set(idx)]
         out.append({
             "index": si, "word_idx": idx, "text": text, "start": ws[0]["start"], "end": ws[-1]["end"],
             "species": [k for _, k in sp], "species_pos": sp, "habitat": hab, "actions": acts, "body": body, "facts": facts,

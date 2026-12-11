@@ -23,3 +23,5 @@ output/lion/
 references/analysis/
 projects/trex/input/*.wav
 output/trex/
+projects/baleine/input/*.mp3
+output/baleine/

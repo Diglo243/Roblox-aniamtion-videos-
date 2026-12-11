@@ -344,7 +344,8 @@ export function buildWorld(scene, env) {
   if (b.grass && b.grass.length && b.blades && STYLE.smooth) {
     // dense field: most clumps near the action, thinning out with distance (fog hides the rest)
     const n = env.grassDensity ?? 42000;
-    for (let i = 0; i < n; i++) { const a = r() * TAU, d = 0.6 + Math.pow(r(), 1.6) * 70; const x = Math.cos(a) * d, z = Math.sin(a) * d; const y = H(x, z); if (world.water && y < world.water.level + 0.05) continue; push('blades', { x, y: y - 0.02, z, ry: r() * TAU, s: r.range(0.8, 1.25) * (1 + d / 40), sy: r.range(0.8, 1.3), col: r.pick(b.grass) }); }
+    const gs = env.grassScale ?? 1; // low subjects (crocodile, small dogs) get a shorter lawn so they are not buried
+    for (let i = 0; i < n; i++) { const a = r() * TAU, d = 0.6 + Math.pow(r(), 1.6) * 70; const x = Math.cos(a) * d, z = Math.sin(a) * d; const y = H(x, z); if (world.water && y < world.water.level + 0.05) continue; push('blades', { x, y: y - 0.02, z, ry: r() * TAU, s: r.range(0.8, 1.25) * (1 + d / 40) * Math.sqrt(gs), sy: r.range(0.8, 1.3) * gs, col: r.pick(b.grass) }); }
   } else if (b.grass && b.grass.length) {
     const n = biomeKey === 'desert' ? 120 : 1300;
     for (let i = 0; i < n; i++) { const a = r() * TAU, d = 1.5 + Math.pow(r(), 1.1) * 45; const x = Math.cos(a) * d, z = Math.sin(a) * d; const y = H(x, z); if (world.water && y < world.water.level + 0.05) continue; push('grass', { x, y, z, ry: r() * TAU, s: r.range(0.7, 1.4) * (biomeKey === 'savanna' ? 1.5 : 1) * (d < 6 ? 0.7 : 1), col: r.pick(b.grass) }); }

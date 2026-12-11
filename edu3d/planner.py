@@ -179,7 +179,7 @@ class Planner:
         facts = [f for f in s["facts"] if f["i0"] in lw]
         emph = [j for j in s["emphasis"] if j in lw]
         sp_local = [kk for j, kk in s["species_pos"] if j in lw and kk != "human"]
-        if sp_local:
+        if sp_local and not tag.get("species"):
             sp = sp_local[0]
             if DEFAULT_HABITAT.get(sp) and env not in (DEFAULT_HABITAT.get(sp),) and not s["habitat"] and sp in AQUATIC:
                 env = DEFAULT_HABITAT[sp]
@@ -345,10 +345,14 @@ class Planner:
         if sp in AQUATIC and env == "underwater":
             subj["y"] = 3.0 if sp not in ("whale",) else 6.0
         if sp in ("whale",) and env == "underwater":
-            cam["size"] = "wide" if SIZE_RANK.get(cam["size"], 3) < 3 else cam["size"]
+            cam["size"] = "medium" if SIZE_RANK.get(cam["size"], 3) < 3 else cam["size"]
+        if subj.get("action") == "breach" and SIZE_RANK.get(cam["size"], 3) < SIZE_RANK["medium"]:
+            cam["size"] = "medium"  # a jump out of the water needs room above the surface
         # scene-level overrides from tags
         if tag.get("herd"):
             herd = {"species": tag.get("herd_species", sp), "count": int(tag["herd"]), "radius": 16, "minR": 5, "action": subj["action"], "heading": heading}
+        if tag.get("size"):  # [SCENE: size=wide] forces the shot size of the whole sentence
+            cam["size"] = tag["size"]
         if tag.get("camera"):
             cam["move"] = tag["camera"]
         weather = tag.get("weather") or ("snow" if env == "arctic" and self.n % 2 == 0 else None)
@@ -445,8 +449,12 @@ class Planner:
             for t in tg:
                 w = words[min(t.get("word", s_["word_idx"][0]), len(words) - 1)]
                 kind = {"CIRCLE": "ring", "X": "x", "CHECK": "check"}[t["kind"]]
+                val = (t.get("value") or "")
+                m_ = re.search(r"@(head|body|top|feet)\b", val)  # [CIRCLE: EVENT @head] -> ring on that part of the animal
+                anchor = m_.group(1) if m_ else ("body" if kind == "ring" else "top")
+                val = re.sub(r"\s*@\w+", "", val).strip()
                 self.overlays.append({"kind": kind, "t0": round(max(0, w["start"] - 0.04), 3), "t1": round(w["start"] + (2.0 if kind == "ring" else 1.4), 3),
-                                      "label": (t.get("value") or "").upper(), "anchor": "body" if kind == "ring" else "top"})
+                                      "label": val.upper(), "anchor": anchor})
             if not tg and not nomark and cfg.get("auto_marks", True):
                 for j in s_["word_idx"]:
                     n = norm(words[j]["word"])

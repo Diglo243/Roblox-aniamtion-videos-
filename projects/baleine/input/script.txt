@@ -1,0 +1,38 @@
+# Évolution des baleines. Balises : [SCENE: ...] choisit l'animal / le décor de la phrase.
+# Le « loup » sert d'ancêtre terrestre (type Pakicetus), le crocodile d'étape semi-aquatique (type Ambulocetus).
+[SCENE: species=wolf biome=plains] Si tu étais un ancêtre des baleines,
+tu vivrais d’abord sur la terre ferme.
+[SCENE: species=wolf biome=river] Tu marcherais sur quatre pattes
+et chercherais ta nourriture près des rivières.
+[SCENE: species=fish biome=underwater herd=14 size=medium] Mais l’eau regorge de poissons.
+[SCENE: species=crocodile biome=river] Alors tu passes davantage de temps à nager.
+[SCENE: species=crocodile biome=river] Au début, tes pattes te servent encore à avancer.
+[SCENE: species=crocodile biome=river] Mais elles deviennent encombrantes dans l’eau. [X]
+[SCENE: species=dolphin biome=underwater] Au fil des générations, tes pattes avant s’aplatissent
+et se transforment en [CIRCLE: NAGEOIRES] nageoires.
+[SCENE: species=dolphin biome=underwater] Tes pattes arrière rétrécissent peu à peu.
+[SCENE: species=dolphin biome=underwater] Ton corps s’allonge
+et ta [CIRCLE: QUEUE] queue devient ton principal moteur.
+[SCENE: species=whale biome=ocean] Mais tu as un problème :
+tu dois remonter à la surface pour respirer.
+[SCENE: species=whale biome=ocean] Alors tes [CIRCLE: NARINES @head] narines se déplacent vers le haut de ton crâne.
+[SCENE: species=whale biome=ocean] Elles finiront par former un [CIRCLE: ÉVENT @head] évent.
+[SCENE: species=whale biome=ocean weather=snow] Mais l’océan est froid,
+alors une couche de [CIRCLE: GRAISSE] graisse se développe sous ta peau
+pour conserver ta chaleur.
+[SCENE: species=whale biome=underwater] Et pour plonger plus longtemps,
+ton corps apprend à économiser son oxygène.
+[SCENE: species=whale biome=underwater] Mais voici le plus étonnant :
+tes descendants ne chassent pas tous de la même façon.
+[SCENE: species=dolphin biome=underwater] Certains développent des [CIRCLE: DENTS @head] dents
+et utilisent les échos des sons pour repérer leurs proies.
+[SCENE: species=whale biome=underwater] D’autres filtrent de minuscules animaux dans l’eau grâce à des [CIRCLE: FANONS @head] fanons.
+[SCENE: species=wolf biome=plains] Et pourtant, ils viennent tous d’ancêtres terrestres. [CHECK]
+[SCENE: species=crocodile biome=river] Cette transformation ne s’est pas produite en une seule vie, [X]
+mais sur des [BOX: | 10 MILLIONS D'ANNÉES] millions d’années,
+petit changement après petit changement.
+[SCENE: species=whale biome=ocean] Alors aujourd’hui, quand une baleine surgit de l’océan,
+tu ne regardes pas un poisson géant. [X]
+[SCENE: species=whale biome=ocean] Tu regardes un mammifère marin
+dont les ancêtres avaient quatre pattes. [CHECK]
+[SCENE: species=whale biome=ocean time=golden] Félicitations : tu as assisté à l’une des transformations les plus étonnantes de l’évolution.
