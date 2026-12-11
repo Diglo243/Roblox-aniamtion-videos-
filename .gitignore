@@ -18,3 +18,6 @@ output/message/
 projects/escaliers/input/*.mp4
 projects/escaliers/input/*.mp3
 output/escaliers/
+projects2d/*/work/
+projects2d/*/output/
+output/ignoree/

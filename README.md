@@ -117,3 +117,56 @@ Dépendances : Node ≥ 18, Python ≥ 3.10, FFmpeg avec libx264 + libass.
 
 Blender n'est pas utilisé : sans GPU, un rendu Cycles d'une minute de vidéo 1080×1920 prendrait
 des heures ; le moteur Three.js produit la même esthétique « Roblox » en quelques minutes sur CPU.
+
+---
+
+# Série 2D « silhouettes blanches » (`studio2d/`)
+
+Second pipeline, indépendant du précédent : vidéos TikTok de psychologie en 2D minimaliste
+(personnages blancs à grosse tête ronde, intérieurs sombres, lumières chaudes, reflets au sol,
+titres rouges, un mot à la fois). La direction artistique permanente est décrite dans
+**`STYLE_BIBLE.md`** ; toute nouvelle voix off est produite dans ce style.
+
+## Produire une vidéo
+
+```
+studio2d/setup_models.sh                      # une fois : libs, paquets Python, modèles de reconnaissance vocale
+mkdir -p projects2d/<nom>/input
+cp ma_voix.wav projects2d/<nom>/input/voiceover.wav
+cp mon_texte.txt projects2d/<nom>/input/script.txt   # optionnel : garantit l'orthographe des sous-titres
+python3 -m studio2d.run projects2d/<nom>
+```
+
+Étapes : transcription mot à mot (Parakeet TDT + Whisper / script, VAD Silero) → découpage en
+plans calés sur les débuts de mots → visuels choisis selon le sens → animation → montage
+(transitions, zooms, sous-titres, sons) → mixage (voix intacte + nappe + bruitages) → export
+MP4 1080×1920 30 i/s H.264 + AAC → contrôle qualité automatique.
+
+Sans `storyboard.py` dans le projet, un **brouillon automatique** est écrit
+(`studio2d/planning/autoplan.py`) puis rendu ; on l'affine ensuite à la main (voir
+`projects2d/ignoree/storyboard.py` pour un storyboard complet : chaque action, carte, effet est
+déclenché par le mot qui le nomme, par ex. `a.pose("reach", at="silencieuse")`).
+
+Options utiles :
+
+* `--sheet` planche-contact d'un image par plan (`work/shots_sheet.jpg`) sans rendre la vidéo ;
+* `--preview 4.0,13.2` images fixes aux instants donnés ;
+* `--range 10-20` extrait seulement ;
+* `python3 -m studio2d.analysis.reference ref.mp4 …` mesure coupes, rythme, couleurs et
+  niveau de nappe d'une référence ou d'un rendu, pour comparer.
+
+## Modules
+
+| module | rôle |
+|---|---|
+| `audio/transcribe.py` | analyse audio, mots horodatés, phrases, alignement sur le script |
+| `audio/mix.py` | nappe musicale, bruitages UI, ducking, mixage |
+| `story.py` | langage de storyboard (plans, acteurs, caméra, UI, effets calés sur les mots), sous-titres |
+| `planning/autoplan.py` | découpage automatique + choix des visuels par sens |
+| `render/rig.py`, `render/face.py` | personnages (proportions homme/femme, ~50 poses, ~30 émotions) |
+| `render/sets.py`, `render/scene.py` | décors, lumières, reflets, caméra, vignette, grain |
+| `render/ui.py`, `render/fx.py` | titres, mots, bulles, cartes, jauges, téléphone ; effets psychologiques |
+| `renderer.py`, `run.py` | transitions, composition, rendu parallèle, export, QC |
+
+Dépendances : Python ≥ 3.10, FFmpeg (libx264), `skia-python`, `numpy`, `scipy`, `pillow`,
+`sherpa-onnx` (+ `piper-tts` seulement pour générer une voix de test).
