@@ -10,6 +10,7 @@ def build(S):
     her = S.char("elle", "f")
     psy = S.figure("psy", "m", height=400, accessory=["glasses"])
     friend = S.figure("amie", "f", height=400)
+    S.music["on"] = False  # demande : pas de musique de fond (voix + bruitages seulement)
     S.title("PSYCHOLOGIE", "POURQUOI IL DEVIENT", "DISTANT ?", until=5.3)
     S.emphasize("distants", "partenaire", "pression", "froidement", "rien", "douter", "évident", "soutien",
                 "opposée", "seul", "silence", "faiblesses", "poids", "comprendre", "solitude", "aimer",
