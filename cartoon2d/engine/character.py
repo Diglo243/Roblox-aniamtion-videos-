@@ -221,6 +221,12 @@ def _torso(cv, look, pose):
             cv.drawPath(poly([(-20, y0 + 4), (-26, y0 + 80), (0, y0 + 105), (26, y0 + 80), (20, y0 + 4)], close=False), stroke("#3d4a5a", 6))
             shape(cv, circle(0, y0 + 110, 11), "#c8d3de", 4)
         shape(cv, rrect(-46, y0 + 60, 26, 30, 4), "#ffffff", 3)
+    elif top == "bomber":
+        shape(cv, rrect(-30, y0 - 6, 60, 22, 10), shade(col, 0.6), 4)            # ribbed collar
+        line(cv, [(0, y0 + 16), (0, WAIST_Y + 4)], "#c9ced6", 5)                 # zip
+        cv.drawPath(rect(-54, WAIST_Y - 6, 108, 22), fill(shade(col, 0.6)))
+        line(cv, [(-54, WAIST_Y - 6), (54, WAIST_Y - 6)], INK, 4)
+        shape(cv, rrect(-46, y0 + 40, 30, 12, 4), "#f28a2e", 3)                 # sleeve pocket badge
     elif top == "cardigan":
         shape(cv, poly([(-22, y0), (22, y0), (0, y0 + 80)]), look.get("top2", "#ffffff"), 4)
         line(cv, [(0, y0 + 80), (0, WAIST_Y + 10)], INK, 4)
@@ -322,6 +328,21 @@ def _hand_prop(cv, prop, x, y, side, ux, uy):
         line(cv, [(x - 10, y + 10), (x - 10, y - 4), (x + 10, y - 4), (x + 10, y + 10)], INK, 5)
     elif prop == "tray":
         shape(cv, oval(x + side * 30, y - 14, 46, 9), "#d9dde3", 4)
+    elif prop == "kebab":
+        cv.save(); cv.translate(x, y - 30); cv.rotate(-20 * side)
+        shape(cv, poly([(-26, -40), (26, -40), (8, 30), (-8, 30)]), "#f1d39a", 5)
+        cv.drawPath(oval(0, -40, 26, 12), fill("#7fc86a"))
+        cv.drawPath(oval(0, -44, 18, 8), fill("#b5502e"))
+        cv.drawPath(oval(0, -40, 26, 12), stroke(INK, 4))
+        cv.restore()
+    elif prop == "sushi":
+        shape(cv, rrect(x - 50, y - 26, 100, 20, 6), "#2b2b31", 4)
+        for i in range(3):
+            shape(cv, oval(x - 30 + i * 30, y - 36, 13, 10), "#ffffff", 3)
+            cv.drawPath(oval(x - 30 + i * 30, y - 40, 11, 6), fill("#f2865a"))
+    elif prop == "can":
+        shape(cv, rrect(x - 16, y - 56, 32, 54, 6), "#d8312a", 4)
+        line(cv, [(x - 10, y - 30), (x + 10, y - 36)], "#ffffff", 4)
     elif prop == "mic":
         shape(cv, rrect(x - 6, y - 50, 12, 44, 5), "#2b2b31", 4)
         shape(cv, circle(x, y - 56, 13), "#55575e", 4)

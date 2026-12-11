@@ -548,6 +548,43 @@ def p_trophy(cv, x, y, **k):
     shape(cv, rect(x - 45, y - 60, 90, 60), "#8a5a33")
 
 
+def p_dog(cv, x, y, color="#a86a32", dark="#3b2a20", **k):
+    """German-shepherd style dog sitting, facing the camera."""
+    shape(cv, oval(x, y - 70, 62, 72), color)
+    shape(cv, oval(x, y - 60, 30, 50), "#e8c48c", 4)
+    for sd in (-1, 1):
+        shape(cv, oval(x + sd * 34, y - 12, 22, 14), color, 5)
+    shape(cv, circle(x, y - 170, 52), color)
+    p = skia.Path(); p.addCircle(x, y - 186, 40)
+    cv.save(); cv.clipPath(circle(x, y - 170, 52), doAntiAlias=True); cv.drawPath(p, fill(dark)); cv.restore()
+    cv.drawPath(circle(x, y - 170, 52), stroke(INK, OUT))
+    for sd in (-1, 1):
+        shape(cv, poly([(x + sd * 18, y - 208), (x + sd * 46, y - 262), (x + sd * 50, y - 196)]), dark, 5)
+    shape(cv, oval(x, y - 146, 26, 20), "#e8c48c", 4)
+    shape(cv, oval(x, y - 156, 9, 6), INK, 0)
+    for sd in (-1, 1):
+        shape(cv, circle(x + sd * 20, y - 180, 8), "#ffffff", 3)
+        cv.drawPath(circle(x + sd * 20, y - 179, 3.5), fill(INK))
+
+
+def p_stairs(cv, x, y, w=620, steps=9, color="#c9a27a", **k):
+    """staircase rising to the right, with railing."""
+    sh = 64
+    pts = [(x, y)]
+    for i in range(steps):
+        pts += [(x + i * w / steps, y - (i + 1) * sh), (x + (i + 1) * w / steps, y - (i + 1) * sh)]
+    pts += [(x + w, y)]
+    shape(cv, poly(pts), color)
+    for i in range(steps):
+        cv.drawLine(x + i * w / steps, y - (i + 1) * sh + 14, x + (i + 1) * w / steps, y - (i + 1) * sh + 14,
+                    stroke(shade(color, 0.8), 4))
+    for i in range(0, steps, 2):
+        bx = x + (i + 0.5) * w / steps
+        cv.drawLine(bx, y - (i + 1) * sh, bx, y - (i + 1) * sh - 150, stroke(INK, 6))
+    cv.drawLine(x, y - 150, x + w, y - steps * sh - 150, stroke(INK, 18))
+    cv.drawLine(x, y - 150, x + w, y - steps * sh - 150, stroke("#8a5a33", 10))
+
+
 def p_sign(cv, x, y, text="", color="#2f62c9", w=None, **k):
     f = font(46)
     w = w or f.measureText(text.upper()) + 60
@@ -721,6 +758,20 @@ def d_bar(cv, t, o):
     for i in range(5):
         shape(cv, rrect(860 + i * 34, 640, 26, 90, 8), ["#7a4a2a", "#3f8530", "#c8364f", "#e9c46a", "#2f62c9"][i], 4)
     shape(cv, rect(820, 730, 220, 22), "#8a5a33", 5)
+
+
+@decor("stairs")
+def d_stairs(cv, t, o):
+    """apartment-building stairwell: landing, doors, staircase, light."""
+    _room(cv, WALLS[o.get("wall", "beige")], "tile")
+    p_lamp(cv, 540, 40)
+    p_door(cv, -40, FLOOR_Y + 10, color="#7a4a2a")
+    shape(cv, rrect(30, 700, 80, 40, 6), "#f7f4ee", 4)
+    p_stairs(cv, 560, FLOOR_Y + 14, w=760)
+    shape(cv, rrect(250, 520, 120, 160, 8), "#c9ced6", 5)
+    for i in range(3):
+        for j in range(2):
+            shape(cv, rect(262 + j * 52, 534 + i * 48, 44, 38), "#8a8f99", 3)
 
 
 @decor("stage")

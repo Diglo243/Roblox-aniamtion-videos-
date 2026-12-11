@@ -72,7 +72,7 @@ def parse_number(tok):
 
 # ------------------------------------------------------------------ lexicons (normalized, accentless)
 DECOR_WORDS = {
-    "bedroom": "chambre lit dort dormir dormait reveille reveil leve couche sieste oreiller pyjama",
+    "bedroom": "chambre lit dort rendort endort reveils dormir dormait reveille reveil leve couche sieste oreiller pyjama",
     "living": "salon canape maison appartement appart chez television tele soiree_tele",
     "kitchen": "cuisine repas diner dejeuner mange manger petitdejeuner frigo famille table cuisine",
     "office": "bureau travail boulot patron reunion entreprise collegue collegues taf job ordinateur mails entretien",
@@ -81,6 +81,7 @@ DECOR_WORDS = {
     "night_room": "fete soiree musique boite danse danser",
     "classroom": "ecole classe prof professeur cours examen lycee college fac universite eleve eleves",
     "shop": "magasin supermarche courses boutique caisse friperie caissiere vendeur",
+    "stairs": "escalier escaliers palier immeuble cage ascenseur hall",
     "street": "rue dehors ville quartier trottoir bus metro voiture sort marche",
     "park": "parc jardin balade promenade",
     "beach": "plage mer vacances espagne soleil ete ocean",
@@ -110,6 +111,7 @@ ROLE_WORDS = {
     "maire": ("le maire", False, "politician"), "ministre": ("le ministre", False, "politician"),
     "infirmiere": ("l'infirmière", True, "doctor"), "dentiste": ("le dentiste", False, "doctor"),
     "inconnu": ("un inconnu", False, None), "chauffeur": ("le chauffeur", False, None),
+    "potes": ("ses potes", False, None), "camarades": ("les camarades", False, None),
     "enfant": ("l'enfant", False, "kid"), "gamin": ("le gamin", False, "kid"), "bebe": ("le bébé", False, "kid"),
     "proprio": ("le proprio", False, None), "proprietaire": ("le propriétaire", False, None),
     "banquier": ("le banquier", False, "boss"), "coach": ("le coach", False, None),
@@ -118,7 +120,7 @@ ROLE_WORDS = {
 # verb / keyword -> (action, icon, camera hint, sfx)
 ACTION_LEX = [
     (r"^(se)?reveill|^leve$|^debout$", ("stretch", None, "medium", "pop")),
-    (r"^dor[mt]|^sieste|^endort", ("sleep", "zz", "medium", None)),
+    (r"^dor[mt]|^sieste|^endort|^rendor", ("sleep", "zz", "medium", None)),
     (r"^suspend|^refuse$|^rejet|^bloque$", ("shock", "!", "punch", "boom")),
     (r"^accus|^denonc|^critiqu|^deteste|^traite$|^insupport|^scandal", ("angry", "anger", "close", "boom")),
     (r"^sourire|^souri|^content|^heureu|^soulag|^ravi", ("cheer", "sparkle", "medium", "sparkle")),
@@ -161,6 +163,10 @@ quelque quelques autre autres meme cest demande demandent repond repondent dit d
 etait etre avoir ete fait""".split())
 
 PROP_LEX = {
+    "chien": ("dog", "floor"), "berger": ("dog", "floor"), "toutou": ("dog", "floor"),
+    "kebab": ("kebab", "hand"), "sandwich": ("kebab", "hand"), "burger": ("kebab", "hand"), "tacos": ("kebab", "hand"),
+    "sushis": ("sushi", "hand"), "sushi": ("sushi", "hand"), "coca": ("can", "hand"), "soda": ("can", "hand"),
+    "biere": ("can", "hand"), "pizza": ("kebab", "hand"),
     "document": ("paper", "hand"), "justificatif": ("paper", "hand"), "dossier": ("paper", "hand"),
     "papiers": ("paper", "hand"), "formulaire": ("paper", "hand"), "photo": ("phone", "hand"),
     "poster": ("poster", "wall"), "affiche": ("poster", "wall"), "drapeau": ("flag", "wall"),
@@ -171,12 +177,14 @@ PROP_LEX = {
     "enceinte": ("speaker", "floor"), "tableau": ("board", "wall"), "pancarte": ("sign", "hand"),
     "calendrier": ("calendar", "wall"), "horloge": ("clock", "wall"), "lampe": ("floor_lamp", "floor"),
 }
-HAND_PROPS = {"suitcase", "book", "cup", "money", "sign", "phone", "laptop", "paper"}
+HAND_PROPS = {"kebab", "sushi", "can", "suitcase", "book", "cup", "money", "sign", "phone", "laptop", "paper"}
 
 CARD_LEX = [
     (r"^avis$|^note$|^etoiles?$|^tripadvisor|^google$|^commentaire", "review"),
     (r"^vues$|^views$|^abonnes$|^followers|^likes?$|^tiktok$|^instagram$|^insta$|^youtube$|^viral", "social"),
     (r"^facebook$|^twitter$|^publie$|^post$|^poste$", "post"),
+    (r"^adn$|^genetique|^origines$", "dna"),
+    (r"^forfait|^netflix|^abonnement|^spotify|^loyer$|^facture", "bill"),
     (r"^caf$|^apl$|^rsa$|^dossier$|^virement$|^versement$|^paiement$|^prefecture$|^impots$|^allocation", "admin"),
     (r"^messages?$|^sms$|^whatsapp|^texto", "message"),
     (r"^mails?$|^emails?$|^courrier|^lettre$", "mail"),
@@ -251,6 +259,20 @@ class Planner:
         announced by "cette phrase." are shown as speech bubbles."""
         W = self.words
         n = len(W)
+        third = sum(1 for w in W if w["c"] in ("il", "elle", "ils", "elles"))
+        first = sum(1 for w in W if w["c"] in ("je", "j") or w["n"].startswith(("j'", "m'")))
+        if third > 2 * first:
+            sent = []
+            for w in W:
+                sent.append(w)
+                if re.search(r"[.!?…]", w.get("punct", "")) or w is W[-1]:
+                    persons = {"je", "j", "tu", "on", "nous", "vous", "ma", "mon", "mes", "me", "m", "te", "t", "ta", "ton", "tes"}
+                    first_tok = sent[0]["c"]
+                    if any(x["c"] in persons or x["n"].startswith(("j'", "m'", "t'")) for x in sent) \
+                            and first_tok not in ("il", "elle", "ils", "elles", "mais", "et") and len(sent) >= 2:
+                        for x in sent:
+                            x["quote"] = True
+                    sent = []
         i = 0
         while i < n:
             w = W[i]
@@ -364,7 +386,12 @@ class Planner:
                         or w["n"].startswith(("l'", "d'")) or norm(raw).endswith(("ais", "aise", "ois", "oise")):
                     continue   # most likely a place / brand
                 cnt = sum(1 for x in W if x["word"] == raw)
-                if cnt >= 2 or prev in ("et", "avec", "dit", "repond", "appelle"):
+                place = any(W[j]["word"] == raw and j and (W[j - 1]["c"] in ("a", "en", "au", "aux", "de", "du", "vers")
+                                                            or not W[j - 1]["word"][:1].isalpha())
+                            for j in range(len(W)))
+                if place:
+                    continue
+                if cnt >= 2 or prev in ("dit", "repond", "appelle"):
                     self._add_char(norm(raw), raw, self._gender_after(i), label=raw, t=w["start"])
         if not self.chars:
             if first_person > third:
@@ -415,13 +442,21 @@ class Planner:
     def who(self, beat, prev_subject):
         """main subject of the beat."""
         cands = []
-        for w in beat["words"]:
+        ws = beat["words"]
+        for k, w in enumerate(ws):
             c = w["c"].replace("-", "")
             cid = norm(w["word"]).replace("'", "")
+            prev = ws[k - 1]["c"] if k else ""
+            if prev in ("de", "du", "d") or (w["n"].startswith("d'") and not w.get("quote")):
+                continue      # "le cousin de Maxime": Maxime is only referred to, he is not on stage
+            if w.get("quote"):
+                continue
             if cid in self.chars:
                 cands.append(cid)
             elif c in self.chars:
                 cands.append(c)
+        prev_named = getattr(self, "_prev_named", None)
+        self._prev_named = cands[0] if cands else None
         if cands:
             first_idx = next(k for k, w in enumerate(beat["words"])
                              if norm(w["word"]).replace("'", "") in cands or w["c"].replace("-", "") in cands)
@@ -434,14 +469,24 @@ class Planner:
         for w in beat["words"]:
             if w["c"] in ("je", "j", "moi") and self.narrator:
                 return self.hero, []
-            if w["c"] in ("il", "elle"):
+            if w["c"] in ("il", "elle", "lui"):
                 fem = w["c"] == "elle"
+                # a pronoun refers to the character named just before, otherwise to the hero
+                if prev_named and prev_named in self.chars and self.chars[prev_named]["female"] == fem:
+                    return prev_named, []
+                if self.chars[self.hero]["female"] == fem:
+                    return self.hero, []
                 if prev_subject and self.chars[prev_subject]["female"] == fem:
                     return prev_subject, []
                 for cid in self.order:
                     if self.chars[cid]["female"] == fem:
                         return cid, []
-        return prev_subject or self.hero, []
+        # no subject cue at all (fragments: "Test ADN.", "38 % Maghreb."): the hero, unless
+        # a character was named in the previous beat
+        # a quoted line right after a character is named is theirs; narration goes back to the hero
+        if prev_named in self.chars and any(w.get("quote") for w in beat["words"]):
+            return prev_named, []
+        return self.hero, []
 
     # ---------------------------------------------------- per-beat analysis
     def analyse_beat(self, b):
@@ -501,7 +546,17 @@ class Planner:
             elif n is not None and nxt in ("million", "millions", "milliard", "milliards", "mille"):
                 tail = [x["word"] for x in self.words[w["i"] + 1:w["i"] + 4] if not x.get("quote")]
                 info["big"] = ("%s %s" % (n, " ".join(tail)), w)
-            elif n is not None and n >= 2 and nxt not in ("fois",) and not info["count"] and not info["clock"]:
+            raw_next = self.words[w["i"] + 1]["word"] if w["i"] + 1 < len(self.words) else ""
+            if n is not None and raw_next.strip() == "%":
+                nxt = "%"
+            if n is not None and (nxt in ("%", "pour") or w["word"].endswith("%")):
+                j = w["i"] + (2 if nxt in ("%",) else 3 if nxt == "pour" else 1)
+                what = self.words[j]["word"] if j < len(self.words) and self.words[j]["c"] not in STOP else ""
+                info.setdefault("pcts", []).append((("%d %% %s" % (n, what)).strip().upper().rstrip(",."), w))
+            elif n is not None and 2 <= n < 1900 and nxt and nxt not in STOP and nxt not in TIME_UNITS \
+                    and nxt not in ("fois", "ans", "an", "euros", "euro", "balles", "heure", "heures", "h", "million",
+                                    "millions", "milliard", "milliards", "mille") \
+                    and not info["count"] and not info["clock"]:
                 info["count"] = ("× %d" % n, w)
             if c in ("lendemain",):
                 info["time_jump"] = ("LE LENDEMAIN", w)
@@ -781,6 +836,9 @@ class Planner:
                 a["icons"].append({"kind": "money", "t_in": info["money"][1]["start"], "t_out": min(end, t1 + 0.5)})
                 sfx.append({"name": "cash", "t": info["money"][1]["start"]})
                 used_overlay = True
+            for k_, (ptxt, pw) in enumerate(info.get("pcts", [])):
+                push_label(ptxt, pw["start"], ["red", "yellow", "blue"][k_ % 3], size=64)
+                used_overlay = True
             if info["big"]:
                 if not info["action"]:
                     a["track"].append([info["big"][1]["start"], "cheer", None])
@@ -971,6 +1029,15 @@ class Planner:
                 body = body[:1].upper() + body[1:]
             return {"type": "card", "header": net, "title": self.chars.get(b["subject"], {}).get("name", "").upper(),
                     "body": body[:80], "color": "#2f5fb3" if net == "FACEBOOK" else "#1d1b22",
+                    "t_in": t_in, "t_out": t_out, "y": 240}
+        if kind == "dna":
+            return {"type": "card", "header": "TEST ADN", "title": "RÉSULTATS…", "body": "", "progress": [0.0, 1.0],
+                    "color": "#7b3fe4", "t_in": t_in, "t_out": t_out, "y": 240}
+        if kind == "bill":
+            items = [w["word"].upper() for w in b["words"] if re.search(r"^forfait|^netflix|^abonnement|^spotify|^loyer|^facture", w["c"])]
+            payer = next((ROLE_WORDS[w["c"]][0] for w in b["words"] if w["c"] in ROLE_WORDS), None)
+            return {"type": "card", "header": "PRÉLÈVEMENTS", "title": " + ".join(items[:3]),
+                    "body": ("Payé par : %s" % payer) if payer else "", "color": "#d8312a",
                     "t_in": t_in, "t_out": t_out, "y": 240}
         if kind == "admin":
             org = next((w["word"].upper() for w in b["words"] if w["word"].isupper() and len(w["word"]) >= 3), "MON ESPACE")

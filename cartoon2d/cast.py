@@ -72,7 +72,10 @@ def build_cast(characters, overrides=None):
     """characters: list of {id, name, female, role}. Returns {id: {name, look, seed, ...}}."""
     overrides = overrides or {}
     cast = {}
-    used = []
+    ids = {c["id"] for c in characters}
+    # colours imposed by the project's cast.json are reserved before anyone else is dressed
+    forced = [o["look"]["top_color"] for k, o in overrides.items() if k in ids and o.get("look", {}).get("top_color")]
+    used = list(forced)
     for i, c in enumerate(characters):
         o = overrides.get(c["id"], {})
         female = o.get("female", c.get("female", False))
@@ -84,8 +87,8 @@ def build_cast(characters, overrides=None):
                 look["top_color"] = free[_h(c["id"], "free") % len(free)]
                 if look.get("top") == "dress":
                     look["top2"] = look["top_color"]
-        used.append(look["top_color"])
         look.update(o.get("look", {}))
+        used.append(look["top_color"])
         cast[c["id"]] = {"name": o.get("name", c.get("name", c["id"])), "female": female,
                          "role": o.get("role", c.get("role")), "look": look, "seed": _h(c["id"], "seed") % 1000 / 100,
                          "label": o.get("label", c.get("label"))}

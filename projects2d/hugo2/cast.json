@@ -1,0 +1,4 @@
+{
+ "theo": {"look": {"hair": "buzz", "hair_color": "#c89a5a", "top": "bomber", "top_color": "#4b5a3a", "pants": "#2c2f38", "beard": null, "glasses": false, "hat": null, "skin": "#f6cfae"}},
+ "maxime": {"look": {"hair": "short", "hair_color": "#4a2c1a", "beard": "full", "top": "hoodie", "top_color": "#d0302b", "pants": "#26375e", "glasses": false, "hat": null, "skin": "#efc19c"}}
+}

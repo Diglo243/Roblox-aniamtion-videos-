@@ -52,6 +52,44 @@ def find_audio(inp):
     raise SystemExit(f"Aucune voix off trouvée dans {inp} (formats: {', '.join(AUDIO_EXT)})")
 
 
+def apply_corrections(words, corr):
+    """projects2d/<p>/corrections.json: {"bottes": "bots", "se rend dort": "se rendort", "France": "France ?"}
+    fixes mis-heard words (subtitles + understanding). Several words can be merged or split: the
+    timing of the original span is shared between the new words. Punctuation in the value is kept."""
+    import re as _re
+    if not corr:
+        return words
+    from cartoon2d.planner import norm as _n
+    out = list(words)
+    for src, dst in corr.items():
+        key = [_n(x) for x in src.split()]
+        i = 0
+        while i <= len(out) - len(key):
+            if [_n(w["word"]) for w in out[i:i + len(key)]] == key:
+                s0, e0 = out[i]["start"], out[i + len(key) - 1]["end"]
+                toks = dst.split()
+                merged_toks = []
+                for tk in toks:
+                    if _re.fullmatch(r"[?!.,:;…]+", tk) and merged_toks:
+                        merged_toks[-1] += tk
+                    else:
+                        merged_toks.append(tk)
+                new = []
+                for k, tk in enumerate(merged_toks):
+                    m = _re.search(r"([.!?…,;:]+)$", tk)
+                    core = tk[:m.start()] if m else tk
+                    punct = (m.group(1) if m else "") or (out[i + len(key) - 1].get("punct", "") if k == len(merged_toks) - 1 else "")
+                    d = (e0 - s0) / len(merged_toks)
+                    nw = dict(out[i], word=core, display=core, punct=punct, start=s0 + k * d, end=s0 + (k + 1) * d)
+                    nw.pop("pos", None)
+                    new.append(nw)
+                out[i:i + len(key)] = new
+                i += len(new)
+            else:
+                i += 1
+    return out
+
+
 def default_style():
     return load_json(os.path.join(ROOT, "cartoon2d", "style_default.json"), {})
 
@@ -204,6 +242,7 @@ def main():
                 json.dump({"key": key, "words": words, "duration": duration, "method": method, "script": script}, f,
                           ensure_ascii=False)
         log(f"transcription: {len(words)} mots, {duration:.2f}s, méthode={method}")
+        words = apply_corrections(words, load_json(os.path.join(proj, "corrections.json"), {}))
         with open(os.path.join(work, "words.json"), "w", encoding="utf-8") as f:
             json.dump(words, f, ensure_ascii=False, indent=0)
         # 3. storyboard
