@@ -21,3 +21,5 @@ output/escaliers/
 projects/lion/input/*.wav
 output/lion/
 references/analysis/
+projects/trex/input/*.wav
+output/trex/

@@ -176,7 +176,9 @@ def main():
     if "assemble" in stages:
         log("5/6 assembling: shots + grade + captions + info boxes + mix -> H.264/AAC")
         font_file = os.path.join(ROOT, cfg["captions"]["font_file"])
-        ass, groups = captions.build_ass(timing["words"], analysis["sentences"], plan["boxes"], cfg, timing["duration"], font_file)
+        tracker = captions.make_tracker(plan, seg_dir)
+        ass, groups = captions.build_ass(timing["words"], analysis["sentences"], plan["boxes"], cfg, timing["duration"], font_file,
+                                         overlays=plan.get("overlays", []), tracker=tracker)
         open(P("captions.ass"), "w", encoding="utf-8").write(ass)
         jdump(groups, P("caption_groups.json"))
         lst = P("concat.txt")

@@ -45,7 +45,7 @@ async function main() {
   const todo = shots.filter(s => {
     if (STILLS) return true;
     const f = path.join(outDir, `${s.id}.mp4`), h = path.join(outDir, `${s.id}.json`);
-    return !(fs.existsSync(f) && fs.existsSync(h) && fs.readFileSync(h, 'utf8') === key(s));
+    return !(fs.existsSync(f) && fs.existsSync(h) && fs.existsSync(path.join(outDir, `${s.id}.track.json`)) && fs.readFileSync(h, 'utf8') === key(s));
   });
   console.log(`[render] ${todo.length}/${shots.length} 3D shots to render at ${W}x${H} with ${WORKERS} workers`);
   if (!todo.length) return;
@@ -78,13 +78,16 @@ async function main() {
           const out = path.join(outDir, `${shot.id}.mp4`);
           const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
             '-vf', `scale=1080:1920:flags=lanczos`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+          const track = [];
           for (let i = 0; i < shot.frames; i++) {
-            const d = await page.evaluate((t) => { window.renderAt(t); return window.grab(0.93); }, i / FPS);
+            const [d, tr] = await page.evaluate((t) => { const tr = window.renderAt(t); return [window.grab(0.93), tr]; }, i / FPS);
+            track.push(tr);
             const buf = Buffer.from(d.split(',')[1], 'base64');
             if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
           }
           ff.stdin.end();
           await new Promise((r, j) => ff.on('close', c => c === 0 ? r() : j(new Error('ffmpeg failed ' + shot.id))));
+          fs.writeFileSync(path.join(outDir, `${shot.id}.track.json`), JSON.stringify(track));
           fs.writeFileSync(path.join(outDir, `${shot.id}.json`), key(shot));
         }
       } catch (e) { failed = e; console.error(`[render] shot ${shot.id} failed:`, e.message); break; }

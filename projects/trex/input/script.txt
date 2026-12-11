@@ -1,0 +1,19 @@
+# Test script in the reference style: "what if" simulation, every word captioned, overlays via tags.
+# Tags: [BOX: label | value]  [CIRCLE: label]  [X]  [CHECK]  [SCENE: biome=... time=...]
+Et si un tyrannosaure se réveillait aujourd'hui au milieu d'une forêt ?
+Il mesure douze mètres de long et pèse [BOX: | 8 TONNES] huit tonnes.
+Le premier animal qu'il croise, c'est un cerf.
+Le cerf détale à toute vitesse, mais le T-rex ne peut courir qu'à vingt-cinq kilomètres par heure.
+Résultat, le cerf s'échappe. [X]
+Alors le dinosaure utilise son arme secrète, [CIRCLE: ODORAT] son odorat, capable de sentir une proie à plusieurs kilomètres.
+Il repère une meute de loups, cachée près d'une rivière.
+Les loups sont rapides, organisés, et ils chassent toujours en groupe.
+Les loups l'encerclent, mais leurs morsures ne traversent pas sa peau épaisse.
+Un seul coup de mâchoire, et la meute s'enfuit. [CHECK]
+Le T-rex a besoin de [BOX: | 100 KG DE VIANDE] cent kilos de viande par jour.
+Les vaches d'une ferme voisine deviennent son garde-manger.
+Les fermiers paniquent, et toute la région est évacuée.
+Mais au bout de [BOX: | 2 MOIS] deux mois, l'hiver arrive.
+Le froid ralentit son sang, et il cherche désespérément la chaleur.
+Personne ne sait vraiment s'il survivrait à son premier hiver.
+Et toi, tu penses qu'il tiendrait combien de temps ?

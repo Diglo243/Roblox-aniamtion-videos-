@@ -1,0 +1,133 @@
+{
+ "animals/Fox.glb": {
+  "species": "fox",
+  "height": 0.75
+ },
+ "animals/Wolf.glb": {
+  "species": "wolf",
+  "height": 1.05
+ },
+ "animals/Husky.glb": {
+  "species": "dog",
+  "height": 0.8
+ },
+ "animals/ShibaInu.glb": {
+  "species": "dog_small",
+  "height": 0.55
+ },
+ "animals/Deer.glb": {
+  "species": "deer",
+  "height": 1.45
+ },
+ "animals/Stag.glb": {
+  "species": "stag",
+  "height": 2.1
+ },
+ "animals/Horse.glb": {
+  "species": "horse",
+  "height": 1.9
+ },
+ "animals/Horse_White.glb": {
+  "species": "horse_white",
+  "height": 1.9
+ },
+ "animals/Cow.glb": {
+  "species": "cow",
+  "height": 1.6
+ },
+ "animals/Bull.glb": {
+  "species": "bull",
+  "height": 1.7
+ },
+ "animals/Donkey.glb": {
+  "species": "donkey",
+  "height": 1.4
+ },
+ "animals/Alpaca.glb": {
+  "species": "llama",
+  "height": 1.8
+ },
+ "dinosaurs/Trex.glb": {
+  "species": "trex",
+  "height": 4.6,
+  "heavy": true
+ },
+ "dinosaurs/Triceratops.glb": {
+  "species": "triceratops",
+  "height": 3.0,
+  "heavy": true
+ },
+ "dinosaurs/Velociraptor.glb": {
+  "species": "velociraptor",
+  "height": 1.2
+ },
+ "dinosaurs/Stegosaurus.glb": {
+  "species": "stegosaurus",
+  "height": 3.6,
+  "heavy": true
+ },
+ "dinosaurs/Apatosaurus.glb": {
+  "species": "apatosaurus",
+  "height": 8.0,
+  "heavy": true
+ },
+ "dinosaurs/Parasaurolophus.glb": {
+  "species": "parasaurolophus",
+  "height": 4.0
+ },
+ "fish/Shark.glb": {
+  "species": "shark",
+  "length": 3.6,
+  "kind": "fish"
+ },
+ "fish/Whale.glb": {
+  "species": "whale",
+  "length": 12,
+  "kind": "fish"
+ },
+ "fish/Dolphin.glb": {
+  "species": "dolphin",
+  "length": 2.4,
+  "kind": "fish"
+ },
+ "fish/Fish1.glb": {
+  "species": "fish",
+  "length": 0.4,
+  "kind": "fish"
+ },
+ "fish/Fish2.glb": {
+  "species": "fish_2",
+  "length": 0.4,
+  "kind": "fish"
+ },
+ "fish/Fish3.glb": {
+  "species": "fish_3",
+  "length": 0.4,
+  "kind": "fish"
+ },
+ "fish/Manta_ray.glb": {
+  "species": "manta",
+  "length": 3.5,
+  "kind": "fish"
+ },
+ "creatures/Frog.glb": {
+  "species": "frog",
+  "height": 0.22
+ },
+ "creatures/Snake.glb": {
+  "species": "snake",
+  "length": 2.6
+ },
+ "creatures/Snake_angry.glb": {
+  "species": "snake_angry",
+  "length": 2.6
+ },
+ "creatures/Rat.glb": {
+  "species": "rat",
+  "height": 0.14
+ },
+ "creatures/Spider.glb": {
+  "species": "spider",
+  "height": 0.2
+ }
+}

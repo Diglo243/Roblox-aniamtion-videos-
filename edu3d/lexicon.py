@@ -19,7 +19,7 @@ SPECIES = {
     "bear": ["ours", "bear", "bears", "grizzly", "grizzlis"], "polar_bear": ["polaire", "polaires", "polar"],
     "elephant": ["elephant", "elephants", "elephanteau"], "giraffe": ["girafe", "girafes", "giraffe", "giraffes"],
     "zebra": ["zebre", "zebres", "zebra", "zebras"], "horse": ["cheval", "chevaux", "horse", "horses", "jument"],
-    "deer": ["cerf", "cerfs", "biche", "biches", "chevreuil", "daim", "deer", "renne", "rennes", "antilope", "antilopes", "gazelle", "gazelles", "impala"],
+    "deer": ["biche", "biches", "chevreuil", "daim", "deer", "renne", "rennes", "antilope", "antilopes", "gazelle", "gazelles", "impala"],
     "rabbit": ["lapin", "lapins", "lievre", "lievres", "rabbit", "rabbits", "hare"],
     "rhino": ["rhinoceros", "rhino", "rhinos"], "hippo": ["hippopotame", "hippopotames", "hippo", "hippos"],
     "camel": ["chameau", "chameaux", "dromadaire", "dromadaires", "camel", "camels"],
@@ -30,7 +30,17 @@ SPECIES = {
     "eagle": ["aigle", "aigles", "eagle", "eagles", "faucon", "faucons", "falcon", "rapace", "rapaces", "vautour"],
     "penguin": ["manchot", "manchots", "pingouin", "pingouins", "penguin", "penguins"],
     "snake": ["serpent", "serpents", "snake", "snakes", "cobra", "python", "vipere", "anaconda"],
-    "human": ["humain", "humains", "homme", "hommes", "human", "humans", "personne", "chasseur", "chasseurs", "scientifique", "scientifiques", "explorateur", "touriste"],
+    "dog": ["chien", "chiens", "dog", "dogs", "husky", "huskies", "loup-garou"], "cow": ["vache", "vaches", "cow", "cows", "veau", "veaux"],
+    "bull": ["taureau", "taureaux", "bull", "bulls", "boeuf", "bison", "bisons", "buffle", "buffles", "buffalo"],
+    "donkey": ["ane", "anes", "donkey", "donkeys", "mule", "mules"], "llama": ["lama", "lamas", "alpaga", "alpagas", "llama", "alpaca"],
+    "stag": ["cerf", "cerfs", "stag", "stags", "elan", "elans", "wapiti", "moose", "elk"],
+    "trex": ["t-rex", "trex", "tyrannosaure", "tyrannosaures", "tyrannosaurus", "dinosaure", "dinosaures", "dinosaur", "dinosaurs"],
+    "triceratops": ["triceratops", "tricératops"], "velociraptor": ["velociraptor", "velociraptors", "raptor", "raptors"],
+    "stegosaurus": ["stegosaure", "stegosaures", "stegosaurus"], "apatosaurus": ["brachiosaure", "brachiosaures", "diplodocus", "apatosaure", "brontosaure", "apatosaurus", "brachiosaurus", "sauropode", "sauropodes"],
+    "parasaurolophus": ["parasaurolophus"], "frog": ["grenouille", "grenouilles", "crapaud", "crapauds", "frog", "frogs", "toad"],
+    "rat": ["rat", "rats", "souris", "mouse", "mice", "rongeur", "rongeurs"], "spider": ["araignee", "araignees", "spider", "spiders", "tarentule", "tarantula"],
+    "manta": ["raie", "raies", "manta", "mantas"],
+    "human": ["humain", "humains", "homme", "hommes", "human", "humans", "fermier", "fermiers", "villageois", "habitant", "habitants", "chasseur", "chasseurs", "scientifique", "scientifiques", "explorateur", "touriste"],
 }
 # a "polar bear" needs both words: handled in script_analysis (ours + polaire)
 
@@ -52,13 +62,16 @@ DEFAULT_HABITAT = {
     "horse": "plains", "deer": "forest", "rabbit": "plains", "rhino": "savanna", "hippo": "river", "camel": "desert", "crocodile": "river",
     "shark": "underwater", "whale": "ocean", "orca": "ocean", "dolphin": "ocean", "fish": "underwater", "turtle": "underwater",
     "eagle": "mountain", "penguin": "arctic", "snake": "jungle", "human": "plains",
+    "dog": "forest", "cow": "plains", "bull": "plains", "donkey": "plains", "llama": "mountain", "stag": "forest",
+    "trex": "jungle", "triceratops": "plains", "velociraptor": "jungle", "stegosaurus": "plains", "apatosaurus": "plains", "parasaurolophus": "river",
+    "frog": "river", "rat": "forest", "spider": "jungle", "manta": "underwater",
 }
-AQUATIC = {"shark", "whale", "orca", "dolphin", "fish", "turtle"}
+AQUATIC = {"shark", "whale", "orca", "dolphin", "fish", "turtle", "manta"}
 BIRDS = {"eagle"}
-HEAVY = {"elephant", "rhino", "hippo", "bear", "polar_bear", "whale"}
-PREDATORS = {"lion", "lioness", "tiger", "cheetah", "leopard", "panther", "jaguar", "wolf", "bear", "polar_bear", "crocodile", "shark", "orca", "eagle", "snake", "fox"}
+HEAVY = {"elephant", "rhino", "hippo", "bear", "polar_bear", "whale", "trex", "triceratops", "stegosaurus", "apatosaurus", "bull"}
+PREDATORS = {"lion", "lioness", "tiger", "cheetah", "leopard", "panther", "jaguar", "wolf", "bear", "polar_bear", "crocodile", "shark", "orca", "eagle", "snake", "fox", "trex", "velociraptor", "dog", "spider"}
 PREY_FOR = {"lion": "zebra", "lioness": "zebra", "cheetah": "deer", "leopard": "deer", "tiger": "deer", "wolf": "deer", "jaguar": "deer", "panther": "deer",
-            "crocodile": "zebra", "shark": "fish", "orca": "fish", "eagle": "rabbit", "fox": "rabbit", "polar_bear": "fish", "bear": "fish", "snake": "rabbit"}
+            "crocodile": "zebra", "shark": "fish", "orca": "fish", "eagle": "rabbit", "fox": "rabbit", "polar_bear": "fish", "bear": "fish", "snake": "rat", "trex": "triceratops", "velociraptor": "parasaurolophus", "dog": "rabbit", "spider": "frog"}
 
 # action key -> verb stems (prefix match on normalised words)
 ACTIONS = {

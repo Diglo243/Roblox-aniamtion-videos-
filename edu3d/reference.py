@@ -48,13 +48,30 @@ def frames(p, fps, w, gray=False):
     return raw
 
 
-def cuts(p, thr=0.32):
-    r = sh(["ffmpeg", "-hide_banner", "-i", p, "-vf", f"scale=270:-2,select='gt(scene,{thr})',showinfo", "-an", "-f", "null", "-"])
+def cuts(p, lag=3, k=3.5, absmin=0.05, mingap=0.6):
+    """Shot changes, robust to the motion-blurred / whip transitions of 3D shorts (ffmpeg's scene score misses them):
+    colour-histogram (Bhattacharyya) + coarse 4x4 colour-grid distance between frames `lag` apart, caption and box
+    bands excluded, local peaks above max(absmin, k x median)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "scale=64:114,format=rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, 114, 64, 3)[:, 8:80]
+    if len(a) <= lag + 1:
+        return []
+    fps = probe(p)[3]
+    q = (a // 32).astype(np.int32)
+    idx = q[..., 0] * 64 + q[..., 1] * 8 + q[..., 2]
+    Hh = np.stack([np.bincount(f.ravel(), minlength=512) for f in idx]).astype(float)
+    Hh /= Hh.sum(1, keepdims=True)
+    g = a.reshape(len(a), 4, 18, 4, 16, 3).mean((2, 4)).reshape(len(a), -1) / 255.0
+    d = np.zeros(len(a))
+    for i in range(lag, len(a)):
+        d[i] = 0.6 * (1 - np.sum(np.sqrt(Hh[i] * Hh[i - lag]))) + 1.2 * np.abs(g[i] - g[i - lag]).mean()
+    thr = max(absmin, float(np.median(d[lag:])) * k)
     out = []
-    for m in re.findall(r"pts_time:([0-9.]+)", r.stderr):
-        t = float(m)
-        if not out or t - out[-1] > 0.25:
-            out.append(t)
+    for i in range(lag, len(d)):
+        if d[i] > thr and d[i] == d[max(0, i - 8):i + 9].max():
+            t = (i - lag / 2) / fps
+            if t > 0.3 and (not out or t - out[-1] > mingap):
+                out.append(round(t, 3))
     return out
 
 

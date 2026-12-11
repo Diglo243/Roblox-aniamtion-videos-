@@ -156,7 +156,7 @@ def mix(voice_path, duration, plan, cfg, bank, music_path=None, sfx_override=Non
         if c.get("avoid_speech"):
             t = _to_pause(t, len(x) / SR, speech_pauses, window=1.2) if speech_pauses else t
         lvl = L.max_momentary(x)
-        gain_db = a["voice_lufs"] + rel - lvl
+        gain_db = a["voice_lufs"] + rel - lvl + c.get("gain_db", 0.0)
         x = x * L.db(gain_db)
         # sidechain duck under speech (whooshes / impacts are synced to cuts and stay audible but low)
         o = int(round(t * SR))

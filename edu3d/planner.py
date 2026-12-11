@@ -47,7 +47,8 @@ SIZE_RANK = {"xclose": 0, "close": 1, "medium_close": 2, "medium": 3, "wide": 4,
 VOCAL = {"roar": "roar", "howl": "howl", "trumpet": "trumpet"}
 SPECIES_VOICE = {"lion": "roar", "lioness": "roar", "tiger": "roar", "cheetah": "growl", "leopard": "growl", "panther": "growl", "jaguar": "growl", "wolf": "howl",
                  "bear": "growl", "polar_bear": "growl", "elephant": "trumpet", "eagle": "screech", "whale": "whale", "orca": "whale", "dolphin": "dolphin",
-                 "crocodile": "hiss", "snake": "hiss", "hippo": "grunt", "rhino": "grunt", "horse": "neigh", "zebra": "neigh"}
+                 "crocodile": "hiss", "snake": "hiss", "hippo": "grunt", "rhino": "grunt", "horse": "neigh", "zebra": "neigh",
+                 "trex": "roar", "velociraptor": "screech", "triceratops": "grunt", "stegosaurus": "grunt", "apatosaurus": "trumpet", "dog": "howl", "cow": "grunt", "bull": "snort", "donkey": "neigh", "stag": "snort"}
 
 
 def _cut_times(word_slice, t0, t1, cfg):
@@ -125,8 +126,14 @@ class Planner:
                 if t["kind"] == "SCENE":
                     tag_scene.update(t["value"])
             # continuity of subject / habitat
+            first = norm(words[s["word_idx"][0]]["word"]) if s["word_idx"] else ""
             if s["species"]:
                 new_sp = next((k for k in s["species"] if k != "human"), s["species"][0])
+            elif first in ("ils", "elles", "leurs", "they", "their") or si == 0:
+                new_sp = current_sp
+            else:  # no animal named: "il / le dinosaure / son..." -> back to the main character of the story
+                new_sp = A["main_species"]
+            if True:
                 if new_sp != current_sp and not env_explicit:
                     current_env = DEFAULT_HABITAT.get(new_sp, current_env)
                 current_sp = new_sp
@@ -282,7 +289,8 @@ class Planner:
             if fact and fact["kind"] == "speed" or "rapide" in s["text"].lower() or emph:
                 fx.append("speedlines")
         if action == "chase" or (purpose == "run" and sp in PREY_FOR and sp in PREDATORS and k % 2 == 1):
-            prey = PREY_FOR.get(sp)
+            others = [x for x in s["species"] if x not in (sp, "human")]
+            prey = others[0] if others and others[0] not in PREDATORS - {"fox"} else PREY_FOR.get(sp)
             if prey:
                 subj["action"] = "run" if sp not in AQUATIC else "chase"
                 dist = 4.5 if sp not in AQUATIC else 3.0
@@ -380,6 +388,14 @@ class Planner:
         for i in range(1, len(shots)):
             p, s = shots[i - 1], shots[i]
             if s["sentence"] == p["sentence"]:
+                # inside a sentence: the references hide ~60% of cuts in a short motion-blurred camera move
+                if (i * 7 + 3) % 10 < int(cfg.get("blur_cut_share", 0.6) * 10) - 2:
+                    kind = "whip" if i % 2 else "zoom"
+                    fr = max(3, cfg.get("transition_frames", 6) - 2)
+                    p["trans_out"] = {"kind": kind, "frames": fr, "dir": whip_dir}
+                    s["trans_in"] = {"kind": kind, "frames": fr, "dir": whip_dir}
+                    whip_dir *= -1
+                    self.cue("whoosh", s["start_f"] / FPS - 0.12, "whoosh", variant=(i + 1) % 3, gain_db=-4)
                 continue
             kind = "flash" if s["purpose"] == "twist" else ("zoom" if s["purpose"] in ("body", "run", "weight", "size", "roar") or (i % 3 == 0) else "whip")
             fr = cfg.get("transition_frames", 6)
@@ -417,6 +433,30 @@ class Planner:
                 self.cue("impact", t0, "impact")
                 if it["icon"] == "stopwatch":
                     self.cue("tick", t0 + 0.12, "impact", dur=min(1.6, t1 - t0 - 0.2))
+        # overlays of the reference style: gold highlight ring + label, red cross, green check (they follow the subject on screen)
+        self.overlays = []
+        words = self.T["words"]
+        NEG = {"impossible", "jamais", "aucun", "aucune", "rien", "never", "cannot", "cant", "impossible", "echoue", "echouer", "rate", "fails", "fail", "inutile", "useless"}
+        POS = {"parfait", "parfaite", "reussi", "reussit", "survit", "survivre", "gagne", "protege", "protegee", "immunise", "perfect", "survives", "wins", "safe", "works", "fonctionne", "victoire"}
+        last_mark = -99.0
+        for s_ in self.A["sentences"]:
+            tg = [t for t in s_["tags"] if t["kind"] in ("CIRCLE", "X", "CHECK")]
+            nomark = any(t["kind"] == "NOMARK" for t in s_["tags"])
+            for t in tg:
+                w = words[min(t.get("word", s_["word_idx"][0]), len(words) - 1)]
+                kind = {"CIRCLE": "ring", "X": "x", "CHECK": "check"}[t["kind"]]
+                self.overlays.append({"kind": kind, "t0": round(max(0, w["start"] - 0.04), 3), "t1": round(w["start"] + (2.0 if kind == "ring" else 1.4), 3),
+                                      "label": (t.get("value") or "").upper(), "anchor": "body" if kind == "ring" else "top"})
+            if not tg and not nomark and cfg.get("auto_marks", True):
+                for j in s_["word_idx"]:
+                    n = norm(words[j]["word"])
+                    kind = "x" if n in NEG else ("check" if n in POS else None)
+                    if kind and words[j]["start"] - last_mark > cfg.get("mark_min_gap", 6.0):
+                        self.overlays.append({"kind": kind, "t0": round(words[j]["start"] - 0.04, 3), "t1": round(words[j]["start"] + 1.4, 3), "label": "", "anchor": "top", "auto": True})
+                        last_mark = words[j]["start"]
+                        break
+        for o in self.overlays:
+            self.cue("pop" if o["kind"] != "x" else "thump", o["t0"], "impact")
         # assets: external clips / 3D models
         if self.assets:
             for s in shots:
@@ -434,7 +474,7 @@ class Planner:
                 amb.append(cur)
         for a in amb:
             a.pop("key")
-        return {"shots": self.shots, "boxes": self.boxes, "sfx": sorted(self.sfx, key=lambda c: c["t"]), "ambience": amb,
+        return {"shots": self.shots, "boxes": self.boxes, "overlays": getattr(self, "overlays", []), "sfx": sorted(self.sfx, key=lambda c: c["t"]), "ambience": amb,
                 "main_species": self.A["main_species"], "duration": self.T["duration"]}
 
 

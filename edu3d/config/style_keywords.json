@@ -1,0 +1,35 @@
+{
+  "_comment": "previous edu3d look: keyword captions (Montserrat) + large gold-bordered info panels. Copy into a project's config.json to use it.",
+  "captions": {
+    "mode": "keywords",
+    "font": "Montserrat Black",
+    "font_file": "assets/fonts/edu/Montserrat-900.ttf",
+    "size": 96,
+    "color": "#FFFFFF",
+    "accent": null,
+    "outline": 7,
+    "shadow": 3,
+    "uppercase": true,
+    "x": 0.5,
+    "y": 0.69,
+    "max_width": 0.84,
+    "max_words": 3,
+    "every": 1.15,
+    "hold": 0.45,
+    "min_show": 0.6,
+    "max_show": 2.2
+  },
+  "infobox": {
+    "y": 0.29,
+    "bg": "#000000",
+    "bg_alpha": 18,
+    "border": "#F5C518",
+    "border_width": 6,
+    "label_color": "#F5C518",
+    "value_color": "#FFFFFF",
+    "value_size": 88,
+    "label_size": 44,
+    "hold": 2.4,
+    "min": 1.4
+  }
+}

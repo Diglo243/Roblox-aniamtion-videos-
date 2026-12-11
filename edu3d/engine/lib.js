@@ -1,5 +1,32 @@
 // Shared helpers: deterministic random, smooth noise, easing, low-poly materials and geometry utils.
 import * as THREE from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// Global look. smooth=true: soft Blender-like shading (smooth normals, dense geometry, gentle colour
+// gradients); smooth=false: the faceted low-poly look.
+export const STYLE = { smooth: true };
+// geometry constructors that densify tessellation in smooth mode
+const up = (n, k, mn) => STYLE.smooth ? Math.max(mn, Math.round(n * k)) : n;
+export const SG = (r, ws = 8, hs = 6, ...a) => new THREE.SphereGeometry(r, up(ws, 3, 24), up(hs, 3, 16), ...a);
+export const CG = (rt, rb, h, rs = 8, hs = 1, ...a) => new THREE.CylinderGeometry(rt, rb, h, up(rs, 3, 18), STYLE.smooth ? Math.max(hs, 3) : hs, ...a);
+export const CoG = (r, h, rs = 8, hs = 1, ...a) => new THREE.ConeGeometry(r, h, up(rs, 3, 18), STYLE.smooth ? Math.max(hs, 3) : hs, ...a);
+export const IG = (r, d = 0) => new THREE.IcosahedronGeometry(r, STYLE.smooth ? d + 3 : d);
+// weld + smooth normals (Polyhedron geometries are non-indexed and look faceted otherwise)
+export function smoothGeo(geo) {
+  if (!STYLE.smooth || geo.userData.smoothed) return geo;
+  let g = geo;
+  if (!g.index) { g.deleteAttribute('normal'); const uv = g.attributes.uv; if (uv && !g.userData.keepUV) g.deleteAttribute('uv'); g = mergeVertices(g, 1e-4); }
+  g.computeVertexNormals(); weldNormals(g); g.userData.smoothed = true;
+  return g;
+}
+// average normals of vertices sharing a position (removes lathe/sphere seams while keeping UVs)
+export function weldNormals(g, tol = 1e-4) {
+  const p = g.attributes.position, nm = g.attributes.normal, acc = new Map(), inv = 1 / tol;
+  const key = (i) => `${Math.round(p.getX(i) * inv)},${Math.round(p.getY(i) * inv)},${Math.round(p.getZ(i) * inv)}`;
+  for (let i = 0; i < p.count; i++) { const k = key(i); const a = acc.get(k) || [0, 0, 0]; a[0] += nm.getX(i); a[1] += nm.getY(i); a[2] += nm.getZ(i); acc.set(k, a); }
+  for (let i = 0; i < p.count; i++) { const a = acc.get(key(i)); const l = Math.hypot(a[0], a[1], a[2]) || 1; nm.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); }
+  nm.needsUpdate = true; return g;
+}
 
 export function hash(s) {
   let h = 2166136261;
@@ -57,7 +84,7 @@ export function M(color, o = {}) {
   const common = { color, map: o.map || null, transparent: !!o.transparent, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide, vertexColors: !!o.vc, fog: o.fog ?? true };
   if (o.basic) m = new THREE.MeshBasicMaterial(common);
   else m = new THREE.MeshStandardMaterial({
-    ...common, roughness: o.rough ?? 0.88, metalness: o.metal ?? 0, flatShading: o.flat ?? true,
+    ...common, roughness: o.rough ?? (STYLE.smooth ? 0.72 : 0.88), metalness: o.metal ?? 0, flatShading: o.flat ?? !STYLE.smooth,
     emissive: o.emissive ? new THREE.Color(o.emissive) : new THREE.Color(0), emissiveIntensity: o.ei ?? 1,
   });
   if (o.transparent) m.depthWrite = o.depthWrite ?? false;
@@ -66,6 +93,7 @@ export function M(color, o = {}) {
 }
 
 export function mesh(geo, mat, parent, o = {}) {
+  if (STYLE.smooth && !o.flat && !(mat && mat.flatShading)) geo = smoothGeo(geo);
   const m = new THREE.Mesh(geo, mat);
   m.castShadow = o.cast ?? true; m.receiveShadow = o.receive ?? true;
   if (parent) parent.add(m);
@@ -74,6 +102,7 @@ export function mesh(geo, mat, parent, o = {}) {
 
 // jitter vertices of a geometry (faceted "hand-made" low-poly look); keeps shared vertices welded
 export function jitter(geo, amt, seed = 'j') {
+  if (STYLE.smooth) amt *= 0.12;
   const r = rng(seed); const p = geo.attributes.position; const map = new Map();
   for (let i = 0; i < p.count; i++) {
     const k = `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`;
@@ -86,6 +115,7 @@ export function jitter(geo, amt, seed = 'j') {
 
 // colour every face of a (non-indexed) geometry with slight random variation of base colour(s)
 export function faceColors(geo, colorFn, seed = 'fc') {
+  if (STYLE.smooth) return vertexColors(geo, colorFn, seed);
   if (geo.index) geo = geo.toNonIndexed();
   const r = rng(seed); const p = geo.attributes.position; const n = p.count;
   const col = new Float32Array(n * 3); const c = new THREE.Color(); const v = new THREE.Vector3();
@@ -96,6 +126,22 @@ export function faceColors(geo, colorFn, seed = 'fc') {
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.computeVertexNormals();
+  return geo;
+}
+
+// per-vertex colours with low-frequency noise instead of per-face randomness (smooth look)
+export function vertexColors(geo, colorFn, seed = 'vc') {
+  if (!geo.index) { geo.deleteAttribute('normal'); if (geo.attributes.uv) geo.deleteAttribute('uv'); geo = mergeVertices(geo, 1e-4); }
+  const p = geo.attributes.position, n = p.count, col = new Float32Array(n * 3);
+  const c = new THREE.Color(), v = new THREE.Vector3(), so = (hash(seed) % 1000) * 0.37;
+  for (let i = 0; i < n; i++) {
+    v.set(p.getX(i), p.getY(i), p.getZ(i)); let k = 0;
+    const r = () => 0.5 + 0.5 * noise2(v.x * 3.1 + v.z * 1.7 + so + (k++) * 5.3, v.y * 3.1 - v.z * 2.3);
+    r.range = (a, b) => a + (b - a) * r(); r.pick = (arr) => arr[Math.floor(r() * arr.length) % arr.length]; r.int = (a, b) => Math.floor(a + (b - a + 1) * r());
+    c.set(colorFn(v, r)); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.computeVertexNormals(); weldNormals(geo); geo.userData.smoothed = true;
   return geo;
 }
 
@@ -123,7 +169,12 @@ export function canvasTex(key, w, h, draw, o = {}) {
 
 // Lathe body helper: profile = [[radius, z], ...] along +Z, `seg` radial segments, squash (sx, sy).
 export function lathe(profile, seg = 7, sx = 1, sy = 1) {
-  const pts = profile.map(([r, z]) => new THREE.Vector2(Math.max(0.001, r), z));
+  let pts = profile.map(([r, z]) => new THREE.Vector2(Math.max(0.001, r), z));
+  if (STYLE.smooth && pts.length > 2) {
+    // resample the profile along a centripetal Catmull-Rom curve for round silhouettes
+    const cur = new THREE.SplineCurve(pts); pts = cur.getPoints(pts.length * 5).map(q => new THREE.Vector2(Math.max(0.001, q.x), q.y));
+    seg = Math.max(seg * 4, 28);
+  }
   const g = new THREE.LatheGeometry(pts, seg);
   g.rotateX(Math.PI / 2); // lathe axis Y -> Z
   g.scale(sx, sy, 1);

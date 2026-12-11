@@ -70,18 +70,29 @@ class AssetLibrary:
             for f in sorted(glob.glob(os.path.join(d, "**", "*"), recursive=True)):
                 ext = os.path.splitext(f)[1].lower()
                 info = _tags_from_name(f)
-                info.update(meta.get(os.path.basename(f), {}))
+                rel = os.path.relpath(f, d).replace(os.sep, "/")
+                info.update(meta.get(rel, meta.get(os.path.basename(f), {})))
                 info["path"] = f
                 if ext in CLIP_EXT:
                     info["duration"] = _probe_dur(f)
                     self.clips.append(info)
                 elif ext in MODEL_EXT and info.get("species"):
-                    self.models.setdefault(info["species"], f)
+                    self.models.setdefault(info["species"], info)
                 elif ext in IMG_EXT and allow_stills:
                     self.stills.append(info)
 
     def summary(self):
-        return {"clips": [os.path.relpath(c["path"], ROOT) for c in self.clips], "models": {k: os.path.relpath(v, ROOT) for k, v in self.models.items()}}
+        return {"clips": [os.path.relpath(c["path"], ROOT) for c in self.clips], "models": {k: os.path.relpath(v["path"], ROOT) for k, v in self.models.items()}}
+
+    def model_for(self, species):
+        m = self.models.get(species)
+        if not m:
+            return None
+        out = {"model": "/" + os.path.relpath(m["path"], ROOT).replace(os.sep, "/")}
+        for k in ("height", "length", "kind", "yaw"):
+            if m.get(k) is not None:
+                out["modelYaw" if k == "yaw" else k] = m[k]
+        return out
 
     def apply(self, shot):
         subj = shot["subjects"][0] if shot.get("subjects") else None
@@ -113,8 +124,16 @@ class AssetLibrary:
             shot["clip"] = {"path": best["path"], "in": round(start, 3), "speed": shot["timewarp"]["rate"] if shot.get("timewarp") else 1.0}
             self.report.append({"shot": shot["id"], "clip": os.path.relpath(best["path"], ROOT), "in": round(start, 2)})
             return
-        if sp in self.models:
-            for s in shot["subjects"]:
-                if s["species"] in self.models:
-                    s["model"] = "/" + os.path.relpath(self.models[s["species"]], ROOT).replace(os.sep, "/")
-            self.report.append({"shot": shot["id"], "model": os.path.relpath(self.models[sp], ROOT)})
+        used = []
+        for s in shot["subjects"]:
+            m = self.model_for(s["species"])
+            if m and not s.get("model"):
+                s.update(m)
+                used.append(m["model"])
+        if shot.get("herd"):
+            m = self.model_for(shot["herd"]["species"])
+            if m:
+                shot["herd"].update(m)
+                used.append(m["model"])
+        if used:
+            self.report.append({"shot": shot["id"], "model": sorted(set(used))})

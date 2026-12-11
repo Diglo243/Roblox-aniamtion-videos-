@@ -6,11 +6,13 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { buildWorld, Particles } from './world.js';
+import { buildWorld, Particles, grassUniforms } from './world.js';
 import { createAnimal, anchors, SPECIES } from './animals.js';
 import { CameraRig } from './camera.js';
 import { Post } from './post.js';
-import { clamp, lerp, smooth, easeInOut, rng, hash } from './lib.js';
+import { loopSubdivide } from './subdivide.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { clamp, lerp, smooth, easeInOut, rng, hash, STYLE, weldNormals } from './lib.js';
 
 const Q = new URLSearchParams(location.search);
 const W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1920);
@@ -18,15 +20,26 @@ const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const post = new Post(renderer, W, H, +(Q.get('msaa') ?? 4));
 
 let S = null;
+// soft image-based ambient light (Blender-like bounce) for the smooth style
+let ENV_TEX = null;
+function envTexture() { if (!ENV_TEX) { const pm = new THREE.PMREMGenerator(renderer); ENV_TEX = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); } return ENV_TEX; }
 const gltfCache = new Map();
 async function loadModel(url) {
   if (!gltfCache.has(url)) gltfCache.set(url, await new GLTFLoader().loadAsync(url));
   return gltfCache.get(url);
+}
+
+// smoothed copies of model geometries, shared by every clone of the same model
+const SMOOTH = new Map();
+function smoothCache(geo, levels) {
+  const key = geo.uuid + '|' + levels; let g = SMOOTH.get(key);
+  if (!g) { g = levels > 0 && geo.attributes.position.count < 60000 ? loopSubdivide(geo, levels) : geo.clone(); if (!levels) { g.computeVertexNormals(); weldNormals(g, 1e-4); } g.userData.shared = true; SMOOTH.set(key, g); }
+  return g;
 }
 
 // external GLB animal wrapped in the same interface as procedural animals
@@ -34,25 +47,50 @@ async function modelAnimal(sub) {
   const gltf = await loadModel(sub.model);
   const obj = SkeletonUtils.clone(gltf.scene);
   const group = new THREE.Group(); group.add(obj);
-  obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  const box = new THREE.Box3().setFromObject(obj); const size = box.getSize(new THREE.Vector3());
+  obj.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    if (STYLE.smooth && !sub.keepFlat) {
+      // faceted low-poly packs -> soft look: weld vertices, smooth normals, satin materials
+      o.geometry = smoothCache(o.geometry, sub.subdivide ?? 2);
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      o.material = mats.map(m0 => { const m = m0.clone(); m.flatShading = false; m.roughness = Math.min(m.roughness ?? 0.7, 0.68); m.metalness = 0; const isEye = /eye|black|pupil/i.test(m.name) && m.color && m.color.getHSL({}).l < 0.2; if (isEye) { m.roughness = 0.1; } else if (m.color) { const hsl = {}; m.color.getHSL(hsl); if (hsl.l < 0.22) m.color.setHSL(hsl.h, Math.min(1, hsl.s * 1.1), hsl.l * 0.5 + 0.11); } m.needsUpdate = true; return m; });
+      if (o.material.length === 1) o.material = o.material[0];
+    }
+  });
+  obj.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(obj, true); const size = box.getSize(new THREE.Vector3());
   const ref = SPECIES[sub.species]; const targetH = sub.height || (ref ? (ref.leg || ref.len * 0.4) + (ref.R || 0.3) * 2 : 1.2);
-  const k = targetH / Math.max(size.y, 1e-3); obj.scale.setScalar(k); obj.position.y = -box.min.y * k;
+  const k = sub.length ? sub.length / Math.max(size.x, size.z, 1e-3) : targetH / Math.max(size.y, 1e-3); obj.scale.setScalar(k); obj.position.y = -box.min.y * k;
   if (sub.modelYaw) obj.rotation.y = sub.modelYaw;
   const mixer = new THREE.AnimationMixer(obj);
   const pick = (act) => {
     const names = gltf.animations.map(a => a.name);
-    const want = { run: ['gallop', 'run', 'sprint'], charge: ['gallop', 'run'], walk: ['walk'], eat: ['eat', 'graze'], roar: ['roar', 'attack', 'howl'], attack: ['attack', 'bite', 'jump'], sleep: ['sleep', 'death', 'lie'], idle: ['idle', 'idle_2', 'stand'] }[act] || [act, 'idle'];
-    for (const w of want) { const i = names.findIndex(n => n.toLowerCase().includes(w)); if (i >= 0) return gltf.animations[i]; }
+    const want = { run: ['gallop', 'run', 'sprint', 'walk'], chase: ['gallop', 'run', 'walk'], flee: ['gallop', 'run'], charge: ['gallop', 'run'], trot: ['gallop', 'run', 'walk'], walk: ['walk'], stalk: ['walk'], eat: ['eat', 'graze', 'headlow', 'idle'], graze: ['eat', 'headlow'], drink: ['headlow', 'eat'], roar: ['roar', 'attack', 'howl'], howl: ['attack', 'idle_2'], trumpet: ['attack'], attack: ['attack', 'bite', 'jump'], pounce: ['gallop_jump', 'jump', 'attack'], jump: ['jump', 'gallop_jump'], fight: ['attack', 'hitreact'], sleep: ['sleep', 'death', 'lie'], rest: ['idle_2', 'idle'], die: ['death'], look: ['idle_2', 'idle'], alert: ['idle_2', 'idle'], swim: ['swim'], idle: ['idle', 'idle_2', 'stand', 'swim'] }[act] || [act, 'idle', 'swim'];
+    // match whole name tokens ("eat" must not pick "Death"): Armature|TRex_Idle_2 -> [armature, trex, idle, 2]
+    const toks = names.map(n => n.toLowerCase().split(/[|_.\s]+/));
+    for (const w of want) {
+      const parts = w.split('_');
+      const i = toks.findIndex(t => t.some((x, j) => x.startsWith(parts[0]) && parts.every((p, k) => (t[j + k] || '').startsWith(p))));
+      if (i >= 0) return gltf.animations[i];
+    }
     return gltf.animations[0];
   };
-  const clip = pick(sub.action || 'idle'); const action = clip ? mixer.clipAction(clip) : null; if (action) action.play();
+  const clip = pick(sub.action || 'idle'); const action = clip ? mixer.clipAction(clip) : null;
+  if (action && /death|jump_?to/i.test(clip.name)) { action.setLoop(THREE.LoopOnce, 1); action.clampWhenFinished = true; }
+  if (action) action.play();
   const dims = { height: size.y * k, length: Math.max(size.x, size.z) * k, width: Math.min(size.x, size.z) * k };
+  if (sub.modelYaw) obj.rotation.y = sub.modelYaw;
+  group.updateMatrixWorld(true); const localBox = new THREE.Box3().setFromObject(obj, true);
   return {
-    group, dims, kind: 'model', species: sub.species, headR: dims.height * 0.15,
+    group, dims, kind: 'model', species: sub.species, headR: dims.height * 0.15, sp: { kind: sub.kind || (ref && ref.kind) || 'quad' },
     update(t) { if (action) mixer.setTime(t); },
     locomotion(act) { return { walk: 1.4, run: 8, charge: 8, trot: 3, stalk: 0.6 }[act] || 0; },
-    anchorsFn() { const b = new THREE.Box3().setFromObject(group); const c = b.getCenter(new THREE.Vector3()); const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(group.quaternion); const head = c.clone().addScaledVector(fwd, dims.length * 0.38); head.y = b.max.y - dims.height * 0.15; return { head, eye: head, mouth: head, body: c, feet: new THREE.Vector3(c.x, b.min.y, c.z), top: new THREE.Vector3(c.x, b.max.y, c.z), tail: c.clone().addScaledVector(fwd, -dims.length * 0.45) }; },
+    anchorsFn() { // bind-pose box (precise, computed once) carried by the group transform
+      const L = localBox; const w = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(group.matrixWorld);
+      const cx = (L.min.x + L.max.x) / 2, cz = (L.min.z + L.max.z) / 2, cy = (L.min.y + L.max.y) / 2, len = L.max.z - L.min.z, hh = L.max.y - L.min.y;
+      const head = w(cx, L.max.y - hh * 0.18, L.min.z + len * 0.86);
+      return { head, eye: head, mouth: w(cx, L.max.y - hh * 0.25, L.max.z), body: w(cx, cy, cz), feet: w(cx, L.min.y, cz), top: w(cx, L.max.y, cz), tail: w(cx, cy, L.min.z) };
+    },
   };
 }
 
@@ -69,7 +107,13 @@ window.setupShot = async (shot) => {
   if (S && S.scene) S.scene.traverse(o => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose?.(); });
   const scene = new THREE.Scene();
   const env = { seed: 'env', ...shot.env };
+  if (env.clearing === undefined) { // keep trees out of the way between the lens and big subjects / wide shots
+    const big = Math.max(1, ...(shot.subjects || []).map(u => { const sp = SPECIES[u.species] || {}; return Math.max(u.length || 0, (u.height || 0) * 1.6, sp.len || 1); }));
+    const k = { xclose: 0.6, close: 1, medium_close: 1.3, medium: 1.8, wide: 3.2, extreme_wide: 5 }[shot.camera?.size] ?? 1.8;
+    env.clearing = clamp(big * k + 5, 9, 70);
+  }
   const world = buildWorld(scene, env);
+  if (STYLE.smooth && !world.underwater) { scene.environment = envTexture(); scene.environmentIntensity = env.envLight ?? 0.3; }
   const camera = new THREE.PerspectiveCamera(shot.camera?.fov || 38, W / H, 0.08, 2500);
   const subjects = [];
   const r = rng(String(shot.seed ?? shot.id));
@@ -95,7 +139,7 @@ window.setupShot = async (shot) => {
     const h = shot.herd; const hr = rng('herd' + shot.id);
     for (let i = 0; i < (h.count || 6); i++) {
       const ang = hr() * Math.PI * 2, d = hr.range(h.minR ?? 4, h.radius || 14);
-      await addSubject({ species: h.species, action: hr() < 0.8 ? (h.action || 'idle') : (h.alt || 'eat'), pos: [(h.center?.[0] || 0) + Math.cos(ang) * d, (h.center?.[1] || 0) + Math.sin(ang) * d], heading: (h.heading ?? hr() * 6.28) + hr.range(-0.3, 0.3), scale: (h.scale || 1) * hr.range(0.85, 1.1), speedMul: hr.range(0.9, 1.1), seed: 'h' + i }, 100 + i);
+      await addSubject({ ...(h.model ? { model: h.model, height: h.height, length: h.length, kind: h.kind, modelYaw: h.modelYaw } : {}), species: h.species, action: hr() < 0.8 ? (h.action || 'idle') : (h.alt || 'eat'), pos: [(h.center?.[0] || 0) + Math.cos(ang) * d, (h.center?.[1] || 0) + Math.sin(ang) * d], heading: (h.heading ?? hr() * 6.28) + hr.range(-0.3, 0.3), scale: (h.scale || 1) * hr.range(0.85, 1.1), speedMul: hr.range(0.9, 1.1), seed: 'h' + i }, 100 + i);
     }
   }
   const focus = subjects[shot.focus || 0] || subjects[0];
@@ -164,14 +208,14 @@ window.renderAt = (t) => {
     const n = (ti.frames || 6) / 30, k = 1 - clamp(t / n, 0, 1), e = k * k;
     if (ti.kind === 'whip') { whipYaw = (ti.dir || 1) * 0.55 * e; whip = e * 1.2 * (ti.dir || 1); }
     if (ti.kind === 'zoom') { p.fov *= 1 - 0.35 * e; zoomBlur = e * 1.3; }
-    if (ti.kind === 'flash') { flash = e * 0.9; zoomBlur = e * 0.4; }
+    if (ti.kind === 'flash') { flash = e * 0.55; zoomBlur = e * 0.4; }
     if (ti.kind === 'fade') { post.u.fade.value = e; }
   }
   if (to && to.kind !== 'cut') {
     const n = (to.frames || 6) / 30, k = clamp((t - (dur - n)) / n, 0, 1), e = k * k;
     if (to.kind === 'whip') { whipYaw += -(to.dir || 1) * 0.55 * e; whip += -e * 1.2 * (to.dir || 1); }
     if (to.kind === 'zoom') { p.fov *= 1 - 0.3 * e; zoomBlur = Math.max(zoomBlur, e * 1.3); }
-    if (to.kind === 'flash') flash = Math.max(flash, e * 0.9);
+    if (to.kind === 'flash') flash = Math.max(flash, e * 0.55);
   }
   if (!(ti && ti.kind === 'fade')) post.u.fade.value = 0;
   rig.apply(p, whipYaw);
@@ -188,9 +232,18 @@ window.renderAt = (t) => {
     else if (e.kind === 'splash') e.update(at, new THREE.Vector3(anc.body.x, world.water ? world.water.level : anc.body.y, anc.body.z));
     else e.update(at, anc.body);
   }
+  { // keep grass out of the lens: clear radius grows with camera height, never reaching the subject
+    const cp = S.camera.position, gh = cp.y - world.height(cp.x, cp.z), dSub = Math.hypot(cp.x - anc.body.x, cp.z - anc.body.z);
+    grassUniforms.grassNear.value = clamp(Math.min(0.55 + gh * 0.5, dSub * 0.45), 0.35, 3.0);
+  }
   const rad = clamp(p.ext * 1.4, 6, 45);
   world.setShadowFocus(anc.body, rad);
   post.render(S.scene, S.camera);
+  // screen-space track of the focus subject (0..1 coords) for overlays that follow it (rings, marks, callouts)
+  const pr = (v) => { const q = v.clone().project(S.camera); return [+((q.x + 1) / 2).toFixed(4), +((1 - q.y) / 2).toFixed(4)]; };
+  const top = pr(anc.top), feet = pr(anc.feet);
+  window.lastTrack = { head: pr(anc.head), body: pr(anc.body), top, feet, h: +Math.abs(feet[1] - top[1]).toFixed(4) };
+  return window.lastTrack;
 };
 
 window.grab = (q = 0.92) => canvas.toDataURL('image/jpeg', q);

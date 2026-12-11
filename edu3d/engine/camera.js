@@ -57,7 +57,7 @@ export class CameraRig {
         distMul = lerp(1.05, 1.0, u); fovMul = lerp(1, s.crashTo || 0.42, k);
         if (u > at && u < at + 0.12) this.shakeE = Math.max(this.shakeE, 0.6 * (1 - (u - at) / 0.12));
         break; }
-      case 'truck_left': case 'truck_right': case 'truck': { const dir = move === 'truck_left' ? -1 : move === 'truck_right' ? 1 : side; lat = lerp(-0.55, 0.55, E(u)) * dir; break; }
+      case 'truck_left': case 'truck_right': case 'truck': { const dir = move === 'truck_left' ? -1 : move === 'truck_right' ? 1 : side; lat = lerp(-0.42, 0.42, E(u)) * dir; break; }
       case 'orbit': az += (s.orbitDeg ?? 55) * DEG * side * (E(u) - 0.5); distMul = lerp(1.05, 0.95, u); break;
       case 'crane_up': elev = lerp(elev - 10, elev + 28, E(u)); rise = 0; distMul = lerp(0.95, 1.12, E(u)); break;
       case 'crane_down': elev = lerp(elev + 32, elev, E(u)); distMul = lerp(1.2, 1.0, E(u)); break;
@@ -72,7 +72,9 @@ export class CameraRig {
     fov = this.fov0 * fovMul;
     // framing distance uses the BASE fov for crash zooms (that is the point: the image magnifies) and dolly zoom
     const baseFov = (move === 'crash_zoom' || move === 'dolly_zoom') ? this.fov0 : fov;
-    const dist = distFor(ext, baseFov) * distMul * (s.distMul || 1);
+    // measured from the body surface facing the lens, not its centre (a long animal seen from the front reaches ~half its length towards us)
+    const depth = a && a.dims ? (Math.abs(Math.cos(angleDeg * DEG)) * a.dims.length + Math.abs(Math.sin(angleDeg * DEG)) * a.dims.width) * 0.5 : 0;
+    const dist = distFor(ext, baseFov) * distMul * (s.distMul || 1) + depth * (targetKey === 'body' ? 0.9 : 0);
     let target = anc[targetKey] ? anc[targetKey].clone() : anc.body.clone();
     if (tgtLerp) target = (anc[tgtLerp.from] || anc.body).clone().lerp(anc[tgtLerp.to] || anc.body, tgtLerp.k);
     if (s.targetOffset) target.add(new THREE.Vector3(...s.targetOffset));
@@ -84,7 +86,7 @@ export class CameraRig {
     // lateral move perpendicular to view
     const fwd = target.clone().sub(pos).normalize(); const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
     pos.addScaledVector(right, lat * dist);
-    const look = target.clone(); look.y -= frameShift; look.addScaledVector(right, lat * dist * 0.35);
+    const look = target.clone(); look.y -= frameShift; look.addScaledVector(right, lat * dist * 0.2); // 0 = subject locked at centre, 1 = pure parallel truck (subject slides out)
     // handheld micro motion + shakes
     const hh = (s.handheld ?? 0.35) * dist * 0.006 + 0.002;
     const sh = (this.shakeE + (extra.shake || 0)) * dist * 0.02;
@@ -94,6 +96,17 @@ export class CameraRig {
     look.x += noise1(t * 0.45, this.seed + 7) * hh * 0.6 + noise1(t * 21, this.seed + 8) * sh * 0.5;
     look.y += noise1(t * 0.4, this.seed + 9) * hh * 0.6 + noise1(t * 24, this.seed + 10) * sh * 0.5;
     this.shakeE *= 0.9;
+    // never inside the subject: push the lens out of its footprint (ellipse along its heading, below its back)
+    const dm = a && a.dims;
+    if (dm && anc.body && anc.top) {
+      const hx = Math.sin(heading || 0), hz = Math.cos(heading || 0), cx = anc.body.x, cz = anc.body.z;
+      const ea = dm.length * 0.62 + 0.25, eb = Math.max(dm.width, dm.length * 0.3) * 0.62 + 0.25;
+      const inside = (q) => { const dx = q.x - cx, dz = q.z - cz, u = dx * hx + dz * hz, v = -dx * hz + dz * hx; return (u * u) / (ea * ea) + (v * v) / (eb * eb) < 1; };
+      if (pos.y < anc.top.y + 0.3 && inside(pos)) {
+        const dir = new THREE.Vector3(pos.x - cx, 0, pos.z - cz); if (dir.lengthSq() < 1e-6) dir.set(Math.sin(az), 0, Math.cos(az)); dir.normalize();
+        for (let k = 0; k < 60 && inside(pos); k++) pos.addScaledVector(dir, Math.max(ea, eb) * 0.05);
+      }
+    }
     // terrain / water avoidance
     const w = this.world; const gy = w.height(pos.x, pos.z);
     const minY = (w.underwater ? gy + 0.4 : gy + Math.max(0.25, dist * 0.02));

@@ -12,7 +12,7 @@ import re
 from lexicon import (stem_match, ACTIONS, BODY_PARTS, COMPARE, CONCLUSION, DEFAULT_HABITAT, EMPHASIS, GOLDEN, HABITAT, LABEL_CONTEXT, NIGHT,
                      NUM_WORDS, PLURAL_GROUP, SPECIES, STOPWORDS, TWIST, UNITS, norm)
 
-TAG_RE = re.compile(r"\[(SCENE|BOX|SFX|NOBOX)\s*:?\s*([^\]]*)\]", re.I)
+TAG_RE = re.compile(r"\[(SCENE|BOX|SFX|NOBOX|CIRCLE|RING|X|NO|CROSS|CHECK|OK|YES|NOMARK)\s*:?\s*([^\]]*)\]", re.I)
 
 
 def parse_markup(raw):
@@ -24,7 +24,8 @@ def parse_markup(raw):
         seg = raw[last:m.start()]
         out.append(seg); clean_len += len(seg)
         kind, val = m.group(1).upper(), m.group(2).strip()
-        tag = {"kind": kind, "pos": clean_len}
+        kind = {"RING": "CIRCLE", "NO": "X", "CROSS": "X", "OK": "CHECK", "YES": "CHECK"}.get(kind, kind)
+        tag = {"kind": kind, "pos": clean_len, "after_end": bool(re.search(r"[.!?…]\s*$", "".join(out)))}
         if kind == "SCENE":
             tag["value"] = dict(kv.split("=", 1) for kv in val.split() if "=" in kv)
         elif kind == "BOX":
@@ -148,6 +149,11 @@ def find_numbers(words):
 def analyze(words, tags=()):
     """words: aligned word list (from audio_align). Returns sentences with features."""
     nw_all = [norm(w["word"]) for w in words]
+    for t in tags:  # word a tag is attached to = first word at / after the tag
+        t["word"] = next((i for i, w in enumerate(words) if w.get("pos", 0) >= t["pos"]), max(0, len(words) - 1))
+        if t.get("after_end"):  # "...s'échappe. [X]" -> belongs to the sentence it closes
+            t["word"] = max(0, max((i for i, w in enumerate(words) if w.get("pos", 0) < t["pos"]), default=0))
+            t["pos"] = words[t["word"]].get("pos", t["pos"])
     # sentences
     sents, cur = [], []
     for i, w in enumerate(words):

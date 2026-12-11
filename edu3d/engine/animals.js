@@ -5,7 +5,7 @@
 //   anchor(name)     world position of 'head' | 'eye' | 'mouth' | 'body' | 'feet' | 'tail' | 'top'
 //   dims             {height, length, width}
 import * as THREE from 'three';
-import { M, mesh, lathe, jitter, faceColors, shade, mix, vary, canvasTex, rng, clamp, lerp, smooth, easeInOut, noise1 } from './lib.js';
+import { M, mesh, SG, CG, CoG, IG, STYLE, lathe, jitter, faceColors, shade, mix, vary, canvasTex, rng, clamp, lerp, smooth, easeInOut, noise1 } from './lib.js';
 
 const TAU = Math.PI * 2;
 
@@ -46,6 +46,16 @@ export const SPECIES = {
 SPECIES.panther = { ...SPECIES.leopard, coat: '#1d1b20', belly: '#2a272e', pattern: null, iris: '#d6c21e', tail: [0.95, '#141216'] };
 SPECIES.jaguar = { ...SPECIES.leopard, R: 0.33, coat: '#d9a248' };
 SPECIES.grizzly = SPECIES.bear;
+// fallbacks for species normally drawn from GLB models (assets/library/models): closest procedural body
+SPECIES.dog = { ...SPECIES.wolf, len: 1.0, R: 0.2, leg: 0.5, coat: '#9a7a5a' }; SPECIES.dog_small = { ...SPECIES.dog, len: 0.7, R: 0.15, leg: 0.32, coat: '#d88a3a' };
+SPECIES.cow = { ...SPECIES.horse, R: 0.55, coat: '#f2efe8', belly: '#f2efe8', pattern: ['patches', '#2a2a2a', 0], sound: 'grunt', maneStrip: null, socks: null };
+SPECIES.bull = { ...SPECIES.cow, coat: '#5a3a26', belly: '#6a4a32', pattern: null, horn: true }; SPECIES.donkey = { ...SPECIES.horse, len: 1.6, leg: 0.9, coat: '#8f8a86', belly: '#d8d4cf' };
+SPECIES.llama = { ...SPECIES.camel, humps: 0, coat: '#efe4d2', belly: '#efe4d2' }; SPECIES.stag = { ...SPECIES.deer, len: 1.8, R: 0.38, leg: 1.15 }; SPECIES.horse_white = { ...SPECIES.horse, coat: '#f4f1ea', belly: '#f4f1ea' };
+SPECIES.trex = { ...SPECIES.crocodile, len: 6, R: 0.9, sy: 1.0, leg: 2.2, coat: '#5b6b3a', sound: 'roar', heavy: true }; SPECIES.velociraptor = { ...SPECIES.crocodile, len: 1.8, R: 0.25, sy: 1, leg: 0.6, coat: '#8a6a3a', sound: 'hiss' };
+SPECIES.triceratops = { ...SPECIES.rhino, len: 5, R: 1.1, coat: '#7a8a5a' }; SPECIES.stegosaurus = { ...SPECIES.rhino, len: 5.5, R: 1.1, coat: '#6f7a4a' };
+SPECIES.apatosaurus = { ...SPECIES.giraffe, len: 9, R: 1.6, leg: 3, neck: [5, 0.5], coat: '#7c8a6a', pattern: null, belly: '#9aa58a', heavy: true }; SPECIES.parasaurolophus = { ...SPECIES.camel, humps: 0, coat: '#5f8a6a' };
+SPECIES.frog = { ...SPECIES.rabbit, coat: '#4fa23a', belly: '#d8e08a', ears: 'none' }; SPECIES.rat = { ...SPECIES.rabbit, coat: '#8a8078', ears: 'round' }; SPECIES.spider = { ...SPECIES.rabbit, coat: '#2a2a2a', belly: '#2a2a2a', ears: 'none' };
+SPECIES.manta = { ...SPECIES.fish, len: 2.5, R: 0.5, sy: 0.4, coat: '#2f3f52', belly: '#eef2f4', pattern: null }; SPECIES.fish_2 = SPECIES.fish; SPECIES.fish_3 = SPECIES.fish; SPECIES.snake_angry = SPECIES.snake;
 SPECIES.orca = { ...SPECIES.dolphin, len: 7, R: 0.95, coat: '#16181c', belly: '#f4f4f2', dorsal: 1.2, beak: false, eyePatch: true, sound: 'whale' };
 
 // ------------------------------------------------------------ coat textures --
@@ -106,19 +116,26 @@ function coatMat(sp) {
   return M('#ffffff', { vc: true, map: sp.pattern ? patternTex(sp) : null, rough: 0.92 });
 }
 
-function cyl(rt, rb, h, seg = 6) { const g = new THREE.CylinderGeometry(rt, rb, h, seg, 1); g.translate(0, -h / 2, 0); return g; }
-function ico(r, d = 0) { return new THREE.IcosahedronGeometry(r, d); }
+function cyl(rt, rb, h, seg = 6) { const g = CG(rt, rb, h, seg, 1); g.translate(0, -h / 2, 0); return g; }
+function ico(r, d = 0) { return IG(r, d); }
 
 // ------------------------------------------------------------------- eyes ----
 function makeEye(parent, r, iris, x, y, z, yaw, seed, o = {}) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yaw; parent.add(g);
   const lid = new THREE.Group(); g.add(lid);
+  if (STYLE.smooth && !o.realistic) {
+    // cartoon look of the references: big glossy black bead with a small specular dot
+    const ball = mesh(SG(r * 1.05, 16, 12), M('#060607', { rough: 0.12, metal: 0.0, flat: false }), lid, { cast: false }); ball.scale.z = 0.8; ball.position.z = r * 0.25;
+    const gl = mesh(SG(r * 0.2, 8, 6), M('#ffffff', { basic: true }), lid, { cast: false }); gl.position.set(r * 0.32, r * 0.38, r * 1.02);
+    if (o.brow) { const bw = mesh(SG(r * 1.2, 7, 4, 0, Math.PI * 2, 0, Math.PI * 0.36), M(o.brow), g, { cast: false }); bw.rotation.x = -0.75; bw.position.z = r * 0.05; g.userData.brow = bw; }
+    return { group: g, lid, pupil: [ball, gl] };
+  }
   mesh(ico(r, 1), M('#f4efe6', { rough: 0.4, flat: false }), lid, { cast: false });
   const ir = mesh(ico(r * 0.8, 1), M(iris, { rough: 0.3, flat: false }), lid, { cast: false }); ir.position.z = r * 0.48; ir.scale.z = 0.7;
   const pu = mesh(ico(r * 0.46, 1), M('#0b0b0d', { rough: 0.25, flat: false }), lid, { cast: false }); pu.position.z = r * 0.84; pu.scale.z = 0.5;
   const gl = mesh(ico(r * 0.16, 0), M('#ffffff', { basic: true }), lid, { cast: false }); gl.position.set(r * 0.26, r * 0.3, r * 1.08);
   // brow ridge (coat-coloured lid above the eye) gives expression and sinks the eye into the head
-  if (o.brow) { const b = mesh(new THREE.SphereGeometry(r * 1.12, 7, 4, 0, Math.PI * 2, 0, Math.PI * 0.42), M(o.brow), g, { cast: false }); b.rotation.x = -0.62; b.position.z = r * 0.02; g.userData.brow = b; }
+  if (o.brow) { const b = mesh(SG(r * 1.12, 7, 4, 0, Math.PI * 2, 0, Math.PI * 0.42), M(o.brow), g, { cast: false }); b.rotation.x = -0.62; b.position.z = r * 0.02; g.userData.brow = b; }
   return { group: g, lid, pupil: [ir, pu, gl] };
 }
 
@@ -144,7 +161,7 @@ class Quadruped {
     bg = coatGeo(bg, sp, seed + 'bc', 0, R * sy);
     this.torso = mesh(bg, mat, body);
     if (sp.humps) for (let i = 0; i < sp.humps; i++) {
-      const hg = coatGeo(jitter(new THREE.SphereGeometry(R * 0.55, 7, 5), 0.02, 'hump' + i), sp, 'hc' + i, -1, 1);
+      const hg = coatGeo(jitter(SG(R * 0.55, 7, 5), 0.02, 'hump' + i), sp, 'hc' + i, -1, 1);
       const hm = mesh(hg, mat, body); hm.position.set(0, R * sy * 0.78, (sp.humps === 1 ? 0 : (i ? -0.17 : 0.17)) * L); hm.scale.set(0.9, 0.9, 1.1);
     }
     // ---- legs
@@ -165,7 +182,7 @@ class Quadruped {
       const foot = new THREE.Group(); foot.position.y = -lo; knee.add(foot);
       if (sp.fam === 'hoof') mesh(cyl(lr * 0.72, lr * 0.85, lr * 0.55, 6), M(shade(sp.socks || sp.coat, -0.35)), foot);
       else {
-        const pg = new THREE.SphereGeometry(lr * (sp.heavy ? 1.05 : 0.95), 7, 4, 0, TAU, 0, Math.PI / 2); pg.scale(1, 0.55, sp.heavy ? 1.1 : 1.35);
+        const pg = SG(lr * (sp.heavy ? 1.05 : 0.95), 7, 4, 0, TAU, 0, Math.PI / 2); pg.scale(1, 0.55, sp.heavy ? 1.1 : 1.35);
         const pm = mesh(pg, M(sp.fam === 'reptile' ? sp.coat : (sp.socks || shade(sp.coat, -0.02))), foot); pm.position.set(0, -lr * 0.4, lr * 0.25);
         if (sp.fam === 'elephant') for (let k = -1; k <= 1; k++) { const n = mesh(ico(lr * 0.18, 0), M('#d9d2c2'), foot); n.position.set(k * lr * 0.4, -lr * 0.3, lr * 0.85); }
       }
@@ -177,7 +194,7 @@ class Quadruped {
     const neck = this.neck = new THREE.Group(); neck.position.set(0, R * sy * (sp.fam === 'hoof' ? 0.45 : 0.25), L * 0.4); neck.rotation.x = nTilt; body.add(neck);
     this.neckTilt = nTilt;
     const nr = Math.max(H * 0.62, R * (sp.fam === 'hoof' ? 0.42 : 0.62));
-    const ng = coatGeo(new THREE.CylinderGeometry(H * 0.62, nr, nLen + R * 0.5, 7, 3).translate(0, (nLen + R * 0.5) / 2 - R * 0.5, 0), sp, seed + 'n', -1, 1);
+    const ng = coatGeo(CG(H * 0.62, nr, nLen + R * 0.5, 7, 3).translate(0, (nLen + R * 0.5) / 2 - R * 0.5, 0), sp, seed + 'n', -1, 1);
     jitter(ng, 0.01, seed + 'nj');
     const nm = mesh(ng, mat, neck); nm.scale.z = 1.08;
     if (sp.maneStrip) { const ms = mesh(new THREE.BoxGeometry(0.06, nLen + R * 0.3, H * 0.5).translate(0, (nLen + R * 0.3) / 2 - R * 0.2, -nr * 0.75), M(sp.maneStrip), neck); }
@@ -207,8 +224,8 @@ class Quadruped {
       for (const sx of [-1, 1]) for (let k = 0; k < teeth; k++) {
         const fz = sp.fam === 'reptile' ? jl * (0.2 + k * 0.085) : jl * 0.82;
         const fl = sp.fam === 'reptile' ? H * 0.08 : H * 0.2;
-        const ft = mesh(new THREE.ConeGeometry(H * 0.045, fl, 4), M('#fbf7ec', { rough: 0.4 }), jaw, { cast: false }); ft.position.set(sx * H * 0.24 * sr * (sp.fam === 'reptile' ? 1.15 : 1), H * 0.1 + fl / 2, fz);
-        const ft2 = mesh(new THREE.ConeGeometry(H * 0.045, fl, 4), M('#fbf7ec', { rough: 0.4 }), head, { cast: false }); ft2.position.set(sx * H * 0.22 * sr * (sp.fam === 'reptile' ? 1.15 : 1), -H * 0.3 - fl / 2 + H * 0.02, fz + H * 0.1 - (sp.fam === 'reptile' ? jl * 0.04 : 0)); ft2.rotation.x = Math.PI;
+        const ft = mesh(CoG(H * 0.045, fl, 4), M('#fbf7ec', { rough: 0.4 }), jaw, { cast: false }); ft.position.set(sx * H * 0.24 * sr * (sp.fam === 'reptile' ? 1.15 : 1), H * 0.1 + fl / 2, fz);
+        const ft2 = mesh(CoG(H * 0.045, fl, 4), M('#fbf7ec', { rough: 0.4 }), head, { cast: false }); ft2.position.set(sx * H * 0.22 * sr * (sp.fam === 'reptile' ? 1.15 : 1), -H * 0.3 - fl / 2 + H * 0.02, fz + H * 0.1 - (sp.fam === 'reptile' ? jl * 0.04 : 0)); ft2.rotation.x = Math.PI;
       }
     }
     // eyes
@@ -222,10 +239,10 @@ class Quadruped {
     for (const sx of [-1, 1]) {
       const ear = new THREE.Group(); head.add(ear);
       let em;
-      if (sp.ears === 'round') { em = mesh(new THREE.SphereGeometry(H * 0.22, 6, 4, 0, TAU, 0, Math.PI / 2), M(shade(sp.coat, -0.05)), ear); em.scale.set(1, 1, 0.45); ear.position.set(sx * H * 0.55, H * 0.68, -H * 0.25); }
-      else if (sp.ears === 'pointy') { em = mesh(new THREE.ConeGeometry(H * 0.2, H * 0.48, 4), M(shade(sp.coat, -0.04)), ear); em.position.y = H * 0.2; em.scale.z = 0.45; ear.position.set(sx * H * 0.45, H * 0.65, -H * 0.2); ear.rotation.z = -sx * 0.18; }
-      else if (sp.ears === 'leaf') { em = mesh(new THREE.ConeGeometry(H * 0.18, H * 0.6, 5), M(shade(sp.coat, -0.04)), ear); em.position.y = H * 0.26; em.scale.z = 0.4; ear.position.set(sx * H * 0.55, H * 0.5, -H * 0.35); ear.rotation.z = -sx * 0.7; }
-      else if (sp.ears === 'rabbit') { em = mesh(new THREE.CylinderGeometry(H * 0.12, H * 0.16, H * 1.6, 6).translate(0, H * 0.8, 0), M(sp.coat), ear); em.scale.z = 0.45; const inner = mesh(new THREE.CylinderGeometry(H * 0.07, H * 0.1, H * 1.3, 5).translate(0, H * 0.8, H * 0.04), M('#f2b5b5'), ear, { cast: false }); inner.scale.z = 0.3; ear.position.set(sx * H * 0.35, H * 0.7, -H * 0.3); ear.rotation.z = -sx * 0.18; ear.rotation.x = -0.25; }
+      if (sp.ears === 'round') { em = mesh(SG(H * 0.22, 6, 4, 0, TAU, 0, Math.PI / 2), M(shade(sp.coat, -0.05)), ear); em.scale.set(1, 1, 0.45); ear.position.set(sx * H * 0.55, H * 0.68, -H * 0.25); }
+      else if (sp.ears === 'pointy') { em = mesh(CoG(H * 0.2, H * 0.48, 4), M(shade(sp.coat, -0.04)), ear); em.position.y = H * 0.2; em.scale.z = 0.45; ear.position.set(sx * H * 0.45, H * 0.65, -H * 0.2); ear.rotation.z = -sx * 0.18; }
+      else if (sp.ears === 'leaf') { em = mesh(CoG(H * 0.18, H * 0.6, 5), M(shade(sp.coat, -0.04)), ear); em.position.y = H * 0.26; em.scale.z = 0.4; ear.position.set(sx * H * 0.55, H * 0.5, -H * 0.35); ear.rotation.z = -sx * 0.7; }
+      else if (sp.ears === 'rabbit') { em = mesh(CG(H * 0.12, H * 0.16, H * 1.6, 6).translate(0, H * 0.8, 0), M(sp.coat), ear); em.scale.z = 0.45; const inner = mesh(CG(H * 0.07, H * 0.1, H * 1.3, 5).translate(0, H * 0.8, H * 0.04), M('#f2b5b5'), ear, { cast: false }); inner.scale.z = 0.3; ear.position.set(sx * H * 0.35, H * 0.7, -H * 0.3); ear.rotation.z = -sx * 0.18; ear.rotation.x = -0.25; }
       else if (sp.ears === 'elephant') { const eg = new THREE.CircleGeometry(H * 1.05, 9); eg.scale(0.75, 1, 1); em = mesh(jitter(eg, 0.03, 'ear' + sx), M(shade(sp.coat, -0.03), { side: THREE.DoubleSide }), ear); em.position.set(sx * H * 0.62, -H * 0.25, 0); ear.position.set(sx * H * 0.72, H * 0.2, -H * 0.35); ear.rotation.y = sx * (Math.PI / 2 - 0.35); }
       if (em) this.ears.push({ g: ear, sx, base: ear.rotation.clone() });
     }
@@ -248,7 +265,7 @@ class Quadruped {
       for (let k = 0; k < 3; k++) { const t = mesh(cyl(0.015, 0.025, 0.25, 4), am, a); t.position.set(0, 0.2 + k * 0.15, 0); t.rotation.x = -0.9; t.position.y += 0.25; }
       for (const sgn of [-1, 1]) { const t = mesh(cyl(0.015, 0.025, 0.3, 4), am, a); t.position.set(0, 0.85, 0); t.rotation.z = sgn * 0.6; t.position.y += 0.28; }
     }
-    if (sp.horn) { const h1 = mesh(new THREE.ConeGeometry(H * 0.2, H * 0.9, 6), M('#b4aa9c'), head); h1.position.set(0, H * 0.55, snoutZ - H * 0.35); h1.rotation.x = -0.35; const h2 = mesh(new THREE.ConeGeometry(H * 0.13, H * 0.4, 6), M('#b4aa9c'), head); h2.position.set(0, H * 0.75, snoutZ - H * 0.9); }
+    if (sp.horn) { const h1 = mesh(CoG(H * 0.2, H * 0.9, 6), M('#b4aa9c'), head); h1.position.set(0, H * 0.55, snoutZ - H * 0.35); h1.rotation.x = -0.35; const h2 = mesh(CoG(H * 0.13, H * 0.4, 6), M('#b4aa9c'), head); h2.position.set(0, H * 0.75, snoutZ - H * 0.9); }
     if (sp.trunk) {
       this.trunk = [];
       let parent = new THREE.Group(); parent.position.set(0, -H * 0.05, snoutZ - H * 0.1); head.add(parent);
@@ -261,7 +278,7 @@ class Quadruped {
       }
       this.trunk[0].rotation.x = 0.35;
     }
-    if (sp.tusks) for (const sx of [-1, 1]) { const t = mesh(new THREE.ConeGeometry(H * 0.09, sp.tusks, 6).translate(0, -sp.tusks / 2, 0), M('#f4ecd8', { rough: 0.4 }), head); t.position.set(sx * H * 0.3, -H * 0.35, snoutZ - H * 0.3); t.rotation.set(-1.0, 0, sx * 0.12); }
+    if (sp.tusks) for (const sx of [-1, 1]) { const t = mesh(CoG(H * 0.09, sp.tusks, 6).translate(0, -sp.tusks / 2, 0), M('#f4ecd8', { rough: 0.4 }), head); t.position.set(sx * H * 0.3, -H * 0.35, snoutZ - H * 0.3); t.rotation.set(-1.0, 0, sx * 0.12); }
     // ---- tail
     const [tl, tcol, tkind] = sp.tail;
     this.tail = [];
@@ -274,7 +291,7 @@ class Quadruped {
       const col = tkind === 'bushy' && i === tn - 1 ? tcol : (i === tn - 1 && tkind !== 'croc' ? tcol : sp.coat);
       const sg = tkind === 'croc' ? coatGeo(cyl(r0, r0 * 0.85, tsl * 1.08, 6), sp, 'tl' + i, 0, 1) : null;
       const m = mesh(sg || cyl(r0, r0 * 0.9, tsl * 1.08, 6), sg ? M('#ffffff', { vc: true }) : M(col), seg);
-      if (tkind === 'croc') { m.scale.z = 0.55; for (const sx of [-1, 1]) { const sc = mesh(new THREE.ConeGeometry(r0 * 0.25, r0 * 0.6, 3), M(shade(sp.coat, -0.08)), seg); sc.position.set(sx * r0 * 0.2, -tsl / 2, -r0 * 0.5); sc.rotation.x = -Math.PI / 2; } }
+      if (tkind === 'croc') { m.scale.z = 0.55; for (const sx of [-1, 1]) { const sc = mesh(CoG(r0 * 0.25, r0 * 0.6, 3), M(shade(sp.coat, -0.08)), seg); sc.position.set(sx * r0 * 0.2, -tsl / 2, -r0 * 0.5); sc.rotation.x = -Math.PI / 2; } }
       this.tail.push(seg); tp = seg;
     }
     if (tkind !== 'bushy' && tkind !== 'croc' && tkind !== 'puff' && sp.fam === 'cat' || sp.fam === 'hoof' && tkind !== 'puff') { const tuft = mesh(jitter(ico(R * (sp.fam === 'hoof' ? 0.2 : 0.16), 0), 0.01, 'tuft'), M(tcol), this.tail[this.tail.length - 1]); tuft.position.y = -tsl; tuft.scale.y = sp.fam === 'hoof' ? 2.6 : 1.4; }
@@ -420,13 +437,13 @@ class Fish {
     if (sp.dorsal) { const ds = new THREE.Shape(); const dh = sp.dorsal * (L > 3 ? 1 : 1); ds.moveTo(-dh * 0.6, 0); ds.quadraticCurveTo(-dh * 0.1, dh * 0.6, dh * 0.15, dh); ds.quadraticCurveTo(dh * 0.15, dh * 0.4, dh * 0.6, 0); const dg = new THREE.ShapeGeometry(ds, 3); dg.rotateY(-Math.PI / 2); const d = mesh(dg, M(shade(sp.coat, -0.04), { side: THREE.DoubleSide }), this.segs[1]); d.position.set(0, R * sp.sy * 0.85, -L * 0.1); }
     // pectoral fins
     this.pecs = [];
-    for (const sx of [-1, 1]) { const pg = new THREE.ConeGeometry(R * 0.35, R * (sp.flukes ? 1.3 : 1.1), 3); pg.translate(0, -R * 0.5, 0); const p = new THREE.Group(); p.position.set(sx * R * 0.75, -R * sp.sy * 0.45, L * 0.2 - HZ); this.segs[0].add(p); const pm = mesh(pg, M(shade(sp.coat, -0.06)), p); pm.scale.z = 0.25; p.rotation.set(0.9, 0, sx * 1.1); this.pecs.push(p); }
+    for (const sx of [-1, 1]) { const pg = CoG(R * 0.35, R * (sp.flukes ? 1.3 : 1.1), 3); pg.translate(0, -R * 0.5, 0); const p = new THREE.Group(); p.position.set(sx * R * 0.75, -R * sp.sy * 0.45, L * 0.2 - HZ); this.segs[0].add(p); const pm = mesh(pg, M(shade(sp.coat, -0.06)), p); pm.scale.z = 0.25; p.rotation.set(0.9, 0, sx * 1.1); this.pecs.push(p); }
     // eyes
     const [er, side] = sp.eyes;
     this.eyes = [-1, 1].map(sx => makeEye(this.segs[0], er * (L > 5 ? 1.6 : 1), sp.iris, sx * R * 0.72, R * sp.sy * 0.15, L * 0.42 - HZ, sx * 1.25, seed + sx));
-    if (sp.eyePatch) for (const sx of [-1, 1]) { const p = mesh(new THREE.SphereGeometry(R * 0.28, 6, 4), M('#f4f4f2'), this.segs[0]); p.position.set(sx * R * 0.8, R * 0.28, L * 0.34 - HZ); p.scale.set(0.3, 0.6, 1.3); }
+    if (sp.eyePatch) for (const sx of [-1, 1]) { const p = mesh(SG(R * 0.28, 6, 4), M('#f4f4f2'), this.segs[0]); p.position.set(sx * R * 0.8, R * 0.28, L * 0.34 - HZ); p.scale.set(0.3, 0.6, 1.3); }
     if (sp.beak) { const b = mesh(lathe([[R * 0.32, 0], [R * 0.22, R * 0.6], [0.02, R * 0.9]], 7, 1, 0.8), M(sp.coat), this.segs[0]); b.position.set(0, -R * 0.2, L * 0.6 - HZ); }
-    if (sp.teeth) { const jaw = mesh(new THREE.BoxGeometry(R * 0.9, R * 0.06, R * 0.2), M('#4a1d22'), this.segs[0], { cast: false }); jaw.position.set(0, -R * 0.55, L * 0.42 - HZ); for (let k = -3; k <= 3; k++) { const tt = mesh(new THREE.ConeGeometry(R * 0.05, R * 0.14, 3), M('#ffffff'), this.segs[0], { cast: false }); tt.position.set(k * R * 0.11, -R * 0.48, L * 0.43 - HZ + R * 0.02 - Math.abs(k) * R * 0.03); tt.rotation.x = Math.PI; } }
+    if (sp.teeth) { const jaw = mesh(new THREE.BoxGeometry(R * 0.9, R * 0.06, R * 0.2), M('#4a1d22'), this.segs[0], { cast: false }); jaw.position.set(0, -R * 0.55, L * 0.42 - HZ); for (let k = -3; k <= 3; k++) { const tt = mesh(CoG(R * 0.05, R * 0.14, 3), M('#ffffff'), this.segs[0], { cast: false }); tt.position.set(k * R * 0.11, -R * 0.48, L * 0.43 - HZ + R * 0.02 - Math.abs(k) * R * 0.03); tt.rotation.x = Math.PI; } }
     if (sp.grooves) { const gr = mesh(new THREE.BoxGeometry(R * 1.3, 0.05, L * 0.3), M(shade(sp.belly, -0.1)), this.segs[0], { cast: false }); gr.position.set(0, -R * sp.sy * 0.9, L * 0.32 - HZ); }
     this.dims = { height: R * 2 * sp.sy, length: L, width: R * 2 };
     this.phase = rng(seed)() * 10;
@@ -452,11 +469,11 @@ class Turtle {
   constructor(sp, seed) {
     this.sp = sp; const g = this.group = new THREE.Group(); const R = sp.R;
     const body = this.body = new THREE.Group(); body.position.y = R * 0.6; g.add(body);
-    const sg = faceColors(jitter(new THREE.SphereGeometry(R, 8, 5, 0, TAU, 0, Math.PI / 2), R * 0.03, seed), (v, r) => vary(sp.shell, r, 0.08), seed);
+    const sg = faceColors(jitter(SG(R, 8, 5, 0, TAU, 0, Math.PI / 2), R * 0.03, seed), (v, r) => vary(sp.shell, r, 0.08), seed);
     const sh = mesh(sg, M('#ffffff', { vc: true }), body); sh.scale.set(1, 0.5, 1.25);
-    const pl = mesh(new THREE.CylinderGeometry(R * 0.98, R * 0.9, R * 0.12, 9), M(sp.belly), body); pl.scale.z = 1.25;
+    const pl = mesh(CG(R * 0.98, R * 0.9, R * 0.12, 9), M(sp.belly), body); pl.scale.z = 1.25;
     const head = this.head = new THREE.Group(); head.position.set(0, R * 0.05, R * 1.25); body.add(head);
-    mesh(new THREE.CylinderGeometry(R * 0.2, R * 0.24, R * 0.5, 6).rotateX(Math.PI / 2).translate(0, 0, R * 0.15), M(sp.coat), head);
+    mesh(CG(R * 0.2, R * 0.24, R * 0.5, 6).rotateX(Math.PI / 2).translate(0, 0, R * 0.15), M(sp.coat), head);
     const hm = mesh(ico(R * 0.28, 1), M(sp.coat), head); hm.position.z = R * 0.5; hm.scale.set(1, 0.85, 1.25);
     this.eyes = [-1, 1].map(sx => makeEye(head, sp.eyes[0] * R * 2.2, sp.iris, sx * R * 0.18, R * 0.1, R * 0.62, sx * 0.9, seed + sx));
     this.flip = [];
@@ -481,7 +498,7 @@ class Bird {
     const head = this.head = new THREE.Group(); head.position.set(0, R * 0.55, L * 0.42); body.add(head);
     const hg = faceColors(jitter(ico(R * 0.62, 1), R * 0.03, seed + 'h'), (v, r) => vary(sp.head, r, 0.02), seed + 'hc');
     mesh(hg, M('#ffffff', { vc: true }), head).scale.set(0.9, 0.95, 1.15);
-    const bk = new THREE.ConeGeometry(R * 0.2, R * 0.6, 5); bk.rotateX(Math.PI / 2); bk.translate(0, -R * 0.05, R * 0.82);
+    const bk = CoG(R * 0.2, R * 0.6, 5); bk.rotateX(Math.PI / 2); bk.translate(0, -R * 0.05, R * 0.82);
     mesh(bk, M(sp.beak), head); const hook = mesh(ico(R * 0.1, 0), M(sp.beak), head); hook.position.set(0, -R * 0.15, R * 1.08);
     this.eyes = [-1, 1].map(sx => makeEye(head, sp.eyes[0], sp.iris, sx * R * 0.38, R * 0.15, R * 0.35, sx * 0.75, seed + sx));
     for (const e of this.eyes) { const brow = mesh(new THREE.BoxGeometry(sp.eyes[0] * 2.6, sp.eyes[0] * 0.6, sp.eyes[0] * 1.4), M(sp.head), e.group, { cast: false }); brow.position.set(0, sp.eyes[0] * 0.85, sp.eyes[0] * 0.2); brow.rotation.z = 0.2; }
@@ -501,7 +518,7 @@ class Bird {
     const tail = this.tailG = new THREE.Group(); tail.position.set(0, 0, -L * 0.45); body.add(tail);
     const tg = new THREE.BoxGeometry(R * 1.1, R * 0.05, L * 0.4).translate(0, 0, -L * 0.18); mesh(tg, M(sp.head), tail);
     this.legsG = [];
-    for (const sx of [-1, 1]) { const lg = new THREE.Group(); lg.position.set(sx * R * 0.35, -R * 0.6, -L * 0.05); body.add(lg); mesh(cyl(R * 0.1, R * 0.08, L * 0.32, 5), M(sp.legs), lg); for (let k = -1; k <= 1; k++) { const c = mesh(new THREE.ConeGeometry(R * 0.05, R * 0.3, 3), M('#222'), lg); c.position.set(k * R * 0.1, -L * 0.32, R * 0.15); c.rotation.x = 1.6; } this.legsG.push(lg); }
+    for (const sx of [-1, 1]) { const lg = new THREE.Group(); lg.position.set(sx * R * 0.35, -R * 0.6, -L * 0.05); body.add(lg); mesh(cyl(R * 0.1, R * 0.08, L * 0.32, 5), M(sp.legs), lg); for (let k = -1; k <= 1; k++) { const c = mesh(CoG(R * 0.05, R * 0.3, 3), M('#222'), lg); c.position.set(k * R * 0.1, -L * 0.32, R * 0.15); c.rotation.x = 1.6; } this.legsG.push(lg); }
     this.dims = { height: L * 0.9, length: L, width: sp.span };
     this.phase = rng(seed)();
   }
@@ -537,7 +554,7 @@ class Penguin {
     const bg = faceColors(pg, (v, r) => vary(v.z > R * 0.45 && v.y < L * 0.72 ? sp.belly : sp.coat, r, 0.02), seed);
     mesh(bg, M('#ffffff', { vc: true }), body);
     const head = this.head = new THREE.Group(); head.position.y = L * 0.8; body.add(head);
-    const bk = new THREE.ConeGeometry(R * 0.16, R * 0.55, 5); bk.rotateX(Math.PI / 2); mesh(bk, M(sp.beak), head).position.set(0, 0, R * 0.95);
+    const bk = CoG(R * 0.16, R * 0.55, 5); bk.rotateX(Math.PI / 2); mesh(bk, M(sp.beak), head).position.set(0, 0, R * 0.95);
     this.eyes = [-1, 1].map(sx => makeEye(head, sp.eyes[0], sp.iris, sx * R * 0.42, R * 0.12, R * 0.72, sx * 0.5, seed + sx));
     this.flippers = [-1, 1].map(sx => { const f = new THREE.Group(); f.position.set(sx * R * 1.1, L * 0.62, 0); body.add(f); mesh(new THREE.BoxGeometry(R * 0.12, L * 0.42, R * 0.45).translate(0, -L * 0.2, 0), M(sp.coat), f); f.rotation.z = sx * 0.2; return f; });
     this.feet = [-1, 1].map(sx => { const f = mesh(new THREE.BoxGeometry(R * 0.4, R * 0.1, R * 0.6), M(sp.beak), g); f.position.set(sx * R * 0.4, R * 0.05, R * 0.3); return f; });
@@ -563,7 +580,7 @@ class Snake {
     const mat = coatMat(sp);
     for (let i = 0; i < n; i++) {
       const r = sp.R * (i < 2 ? 0.95 : 1 - Math.pow(i / n, 2) * 0.85);
-      const geo = coatGeo(new THREE.SphereGeometry(r, 7, 5), sp, seed + (i % 3), 0, r);
+      const geo = coatGeo(SG(r, 7, 5), sp, seed + (i % 3), 0, r);
       const m = mesh(geo, mat, g); m.scale.set(1, 0.8, 1.6); this.segs.push(m);
     }
     const head = this.head = new THREE.Group(); g.add(head);
@@ -589,12 +606,12 @@ class Human {
     this.sp = sp; const g = this.group = new THREE.Group();
     const r = rng(seed); const shirt = sp.coat;
     const hips = this.hips = new THREE.Group(); hips.position.y = 0.92; g.add(hips);
-    const torso = this.torso = new THREE.Group(); hips.add(torso);
+    const torso = this.torso = new THREE.Group(); hips.add(torso); this.body = new THREE.Group(); this.body.position.y = 0.1; torso.add(this.body);
     mesh(new THREE.BoxGeometry(0.42, 0.6, 0.24).translate(0, 0.32, 0), M(shirt), torso);
     mesh(new THREE.BoxGeometry(0.44, 0.08, 0.26).translate(0, 0.02, 0), M('#4a3a26'), torso);
     const head = this.head = new THREE.Group(); head.position.y = 0.72; torso.add(head);
     mesh(jitter(ico(0.16, 1), 0.006, seed), M(sp.skin), head).position.y = 0.14;
-    const hat = mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.1, 8), M(sp.hat), head); hat.position.y = 0.3; mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 10), M(sp.hat), head).position.y = 0.25;
+    const hat = mesh(CG(0.15, 0.17, 0.1, 8), M(sp.hat), head); hat.position.y = 0.3; mesh(CG(0.3, 0.3, 0.02, 10), M(sp.hat), head).position.y = 0.25;
     this.eyes = [-1, 1].map(sx => makeEye(head, 0.032, sp.iris, sx * 0.06, 0.16, 0.13, sx * 0.2, seed + sx));
     this.arms = [-1, 1].map(sx => { const a = new THREE.Group(); a.position.set(sx * 0.27, 0.58, 0); torso.add(a); mesh(cyl(0.06, 0.055, 0.32), M(shirt), a); const f = new THREE.Group(); f.position.y = -0.32; a.add(f); mesh(cyl(0.05, 0.045, 0.28), M(sp.skin), f); return { a, f }; });
     this.legsH = [-1, 1].map(sx => { const l = new THREE.Group(); l.position.set(sx * 0.11, 0, 0); hips.add(l); mesh(cyl(0.085, 0.075, 0.46), M(sp.pants), l); const k = new THREE.Group(); k.position.y = -0.46; l.add(k); mesh(cyl(0.07, 0.065, 0.4), M(sp.pants), k); mesh(new THREE.BoxGeometry(0.12, 0.08, 0.24).translate(0, -0.42, 0.05), M('#3a2a1a'), k); return { l, k }; });

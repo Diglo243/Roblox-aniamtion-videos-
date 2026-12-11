@@ -1,25 +1,106 @@
 {
- "_info": "Default style of the 3D educational channel. Override any key in projects/<p>/config.json (deep merge). A calibrated profile from reference videos (edu3d/reference.py) is merged in between.",
- "video": {"width": 1080, "height": 1920, "fps": 30, "crf": 18, "preset": "medium", "render_workers": 4},
- "rhythm": {"shot_target": 2.2, "shot_min": 1.15, "shot_max": 3.4, "cut_lead": 0.06, "transition_frames": 6, "crash_min_gap": 7.0, "slowmo_rate": 0.35, "golden_ending": true},
- "captions": {
-  "mode": "keywords", "font": "Montserrat Black", "font_file": "assets/fonts/edu/Montserrat-900.ttf",
-  "size": 96, "color": "#FFFFFF", "accent": null, "outline": 7, "shadow": 3, "uppercase": true,
-  "x": 0.5, "y": 0.69, "max_width": 0.84, "max_words": 3, "every": 1.15, "hold": 0.45, "min_show": 0.6, "max_show": 2.2
- },
- "infobox": {"y": 0.29, "bg": "#000000", "bg_alpha": 18, "border": "#F5C518", "border_width": 6, "label_color": "#F5C518", "value_color": "#FFFFFF",
-             "value_size": 88, "label_size": 44, "hold": 2.4, "min": 1.4},
- "audio": {
-  "voice_lufs": -16.0,
-  "music": true, "music_below_db": 22.0,
-  "ambience": true,
-  "rel_db": {"whoosh": -21, "impact": -18, "animal": -17, "foley": -23, "riser": -23, "ambience": -27},
-  "duck_db": 6.0,
-  "sfx_duck_db": {"whoosh": 3.0, "impact": 4.0, "animal": 8.0, "foley": 6.0, "riser": 6.0},
-  "true_peak": -1.0, "limiter_ceiling": -1.5,
-  "masking_margin_db": 10.0
- },
- "music_mood": "wonder",
- "grade": {"saturation": 1.06, "contrast": 1.03},
- "assets": {"allow_stills": false}
+  "_info": "Default style of the 3D educational channel. Override any key in projects/<p>/config.json (deep merge). A calibrated profile from reference videos (edu3d/reference.py) is merged in between.",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 18,
+    "preset": "medium",
+    "render_workers": 4
+  },
+  "rhythm": {
+    "shot_target": 1.9,
+    "shot_min": 1.0,
+    "shot_max": 3.0,
+    "cut_lead": 0.06,
+    "transition_frames": 6,
+    "crash_min_gap": 7.0,
+    "slowmo_rate": 0.35,
+    "golden_ending": true,
+    "auto_marks": true,
+    "mark_min_gap": 6.0
+  },
+  "captions": {
+    "mode": "words",
+    "font": "Nunito Black",
+    "font_file": "assets/fonts/edu/Nunito-900.ttf",
+    "size": 70,
+    "color": "#FFFFFF",
+    "accent": null,
+    "outline": 4,
+    "shadow": 2,
+    "uppercase": true,
+    "x": 0.5,
+    "y": 0.743,
+    "max_width": 0.9,
+    "max_words": 3,
+    "every": 1.15,
+    "hold": 0.25,
+    "min_show": 0.12,
+    "max_show": 2.2,
+    "shadow_alpha": 96,
+    "gap_join": 0.45,
+    "spacing": 0.5,
+    "pop": "\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)"
+  },
+  "infobox": {
+    "y": 0.244,
+    "bg": "#000000",
+    "bg_alpha": 8,
+    "border": "#E8B923",
+    "border_width": 4,
+    "label_color": "#F5C518",
+    "value_color": "#FFFFFF",
+    "value_size": 50,
+    "label_size": 44,
+    "hold": 2.4,
+    "min": 1.4,
+    "style": "pill",
+    "show_label": false
+  },
+  "audio": {
+    "voice_lufs": -16.0,
+    "music": true,
+    "music_below_db": 22.0,
+    "ambience": true,
+    "rel_db": {
+      "whoosh": -21,
+      "impact": -18,
+      "animal": -17,
+      "foley": -23,
+      "riser": -23,
+      "ambience": -27
+    },
+    "duck_db": 6.0,
+    "sfx_duck_db": {
+      "whoosh": 3.0,
+      "impact": 4.0,
+      "animal": 8.0,
+      "foley": 6.0,
+      "riser": 6.0
+    },
+    "true_peak": -1.0,
+    "limiter_ceiling": -1.5,
+    "masking_margin_db": 10.0
+  },
+  "music_mood": "wonder",
+  "grade": {
+    "saturation": 1.06,
+    "contrast": 1.03
+  },
+  "assets": {
+    "allow_stills": false
+  },
+  "overlays": {
+    "ring_color": "#E8B923",
+    "ring_width": 5,
+    "ring_scale": 0.42,
+    "ring_min": 90,
+    "ring_max": 330,
+    "label_size": 54,
+    "label_outline": 4,
+    "mark_size": 64,
+    "x_color": "#E8342B",
+    "check_color": "#3DBE3A"
+  }
 }
