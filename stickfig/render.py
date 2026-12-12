@@ -15,12 +15,13 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rig import W, H, FPS, ss  # noqa: E402
-import scene1  # noqa: E402
-import scene2  # noqa: E402
-import scene3  # noqa: E402
+import importlib  # noqa: E402
 
-SEG = 11.0
-SCENES = [scene1.draw, scene2.draw, scene3.draw]
+PROJECTS = {'now_vs_later': (['scene1', 'scene2', 'scene3'], 11.0),
+            'rope365': (['rope'], 12.0)}
+PROJECT = os.environ.get('PROJECT', 'now_vs_later')
+_mods, SEG = PROJECTS[PROJECT]
+SCENES = [importlib.import_module(m).draw for m in _mods]
 TOTAL = SEG * len(SCENES)
 NF = int(round(TOTAL * FPS))
 
@@ -69,7 +70,7 @@ def frame(T):
     ctx.restore()
     # black fades between micro-stories (no intertitles)
     fade_in = 0.0 if k == 0 else 1 - ss(0.0, 0.3, t)
-    fade_out = ss(10.5, 11.0, t) if k < len(SCENES) - 1 else ss(10.35, 11.0, t)
+    fade_out = ss(SEG - 0.5, SEG, t) if k < len(SCENES) - 1 else ss(SEG - 0.65, SEG, t)
     a = max(fade_in, fade_out)
     if a > 0:
         ctx.set_source_rgba(0, 0, 0, a)
