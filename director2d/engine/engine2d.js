@@ -122,8 +122,8 @@
           const sp = specOf(prop); if (sp.snip === undefined && sp.name === 'scissors' && st.pose.snip !== undefined) sp.snip = true; propDraw(gg, sp, geo, side, tt);
         });
         g.restore();
-        const hs = ap.kid ? .74 : 1;
-        const headY = st.y + (-650 * hs + (st.pose.dy || 0)) * st.s;
+        const bsz = (ap.kid ? .74 : (ap.bodyScale || 1)) * (ap.tall || 1), hh = ap.kid ? .9 : 1;
+        const headY = st.y + (-(432 * bsz + 98 * hh) - 120 * hh + (st.pose.dy || 0)) * st.s;
         heads[it.id] = { x: st.x, y: headY, s: st.s };
         for (const sy of st.syms) drawSym(g, sy.sym, sy.age, st.x + 125 * st.s * (sy.sym === 'sweat' ? .2 : 1) * (ap.kid ? .9 : 1), headY + 40 * st.s, st.s * (ap.kid ? .9 : 1));
       }

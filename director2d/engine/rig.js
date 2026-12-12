@@ -435,7 +435,7 @@
     ctx.save();
     ctx.translate(0, P.dy || 0);
     ctx.rotate(rad(P.lean || 0));
-    const bs = ap.kid ? .74 : (ap.bodyScale || 1);
+    const bs = (ap.kid ? .74 : (ap.bodyScale || 1)) * (ap.tall || 1);
     const hs = ap.kid ? .9 : 1;
     ctx.save();
     ctx.scale(bs * (ap.wide || 1), bs * (P.squash || 1));

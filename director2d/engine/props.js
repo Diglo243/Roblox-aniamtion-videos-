@@ -293,5 +293,56 @@
   P.easel = (ctx, s) => { line(ctx, [-100, 0, 0, -560], 16, '#8b5a2b'); line(ctx, [100, 0, 0, -560], 16, '#8b5a2b'); };
   P.window = (ctx, s) => { const w = s.w || 300, h = s.h || 360; ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 8); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -w / 2 + 16, -h / 2 + 16, w - 32, h - 32, 4); fs(ctx, s.sky || '#a8dcf7', 4); line(ctx, [0, -h / 2, 0, h / 2], 8, '#fff'); line(ctx, [-w / 2, 0, w / 2, 0], 8, '#fff'); };
 
+
+  // ---------- "le plus grand" props ----------
+  P.armoire = (ctx, s) => { // tall school cupboard, origin bottom centre; s.book: show a book lying on top
+    const w = s.w || 380, h = s.h || 980;
+    ctx.beginPath(); rr(ctx, -w / 2, -h, w, h, 12); fs(ctx, s.color || '#c68b59');
+    ctx.beginPath(); rr(ctx, -w / 2 + 20, -h + 20, w - 40, h * .42, 6); fs(ctx, '#f3e3c8', 4);
+    const r = rng(4); let cx = -w / 2 + 34;
+    for (let row = 0; row < 2; row++) { cx = -w / 2 + 34; const by = -h + 20 + (row + 1) * h * .21 - 4; line(ctx, [-w / 2 + 20, by, w / 2 - 20, by], 5);
+      while (cx < w / 2 - 60) { const bh = h * .14 + r() * 30, bw = 26 + r() * 16; ctx.beginPath(); rr(ctx, cx, by - bh, bw, bh, 3); fs(ctx, ['#ff7a6b', '#4fa3e0', '#ffd23f', '#58b368', '#a77bd8'][Math.floor(r() * 5)], 4); cx += bw + 4; } }
+    for (const sx of [-1, 1]) { ctx.beginPath(); rr(ctx, sx > 0 ? 4 : -w / 2 + 20, -h * .54, w / 2 - 24, h * .5, 6); fs(ctx, shade(s.color || '#c68b59', -.08), 4); circ(ctx, sx * 26, -h * .3, 10, '#fff', 4); }
+    if (s.book !== false) { ctx.save(); ctx.translate(s.bookX || 40, -h); ctx.rotate(rad(-4)); ctx.beginPath(); rr(ctx, -80, -46, 160, 46, 6); fs(ctx, s.bookColor || '#e8433b'); line(ctx, [-64, -24, 64, -24], 4, '#ffd23f'); ctx.restore(); }
+  };
+  P.book = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -70, -50, 140, 100, 8); fs(ctx, s.color || '#e8433b'); ctx.beginPath(); rr(ctx, -54, -36, 108, 22, 4); fs(ctx, '#ffd23f', 3); line(ctx, [-70, 40, 70, 40], 6, '#fff'); ctx.restore(); };
+  P.ball = (ctx, s) => { const r = s.r || 60; ctx.save(); ctx.rotate(rad(s.rot || 0)); circ(ctx, 0, 0, r, '#fff');
+    poly(ctx, [0, -r * .32, r * .3, -r * .1, r * .19, r * .26, -r * .19, r * .26, -r * .3, -r * .1], INK, 0);
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; line(ctx, [Math.cos(a) * r * .33, Math.sin(a) * r * .33, Math.cos(a) * r * .8, Math.sin(a) * r * .8], 4); }
+    ctx.restore(); };
+  P.goal = (ctx, s) => { // front view of a goal, origin bottom centre
+    const w = s.w || 1300, h = s.h || 640;
+    ctx.save(); ctx.globalAlpha = .55; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    for (let x = -w / 2; x <= w / 2; x += 50) { ctx.beginPath(); ctx.moveTo(x, -h); ctx.lineTo(x * .9, -20); ctx.stroke(); }
+    for (let y = -h; y < 0; y += 50) { ctx.beginPath(); ctx.moveTo(-w / 2, y); ctx.lineTo(w / 2, y); ctx.stroke(); }
+    ctx.restore();
+    ctx.beginPath(); rr(ctx, -w / 2 - 18, -h - 18, 36, h + 18, 8); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, w / 2 - 18, -h - 18, 36, h + 18, 8); fs(ctx, '#fff');
+    ctx.beginPath(); rr(ctx, -w / 2 - 18, -h - 18, w + 36, 36, 8); fs(ctx, '#fff');
+  };
+  P.camera = (ctx, s) => { // photographer's camera on a tripod, origin floor centre
+    line(ctx, [0, -420, -90, 0], 10, '#55555c'); line(ctx, [0, -420, 90, 0], 10, '#55555c'); line(ctx, [0, -420, 0, -10], 10, '#55555c');
+    ctx.beginPath(); rr(ctx, -90, -540, 180, 120, 16); fs(ctx, '#33333a'); circ(ctx, s.lens || 0, -480, 44, '#5a5a66'); circ(ctx, s.lens || 0, -480, 24, '#8fd0ff', 4);
+    ctx.beginPath(); rr(ctx, -60, -570, 60, 34, 6); fs(ctx, '#33333a');
+  };
+  P.bench = (ctx, s) => { const w = s.w || 900; ctx.beginPath(); rr(ctx, -w / 2, -150, w, 34, 8); fs(ctx, s.color || '#c68b59'); for (const x of [-w / 2 + 60, w / 2 - 60]) { ctx.beginPath(); rr(ctx, x - 14, -118, 28, 118, 4); fs(ctx, shade(s.color || '#c68b59', -.15)); } };
+  P.sign = (ctx, s) => { // hand-held cardboard sign, origin = grip (bottom centre)
+    const w = s.w || 320, h = s.h || 200;
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); line(ctx, [0, 0, 0, -60], 12, '#a8774a');
+    ctx.beginPath(); rr(ctx, -w / 2, -60 - h, w, h, 10); fs(ctx, s.color || '#f6efe0', 6);
+    const L = String(s.text || '').split('\n'); L.forEach((l, i) => otext(ctx, l, 0, -60 - h / 2 + (i - (L.length - 1) / 2) * (s.ts || 56) * 1.05, s.ts || 56, s.tc || '#e8433b', { weight: 800, outline: 0 }));
+    ctx.restore(); };
+  P.toise = (ctx, s) => { // height chart on the wall, origin bottom centre; marks climb with s.progress
+    const h = s.h || 1300;
+    ctx.beginPath(); rr(ctx, -70, -h, 140, h, 10); fs(ctx, '#fff4d6');
+    for (let y = 0; y < h; y += 50) line(ctx, [-70, -y, y % 200 === 0 ? -20 : -45, -y], 4);
+    const marks = s.marks || [300, 420, 560, 720, 900, 1080], n = (s.progress !== undefined ? s.progress : 1) * marks.length;
+    marks.forEach((m, i) => { if (i >= n) return; const k = clamp(n - i, 0, 1); line(ctx, [-60, -m, -60 + 130 * k, -m], 7, '#e8433b'); if (k > .9 && s.labels) otext(ctx, s.labels[i] || '', 120, -m, 34, '#e8433b', { weight: 800, outline: 5 }); });
+  };
+  P.doorway = (ctx, s) => { const w = s.w || 340, h = s.h || 760; // door frame, origin bottom centre
+    if (s.beamOnly) { ctx.beginPath(); rr(ctx, -w / 2 - 34, -h - 34, w + 68, 34, 6); fs(ctx, s.color || '#f6f1e6'); return; }
+    ctx.beginPath(); rr(ctx, -w / 2 - 34, -h - 34, w + 68, h + 34, 8); fs(ctx, s.color || '#f6f1e6');
+    ctx.beginPath(); rr(ctx, -w / 2, -h, w, h, 4); fs(ctx, s.inside || '#6b8fb0', 4); };
+  P.locker = (ctx, s) => { const n = s.n || 4, w = 150, h = s.h || 820; for (let i = 0; i < n; i++) { const x = (i - n / 2) * w; ctx.beginPath(); rr(ctx, x, -h, w - 8, h, 6); fs(ctx, s.colors ? s.colors[i % s.colors.length] : '#4fa3e0'); for (let k = 0; k < 4; k++) line(ctx, [x + 30, -h + 40 + k * 18, x + w - 38, -h + 40 + k * 18], 4); ctx.beginPath(); rr(ctx, x + w - 40, -h / 2, 14, 50, 4); fs(ctx, '#e8e8e8', 3); } };
+
   window.PROPS = P;
 })();

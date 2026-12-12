@@ -189,6 +189,45 @@
     ctx.strokeStyle = shade(o.color || '#e0a96b', -.1); ctx.lineWidth = 5;
     for (let y = TOP; y < BOT; y += 130) { ctx.beginPath(); ctx.moveTo(X0, y); for (let x = X0; x < X1; x += 200) ctx.quadraticCurveTo(x + 100, y + 14, x + 200, y); ctx.stroke(); }
   } };
+
+  // ---------------- schoolyard (class photo) ----------------
+  S.schoolyard = { back(ctx, o, t) {
+    ctx.fillStyle = '#bfe6fb'; ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    ell(ctx, -900, -2000, 180, 60, '#fff', 0); ell(ctx, 700, -2200, 220, 70, '#fff', 0);
+    // school facade
+    ctx.beginPath(); rr(ctx, -1800, -1700, 2500, 1600, 0); fs(ctx, '#f7e2b8');
+    for (const x of [-1500, -1050, -600, -150, 300]) for (const y of [-1350, -800]) windowW(ctx, x, y, 240, 300);
+    ctx.beginPath(); rr(ctx, -1800, -1760, 2500, 70, 6); fs(ctx, '#e06b5a');
+    // the brick wall on the right ("à côté du mur")
+    const wx = o.wallX !== undefined ? o.wallX : 700;
+    ctx.fillStyle = '#c9634a'; ctx.fillRect(wx, TOP, X1 - wx, FLOOR - TOP);
+    ctx.strokeStyle = '#a14a35'; ctx.lineWidth = 4; let r = 0;
+    for (let y = FLOOR; y > TOP; y -= 70, r++) { ctx.beginPath(); ctx.moveTo(wx, y); ctx.lineTo(X1, y); ctx.stroke(); for (let x = wx + (r % 2) * 80; x < X1; x += 160) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 70); ctx.stroke(); } }
+    line(ctx, [wx, TOP, wx, FLOOR], 8);
+    floor(ctx, '#b9bec6', 'carpet'); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    ctx.globalAlpha = .5; for (const x of [-1200, -300, 600]) { ctx.beginPath(); ctx.ellipse(x, 300, 160, 40, 0, 0, Math.PI * 2); ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.stroke(); } ctx.globalAlpha = 1;
+  } };
+  // ---------------- football pitch ----------------
+  S.field = { back(ctx, o, t) {
+    ctx.fillStyle = '#a8dcf7'; ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    ell(ctx, -700, -2100, 200, 60, '#fff', 0); ell(ctx, 900, -1900, 160, 50, '#fff', 0);
+    for (let x = X0; x < X1; x += 260) ell(ctx, x, -560, 200, 260, x % 520 ? '#6fbf6a' : '#5fae5c', 4);
+    // fence
+    for (let x = X0; x < X1; x += 70) line(ctx, [x, -460, x, FLOOR], 5, '#7d838c'); line(ctx, [X0, -460, X1, -460], 6, '#7d838c'); line(ctx, [X0, -300, X1, -300], 4, '#7d838c');
+    ctx.fillStyle = '#7cc86a'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR);
+    for (let y = FLOOR, i = 0; y < BOT; y += 140, i++) { if (i % 2) { ctx.fillStyle = '#72bd60'; ctx.fillRect(X0, y, X1 - X0, 140); } }
+    line(ctx, [X0, FLOOR + 60, X1, FLOOR + 60], 10, '#fff'); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+  } };
+  // ---------------- high-school corridor ----------------
+  S.hallway = { back(ctx, o, t) {
+    wall(ctx, '#e8e4f7'); ctx.fillStyle = '#d6d0ee'; ctx.fillRect(X0, -1900, X1 - X0, 60);
+    for (let x = -1500; x < 1800; x += 900) { ctx.beginPath(); rr(ctx, x - 120, -1840, 240, 30, 8); fs(ctx, '#fffbe0', 4); }
+    floor(ctx, '#cfd6de', 'tiles'); baseboard(ctx, '#9aa6c4');
+    const cols = ['#4fa3e0', '#58b368', '#ff7a6b', '#ffd23f', '#a77bd8'];
+    for (const x0 of [-1600, -100]) { ctx.save(); ctx.translate(x0 + 300, FLOOR); PROPS.locker(ctx, { n: 6, colors: cols }); ctx.restore(); }
+    ctx.beginPath(); rr(ctx, 1000, -1300, 420, 320, 8); fs(ctx, '#d9a86c'); for (let i = 0; i < 4; i++) { ctx.beginPath(); rr(ctx, 1030 + (i % 2) * 190, -1270 + Math.floor(i / 2) * 150, 170, 130, 4); fs(ctx, ['#fff9c2', '#bfe3f7', '#ffb3c1', '#c8f0c8'][i], 3); }
+    if (o.sign) { ctx.beginPath(); rr(ctx, -300, -1700, 600, 130, 14); fs(ctx, '#2a3a6e'); otext(ctx, o.sign, 0, -1635, 64, '#fff', { weight: 800, outline: 0 }); }
+  } };
   S.fridgeWall = S.kitchen;
 
   window.SETS = S; window.SETS_FLOOR = FLOOR;
