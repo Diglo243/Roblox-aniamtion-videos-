@@ -19,3 +19,5 @@
   under the sound effects and mastered at about -10 LUFS. The mp3 files are not committed (git-ignored): in a
   new container, ask the user to upload them again if they are missing.
 - Fonts: Oswald (`assets/fonts/Oswald-*.ttf`) must be copied to `~/.local/share/fonts` (then run `fc-cache -f`) in a new container.
+- After every video delivery: give the user a **title + 4 hashtags** (in English, like the on-screen text) for posting,
+  and also write them at the end of the `script.md` of that video.

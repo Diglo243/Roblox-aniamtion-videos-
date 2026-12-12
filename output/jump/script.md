@@ -18,3 +18,9 @@ CONFIDENCE blanc). Musique : ELECTROSOULS (slowed), avec le drop calé sur l'att
 - **Fin** — « CONFIDENCE IS COURAGE, REPEATED. » puis « WHICH ONE ARE YOU? »
 
 Recréer : stickfig/build_jump.sh (les MP3 sont dans assets/music/, non versionnés).
+
+## Titre et hashtags
+
+**Titre :** Fear vs Courage vs Confidence: who makes the jump?
+
+**Hashtags :** #confidence #courage #mindset #motivation

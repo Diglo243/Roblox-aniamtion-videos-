@@ -50,3 +50,9 @@ Le tableau des chutes (2 / 31 / 0) résume la vidéo d'un coup d'œil : on n'est
 ## Recréer
 
 Lancer `stickfig/build_wisdom.sh`. Les MP3 sont dans `assets/music/` et ne sont pas versionnés.
+
+## Titre et hashtags
+
+**Titre :** Intelligence vs Experience vs Wisdom: who crosses without falling?
+
+**Hashtags :** #wisdom #mindset #lifelessons #selfimprovement
