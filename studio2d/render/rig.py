@@ -266,6 +266,23 @@ def draw_prop_in_hand(c, kind, hand, ang, Hh, d, t=0.0, glow_a=1.0):
         c.drawRRect(r, fill(0xFF2C303B))
         c.drawLine(-0.03 * Hh, 0.02 * Hh, 0, -0.01 * Hh, stroke(0xFF2C303B, 0.008 * Hh))
         c.drawLine(0.03 * Hh, 0.02 * Hh, 0, -0.01 * Hh, stroke(0xFF2C303B, 0.008 * Hh))
+    elif kind == "fries":
+        for k, (dx, ln, rot) in enumerate(((-0.025, 0.07, -12), (-0.008, 0.085, -4), (0.01, 0.08, 5), (0.027, 0.065, 14), (0.0, 0.06, 0))):
+            c.save()
+            c.translate(dx * Hh, -0.07 * Hh)
+            c.rotate(rot)
+            r = skia.Rect.MakeXYWH(-0.006 * Hh, -ln * Hh, 0.012 * Hh, ln * Hh)
+            c.drawRect(r, fill(0xFFF2E6C4))
+            c.drawRect(r, stroke(0xFFB89C5A, 0.002 * Hh))
+            c.restore()
+        pth = skia.Path()
+        pth.moveTo(-0.045 * Hh, -0.085 * Hh)
+        pth.lineTo(0.045 * Hh, -0.085 * Hh)
+        pth.lineTo(0.032 * Hh, 0.0)
+        pth.lineTo(-0.032 * Hh, 0.0)
+        pth.close()
+        c.drawPath(pth, fill("red2"))
+        c.drawPath(pth, stroke(0xFF8E1428, 0.004 * Hh))
     elif kind == "umbrella":
         c.drawLine(0, 0.03 * Hh, 0, -0.55 * Hh, stroke(0xFF6B6F7A, 0.008 * Hh))
         pth = skia.Path()
