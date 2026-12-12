@@ -153,7 +153,9 @@ def detect_language(text):
     t = " " + text.lower() + " "
     fr = sum(t.count(f" {w} ") for w in ("le", "la", "les", "et", "est", "une", "des", "il", "elle", "que", "pas", "vous", "qui", "c'est", "je", "tu"))
     en = sum(t.count(f" {w} ") for w in ("the", "and", "is", "a", "he", "she", "you", "that", "it", "they", "to", "of", "her", "his"))
-    return "fr" if fr >= en else "en"
+    de = sum(t.count(f" {w} ") for w in ("der", "die", "das", "und", "ist", "nicht", "er", "sie", "ich", "du", "dich", "dass", "ein", "eine", "mit", "auf"))
+    best = max(("fr", fr), ("en", en), ("de", de), key=lambda kv: kv[1])
+    return best[0]
 
 
 def transcribe(audio_path, script_text=None, use_whisper=True):

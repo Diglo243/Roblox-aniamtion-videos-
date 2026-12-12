@@ -38,11 +38,16 @@ def fold(s):
     return re.sub(r"[^\w'\-]+", "", s).strip("'-")
 
 
-def caption_text(w, first_in_sentence):
+def caption_text(w, first_in_sentence, lang="fr", nouns=frozenset()):
     t = w.replace("’", "'")
-    t = re.sub(r"[\.,!?;:…\"«»()\[\]]+", "", t).strip()
+    t = re.sub(r"[\.,!?;:…\"«»„“”‚‘()\[\]]+", "", t).strip()
     if not t:
         return ""
+    if lang == "de":
+        # German: nouns keep their capital; a sentence-initial word is lowered unless it is a known noun
+        if first_in_sentence and t[:1].isupper() and t not in nouns and not (t.upper() == t and len(t) > 1):
+            return t[:1].lower() + t[1:]
+        return t
     if t.upper() == t and len(t) > 1 and not t.isdigit():
         return t  # acronym
     if t == "I":
@@ -514,11 +519,20 @@ class Story:
     def _build_captions(self):
         caps = []
         sent_start = True
+        lang = self.T.get("language", "fr")
+        nouns = set()
+        if lang == "de":
+            prev_end = True
+            for w in self.words:
+                t = re.sub(r"[\.,!?;:…\"«»„“”‚‘()\[\]]+", "", w["w"]).strip()
+                if t and not prev_end and not w["w"].startswith("„") and t[:1].isupper():
+                    nouns.add(t)
+                prev_end = bool(re.search(r"[\.!?…:]$", w["w"].strip("\"»“")))
         loud = sorted([w["loud"] for w in self.words if len(fold(w["w"])) >= 4 and fold(w["w"]) not in STOP])
         thr = loud[int(len(loud) * 0.86)] if loud else 99
         for k, w in enumerate(self.words):
-            txt = caption_text(w["w"], sent_start)
-            sent_start = bool(re.search(r"[\.!?…]$", w["w"].strip("\"»")))
+            txt = caption_text(w["w"], sent_start or w["w"].startswith("„"), lang, nouns)
+            sent_start = bool(re.search(r"[\.!?…]$", w["w"].strip("\"»“")))
             if not txt:
                 continue
             nxt = self.words[k + 1]["s"] if k + 1 < len(self.words) else w["e"] + 0.5
