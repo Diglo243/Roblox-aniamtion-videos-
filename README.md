@@ -117,3 +117,42 @@ Dépendances : Node ≥ 18, Python ≥ 3.10, FFmpeg avec libx264 + libass.
 
 Blender n'est pas utilisé : sans GPU, un rendu Cycles d'une minute de vidéo 1080×1920 prendrait
 des heures ; le moteur Three.js produit la même esthétique « Roblox » en quelques minutes sur CPU.
+
+# 🎨 Pipeline 2D « dessin animé plat » (`director2d/`)
+
+Second pipeline, pour le format des shorts « **Pourquoi c'est horrible de… ?** » : personnages 2D à
+grosse tête ronde, contour noir épais, yeux en points brillants, joues roses, décors pastel détaillés,
+sous-titres blancs de 1 à 2 mots. Analyse complète des références : `docs/analyse_references_2d.md`.
+
+```
+projects2d/<projet>/input/script.txt        une phrase par ligne
+projects2d/<projet>/input/voiceover.mp3     la voix off (facultative : voix française locale de démo sinon)
+projects2d/<projet>/direction.py            le découpage : plans, actions, objets, caméra, calés sur les mots
+
+python3 director2d/build.py projects2d/<projet> [--preview]
+→ projects2d/<projet>/output/final_tiktok_video.mp4   (1080×1920, 30 fps, H.264 + AAC)
+→ projects2d/<projet>/storyboard.md                   (storyboard plan par plan, généré)
+```
+
+| Étape | Fichier | Rôle |
+|---|---|---|
+| voix | `director2d/voice.py` | voix off de démonstration (Piper, `fr_FR-siwis-medium`, téléchargée dans `assets/voices/`) si aucune n'est fournie |
+| alignement | `director2d/align.py` | Whisper (`faster-whisper`, local) + alignement sur le texte du script → horodatage de chaque mot |
+| découpage | `projects2d/<p>/direction.py` | pour chaque phrase, ses plans ; coupe sur un mot (`cut="crayon"`), actions calées sur les mots (`t="@reprends+.1"`) |
+| rendu | `director2d/engine/*.js`, `render2d.js` | moteur Canvas 2D vectoriel déterministe, rendu en parallèle dans Chromium (≈ temps réel) |
+| montage | `director2d/build.py` | timeline, sous-titres, bruitages discrets (`director/sfx.py`), mixage, storyboard |
+| contrôle | `director2d/preview.js` | une image par plan (`--preview` → `work/preview/`) |
+
+Moteur : `rig.js` (personnages articulés, 24 expressions, 14 coiffures, enfants/adultes, vue de dos),
+`anim.js` (≈ 60 actions + cinématique inverse des mains, marche, course, assis/debout, clignement,
+bouche qui parle), `props.js` (objets tenus ou posés, animables), `sets.js` (décors), `engine2d.js`
+(caméra à images clés, zoom-punch, tremblement, flou d'arrière-plan, transitions, étiquettes, bulles,
+symboles, confettis, sous-titres).
+
+Exemple complet : `projects2d/gaucher/` (« Pourquoi c'est horrible d'être gaucher ? », 94 s, 62 plans) —
+vidéo : `output/gaucher/final_tiktok_video.mp4`.
+
+Pour votre propre histoire : copiez `projects2d/gaucher`, remplacez `script.txt`, déposez la voix off
+dans `input/`, réécrivez `direction.py` (le casting `CAST` et une liste de plans par phrase), puis
+lancez `build.py --preview` pour vérifier les images avant le rendu.
+Dépendances supplémentaires : `pip install faster-whisper piper-tts`.
