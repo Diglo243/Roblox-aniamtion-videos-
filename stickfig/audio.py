@@ -308,6 +308,12 @@ def music(bus):
 
 
 def sfx(bus):
+    # transition whooshes + payoff hits (sound effects, kept without music)
+    for st in range(3):
+        bus.add(st * 11 + 10.45, whoosh(0.55), 0.3)
+    for g in (8.0, 20.0, 30.9):
+        bus.add(g, impact(), 0.8)
+        bus.add(g, shimmer(), 0.6)
     # ---- story 1 (0 s)
     bus.add(0.05, shimmer(0.6), 0.35)
     bus.add(3.18, crunch(), 0.9, pan=-0.5)
@@ -376,7 +382,8 @@ def main():
     out = sys.argv[1]
     m = Bus()
     s = Bus()
-    music(m)
+    if '--music' in sys.argv:   # background music is off by default (user preference)
+        music(m)
     sfx(s)
     mix = m.x * 0.8 + s.x * 0.75
     # fade at very end
