@@ -93,6 +93,52 @@ COUR_FAILS = [(3.55, 560, False), (6.9, 595, True), (DAY30 + 0.1, 620, True), (D
 COUR_JUMP_T = [a + 0.95 for a, _, _ in COUR_FAILS]
 
 
+# ---------------------------------------------------------------- after the landing: both keep running and jumping
+P = 900.0                            # one platform + one gap, repeated
+V = 640.0                            # running speed (px/s)
+RUN0 = {'cour': 23.25, 'conf': 22.95}
+CAM_X = 360.0
+
+
+def run_dist(t, t0):
+    tau = max(0.0, t - t0)
+    acc = 0.45
+    return V * tau * tau / (2 * acc) if tau < acc else V * (tau - acc / 2)
+
+
+def run_xw(who, t):
+    return X_LAND + run_dist(t, RUN0[who])
+
+
+def scroll(who, t):
+    if who == 'fear':
+        return 0.0
+    return max(0.0, run_xw(who, t) - CAM_X - (X_LAND - CAM_X) * (1 - ss(RUN0[who], RUN0[who] + 1.0, t)))
+
+
+def gaps_jumped(who, t):
+    if t < RUN0[who]:
+        return 0
+    xw = run_xw(who, t)
+    return sum(1 for n in range(1, 30) if xw > EL + n * P - 30)
+
+
+def runner(who, t):
+    xw = run_xw(who, t)
+    q = walker(xw, 260, run=1.0)
+    if t < RUN0[who] + 0.3:
+        q = blend(STAND, q, ss(RUN0[who], RUN0[who] + 0.3, t))
+    for n in range(1, 30):
+        a, b = EL + n * P - 30, ER + n * P + 110
+        if a <= xw <= b:
+            k = (xw - a) / (b - a)
+            qj = blend(TUCK, STAND, ss(0.7, 1.0, k))
+            return joints(qj, (xw, HIP_G - 60 * 4 * k * (1 - k)), U)
+        if b < xw < b + 60:
+            q = blend(CROUCH, q, (xw - b) / 60)
+    return grounded(q, xw, GY, U)
+
+
 def courage(t):
     """returns (J or None, aura colour, glow)"""
     aura = mixc(AMBER, WHITE, ss(MORPH, MORPH + 0.6, t))
@@ -135,6 +181,8 @@ def courage(t):
     if t > LAND + 0.55:
         q = blend(STAND, WIN, ss(LAND + 0.55, LAND + 0.9, t))
         J = grounded(q, X_LAND, GY, U)
+    if t > RUN0['cour']:
+        J = runner('cour', t)
     return J, aura
 
 
@@ -160,6 +208,8 @@ def confidence(t):
     if t > LAND + 0.4:
         J = grounded(blend(HIPS, resolve(dict(lean=-0.05, head=-0.25, h1=(0.85, -3.9), h2=(0.3, 0.05))),
                            ss(LAND + 0.4, LAND + 0.8, t)), X_LAND, GY, U)
+    if t > RUN0['conf']:
+        J = runner('conf', t)
     return J
 
 
@@ -185,6 +235,9 @@ ROCKS = [(DAY30 + 0.4, 235, 363, "NOT YOU", 60), (DAY30 + 1.5, 95, 378, "TOO RIS
          (DAY30 + 2.7, 300, 293, "YOU'LL FALL", 70), (DAY30 + 3.9, 160, 288, "STAY", 52),
          (DAY30 + 5.0, 40, 333, "WHY TRY", 58), (DAY100 + 0.6, 245, 223, "TOO LATE", 62),
          (DAY100 + 3.6, 120, 208, "NEVER", 58), (DAY100 + 5.4, 345, 373, "WAIT", 46)]
+_rr = random.Random(17)
+for _i, _w in enumerate(("NOT ME", "THEY'RE LUCKY", "TOO HARD", "LATER", "I'M NOT READY", "NO", "WHAT IF", "STOP")):
+    ROCKS.append((24.4 + _i * 1.35, _rr.uniform(40, 380), _rr.uniform(150, 260), _w, _rr.uniform(46, 64)))
 
 
 def rocks(ctx, t):
@@ -215,44 +268,57 @@ def rocks(ctx, t):
 THOUGHTS = ["YOU'LL FALL", "TOO FAR", "WHAT IF", "NOT YOU", "GIVE UP"]
 
 
-def strip_bg(ctx, t, who, morph=0.0):
+def strip_bg(ctx, t, who, morph=0.0, sc=0.0):
     vgrad(ctx, 0, 0, W, SH, [(0, hx('0A0909')), (1, hx('120E0C'))])
     bokeh(ctx, t, seed={'fear': 2, 'cour': 5, 'conf': 9}[who], n=14, region=(0, 0, W, SH), a=0.07)
-    # far side glow (the goal)
-    glow(ctx, 960, GY - 110, 320, GOLD, 0.16 + 0.25 * morph)
-    # platforms
-    for x0, x1 in ((-20, EL), (ER, W + 20)):
-        ctx.rectangle(x0, GY, x1 - x0, SH - GY + 10)
-        g = cairo.LinearGradient(0, GY, 0, SH)
-        g.add_color_stop_rgb(0, *hx('1E1B19'))
-        g.add_color_stop_rgb(1, *hx('0B0A09'))
-        ctx.set_source(g)
-        ctx.fill()
-        ctx.rectangle(x0, GY - 2, x1 - x0, 4)
-        ctx.set_source_rgba(1, 1, 1, 0.22)
-        ctx.fill()
-    # abyss: red glow from below
+    glow(ctx, 960 - sc, GY - 110, 320, GOLD, 0.16 + 0.25 * morph)
+    # ground, then the gaps cut into it (one every P px once the runners leave)
+    ctx.rectangle(-20, GY, W + 40, SH - GY + 10)
     g = cairo.LinearGradient(0, GY, 0, SH)
-    g.add_color_stop_rgba(0, 0, 0, 0, 0)
-    g.add_color_stop_rgba(1, *RED, 0.22 if who != 'conf' else 0.08)
-    ctx.rectangle(EL, GY, ER - EL, SH - GY)
+    g.add_color_stop_rgb(0, *hx('1E1B19'))
+    g.add_color_stop_rgb(1, *hx('0B0A09'))
     ctx.set_source(g)
     ctx.fill()
-    # door of light on the far side
-    ctx.rectangle(925, GY - 170, 82, 170)
+    ctx.rectangle(-20, GY - 2, W + 40, 4)
+    ctx.set_source_rgba(1, 1, 1, 0.22)
+    ctx.fill()
+    n_max = 0 if who == 'fear' else 30
+    for n in range(0, n_max + 1):
+        x0 = EL + n * P - sc
+        if x0 > W + 20:
+            break
+        if x0 + (ER - EL) < -20:
+            continue
+        ctx.rectangle(x0, GY - 3, ER - EL, SH - GY + 13)
+        g = cairo.LinearGradient(0, GY, 0, SH)
+        g.add_color_stop_rgb(0, *hx('0D0B0B'))
+        g.add_color_stop_rgb(1, *mixc(hx('0D0B0B'), RED, 0.22 if who != 'conf' else 0.1))
+        ctx.set_source(g)
+        ctx.fill()
+    # door of light on the first far side
+    ctx.rectangle(925 - sc, GY - 170, 82, 170)
     ctx.set_source_rgba(*GOLD, 0.55 + 0.45 * morph)
     ctx.fill()
-    glow(ctx, 966, GY - 85, 150, GOLD, 0.35)
-    # negative thoughts rising from the abyss
+    glow(ctx, 966 - sc, GY - 85, 150, GOLD, 0.35)
+    # negative thoughts rising from the first abyss
     if who != 'conf':
         r = random.Random(7 if who == 'fear' else 3)
         for i in range(5):
             ph = i * 0.8 + r.uniform(0, 0.3)
             k = ((t + ph) % 4.0) / 4.0
-            x = EL + 70 + (i * 2 % 5) * 40
+            x = EL + 70 + (i * 2 % 5) * 40 - sc
             y = lerp(SH + 10, GY - 60, k)
             a = math.sin(math.pi * k) * 0.55
             otext(ctx, [(THOUGHTS[i], RED)], x, y, 22, a=a, track=0.08, shadow=False)
+    # speed lines while running
+    if sc > 0:
+        r = random.Random(11 if who == 'cour' else 13)
+        for _ in range(10):
+            y = r.uniform(60, GY - 20)
+            x = (r.uniform(0, 1400) - sc * 1.6) % 1400 - 160
+            ctx.rectangle(x, y, r.uniform(60, 160), 2)
+            ctx.set_source_rgba(1, 1, 1, 0.08)
+            ctx.fill()
 
 
 def frame_box(ctx):
@@ -270,13 +336,13 @@ def count(who, t):
             return 1000 + (t > 1.7 + 1.0)
         if t < CARD2:
             return 1030 + (t > DAY30 + 1.6)
-        return 1100 + (t > DAY100 + 1.2)
+        return 1100 + (t > DAY100 + 1.2) + gaps_jumped('conf', t)
     # courage
     if t < CARD1:
         return sum(1 for jt in COUR_JUMP_T[:2] if t > jt)
     if t < CARD2:
         return int(round(lerp(3, 30, seg(t, DAY30, DAY30 + 5.0))))
-    return 99 + (t > TAKE)
+    return 99 + (t > TAKE) + gaps_jumped('cour', t)
 
 
 def draw(ctx, t):
@@ -295,7 +361,9 @@ def draw(ctx, t):
         ctx.translate(0, y0)
         rrect(ctx, 6, 3, W - 12, SH - 6, 14)
         ctx.clip()
-        strip_bg(ctx, t, who, morph if who == 'cour' else 0.0)
+        sc = scroll(who, t)
+        strip_bg(ctx, t, who, morph if who == 'cour' else 0.0, sc)
+        ctx.translate(-sc, 0)
         if who == 'fear':
             J = fear(t)
             dim = lerp(1.0, 0.55, ss(DAY30, DAY100 + 3, t))
@@ -306,12 +374,12 @@ def draw(ctx, t):
         elif who == 'cour':
             J, aura = courage(t)
             if J is not None:
-                if TAKE - 0.6 < t < LAND or any(jt - 0.5 < t < jt + 0.4 for jt in COUR_JUMP_T):
+                if TAKE - 0.6 < t < LAND or t > RUN0['cour'] or any(jt - 0.5 < t < jt + 0.4 for jt in COUR_JUMP_T):
                     Jg, _ = courage(t - 0.05)
                     if Jg is not None:
                         line_fig(ctx, Jg, U, aura=aura, alpha=0.25)
                 line_fig(ctx, J, U, aura=aura, glow_k=1.0 + 0.8 * morph)
-                heads[who] = J['head']
+                heads[who] = (J['head'][0] - sc, J['head'][1])
             for jt in COUR_JUMP_T:
                 shards(ctx, t, jt + 0.55, 520, SH - 20, col=RED, n=14, power=420, dur=0.7, seed=int(jt * 10))
             shards(ctx, t, LAND, X_LAND, GY - 120, col=GOLD, n=34, power=900, dur=1.2, seed=11)
@@ -320,8 +388,10 @@ def draw(ctx, t):
                 ctx.paint()
         else:
             J = confidence(t)
+            if t > RUN0['conf']:
+                line_fig(ctx, confidence(t - 0.05), U, glow_k=1.0, alpha=0.25)
             line_fig(ctx, J, U, glow_k=1.6)
-            heads[who] = J['head']
+            heads[who] = (J['head'][0] - sc, J['head'][1])
         frame_box(ctx)
         ctx.restore()
     ctx.restore()
@@ -364,6 +434,10 @@ def draw(ctx, t):
     v('cour', [("ONE ", WHITE), ("MORE.", AMBER)], DAY100 + 0.1, TAKE - 0.5)
     v('conf', [("COME ", WHITE), ("ON.", GOLD)], 4.6, 6.3)
     v('conf', [("KEEP ", WHITE), ("GOING.", GOLD)], DAY30 + 2.4, DAY30 + 4.4)
+    v('conf', [("LET'S ", WHITE), ("GO.", GOLD)], 22.2, 23.3)
+    v('cour', [("NEXT.", GOLD)], 22.6, 23.6)
+    v('fear', [("WAIT ", WHITE), ("FOR ME...", RED)], 28.6, 30.6, at=(420, 120))
+    v('fear', [("NOT ", WHITE), ("TODAY.", RED)], 32.2, 34.4, at=(420, 120))
 
     # title / day / punchline / CTA
     title(ctx, [('WHO MAKES THE ', WHITE), ('JUMP?', AMBER)], t, y=118, size=72, t_out=26.4)

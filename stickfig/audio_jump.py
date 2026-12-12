@@ -58,6 +58,25 @@ def sfx():
     b.add(J.LAND, A.crack(), 0.6)
     b.add(J.LAND + 0.05, A.shimmer(1.6), 0.8)
     b.add(J.MORPH, A.shimmer(1.4), 0.6)
+    # the two CONFIDENCE runners after the landing: steps, take-offs, landings, counter ticks
+    for who, pan in (('cour', -0.15), ('conf', 0.25)):
+        prev_n, prev_step, air = 0, None, False
+        for i in range(int((36 - J.RUN0[who]) * 240)):
+            t = J.RUN0[who] + i / 240
+            xw = J.run_xw(who, t)
+            n = J.gaps_jumped(who, t)
+            in_air = any(J.EL + k * J.P - 30 <= xw <= J.ER + k * J.P + 110 for k in range(1, 30))
+            if n != prev_n:
+                b.add(t, A.whoosh(0.35), 0.45, pan=pan)
+                b.add(t, A.tick(2600), 0.3, pan=pan)
+                prev_n = n
+            if air and not in_air:
+                b.add(t, A.thud(0.45), 0.45, pan=pan)
+            air = in_air
+            k = int(xw // 130)
+            if not in_air and prev_step is not None and k != prev_step:
+                b.add(t, step(), 0.3, pan=pan)
+            prev_step = k
     # rocks of thoughts falling on FEAR
     for t0, *_ in J.ROCKS:
         b.add(t0 + 0.35, A.thud(0.6), 0.55, pan=-0.3)

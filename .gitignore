@@ -24,3 +24,4 @@ output/now_vs_later/*.zip
 output/rope365/*.zip
 output/*/*.zip
 assets/music/*.mp3
+output/*/*_4k_*.mp4

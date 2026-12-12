@@ -27,7 +27,11 @@ PROJECT = os.environ.get('PROJECT', 'now_vs_later')
 _mods, SEG = PROJECTS[PROJECT]
 SCENES = [importlib.import_module(m).draw for m in _mods]
 TOTAL = SEG * len(SCENES)
-NF = int(round(TOTAL * FPS))
+# output resolution / frame rate: SCALE=2 renders native 4K (2160x3840), OUT_FPS=60 for smooth motion
+SCALE = float(os.environ.get('SCALE', '1'))
+OUT_FPS = int(os.environ.get('OUT_FPS', str(FPS)))
+OW, OH = int(W * SCALE), int(H * SCALE)
+NF = int(round(TOTAL * OUT_FPS))
 
 _grain = None
 
@@ -48,8 +52,9 @@ def grain_surfaces():
 
 
 def frame(T):
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, OW, OH)
     ctx = cairo.Context(surf)
+    ctx.scale(SCALE, SCALE)
     ctx.set_source_rgb(0.03, 0.03, 0.04)
     ctx.paint()
     k = min(int(T // SEG), len(SCENES) - 1)
@@ -65,7 +70,7 @@ def frame(T):
     ctx.set_source(g)
     ctx.paint()
     # film grain
-    gs, _ = grain_surfaces()[int(T * FPS) % 4]
+    gs, _ = grain_surfaces()[int(T * 30) % 4]
     ctx.save()
     ctx.scale(2, 2)
     ctx.set_operator(cairo.OPERATOR_OVERLAY)
@@ -84,7 +89,7 @@ def frame(T):
 
 
 def frame_bytes(i):
-    s = frame(i / FPS)
+    s = frame(i / OUT_FPS)
     return bytes(s.get_data())
 
 
@@ -96,9 +101,12 @@ def main():
             frame(float(ts)).write_to_png(os.path.join(out, 'f_%06.2f.png' % float(ts)))
         return
     out = sys.argv[1]
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '%dx%d' % (W, H),
-           '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
-           '-profile:v', 'high', '-movflags', '+faststart', out]
+    crf = os.environ.get('CRF', '17')
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '%dx%d' % (OW, OH),
+           '-r', str(OUT_FPS), '-i', '-', '-c:v', 'libx264', '-preset', os.environ.get('PRESET', 'medium'),
+           '-crf', crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-tune', 'animation',
+           '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+           '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as pool:
         for i, b in enumerate(pool.imap(frame_bytes, range(NF), chunksize=3)):

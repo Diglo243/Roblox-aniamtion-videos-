@@ -1,6 +1,6 @@
 # WHO MAKES THE JUMP? — FEAR vs COURAGE vs CONFIDENCE (style MindPulse)
 
-Format 9:16 (1080×1920), 30 i/s, 36 s. Une seule histoire continue, 3 bandes empilées (FEAR violet, COURAGE ambre,
+Format 9:16, 4K natif 2160×3840, 60 i/s, 36 s. Une seule histoire continue, 3 bandes empilées (FEAR violet, COURAGE ambre,
 CONFIDENCE blanc). Musique : ELECTROSOULS (slowed), avec le drop calé sur l'atterrissage réussi (21,7 s). Filigrane MindPulse.
 
 - **DAY 1 (0–10 s)** — Un vide sépare chaque personnage d'une porte de lumière. Des pensées rouges montent du gouffre.
@@ -14,6 +14,7 @@ CONFIDENCE blanc). Musique : ELECTROSOULS (slowed), avec le drop calé sur l'att
   - COURAGE (« ONE MORE. ») prend son élan et atterrit sur le drop : éclair doré, JUMPS 100.
   - L'étiquette COURAGE devient **CONFIDENCE**.
   - FEAR est enseveli sous les rochers.
+- **De 23 s à la fin** — les deux CONFIDENCE courent et sautent une série de vides (JUMPS 100 → 108 et 1,101 → 1,110) ; les rochers continuent d'ensevelir FEAR (« WAIT FOR ME... », « NOT TODAY. »).
 - **Fin** — « CONFIDENCE IS COURAGE, REPEATED. » puis « WHICH ONE ARE YOU? »
 
 Recréer : stickfig/build_jump.sh (les MP3 sont dans assets/music/, non versionnés).
