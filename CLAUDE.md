@@ -1,9 +1,10 @@
 # Repository instructions
 
 - Always answer the user in **French**. On-screen text in the videos stays in **English, uppercase**.
-- Video format: **9:16**, always. Export in **native 4K 2160×3840 at 60 fps** (very HD, the user's request):
-  `SCALE=2 OUT_FPS=60 CRF=16 PRESET=slow PROJECT=<name> python3 render.py out.mp4` (scenes are still written in
-  1080×1920 coordinates). Audio AAC 320k. The 4K MP4s are too big for git: they are git-ignored, so deliver them with SendUserFile.
+- Video format: **9:16, 1080×1920, 30 fps**, always: it must play on the user's phone. 4K/60 fps was too heavy
+  and the phone refused it, so never deliver 4K. For sharpness, draw at 2× and shrink to 1080×1920:
+  `SCALE=2 SUPERSAMPLE=1 GRAIN=0.05 CRF=15 PRESET=slow PROJECT=<name> python3 render.py out.mp4`
+  (scenes stay in 1080×1920 coordinates). That gives about 10 MB for 36 s (H.264 High, level 4.1), AAC 192k.
 - Keep the action going until the very last frame: never leave the characters static with music only.
   Sound effects run all the way to the end too.
 - Renderer: `stickfig/` (pycairo frames piped to ffmpeg). One project = an entry in `PROJECTS` in `stickfig/render.py`,

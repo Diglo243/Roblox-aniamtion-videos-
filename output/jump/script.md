@@ -1,6 +1,6 @@
 # WHO MAKES THE JUMP? — FEAR vs COURAGE vs CONFIDENCE (style MindPulse)
 
-Format 9:16, 4K natif 2160×3840, 60 i/s, 36 s. Une seule histoire continue, 3 bandes empilées (FEAR violet, COURAGE ambre,
+Format 9:16, 1080×1920 (dessiné en 2× puis réduit pour la netteté), 30 i/s, 36 s. Une seule histoire continue, 3 bandes empilées (FEAR violet, COURAGE ambre,
 CONFIDENCE blanc). Musique : ELECTROSOULS (slowed), avec le drop calé sur l'atterrissage réussi (21,7 s). Filigrane MindPulse.
 
 - **DAY 1 (0–10 s)** — Un vide sépare chaque personnage d'une porte de lumière. Des pensées rouges montent du gouffre.

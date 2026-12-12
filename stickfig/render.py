@@ -75,7 +75,7 @@ def frame(T):
     ctx.scale(2, 2)
     ctx.set_operator(cairo.OPERATOR_OVERLAY)
     ctx.set_source_surface(gs, 0, 0)
-    ctx.paint_with_alpha(0.10)
+    ctx.paint_with_alpha(float(os.environ.get('GRAIN', '0.10')))
     ctx.restore()
     # black fades between micro-stories (no intertitles)
     fade_in = 0.0 if k == 0 else 1 - ss(0.0, 0.3, t)
@@ -102,9 +102,13 @@ def main():
         return
     out = sys.argv[1]
     crf = os.environ.get('CRF', '17')
+    # SUPERSAMPLE=1: draw at SCALE x size, then shrink to 1080x1920 (sharper edges and text, phone-friendly file)
+    vf = []
+    if os.environ.get('SUPERSAMPLE') == '1':
+        vf = ['-vf', 'scale=%d:%d:flags=lanczos,unsharp=3:3:0.4' % (W, H)]
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '%dx%d' % (OW, OH),
-           '-r', str(OUT_FPS), '-i', '-', '-c:v', 'libx264', '-preset', os.environ.get('PRESET', 'medium'),
-           '-crf', crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-tune', 'animation',
+           '-r', str(OUT_FPS), '-i', '-'] + vf + ['-c:v', 'libx264', '-preset', os.environ.get('PRESET', 'medium'),
+           '-crf', crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1', '-tune', 'animation',
            '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
            '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
