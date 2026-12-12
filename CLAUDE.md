@@ -21,3 +21,4 @@
 - Fonts: Oswald (`assets/fonts/Oswald-*.ttf`) must be copied to `~/.local/share/fonts` (then run `fc-cache -f`) in a new container.
 - After every video delivery: give the user a **title + 4 hashtags** (in English, like the on-screen text) for posting,
   and also write them at the end of the `script.md` of that video.
+- At the end of every delivered video, give the user **a title + 4 hashtags in a single code block** (English, ready to paste).
