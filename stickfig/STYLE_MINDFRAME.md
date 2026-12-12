@@ -34,8 +34,8 @@ References analysed: *Fear vs Focus vs Anger — who gets out?* (26 s), *Motivat
   (They Tried to Stop Him).
 
 ## 4. Characters and colour code
-- Faceless white stick figures with a soft glow. In this repo, always use the existing rig figures
-  (`rig.py`) and never redesign them.
+- Faceless thin white line stick figures (round solid head, rounded limbs) with a soft glow:
+  `mf.line_fig(ctx, J, u, col, aura, streak)`. Skeleton and poses come from `rig.py`.
 - Each mindset has its own colour, used for its name, its lines and its aura:
   - FEAR: purple/violet;
   - FOCUS or DISCIPLINE: white/gold;
@@ -53,7 +53,7 @@ References analysed: *Fear vs Focus vs Anger — who gets out?* (26 s), *Motivat
   `PRESSURE`, `CRITICISM`, `DOUBT`, `LIFE`).
 - **Live counters**: `DAY 1 → 365` in large type, with a small rep counter under each name that keeps ticking
   (`MOTIVATION 8 · DISCIPLINE 16,458 · OBSESSION 66,354`). The numbers are deliberately extreme to show the gap.
-- Watermark: the channel name, small and grey, at the bottom. Ask the user which name to use.
+- Watermark: **MindPulse**, small and grey, at the bottom centre (`mf.watermark`).
 
 ## 6. Look
 - Near-black background, dim warm lights (lamps, bokeh, embers), rain or snow and particles.
@@ -63,5 +63,5 @@ References analysed: *Fear vs Focus vs Anger — who gets out?* (26 s), *Motivat
 ## 7. Sound
 - Loud and punchy: the references sit between −7 and −11 LUFS. Ours: master at about −10 LUFS
   (true peak at most −1 dBTP).
-- Background music supplied by the user (dark, epic, building), plus synced sound effects: impacts, whooshes,
-  ticks for the counters, shimmer for the reward.
+- Background music: one of the 3 slowed phonk tracks in `assets/music/` (the ones MindFrame uses), with the drop
+  placed on the turning point, plus synced sound effects: impacts, whooshes, ticks for the counters, shimmer for the reward.

@@ -23,3 +23,4 @@ __pycache__/
 output/now_vs_later/*.zip
 output/rope365/*.zip
 output/*/*.zip
+assets/music/*.mp3
