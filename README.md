@@ -98,6 +98,44 @@ la référence : chaque phrase reprend les plans de la référence dans le même
 cadrage, et leurs durées relatives — `FR()/HEAD()/BODY()` calculent la caméra à partir de la largeur
 du sujet dans le cadre vertical).
 
+## 🖍️ Style « dessin 2D » (histoires illustrées, façon explainer)
+
+Deuxième moteur, copié sur les vidéos de référence « Imagine que tu… » : **dessin vectoriel plat**
+à contour sombre, personnages de face aux grands yeux ronds, décors illustrés, **étiquettes
+autocollantes** (jaune / blanc / noir / rouge / rose / vert, légèrement penchées, ombre portée) qui
+apparaissent avec un petit rebond **sur le mot prononcé**, HUD de série (`PARTIE 1` · date · argent ·
+étapes ①②③④), inserts plein écran (téléphone, horloge, calendrier), lente poussée de caméra
+dans chaque scène, vignettage, et **sous-titres karaoké** : 2–3 mots en majuscules Poppins Black
+blanc contour noir, le mot en cours en jaune (rouge pour les mots dramatiques). Tout est en français.
+
+```
+projects/<p>/input/script.txt + voix off   →   projects/<p>/direction.py (scènes)   →
+python3 director/flat_run.py projects/<p>            (vidéo finale, ~1 min de rendu)
+python3 director/flat_run.py projects/<p> --stills   (aperçu rapide : 2 images par scène)
+```
+
+* Alignement mot à mot avec faster-whisper (`pip install faster-whisper`, modèle `small`, français),
+  sinon l'alignement VAD existant.
+* `direction.json` : `cast` (`look` : `age` adult/teen/kid/baby, `hair` short/spiky/bun/bob/long/
+  ponytail/afro/bald/baby/cap/hijab, `hairColor`, `outfit` hoodie/cardigan/suit/jacket/tshirt/dress/
+  apron/uniform, `top`, `inner`, `pants`, `shoes`, `skin`, `glasses`, `beard`, `mustache`, `design`),
+  `hud`, `red_words`, et `scenes` : chaque scène démarre sur une phrase (`"start": "chaque matin"`)
+  et contient `set`, `night`, `actors` (avec `changes`), `props`, `tags`, `cam`, `fx`, `sfx` ; chaque
+  élément se cale sur un mot de la voix off avec `"on": "mot"` (`"mot#2"` = 2ᵉ occurrence,
+  `"off"` pour le faire disparaître).
+* Décors : `bedroom`, `kitchen`, `living`, `classroom`, `street` (arrêt de bus, colonne ciné),
+  `shops` (commerces), `party`, `board` (tableau d'enquête), `void` (nuit étoilée), `office`,
+  `nursery`, `birthday`, `dining`, `market` (brocante), `hospital`, `park` — jour / nuit.
+* Poses : `idle hips point point_l wave scratch phone shock arms_up hold offer shrug think type cheer
+  facepalm hug` ; émotions : `neutral happy sad cry shock scared angry worried smirk love sick dead
+  sleep blissful` ; objets en main (`held`) : phone, spoon, glass, paper, money, usb, key, flower,
+  gift, bag, coffee, knife, letter.
+* Accessoires : `phone` (écran verrouillé / appel / messages), `polaroid` (portrait d'un personnage,
+  entouré / barré), `bubble`, `think`, `door` (porte lumineuse), `clock`, `calendar`, `money`, `usb`,
+  `cake`, `glass`, `box`, `heart`, `mark`, `ring`, `cross`, `arrow`, `bus`, `car`, `laptop`, `sign`,
+  `frame`, `hand`, `chart`, `highchair`, `table_front`, `desk_front`… (`layer`: back / front / insert).
+* Exemple complet : `projects/demo_dessin/` (l'histoire de Léo dans ce style).
+
 ## Ajuster le résultat
 
 * `projects/<p>/cast.json` : noms, genre, rôle de chaque personnage, et optionnellement

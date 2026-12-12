@@ -143,7 +143,9 @@ def try_whisper(audio, words):
         return None
     try:
         model = WhisperModel(model_name, device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(audio, word_timestamps=True, language=os.environ.get("WHISPER_LANG"))
+        # decode with ffmpeg ourselves: some PyAV builds reject faster-whisper's own decoder call
+        pcm = load_pcm(audio) if isinstance(audio, str) else audio
+        segs, _ = model.transcribe(pcm, word_timestamps=True, language=os.environ.get("WHISPER_LANG"))
         hyp = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
     except Exception as e:
         print("[align] whisper failed:", e, file=sys.stderr)

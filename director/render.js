@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders every shot of a storyboard into H.264 segments using headless Chromium (WebGL/SwiftShader).
-// usage: node director/render.js <storyboard.json> <outDir> [--workers N] [--only id,id] [--stills]
+// usage: node director/render.js <storyboard.json> <outDir> [--workers N] [--only id,id] [--stills] [--engine flat]
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +14,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const WORKERS = parseInt(opt('--workers', String(Math.max(1, Math.min(4, require('os').cpus().length)))), 10);
 const ONLY = opt('--only', null);
 const STILLS = args.includes('--stills');
+const ENGINE_DIR = opt('--engine', 'engine') === 'flat' ? 'flat' : 'engine';  // 'flat' = 2D illustrated style
 const FPS = 30;
 
 const MIME = { '.js': 'text/javascript', '.html': 'text/html', '.woff2': 'font/woff2', '.woff': 'font/woff', '.json': 'application/json' };
@@ -34,7 +35,7 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const crypto = require('crypto');
   const eh = crypto.createHash('sha1');
-  for (const f of fs.readdirSync(path.join(__dirname, 'engine')).sort()) eh.update(fs.readFileSync(path.join(__dirname, 'engine', f)));
+  for (const f of fs.readdirSync(path.join(__dirname, ENGINE_DIR)).sort()) eh.update(fs.readFileSync(path.join(__dirname, ENGINE_DIR, f)));
   const ENGINE = eh.digest('hex').slice(0, 12);
   const key = (s) => JSON.stringify({ engine: ENGINE, cast: sb.cast, shot: s });
   let shots = sb.shots;
@@ -48,7 +49,7 @@ async function main() {
   console.log(`[render] ${todo.length}/${shots.length} shots to render with ${WORKERS} workers`);
   if (!todo.length) return;
   const srv = await serve();
-  const url = `http://127.0.0.1:${srv.address().port}/director/engine/index.html`;
+  const url = `http://127.0.0.1:${srv.address().port}/director/${ENGINE_DIR}/index.html`;
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-sandbox'] });
   const queue = todo.slice().sort((a, b) => b.frames - a.frames);
   let done = 0; const t0 = Date.now();
