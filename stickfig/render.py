@@ -21,7 +21,8 @@ PROJECTS = {'now_vs_later': (['scene1', 'scene2', 'scene3'], 11.0),
             'rope365': (['rope'], 12.0),
             'mdo': (['rope', 'lake', 'dig'], 12.0),
             'fcc': (['beam', 'dive', 'forest'], 12.0),
-            'beam': (['beam'], 12.0), 'dive': (['dive'], 12.0), 'forest': (['forest'], 12.0)}
+            'beam': (['beam'], 12.0), 'dive': (['dive'], 12.0), 'forest': (['forest'], 12.0),
+            'jump': (['jump'], 36.0)}
 PROJECT = os.environ.get('PROJECT', 'now_vs_later')
 _mods, SEG = PROJECTS[PROJECT]
 SCENES = [importlib.import_module(m).draw for m in _mods]
