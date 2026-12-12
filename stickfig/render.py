@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Render NOW vs LATER (3 micro-stories x 11 s, 9:16) to a silent H.264 file.
+
+usage: render.py out.mp4            full render
+       render.py --stills dir t1 t2  PNG stills at global times (seconds)
+"""
+import math
+import os
+import subprocess
+import sys
+from multiprocessing import Pool
+
+import cairo
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rig import W, H, FPS, ss  # noqa: E402
+import scene1  # noqa: E402
+import scene2  # noqa: E402
+import scene3  # noqa: E402
+
+SEG = 11.0
+SCENES = [scene1.draw, scene2.draw, scene3.draw]
+TOTAL = SEG * len(SCENES)
+NF = int(round(TOTAL * FPS))
+
+_grain = None
+
+
+def grain_surfaces():
+    global _grain
+    if _grain is None:
+        rng = np.random.default_rng(7)
+        _grain = []
+        for _ in range(4):
+            n = rng.normal(128, 38, (H // 2, W // 2)).clip(0, 255).astype(np.uint8)
+            a = np.empty((H // 2, W // 2, 4), np.uint8)
+            a[..., 0] = a[..., 1] = a[..., 2] = n
+            a[..., 3] = 255
+            s = cairo.ImageSurface.create_for_data(memoryview(a), cairo.FORMAT_ARGB32, W // 2, H // 2)
+            _grain.append((s, a))
+    return _grain
+
+
+def frame(T):
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    ctx.set_source_rgb(0.03, 0.03, 0.04)
+    ctx.paint()
+    k = min(int(T // SEG), len(SCENES) - 1)
+    t = T - k * SEG
+    ctx.save()
+    SCENES[k](ctx, t)
+    ctx.restore()
+    ctx.new_path()
+    # vignette
+    g = cairo.RadialGradient(540, 960, 420, 540, 960, 1250)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.62)
+    ctx.set_source(g)
+    ctx.paint()
+    # film grain
+    gs, _ = grain_surfaces()[int(T * FPS) % 4]
+    ctx.save()
+    ctx.scale(2, 2)
+    ctx.set_operator(cairo.OPERATOR_OVERLAY)
+    ctx.set_source_surface(gs, 0, 0)
+    ctx.paint_with_alpha(0.10)
+    ctx.restore()
+    # black fades between micro-stories (no intertitles)
+    fade_in = 0.0 if k == 0 else 1 - ss(0.0, 0.3, t)
+    fade_out = ss(10.5, 11.0, t) if k < len(SCENES) - 1 else ss(10.35, 11.0, t)
+    a = max(fade_in, fade_out)
+    if a > 0:
+        ctx.set_source_rgba(0, 0, 0, a)
+        ctx.paint()
+    surf.flush()
+    return surf
+
+
+def frame_bytes(i):
+    s = frame(i / FPS)
+    return bytes(s.get_data())
+
+
+def main():
+    if sys.argv[1] == '--stills':
+        out = sys.argv[2]
+        os.makedirs(out, exist_ok=True)
+        for ts in sys.argv[3:]:
+            frame(float(ts)).write_to_png(os.path.join(out, 'f_%06.2f.png' % float(ts)))
+        return
+    out = sys.argv[1]
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '%dx%d' % (W, H),
+           '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
+           '-profile:v', 'high', '-movflags', '+faststart', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    with Pool(os.cpu_count()) as pool:
+        for i, b in enumerate(pool.imap(frame_bytes, range(NF), chunksize=3)):
+            p.stdin.write(b)
+            if i % 60 == 0:
+                print('frame %d/%d' % (i, NF), flush=True)
+    p.stdin.close()
+    p.wait()
+    print('done', out)
+
+
+if __name__ == '__main__':
+    main()
