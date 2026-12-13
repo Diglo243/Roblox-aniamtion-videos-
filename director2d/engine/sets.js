@@ -260,6 +260,19 @@
     const D = ['MONTRÉAL  14:05', 'TOKYO  14:30', 'DAKAR  15:10']; D.forEach((d, i) => otext(ctx, d, 0, -855 + i * 60, 34, '#9fe3a0', { weight: 700, outline: 0 }));
     floor(ctx, '#e9ecef', 'tiles'); baseboard(ctx, '#9aa6c4');
   } };
+
+  // ---------------- maternity room ----------------
+  S.hospital = { back(ctx, o, t) {
+    wall(ctx, '#e3f4f8', 'dots', '#cfeaf2'); wainscot(ctx, '#9fd6e0', 220);
+    floor(ctx, '#e9e4dc', 'check', '#ddd6ca'); baseboard(ctx, '#9fd6e0');
+    windowW(ctx, -900, -1150, 380, 420);
+    ctx.save(); ctx.translate(900, -1200); ctx.beginPath(); rr(ctx, -200, -140, 400, 260, 16); fs(ctx, '#2b2b30'); ctx.beginPath(); rr(ctx, -180, -120, 360, 220, 8); fs(ctx, '#123', 0);
+    ctx.beginPath(); for (let x = -170; x < 170; x += 4) { const ph = ((x + t * 260) % 160 + 160) % 160; ctx.lineTo(x, -10 - (ph > 60 && ph < 70 ? 70 : ph > 70 && ph < 78 ? -40 : 0)); } ctx.lineWidth = 5; ctx.strokeStyle = '#6dff8a'; ctx.stroke(); ctx.restore();
+    // heart poster + bunting
+    poster(ctx, 0, -1350, 300, 220, '#ffb3c1', 'sun'); bunting(ctx, -1650, ['#bfe3f7', '#ffb3c1', '#fff3b0'], 40);
+    // bed
+    ctx.save(); ctx.translate(o.bedX || 0, FLOOR + 60); ctx.beginPath(); rr(ctx, -520, -330, 60, 330, 10); fs(ctx, '#c9ced6'); ctx.beginPath(); rr(ctx, -500, -170, 1000, 110, 18); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -520, -70, 1040, 40, 10); fs(ctx, '#9aa6c4'); ell(ctx, -360, -180, 120, 44, '#fff'); ctx.restore();
+  } };
   S.fridgeWall = S.kitchen;
 
   window.SETS = S; window.SETS_FLOOR = FLOOR;

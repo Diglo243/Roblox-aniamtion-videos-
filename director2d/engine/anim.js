@@ -181,6 +181,7 @@
     // pop-in / exit
     let alpha = 1, popS = 1;
     if (A.enter === 'pop') { const k = (t - (A.enterAt || 0)) / .3; popS = k < 0 ? 0 : EASE.back(k); }
+    for (const e of evs) if (e.alpha !== undefined && e.t <= t) alpha = lerp(alpha, e.alpha, smooth((t - e.t) / .4));
     if (A.until !== undefined && t > A.until) alpha = 0;
     if (A.from !== undefined && t < A.from) alpha = 0;
     // symbols
