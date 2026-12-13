@@ -181,6 +181,7 @@
   S.plain = { back(ctx, o, t) {
     ctx.fillStyle = o.color || '#2a3a6e'; ctx.fillRect(X0, TOP, X1 - X0, BOT - TOP);
     if (o.rays) { ctx.save(); ctx.translate(0, o.cy || -560); ctx.rotate(t * .15); ctx.fillStyle = o.rays; for (let i = 0; i < 16; i++) { ctx.rotate(Math.PI / 8); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(2600, -260); ctx.lineTo(2600, 260); ctx.closePath(); ctx.globalAlpha = i % 2 ? .0 : .18; ctx.fill(); } ctx.restore(); ctx.globalAlpha = 1; }
+    if (o.flag) { const fw = o.flagW || 360; ctx.fillStyle = '#2a4fa8'; ctx.fillRect(X0, TOP, X1 - X0, BOT - TOP); ctx.fillStyle = '#ffffff'; ctx.fillRect(-fw / 2, TOP, fw, BOT - TOP); ctx.fillStyle = '#e8433b'; ctx.fillRect(fw / 2, TOP, X1 - fw / 2, BOT - TOP); }
     if (o.dots) { ctx.fillStyle = o.dots; for (let y = TOP; y < BOT; y += 70) for (let x = X0 + ((y / 70) % 2) * 35; x < X1; x += 70) { ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); } }
   } };
   // close-up desk surface, top-down (for writing inserts): papers on a wooden desk
@@ -227,6 +228,37 @@
     for (const x0 of [-1600, -100]) { ctx.save(); ctx.translate(x0 + 300, FLOOR); PROPS.locker(ctx, { n: 6, colors: cols }); ctx.restore(); }
     ctx.beginPath(); rr(ctx, 1000, -1300, 420, 320, 8); fs(ctx, '#d9a86c'); for (let i = 0; i < 4; i++) { ctx.beginPath(); rr(ctx, 1030 + (i % 2) * 190, -1270 + Math.floor(i / 2) * 150, 170, 130, 4); fs(ctx, ['#fff9c2', '#bfe3f7', '#ffb3c1', '#c8f0c8'][i], 3); }
     if (o.sign) { ctx.beginPath(); rr(ctx, -300, -1700, 600, 130, 14); fs(ctx, '#2a3a6e'); otext(ctx, o.sign, 0, -1635, 64, '#fff', { weight: 800, outline: 0 }); }
+  } };
+
+  // ---------------- café ----------------
+  S.cafe = { back(ctx, o, t) {
+    wall(ctx, '#f3e0c8', 'bricks', '#e2c8a8'); floor(ctx, '#8b5a3c', 'planks'); baseboard(ctx, '#6b4226');
+    // menu boards
+    for (const [x, c] of [[-700, '#2f3a33'], [0, '#2f3a33'], [700, '#2f3a33']]) { ctx.beginPath(); rr(ctx, x - 300, -1700, 600, 420, 14); fs(ctx, c); for (let i = 0; i < 5; i++) line(ctx, [x - 240, -1600 + i * 64, x + 100 - (i % 2) * 80, -1600 + i * 64], 10, 'rgba(255,255,255,.7)'); for (let i = 0; i < 5; i++) otext(ctx, (2 + i * .5).toFixed(1) + '€', x + 200, -1600 + i * 64, 30, '#ffd23f', { weight: 800, outline: 0 }); }
+    otext(ctx, o.name || 'CAFÉ', 0, -1180, 80, '#7a3b2e', { weight: 900, outline: 0 });
+    // shelves with mugs
+    for (const x of [-1300, 1300]) { ctx.beginPath(); rr(ctx, x - 200, -900, 400, 16, 4); fs(ctx, '#c68b59'); for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(x - 150 + i * 100, -900); PROPS.mug(ctx, { color: ['#ff7a6b', '#4fa3e0', '#ffd23f', '#58b368'][i] }); ctx.restore(); } }
+    // back counter + espresso machine
+    ctx.beginPath(); rr(ctx, -1800, -560, 3600, 30, 4); fs(ctx, '#c68b59'); ctx.fillStyle = '#a8774a'; ctx.fillRect(-1800, -530, 3600, 410);
+    ctx.save(); ctx.translate(-620, -560); ctx.beginPath(); rr(ctx, -220, -300, 440, 300, 20); fs(ctx, '#c9ced6'); ctx.beginPath(); rr(ctx, -180, -260, 360, 110, 10); fs(ctx, '#8f969f', 4); for (const dx of [-90, 90]) { ctx.beginPath(); rr(ctx, dx - 24, -140, 48, 60, 6); fs(ctx, '#55555c'); } circ(ctx, 0, -205, 30, '#e8433b', 4); ctx.restore();
+  } };
+  // ---------------- airport ----------------
+  S.airport = { back(ctx, o, t) {
+    wall(ctx, '#dfeaf5'); ctx.fillStyle = '#c3d6ea'; ctx.fillRect(X0, -2200, X1 - X0, 120);
+    // big windows with a plane
+    ctx.beginPath(); rr(ctx, -1700, -1900, 3400, 900, 10); fs(ctx, '#fff');
+    ctx.beginPath(); rr(ctx, -1680, -1880, 3360, 860, 4); fs(ctx, '#bfe6fb', 4);
+    ctx.save(); ctx.beginPath(); rr(ctx, -1680, -1880, 3360, 860, 4); ctx.clip();
+    ell(ctx, -900, -1650, 200, 50, '#fff', 0); ell(ctx, 800, -1700, 160, 46, '#fff', 0);
+    ctx.save(); ctx.translate(300 + (t * 40) % 600, -1450); ctx.beginPath(); rr(ctx, -380, -50, 760, 100, 50); fs(ctx, '#fff'); poly(ctx, [-60, 0, 120, 0, -40, 200, -140, 200], '#e9ecf1', 5); poly(ctx, [-330, -40, -260, -40, -330, -170, -380, -170], '#4fa3e0', 5); for (let i = 0; i < 8; i++) circ(ctx, -200 + i * 60, -10, 12, '#4fa3e0', 3); ctx.restore();
+    ctx.fillStyle = '#9aa3ad'; ctx.fillRect(-1680, -1120, 3360, 100);
+    ctx.restore();
+    for (let x = -1100; x <= 1100; x += 550) line(ctx, [x, -1880, x, -1020], 14, '#fff');
+    // departures board
+    ctx.beginPath(); rr(ctx, -520, -960, 1040, 300, 12); fs(ctx, '#1d2433');
+    otext(ctx, 'DÉPARTS', -340, -915, 32, '#ffd23f', { weight: 800, outline: 0 });
+    const D = ['MONTRÉAL  14:05', 'TOKYO  14:30', 'DAKAR  15:10']; D.forEach((d, i) => otext(ctx, d, 0, -855 + i * 60, 34, '#9fe3a0', { weight: 700, outline: 0 }));
+    floor(ctx, '#e9ecef', 'tiles'); baseboard(ctx, '#9aa6c4');
   } };
   S.fridgeWall = S.kitchen;
 

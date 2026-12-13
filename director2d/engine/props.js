@@ -344,5 +344,69 @@
     ctx.beginPath(); rr(ctx, -w / 2, -h, w, h, 4); fs(ctx, s.inside || '#6b8fb0', 4); };
   P.locker = (ctx, s) => { const n = s.n || 4, w = 150, h = s.h || 820; for (let i = 0; i < n; i++) { const x = (i - n / 2) * w; ctx.beginPath(); rr(ctx, x, -h, w - 8, h, 6); fs(ctx, s.colors ? s.colors[i % s.colors.length] : '#4fa3e0'); for (let k = 0; k < 4; k++) line(ctx, [x + 30, -h + 40 + k * 18, x + w - 38, -h + 40 + k * 18], 4); ctx.beginPath(); rr(ctx, x + w - 40, -h / 2, 14, 50, 4); fs(ctx, '#e8e8e8', 3); } };
 
+
+  // ---------- "prénom" props ----------
+  P.namelist = (ctx, s) => { // roll-call sheet, origin centre; s.names, s.hl (index highlighted), s.hlK
+    const w = s.w || 360, h = s.h || 460, names = s.names || [];
+    ctx.save(); if (s.rot) ctx.rotate(rad(s.rot));
+    ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 8); fs(ctx, '#fff');
+    ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, 60, [8, 8, 0, 0]); fs(ctx, '#4fa3e0');
+    otext(ctx, s.title || 'APPEL', 0, -h / 2 + 31, 30, '#fff', { weight: 800, outline: 0 });
+    names.forEach((n, i) => { const y = -h / 2 + 100 + i * 52;
+      if (i === s.hl) { ctx.globalAlpha = s.hlK !== undefined ? s.hlK : 1; ctx.fillStyle = '#ffe66b'; ctx.fillRect(-w / 2 + 14, y - 22, w - 28, 44); ctx.globalAlpha = 1; }
+      ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `700 ${i === s.hl ? 32 : 28}px Poppins`; ctx.fillStyle = i === s.hl ? '#e8433b' : '#2a3a6e'; ctx.fillText(n, -w / 2 + 34, y); ctx.restore();
+      line(ctx, [-w / 2 + 20, y + 24, w / 2 - 20, y + 24], 2, '#cfe0f2'); });
+    ctx.restore(); };
+  P.writeLine = (ctx, s) => { // a handwriting line (CP exercise), origin centre; text written with progress s.textN
+    const w = s.w || 900, txt = s.text || '', n = s.textN !== undefined ? Math.round(s.textN * txt.length) : txt.length;
+    ctx.beginPath(); rr(ctx, -w / 2, -70, w, 140, 10); fs(ctx, '#fff', 4);
+    line(ctx, [-w / 2 + 20, 30, w / 2 - 20, 30], 3, '#9cc8ef'); ctx.setLineDash([12, 10]); line(ctx, [-w / 2 + 20, -20, w / 2 - 20, -20], 2, '#9cc8ef'); ctx.setLineDash([]);
+    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = `700 ${s.ts || 78}px Poppins`; ctx.fillStyle = s.tc || '#1f3f9e';
+    if (s.spacing) { let x = -w / 2 + 30; for (const c of txt.slice(0, n)) { ctx.fillText(c, x, 28); x += ctx.measureText(c).width + s.spacing; } } else ctx.fillText(txt.slice(0, n), -w / 2 + 30, 28);
+    ctx.restore(); };
+  P.cup = (ctx, s) => { // take-away cup with a name written on it, origin bottom centre
+    const sc = s.k !== undefined ? s.k : 1;
+    poly(ctx, [-70, -260, 70, -260, 55, 0, -55, 0], '#ffffff', 6);
+    ctx.beginPath(); rr(ctx, -84, -290, 168, 36, 10); fs(ctx, s.lid || '#5a3825');
+    ctx.beginPath(); rr(ctx, -66, -170, 132, 70, 6); fs(ctx, s.sleeve || '#c68b59', 4);
+    if (s.text) { ctx.save(); ctx.translate(0, -215); ctx.rotate(rad(-6)); otext(ctx, s.text, 0, 0, s.ts || 34, '#2b2b30', { weight: 800, outline: 0 }); ctx.restore(); }
+  };
+  P.phone = (ctx, s) => { // smartphone, origin centre
+    const w = s.w || 260, h = s.h || 500;
+    ctx.save(); if (s.rot) ctx.rotate(rad(s.rot));
+    ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 36); fs(ctx, '#2b2b30');
+    ctx.beginPath(); rr(ctx, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 26); fs(ctx, s.screen || '#e8f4ff', 0);
+    if (s.face) { circ(ctx, 0, -40, 70, 'rgba(0,0,0,0)', 6); ctx.beginPath(); ctx.arc(0, -40, 70, 0, Math.PI * 2); ctx.lineWidth = 6; ctx.strokeStyle = s.faceCol || '#e8433b'; ctx.stroke();
+      circ(ctx, -24, -54, 7, s.faceCol || '#e8433b', 0); circ(ctx, 24, -54, 7, s.faceCol || '#e8433b', 0); line(ctx, [-26, -6, 0, -18, 26, -6], 6, s.faceCol || '#e8433b'); }
+    const L = String(s.text || '').split('\n'); L.forEach((l, i) => otext(ctx, l, 0, 80 + i * 40, s.ts || 30, s.tc || '#e8433b', { weight: 800, outline: 0 }));
+    ctx.beginPath(); rr(ctx, -40, -h / 2 + 22, 80, 14, 7); fs(ctx, '#2b2b30', 0);
+    ctx.restore(); };
+  P.passport = (ctx, s) => { // closed passport or open page with name
+    ctx.save(); if (s.rot) ctx.rotate(rad(s.rot));
+    if (!s.open) { ctx.beginPath(); rr(ctx, -80, -110, 160, 220, 10); fs(ctx, '#7a1f2e'); circ(ctx, 0, -10, 34, null, 0); ctx.beginPath(); ctx.arc(0, -10, 34, 0, Math.PI * 2); ctx.lineWidth = 4; ctx.strokeStyle = '#e8c24a'; ctx.stroke(); otext(ctx, 'PASSEPORT', 0, 70, 20, '#e8c24a', { weight: 800, outline: 0 }); }
+    else { ctx.beginPath(); rr(ctx, -260, -150, 520, 300, 12); fs(ctx, '#7a1f2e'); ctx.beginPath(); rr(ctx, -244, -136, 488, 272, 8); fs(ctx, '#f3e9d6', 4);
+      ctx.beginPath(); rr(ctx, -220, -100, 140, 170, 6); fs(ctx, '#cfe0f2', 4); circ(ctx, -150, -40, 34, '#f6cfa8', 4); ctx.beginPath(); ctx.ellipse(-150, -62, 38, 20, 0, Math.PI, 0); fs(ctx, '#6b3e26', 4);
+      ctx.save(); ctx.textAlign = 'left'; ctx.font = '600 20px Poppins'; ctx.fillStyle = '#8a7a66'; ctx.fillText('Nom / Prénom', -50, -70); ctx.font = `800 ${s.ts || 40}px Poppins`; ctx.fillStyle = '#2b2b30'; ctx.fillText(s.text || '', -50, -22);
+      for (let i = 0; i < 3; i++) line(ctx, [-50, 20 + i * 34, 210, 20 + i * 34], 3, '#d8ccb6'); ctx.restore(); }
+    ctx.restore(); };
+  P.ticket = (ctx, s) => { // boarding pass, origin centre
+    ctx.save(); if (s.rot) ctx.rotate(rad(s.rot));
+    ctx.beginPath(); rr(ctx, -230, -100, 460, 200, 14); fs(ctx, '#fff');
+    ctx.beginPath(); rr(ctx, -230, -100, 460, 50, [14, 14, 0, 0]); fs(ctx, '#4fa3e0');
+    otext(ctx, 'CARTE D\'EMBARQUEMENT', 0, -75, 22, '#fff', { weight: 800, outline: 0 });
+    ctx.save(); ctx.textAlign = 'left'; ctx.font = `800 ${s.ts || 36}px Poppins`; ctx.fillStyle = '#2b2b30'; ctx.fillText(s.text || '', -200, -4); ctx.font = '700 26px Poppins'; ctx.fillStyle = '#7d838c'; ctx.fillText('PARIS  ✈  ' + (s.dest || 'MONTRÉAL'), -200, 50); ctx.restore();
+    ctx.setLineDash([8, 8]); line(ctx, [120, -46, 120, 96], 3, '#9aa3ad'); ctx.setLineDash([]);
+    for (let i = 0; i < 8; i++) line(ctx, [140 + i * 9, -20, 140 + i * 9, 60], i % 3 ? 3 : 6);
+    ctx.restore(); };
+  P.laptop = (ctx, s) => { // laptop on a table, origin = bottom centre
+    ctx.beginPath(); rr(ctx, -230, -330, 460, 300, 16); fs(ctx, '#3a3f4a');
+    ctx.beginPath(); rr(ctx, -212, -312, 424, 264, 8); fs(ctx, s.screen || '#f4f8ff', 0);
+    ctx.beginPath(); rr(ctx, -270, -32, 540, 32, 10); fs(ctx, '#c9ced6');
+    if (s.title) { ctx.beginPath(); rr(ctx, -212, -312, 424, 50, [8, 8, 0, 0]); fs(ctx, '#4fa3e0', 0); otext(ctx, s.title, 0, -287, 24, '#fff', { weight: 800, outline: 0 }); }
+    const L = String(s.text || '').split('\n'); L.forEach((l, i) => otext(ctx, l, 0, -210 + i * 46, s.ts || 34, s.tc || '#2b2b30', { weight: 800, outline: 0 }));
+    if (s.badge) { ctx.beginPath(); rr(ctx, -90, -110, 180, 50, 25); fs(ctx, '#58b368', 4); otext(ctx, s.badge, 0, -85, 26, '#fff', { weight: 800, outline: 0 }); }
+  };
+  P.stamp = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -22, -120, 44, 80, 14); fs(ctx, '#8b5a2b'); ctx.beginPath(); rr(ctx, -60, -44, 120, 44, 8); fs(ctx, '#e02f2f'); ctx.restore(); };
+
   window.PROPS = P;
 })();
