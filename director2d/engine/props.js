@@ -91,7 +91,7 @@
     const w = s.w || 520, h = s.h || 300;
     ctx.beginPath(); rr(ctx, -w / 2 - 16, -h / 2 - 16, w + 32, h + 32, 10); fs(ctx, '#b07a4a');
     ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 4); fs(ctx, s.color || '#2f6b4f', 4);
-    if (s.text) otext(ctx, s.text, 0, s.ty || 0, s.ts || 56, '#f6f6ef', { weight: 700 });
+    if (s.text) { const L = String(s.text).split('\n'), ts = s.ts || 56; L.forEach((l, i) => otext(ctx, l, 0, (s.ty || 0) + (i - (L.length - 1) / 2) * ts * 1.25, ts, '#f6f6ef', { weight: 700 })); }
   };
   P.desk = (ctx, s) => { // school desk seen from the front (front panel)
     const w = s.w || 300, h = s.h || 150, c = s.color || '#e0a96b';
@@ -513,6 +513,58 @@
   P.dyeBox = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -110, -300, 220, 300, 14); fs(ctx, '#ff8a2a');
     circ(ctx, 0, -190, 70, '#f6cfa8', 5); ctx.beginPath(); ctx.ellipse(0, -215, 80, 50, 0, Math.PI, 0); fs(ctx, '#c4561f', 5);
     ctx.beginPath(); rr(ctx, -96, -96, 192, 80, 10); fs(ctx, '#fff', 4); otext(ctx, 'TEINTURE', 0, -74, 26, '#c4561f', { weight: 800, outline: 0 }); otext(ctx, 'ROUSSE', 0, -42, 30, '#c4561f', { weight: 900, outline: 0 }); ctx.restore(); };
+
+  // ---------- "petit dernier" props ----------
+  P.schoolbag = (ctx, s) => { // cartable, origin = handle (top centre); s.text = name on the flap, s.sticker 0..1 (label sliding over it)
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); const c = s.color || '#e8433b';
+    ctx.beginPath(); ctx.arc(0, 20, 34, Math.PI, 0); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); rr(ctx, -150, 20, 300, 230, 22); fs(ctx, c);
+    ctx.beginPath(); rr(ctx, -150, 20, 300, 130, [22, 22, 30, 30]); fs(ctx, shade(c, -.12));
+    ctx.beginPath(); rr(ctx, -22, 130, 44, 46, 8); fs(ctx, '#ffd23f', 4);
+    if (s.text) { ctx.beginPath(); rr(ctx, -110, 44, 220, 64, 10); fs(ctx, '#fff', 4); otext(ctx, s.text, 0, 77, s.ts || 40, '#2a4fa8', { weight: 900, outline: 0 }); }
+    if (s.sticker) { const k = clamp(s.sticker, 0, 1); ctx.save(); ctx.translate(lerpN(260, 0, k), 76); ctx.rotate(rad(-4)); ctx.beginPath(); rr(ctx, -118, -38, 236, 76, 10); fs(ctx, '#fff9c2', 4);
+      otext(ctx, s.sticker2 || 'MOI', 0, 0, 40, '#e8433b', { weight: 900, outline: 0 }); ctx.restore(); }
+    ctx.restore(); };
+  const lerpN = (a, b, k) => a + (b - a) * k;
+  P.tshirt = (ctx, s) => { // hand-me-down tee, origin centre; s.names = owner tags (crossed out except last), s.n how many shown
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); const c = s.color || '#4fa3e0';
+    poly(ctx, [-90, -170, -180, -120, -230, -10, -160, 20, -130, -40, -130, 190, 130, 190, 130, -40, 160, 20, 230, -10, 180, -120, 90, -170, 40, -140, -40, -140], c, 6);
+    ctx.beginPath(); ctx.arc(0, -160, 44, 0, Math.PI); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.globalAlpha = .35; ell(ctx, -50, 60, 40, 26, shade(c, -.35), 0); ell(ctx, 60, 130, 26, 18, shade(c, -.35), 0); ctx.globalAlpha = 1;
+    const N = s.names || [], n = s.n !== undefined ? s.n : N.length;
+    N.slice(0, n).forEach((nm, i) => { const y = -90 + i * 62; ctx.beginPath(); rr(ctx, -95, y - 24, 190, 50, 8); fs(ctx, '#fff', 4);
+      otext(ctx, nm, 0, y + 1, 30, '#2b2b2b', { weight: 800, outline: 0 }); if (i < N.length - 1 && i < n - 1) line(ctx, [-80, y + 2, 80, y + 2], 6, '#e8433b'); });
+    ctx.restore(); };
+  P.car = (ctx, s) => { // cartoon car, origin bottom centre
+    ctx.save(); const k = s.k || 1; ctx.scale(k, k); const c = s.color || '#e8433b';
+    ctx.beginPath(); ctx.moveTo(-150, -190); ctx.lineTo(120, -190); ctx.lineTo(190, -110); ctx.lineTo(-200, -110); ctx.closePath(); fs(ctx, c);
+    poly(ctx, [-130, -175, -20, -175, -20, -115, -170, -115], '#bfe3f7', 4); poly(ctx, [0, -175, 110, -175, 160, -115, 0, -115], '#bfe3f7', 4);
+    ctx.beginPath(); rr(ctx, -290, -120, 580, 90, 30); fs(ctx, c);
+    ell(ctx, 270, -86, 16, 12, '#ffd23f', 4); ell(ctx, -275, -86, 12, 12, '#ff7a6b', 4);
+    for (const x of [-170, 170]) { circ(ctx, x, -30, 58, '#2b2b30'); circ(ctx, x, -30, 24, '#c9ced6', 4); }
+    ctx.restore(); };
+  P.album = (ctx, s) => { // open photo album, origin centre; s.n = photos on the pages (3 or 50), s.k = how many shown (0..1), s.title
+    const w = 860, h = 560; ctx.beginPath(); rr(ctx, -w / 2 - 20, -h / 2 - 20, w + 40, h + 40, 18); fs(ctx, s.color || '#8b5a2b');
+    ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w / 2 - 6, h, 8); fs(ctx, '#fff8e6', 4); ctx.beginPath(); rr(ctx, 6, -h / 2, w / 2 - 6, h, 8); fs(ctx, '#fff8e6', 4);
+    const n = s.n || 3, shown = Math.round(n * (s.k !== undefined ? s.k : 1));
+    let cols, ph, pw; if (n <= 4) { cols = 1; pw = 260; ph = 170; } else { cols = 5; pw = 66; ph = 52; }
+    const cells = []; if (n <= 4) { cells.push([-215, -120], [-215, 110], [215, -120]); } else { for (let i = 0; i < n; i++) { const pg = i < 25 ? -1 : 1, j = i % 25; cells.push([pg * 215 + ((j % 5) - 2) * 78, -210 + Math.floor(j / 5) * 100]); } }
+    const r = rng(s.seed || 4);
+    for (let i = 0; i < shown && i < cells.length; i++) { const [x, y] = cells[i]; ctx.save(); ctx.translate(x, y); ctx.rotate(rad((r() - .5) * 8));
+      ctx.beginPath(); rr(ctx, -pw / 2 - 8, -ph / 2 - 8, pw + 16, ph + 16, 4); fs(ctx, '#fff', 3); ctx.fillStyle = ['#bfe3f7', '#ffe0c7', '#d7f0c8', '#f7d6e8'][i % 4]; ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+      const R = Math.min(pw, ph) * .22; circ(ctx, 0, R * .3, R, '#f6cfa8', n > 4 ? 2 : 3); ctx.restore(); }
+    if (s.title) otext(ctx, s.title, 0, -h / 2 - 60, 44, '#fff', { weight: 900 });
+  };
+  P.box = (ctx, s) => { // cardboard box with label, origin bottom centre
+    const w = s.w || 300, h = s.h || 220; ctx.save(); ctx.rotate(rad(s.rot || 0));
+    ctx.beginPath(); rr(ctx, -w / 2, -h, w, h, 6); fs(ctx, '#c9965a'); poly(ctx, [-w / 2, -h, -w / 2 - 30, -h - 60, -10, -h - 40, 0, -h], '#b98549', 4); poly(ctx, [w / 2, -h, w / 2 + 30, -h - 60, 10, -h - 40, 0, -h], '#b98549', 4);
+    line(ctx, [0, -h, 0, 0], 4, shade('#c9965a', -.2)); if (s.text) { ctx.beginPath(); rr(ctx, -w * .38, -h * .62, w * .76, h * .34, 6); fs(ctx, '#fff', 3); otext(ctx, s.text, 0, -h * .45, s.ts || 30, '#2b2b2b', { weight: 900, outline: 0 }); }
+    ctx.restore(); };
+  P.gavel = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot !== undefined ? s.rot : -30)); line(ctx, [0, 0, 0, -160], 16, '#8b5a2b'); ctx.beginPath(); rr(ctx, -80, -210, 160, 70, 16); fs(ctx, '#a8774a'); line(ctx, [-50, -210, -50, -140], 4); line(ctx, [50, -210, 50, -140], 4); ctx.restore(); };
+  P.stairs = (ctx, s, t) => { // birth-order podium: 3 steps, labels
+    const L = s.labels || ['AÎNÉ', 'CADET', 'PETIT DERNIER'];
+    [[-300, 360], [0, 240], [300, 120]].forEach(([x, h], i) => { ctx.beginPath(); rr(ctx, x - 140, -h, 280, h, 10); fs(ctx, ['#4fa3e0', '#58b368', '#ff8a2a'][i]); otext(ctx, L[i], x, -h / 2, i === 2 ? 30 : 38, '#fff', { weight: 900 }); });
+  };
 
   window.PROPS = P;
 })();

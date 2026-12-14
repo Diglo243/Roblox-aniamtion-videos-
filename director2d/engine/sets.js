@@ -289,6 +289,16 @@
     for (let x = X0 + 75, i = 0; x < X1; x += 150, i++) circ(ctx, x, -1470 + ((i % 2) ? 20 : 0), 16, ['#e8433b', '#ffd23f', '#4fa3e0'][i % 3], 4);
     if (o.tree !== false) { ctx.save(); ctx.translate(o.treeX !== undefined ? o.treeX : -700, FLOOR + 20); PROPS.xmasTree(ctx, {}, t); ctx.restore(); }
   } };
+  S.living = { back(ctx, o, t) { // salon familial
+    wall(ctx, o.wall || '#dff0e8', 'stripes', o.stripe || '#d2e9de'); wainscot(ctx, '#f6efe0', 220);
+    floor(ctx, '#c58b58', 'planks'); baseboard(ctx);
+    windowW(ctx, o.winX !== undefined ? o.winX : -700, -1150, 420, 440);
+    for (const [x, y, w, h, c] of [[200, -1250, 200, 150, '#ffd6a8'], [460, -1180, 150, 200, '#bfe3f7'], [700, -1270, 220, 160, '#f7d6e8']]) { ctx.save(); ctx.translate(x, y); PROPS.frame(ctx, { w, h, inner: c }); ctx.restore(); }
+    if (o.sofa !== false) { ctx.save(); ctx.translate(o.sofaX !== undefined ? o.sofaX : 600, FLOOR + 60); const c = o.sofaC || '#e8433b';
+      ctx.beginPath(); rr(ctx, -420, -420, 840, 260, 40); fs(ctx, shade(c, -.1)); ctx.beginPath(); rr(ctx, -470, -260, 940, 200, 30); fs(ctx, c);
+      ctx.beginPath(); rr(ctx, -500, -320, 110, 280, 40); fs(ctx, c); ctx.beginPath(); rr(ctx, 390, -320, 110, 280, 40); fs(ctx, c); ctx.restore(); }
+    ctx.save(); ctx.translate(-1250, FLOOR + 30); line(ctx, [0, 0, 0, -700], 10); poly(ctx, [-110, -700, 110, -700, 70, -880, -70, -880], '#ffd23f', 5); ctx.restore();
+  } };
   S.fridgeWall = S.kitchen;
 
   window.SETS = S; window.SETS_FLOOR = FLOOR;
