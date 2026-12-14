@@ -147,8 +147,10 @@ def build_timeline(proj, timing):
     sfx = []
     for sh in shots:
         for e in sh.get("sfx", []):
-            e = dict(e); e["t"] = sh["start"] + e.get("t", 0); sfx.append(e)
+            e = dict(e); e["t"] = sh["start"] + e.get("t", 0)
+            e["gain"] = e.get("gain", -22) + getattr(D, "SFX_GAIN", 0); sfx.append(e)
     tl["sfx"] = sfx
+    tl["sfx_duck"] = bool(getattr(D, "SFX_DUCK", False))
     return tl
 
 
@@ -250,7 +252,11 @@ def main():
         sfxmod.render_bed(tl.get("sfx", []), tl["duration"], bed, default_gain_db=-22)
         final = os.path.join(out, "final_tiktok_video.mp4")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(work, "video_noaudio.mp4"), "-i", vo, "-i", bed,
-                        "-filter_complex", "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[v];[2:a]volume=1.0[s];[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]",
+                        "-filter_complex", ("[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,asplit=2[v][vk];"
+                                            "[2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[s0];"
+                                            "[s0][vk]sidechaincompress=threshold=0.015:ratio=10:attack=5:release=300:makeup=1[s];"
+                                            "[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]") if tl.get("sfx_duck") else
+                        "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[v];[2:a]volume=1.0[s];[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final], check=True)
         dst = os.path.join(ROOT, "output", name); os.makedirs(dst, exist_ok=True)
         shutil.copy(final, os.path.join(dst, "final_tiktok_video.mp4"))

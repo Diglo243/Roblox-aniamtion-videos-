@@ -299,6 +299,46 @@
       ctx.beginPath(); rr(ctx, -500, -320, 110, 280, 40); fs(ctx, c); ctx.beginPath(); rr(ctx, 390, -320, 110, 280, 40); fs(ctx, c); ctx.restore(); }
     ctx.save(); ctx.translate(-1250, FLOOR + 30); line(ctx, [0, 0, 0, -700], 10); poly(ctx, [-110, -700, 110, -700, 70, -880, -70, -880], '#ffd23f', 5); ctx.restore();
   } };
+  function haussmann(ctx, x, w, h, col, night) { // Parisian building, base at FLOOR
+    ctx.beginPath(); rr(ctx, x - w / 2, FLOOR - h, w, h, 4); fs(ctx, col || '#efe2c6');
+    poly(ctx, [x - w / 2 - 10, FLOOR - h, x + w / 2 + 10, FLOOR - h, x + w / 2 - 30, FLOOR - h - 140, x - w / 2 + 30, FLOOR - h - 140], '#6f7f94', 5);
+    for (let fy = FLOOR - h + 80; fy < FLOOR - 220; fy += 190) { for (let fx = x - w / 2 + 70; fx < x + w / 2 - 40; fx += 130) { ctx.beginPath(); rr(ctx, fx - 32, fy, 64, 120, 6); fs(ctx, night ? '#ffe28a' : '#9fc6e0', 4); } line(ctx, [x - w / 2 + 20, fy + 124, x + w / 2 - 20, fy + 124], 7, '#2b2b30'); }
+    ctx.beginPath(); rr(ctx, x - w / 2, FLOOR - 200, w, 200, 0); fs(ctx, shade(col || '#efe2c6', -.08), 4);
+  }
+  S.paris = { back(ctx, o, t) { // street with Eiffel tower
+    const night = !!o.night; ctx.fillStyle = night ? '#1f2a55' : (o.sky || '#a8dcf7'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (!night) { ell(ctx, -900, -1900, 220, 60, '#fff', 0); ell(ctx, 700, -2100, 180, 50, '#fff', 0); } else { const r = rng(5); for (let i = 0; i < 60; i++) circ(ctx, X0 + r() * 3600, TOP + r() * 1500, 4, '#fff', 0); }
+    if (o.tower !== false) { ctx.save(); ctx.translate(o.towerX !== undefined ? o.towerX : 0, FLOOR - (o.towerY !== undefined ? o.towerY : 0)); PROPS.eiffel(ctx, { k: o.towerK || .55, lights: night, bg: night ? '#1f2a55' : '#a8dcf7' }, t); ctx.restore(); }
+    haussmann(ctx, -1350, 620, 1050, '#efe2c6', night); haussmann(ctx, 1350, 620, 1150, '#e8d8b8', night);
+    if (o.mid) { haussmann(ctx, -700, 520, 800, '#f3e8d2', night); haussmann(ctx, 700, 520, 880, '#efe2c6', night); }
+    ctx.fillStyle = '#9aa3ad'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); ctx.fillStyle = '#b8bfc7'; ctx.fillRect(X0, FLOOR, X1 - X0, 120); line(ctx, [X0, FLOOR, X1, FLOOR], 6); line(ctx, [X0, FLOOR + 120, X1, FLOOR + 120], 5);
+    for (const x of [-1000, 1000]) { line(ctx, [x, FLOOR + 60, x, FLOOR - 760], 14, '#2b3a33'); ell(ctx, x, FLOOR - 790, 50, 40, night ? '#ffe28a' : '#e8f0d0', 5); }
+  } };
+  S.gare = { back(ctx, o, t) { // train station hall
+    wall(ctx, '#e9dcc4'); ctx.beginPath(); ctx.moveTo(-1500, FLOOR - 300); ctx.lineTo(-1500, -1500); ctx.quadraticCurveTo(0, -2700, 1500, -1500); ctx.lineTo(1500, FLOOR - 300); ctx.closePath(); fs(ctx, '#bfe6fb', 8);
+    ctx.save(); ctx.clip(); ctx.strokeStyle = '#7d8a99'; ctx.lineWidth = 8; for (let x = -1500; x <= 1500; x += 250) { ctx.beginPath(); ctx.moveTo(x, FLOOR); ctx.lineTo(x, -2600); ctx.stroke(); } for (let y = -2400; y < FLOOR; y += 220) { ctx.beginPath(); ctx.moveTo(-1500, y); ctx.lineTo(1500, y); ctx.stroke(); } ctx.restore();
+    circ(ctx, 0, -1700, 150, '#fff', 8); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; line(ctx, [Math.sin(a) * 120, -1700 - Math.cos(a) * 120, Math.sin(a) * 135, -1700 - Math.cos(a) * 135], 6); } line(ctx, [0, -1700, 0, -1800], 9); line(ctx, [0, -1700, 70, -1700], 9);
+    ctx.beginPath(); rr(ctx, -500, -1440, 1000, 130, 14); fs(ctx, '#2a4fa8'); otext(ctx, o.sign || 'PARIS', 0, -1375, 80, '#fff', { weight: 900, outline: 0 });
+    floor(ctx, '#d8d2c6', 'tiles'); baseboard(ctx, '#9aa6c4');
+  } };
+  S.metro = { back(ctx, o, t) { // platform with white bevelled tiles
+    wall(ctx, '#f4f4f0', 'tiles', '#d8dde2'); ctx.beginPath(); ctx.moveTo(X0, -1700); ctx.quadraticCurveTo(0, -2500, X1, -1700); ctx.lineTo(X1, TOP); ctx.lineTo(X0, TOP); ctx.closePath(); fs(ctx, '#3a3f4a', 0);
+    ctx.beginPath(); rr(ctx, -360, -1500, 720, 140, 14); fs(ctx, '#2a4fa8'); otext(ctx, o.sign || 'MÉTRO', 0, -1430, 72, '#fff', { weight: 900, outline: 0 });
+    for (const x of [-1150, 1150]) { ctx.beginPath(); rr(ctx, x - 200, -1250, 400, 260, 8); fs(ctx, '#ffd23f'); otext(ctx, 'PUB', x, -1120, 60, '#e8433b', { weight: 900, outline: 0 }); }
+    floor(ctx, '#9aa3ad', 'planks', '#8a939d'); ctx.fillStyle = '#ffd23f'; ctx.fillRect(X0, FLOOR + 20, X1 - X0, 24);
+    if (o.clock) { ctx.beginPath(); rr(ctx, 520, -1500, 300, 110, 12); fs(ctx, '#1d2433'); otext(ctx, o.clock, 670, -1445, 52, '#ffb02e', { weight: 800, outline: 0 }); }
+  } };
+  S.wagon = { back(ctx, o, t) { // inside a metro car
+    wall(ctx, '#dfe4ea'); for (let i = -2; i <= 2; i++) { ctx.beginPath(); rr(ctx, i * 700 - 260, -1500, 520, 380, 40); fs(ctx, '#2b3340', 6); }
+    ctx.fillStyle = '#c9ced6'; ctx.fillRect(X0, -2100, X1 - X0, 120); for (const x of [-1050, -350, 350, 1050]) line(ctx, [x, -2000, x, FLOOR], 16, '#c9a227');
+    line(ctx, [X0, -1950, X1, -1950], 14, '#c9a227'); floor(ctx, '#7d8a99', 'planks'); baseboard(ctx, '#9aa6c4');
+  } };
+  S.studio = { back(ctx, o, t) { // tiny Parisian studio
+    wall(ctx, o.wall || '#f2e6d8', 'dots', '#ead9c4'); floor(ctx, '#b98a5a', 'planks'); baseboard(ctx);
+    ctx.save(); ctx.translate(o.winX !== undefined ? o.winX : 0, -1150); PROPS.cityWindow(ctx, {}); ctx.restore();
+    if (o.bed !== false) { ctx.save(); ctx.translate(-700, FLOOR + 40); ctx.beginPath(); rr(ctx, -380, -260, 760, 200, 20); fs(ctx, '#4fa3e0'); ctx.beginPath(); rr(ctx, -380, -300, 220, 90, 30); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -400, -400, 40, 400, 10); fs(ctx, '#8b5a2b'); ctx.restore(); }
+    ctx.save(); ctx.translate(750, FLOOR); ctx.beginPath(); rr(ctx, -260, -480, 520, 480, 10); fs(ctx, '#e9ecef'); ctx.beginPath(); rr(ctx, -260, -500, 520, 40, 6); fs(ctx, '#c9ced6'); circ(ctx, -120, -530, 40, '#55555c', 4); circ(ctx, 60, -530, 40, '#55555c', 4); ctx.restore();
+  } };
   S.fridgeWall = S.kitchen;
 
   window.SETS = S; window.SETS_FLOOR = FLOOR;

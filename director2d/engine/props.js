@@ -378,7 +378,7 @@
     ctx.beginPath(); rr(ctx, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 26); fs(ctx, s.screen || '#e8f4ff', 0);
     if (s.face) { circ(ctx, 0, -40, 70, 'rgba(0,0,0,0)', 6); ctx.beginPath(); ctx.arc(0, -40, 70, 0, Math.PI * 2); ctx.lineWidth = 6; ctx.strokeStyle = s.faceCol || '#e8433b'; ctx.stroke();
       circ(ctx, -24, -54, 7, s.faceCol || '#e8433b', 0); circ(ctx, 24, -54, 7, s.faceCol || '#e8433b', 0); line(ctx, [-26, -6, 0, -18, 26, -6], 6, s.faceCol || '#e8433b'); }
-    const L = String(s.text || '').split('\n'); L.forEach((l, i) => otext(ctx, l, 0, 80 + i * 40, s.ts || 30, s.tc || '#e8433b', { weight: 800, outline: 0 }));
+    const L = String(s.text || '').split('\n'); L.forEach((l, i) => otext(ctx, l, 0, (s.ty !== undefined ? s.ty : 80) + i * (s.ts ? s.ts * 1.2 : 40), s.ts || 30, s.tc || '#e8433b', { weight: 800, outline: 0 }));
     ctx.beginPath(); rr(ctx, -40, -h / 2 + 22, 80, 14, 7); fs(ctx, '#2b2b30', 0);
     ctx.restore(); };
   P.passport = (ctx, s) => { // closed passport or open page with name
@@ -565,6 +565,56 @@
     const L = s.labels || ['AÎNÉ', 'CADET', 'PETIT DERNIER'];
     [[-300, 360], [0, 240], [300, 120]].forEach(([x, h], i) => { ctx.beginPath(); rr(ctx, x - 140, -h, 280, h, 10); fs(ctx, ['#4fa3e0', '#58b368', '#ff8a2a'][i]); otext(ctx, L[i], x, -h / 2, i === 2 ? 30 : 38, '#fff', { weight: 900 }); });
   };
+
+  // ---------- "Paris" props ----------
+  P.eiffel = (ctx, s, t) => { // Eiffel tower, origin bottom centre, ~1500 tall at s=1
+    const c = s.color || '#8a6a4a', k = s.k || 1; ctx.save(); ctx.scale(k, k);
+    const L = (pts, w) => line(ctx, pts, w, c);
+    poly(ctx, [-420, 0, -300, 0, -120, -560, -60, -1100, -20, -1420, 20, -1420, 60, -1100, 120, -560, 300, 0, 420, 0, 210, -520, 90, -1100, 30, -1440, -30, -1440, -90, -1100, -210, -520], c, 6);
+    ctx.beginPath(); ctx.moveTo(-250, 0); ctx.quadraticCurveTo(0, -380, 250, 0); ctx.lineTo(170, 0); ctx.quadraticCurveTo(0, -260, -170, 0); ctx.closePath(); fs(ctx, s.bg || '#bfe6fb', 4);
+    ctx.beginPath(); rr(ctx, -270, -600, 540, 50, 8); fs(ctx, shade(c, -.15)); ctx.beginPath(); rr(ctx, -140, -1120, 280, 40, 8); fs(ctx, shade(c, -.15));
+    for (let y = -520; y > -1080; y -= 80) { const w = 210 - (y + 520) / -560 * 110; L([-w * .9, y, w * .9, y - 70], 4); L([w * .9, y, -w * .9, y - 70], 4); }
+    line(ctx, [0, -1440, 0, -1560], 10, c);
+    if (s.lights) { for (let i = 0; i < 14; i++) { const a = Math.sin(t * 9 + i * 2.3) > .4; if (a) circ(ctx, Math.sin(i * 7.1) * (60 + i * 14), -200 - i * 85, 9, '#fff6b0', 0); } }
+    ctx.restore(); };
+  P.suitcase = (ctx, s) => { // rolling suitcase, origin = handle grip
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); line(ctx, [-40, 0, -40, 160], 10, '#55555c'); line(ctx, [40, 0, 40, 160], 10, '#55555c'); line(ctx, [-50, 0, 50, 0], 14, '#33333a');
+    ctx.beginPath(); rr(ctx, -110, 150, 220, 300, 24); fs(ctx, s.color || '#4fa3e0'); for (const x of [-50, 0, 50]) line(ctx, [x, 170, x, 430], 4, shade(s.color || '#4fa3e0', -.25));
+    circ(ctx, -70, 465, 18, '#2b2b30', 3); circ(ctx, 70, 465, 18, '#2b2b30', 3); ctx.restore(); };
+  P.sandwich = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0));
+    ctx.beginPath(); ctx.ellipse(0, 0, 260, 80, 0, 0, Math.PI * 2); fs(ctx, '#e8b46a'); ctx.beginPath(); ctx.moveTo(-250, 0); for (let x = -250; x <= 250; x += 50) ctx.lineTo(x + 25, 30); ctx.lineTo(250, 0); ctx.lineWidth = 16; ctx.strokeStyle = '#58b368'; ctx.stroke();
+    ctx.beginPath(); rr(ctx, -230, 14, 460, 22, 10); fs(ctx, '#ff7a8a', 3); for (const x of [-180, -60, 60, 180]) line(ctx, [x - 30, -40, x + 30, -60], 5, '#c98a3a'); ctx.restore(); };
+  P.coffee = (ctx, s) => { // espresso cup, origin bottom centre
+    ctx.beginPath(); ctx.ellipse(0, 0, 170, 30, 0, 0, Math.PI * 2); fs(ctx, '#fff'); ctx.beginPath(); ctx.moveTo(-110, -200); ctx.lineTo(110, -200); ctx.quadraticCurveTo(110, -10, 0, -10); ctx.quadraticCurveTo(-110, -10, -110, -200); ctx.closePath(); fs(ctx, '#fff');
+    ctx.beginPath(); ctx.arc(130, -130, 46, -Math.PI / 2, Math.PI / 2); ctx.lineWidth = 18; ctx.strokeStyle = INK; ctx.stroke(); ell(ctx, 0, -200, 110, 22, '#6b3e26', 5);
+    for (const x of [-40, 30]) { ctx.beginPath(); ctx.moveTo(x, -240); ctx.quadraticCurveTo(x + 30, -290, x, -330); ctx.quadraticCurveTo(x - 30, -370, x, -410); ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.stroke(); } };
+  P.dossier = (ctx, s) => { // stack of documents, origin centre
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); const L = s.labels || ['FICHE DE PAIE', 'FICHE DE PAIE', 'FICHE DE PAIE', 'GARANT', 'DOSSIER'], n = s.n !== undefined ? s.n : L.length;
+    for (let i = 0; i < Math.min(n, L.length); i++) { ctx.save(); ctx.translate(((i * 37) % 5 - 2) * 14, -i * 46); ctx.rotate(rad(((i * 53) % 7 - 3) * 1.6));
+      ctx.beginPath(); rr(ctx, -200, -130, 400, 260, 8); fs(ctx, i === L.length - 1 ? '#f6d488' : '#fff', 5); otext(ctx, L[i], 0, -80, 30, '#2b2b2b', { weight: 800, outline: 0 });
+      for (let j = 0; j < 4; j++) line(ctx, [-150, -30 + j * 34, 150 - (j % 2) * 60, -30 + j * 34], 5, '#c9ced6'); ctx.restore(); }
+    ctx.restore(); };
+  P.crowd = (ctx, s, t) => { // queue / crowd of people, simple silhouettes; origin floor centre; s.n, s.w, s.rows
+    const n = s.n || 12, w = s.w || 1400, rows = s.rows || 2, r = rng(s.seed || 7), cols = ['#e8433b', '#4fa3e0', '#58b368', '#a77bd8', '#ffd23f', '#ff7a6b', '#3d4a73', '#8b5a2b'];
+    const skins = ['#f6cfa8', '#e0ad84', '#c58a5e', '#8d5a3b'], hair = ['#1d140e', '#6b3e26', '#d9a441', '#3b2a20', '#9a9a9a'];
+    for (let ro = rows - 1; ro >= 0; ro--) for (let i = 0; i < Math.ceil(n / rows); i++) {
+      const x = -w / 2 + (i + .5 + (ro % 2) * .5) * w / Math.ceil(n / rows) + (r() - .5) * 40, y = -ro * 70, h = 330 + r() * 80, bob = Math.sin(t * 5 + i + ro) * 4;
+      ctx.save(); ctx.translate(x, y + bob); ctx.beginPath(); rr(ctx, -70, -h, 140, h, [50, 50, 10, 10]); fs(ctx, cols[Math.floor(r() * cols.length)]);
+      circ(ctx, 0, -h - 60, 62, skins[Math.floor(r() * skins.length)]); ctx.beginPath(); ctx.arc(0, -h - 70, 62, Math.PI * 1.05, Math.PI * 1.95); ctx.lineTo(0, -h - 90); ctx.closePath(); fs(ctx, hair[Math.floor(r() * hair.length)], 0);
+      ctx.beginPath(); ctx.arc(0, -h - 60, 62, 0, Math.PI * 2); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+      if (s.phones && r() < .5) { ctx.beginPath(); rr(ctx, 20, -h - 120, 44, 76, 8); fs(ctx, '#2b2b30', 4); }
+      circ(ctx, -20, -h - 56, 6, INK, 0); circ(ctx, 20, -h - 56, 6, INK, 0); ctx.restore(); }
+  };
+  P.metroTrain = (ctx, s, t) => { // side view, origin bottom centre (2200 wide)
+    const c = s.color || '#e9ecef'; ctx.beginPath(); rr(ctx, -1100, -560, 2200, 520, 60); fs(ctx, c); ctx.fillStyle = s.stripe || '#2a4fa8'; ctx.fillRect(-1096, -230, 2192, 60);
+    for (let i = 0; i < 4; i++) { const x = -900 + i * 600; ctx.beginPath(); rr(ctx, x - 90, -500, 180, 400, 10); fs(ctx, '#9aa3ad', 5); line(ctx, [x, -500, x, -100], 4);
+      ctx.beginPath(); rr(ctx, x + 130, -480, 300, 170, 14); fs(ctx, s.full ? '#d9a07a' : '#bfe6fb', 4);
+      if (s.full) { ctx.save(); ctx.beginPath(); rr(ctx, x + 130, -480, 300, 170, 14); ctx.clip(); for (let j = 0; j < 5; j++) circ(ctx, x + 150 + j * 62, -380 + (j % 2) * 20, 44, ['#f6cfa8', '#c58a5e', '#e0ad84'][j % 3], 4); ctx.restore(); } }
+    for (const x of [-800, -500, 500, 800]) circ(ctx, x, -30, 46, '#2b2b30', 4);
+    otext(ctx, s.line || 'M', -1020, -470, 46, '#fff', { weight: 900, outline: 6, ocol: '#2a4fa8' }); };
+  P.cityWindow = (ctx, s) => { ctx.beginPath(); rr(ctx, -150, -190, 300, 380, 8); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -130, -170, 260, 340, 4); fs(ctx, '#b0573a', 4);
+    ctx.strokeStyle = '#8f432c'; ctx.lineWidth = 4; for (let y = -150, r = 0; y < 170; y += 40, r++) { ctx.beginPath(); ctx.moveTo(-130, y); ctx.lineTo(130, y); ctx.stroke(); for (let x = -130 + (r % 2) * 40; x < 130; x += 80) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 40); ctx.stroke(); } }
+    line(ctx, [0, -170, 0, 170], 10, '#fff'); line(ctx, [-130, 0, 130, 0], 10, '#fff'); };
 
   window.PROPS = P;
 })();
