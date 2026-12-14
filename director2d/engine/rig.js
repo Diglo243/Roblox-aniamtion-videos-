@@ -507,6 +507,10 @@
     } else if (hat.type === 'beret') {
       ctx.beginPath(); ctx.ellipse(lx - 10, -ry + 14, rx + 30, 46, -.12, 0, Math.PI * 2); fs(ctx, hat.color);
       circ(ctx, lx - 10, -ry - 32, 9, hat.color);
+    } else if (hat.type === 'santa') {
+      ctx.beginPath(); ctx.moveTo(-rx + 6 + lx, -ry + 50); ctx.quadraticCurveTo(lx - 10, -ry - 120, rx + 60 + lx, -ry - 20); ctx.lineTo(rx - 6 + lx, -ry + 50); ctx.closePath(); fs(ctx, hat.color || '#e8433b');
+      circ(ctx, rx + 64 + lx, -ry - 18, 26, '#fff');
+      ctx.beginPath(); rr(ctx, -rx - 10 + lx, -ry + 26, rx * 2 + 20, 42, 20); fs(ctx, '#fff');
     } else if (hat.type === 'chef') {
       ctx.beginPath(); rr(ctx, -rx + 20 + lx, -ry - 40, rx * 2 - 40, 80, 10); fs(ctx, '#fff');
       for (const dx of [-60, 0, 60]) circ(ctx, dx + lx, -ry - 60, 46, '#fff');

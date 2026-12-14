@@ -458,5 +458,38 @@
     poly(ctx, [-40, -R - 70, 40, -R - 70, 0, -R + 10], '#e8433b', 6);
   };
 
+
+  // ---------- "décembre" props ----------
+  P.xmasTree = (ctx, s, t) => { // origin bottom centre
+    ctx.beginPath(); rr(ctx, -40, -90, 80, 90, 6); fs(ctx, '#8b5a2b');
+    ctx.beginPath(); rr(ctx, -110, -60, 220, 60, 10); fs(ctx, '#e8433b');
+    for (let i = 0; i < 3; i++) { const y = -90 - i * 200, w = 360 - i * 90; poly(ctx, [-w, y, w, y, 0, y - 300], i % 2 ? '#4fae5a' : '#3e9c4c', 6); }
+    const cols = ['#ffd23f', '#e8433b', '#4fa3e0', '#ffffff', '#a77bd8'], r = rng(7);
+    for (let i = 0; i < 16; i++) { const lvl = i % 3, y = -130 - lvl * 200 - r() * 120, w = (360 - lvl * 90) * (1 - ((-y - 90 - lvl * 200) / 300)) * .85; const x = (r() * 2 - 1) * w; const on = .6 + .4 * Math.sin(t * 4 + i); ctx.globalAlpha = on; circ(ctx, x, y, 18, cols[i % 5], 4); ctx.globalAlpha = 1; }
+    poly(ctx, [0, -800, 22, -760, 66, -760, 30, -732, 44, -688, 0, -714, -44, -688, -30, -732, -66, -760, -22, -760], '#ffd23f', 5);
+  };
+  P.toy = (ctx, s) => { // little robot toy, origin bottom centre
+    ctx.save(); ctx.scale(s.k || 1, s.k || 1);
+    ctx.beginPath(); rr(ctx, -60, -150, 120, 110, 16); fs(ctx, s.color || '#4fa3e0'); ctx.beginPath(); rr(ctx, -50, -250, 100, 90, 18); fs(ctx, '#c9ced6');
+    circ(ctx, -20, -208, 12, '#ffd23f', 4); circ(ctx, 20, -208, 12, '#ffd23f', 4); line(ctx, [0, -250, 0, -280], 5); circ(ctx, 0, -286, 10, '#e8433b', 4);
+    ctx.beginPath(); rr(ctx, -50, -40, 36, 40, 8); fs(ctx, '#55555c'); ctx.beginPath(); rr(ctx, 14, -40, 36, 40, 8); fs(ctx, '#55555c'); ctx.restore(); };
+  P.giftTag = (ctx, s) => { // big gift with a hanging label, origin bottom centre
+    P.gift(ctx, { w: s.w || 260, color: s.color || '#58b368', ribbon: s.ribbon || '#e8433b' });
+    const w = s.w || 260; line(ctx, [20, -w * .95, 120, -w * .6], 4);
+    ctx.save(); ctx.translate(120 + (s.lx || 0), -w * .6 + (s.ly || 0)); ctx.rotate(rad(-8));
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(40, -40); ctx.lineTo(420, -40); ctx.lineTo(420, 120); ctx.lineTo(40, 120); ctx.lineTo(0, 80); ctx.closePath(); fs(ctx, '#fff8e6');
+    const L = String(s.text || '').split('\n'); L.forEach((l, i) => otext(ctx, l, 230, 0 + i * 48, s.ts || 36, '#e8433b', { weight: 800, outline: 0 }));
+    ctx.restore(); };
+  P.chocoBox = (ctx, s) => { ctx.beginPath(); rr(ctx, -150, -90, 300, 90, 10); fs(ctx, '#7a3b2e'); ctx.beginPath(); rr(ctx, -130, -76, 260, 62, 6); fs(ctx, '#ffd23f', 4);
+    for (let i = 0; i < 4; i++) circ(ctx, -96 + i * 64, -45, 20, '#5a3825', 3); otext(ctx, s.text || '', 0, -120, 30, '#7a3b2e', { weight: 800, outline: 0 }); };
+  P.envelope = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -120, -80, 240, 160, 10); fs(ctx, s.color || '#fff'); line(ctx, [-120, -80, 0, 10, 120, -80], 4); circ(ctx, 0, 10, 18, '#e8433b', 3); ctx.restore(); };
+  P.barChart = (ctx, s, t) => { // months Jan..Dec, bar heights s.vals (0..1), grow with s.k
+    const v = s.vals || [1, .92, .84, .76, .68, .6, .52, .46, .4, .34, .28, .22], L = 'JFMAMJJASOND', bw = 62, H = s.h || 520, k = s.k !== undefined ? s.k : 1;
+    line(ctx, [-6 * bw - 20, 0, 6 * bw + 20, 0], 6, '#fff');
+    v.forEach((x, i) => { const h = H * x * clamp(k * 1.4 - i * .03, 0, 1), cx = -6 * bw + i * bw + bw / 2; if (h > 0) { ctx.beginPath(); rr(ctx, cx - bw * .38, -h, bw * .76, h, 8); fs(ctx, i === (s.hl !== undefined ? s.hl : 11) ? '#e8433b' : (s.color || '#58b368'), 4); }
+      otext(ctx, L[i], cx, 36, 30, '#fff', { weight: 800, outline: 0 }); });
+  };
+  P.stopwatch = (ctx, s) => { circ(ctx, 0, 0, 90, '#fff', 6); ctx.beginPath(); rr(ctx, -16, -130, 32, 40, 6); fs(ctx, '#55555c'); const a = (s.a || 0) * Math.PI * 2; line(ctx, [0, 0, Math.sin(a) * 66, -Math.cos(a) * 66], 7, '#e8433b'); circ(ctx, 0, 0, 10, INK, 0); };
+
   window.PROPS = P;
 })();

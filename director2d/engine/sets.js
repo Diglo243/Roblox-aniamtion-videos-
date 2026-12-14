@@ -273,6 +273,22 @@
     // bed
     ctx.save(); ctx.translate(o.bedX || 0, FLOOR + 60); ctx.beginPath(); rr(ctx, -520, -330, 60, 330, 10); fs(ctx, '#c9ced6'); ctx.beginPath(); rr(ctx, -500, -170, 1000, 110, 18); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -520, -70, 1040, 40, 10); fs(ctx, '#9aa6c4'); ell(ctx, -360, -180, 120, 44, '#fff'); ctx.restore();
   } };
+
+  // ---------------- Christmas living room ----------------
+  S.xmas = { back(ctx, o, t) {
+    wall(ctx, o.wall || '#f7e0d0', 'stripes', '#f2d2bf'); wainscot(ctx, '#c9634a', 240);
+    floor(ctx, '#b97a48', 'planks'); baseboard(ctx);
+    windowW(ctx, -900, -1150, 380, 440, '#9fb7e8');
+    // fireplace
+    ctx.save(); ctx.translate(o.fireX !== undefined ? o.fireX : 700, FLOOR); ctx.beginPath(); rr(ctx, -360, -560, 720, 560, 10); fs(ctx, '#d9d2c7'); ctx.beginPath(); rr(ctx, -400, -600, 800, 60, 10); fs(ctx, '#a8774a');
+    ctx.beginPath(); rr(ctx, -220, -380, 440, 380, [140, 140, 0, 0]); fs(ctx, '#2b2b30'); for (let i = 0; i < 3; i++) { const f = 1 + Math.sin(t * 10 + i) * .1; ell(ctx, -80 + i * 80, -70 - 40 * f, 44, 80 * f, i % 2 ? '#ffd23f' : '#ff9a3c', 3); }
+    for (const x of [-260, 0, 260]) { ctx.beginPath(); rr(ctx, x - 50, -560, 100, 150, [0, 0, 30, 30]); fs(ctx, '#e8433b'); ctx.beginPath(); rr(ctx, x - 56, -580, 112, 40, 10); fs(ctx, '#fff'); }
+    ctx.restore();
+    // garland
+    ctx.beginPath(); ctx.moveTo(X0, -1500); for (let x = X0; x < X1; x += 300) ctx.quadraticCurveTo(x + 150, -1400, x + 300, -1500); ctx.lineWidth = 22; ctx.strokeStyle = '#3e9c4c'; ctx.stroke();
+    for (let x = X0 + 75, i = 0; x < X1; x += 150, i++) circ(ctx, x, -1470 + ((i % 2) ? 20 : 0), 16, ['#e8433b', '#ffd23f', '#4fa3e0'][i % 3], 4);
+    if (o.tree !== false) { ctx.save(); ctx.translate(o.treeX !== undefined ? o.treeX : -700, FLOOR + 20); PROPS.xmasTree(ctx, {}, t); ctx.restore(); }
+  } };
   S.fridgeWall = S.kitchen;
 
   window.SETS = S; window.SETS_FLOOR = FLOOR;

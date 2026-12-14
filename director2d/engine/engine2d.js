@@ -190,6 +190,9 @@
         else if (f.kind === 'notes') { g.rotate(-rot); g.globalAlpha = .9; circ(g, -10, 24, 14, '#fff', 4); line(g, [3, 24, 3, -26, 24, -18], 6, '#fff'); }
         else { g.rotate(-rot); g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-40, -6, -20, -36, 0, -14); g.bezierCurveTo(20, -36, 40, -6, 0, 22); fs(g, '#ff5d7a', 4); }
         g.restore(); } }
+    else if (f.kind === 'snow') { const r = rng(f.seed || 11); const n = f.n || 60; g.save(); g.globalAlpha = f.alpha || .9;
+      for (let i = 0; i < n; i++) { const x0 = r() * W, sp = 80 + r() * 120, sz = 6 + r() * 10, y = ((r() * H + t * sp) % (H + 40)) - 20, x = x0 + Math.sin(t * 1.3 + i) * 30;
+        g.beginPath(); g.arc(x, y, sz, 0, 7); g.fillStyle = '#fff'; g.fill(); } g.restore(); }
     else if (f.kind === 'bokeh') { const r = rng(9); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 22; i++) { const x = r() * W, y = r() * H * .6, rr2 = 30 + r() * 60; g.fillStyle = ['rgba(255,210,90,.18)', 'rgba(255,120,140,.15)', 'rgba(120,200,255,.15)'][i % 3]; g.beginPath(); g.arc(x + Math.sin(t + i) * 10, y, rr2, 0, 7); g.fill(); } g.restore(); }
     else if (f.kind === 'card') { // full-screen colored card behind UI (used for graphic beats)
       g.fillStyle = f.color || '#2a3a6e'; g.globalAlpha = clamp(age / .15, 0, 1); g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
