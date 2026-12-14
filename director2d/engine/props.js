@@ -491,5 +491,28 @@
   };
   P.stopwatch = (ctx, s) => { circ(ctx, 0, 0, 90, '#fff', 6); ctx.beginPath(); rr(ctx, -16, -130, 32, 40, 6); fs(ctx, '#55555c'); const a = (s.a || 0) * Math.PI * 2; line(ctx, [0, 0, Math.sin(a) * 66, -Math.cos(a) * 66], 7, '#e8433b'); circ(ctx, 0, 0, 10, INK, 0); };
 
+
+  // ---------- "roux" props ----------
+  P.paintPot = (ctx, s) => { ctx.beginPath(); rr(ctx, -80, -150, 160, 150, 12); fs(ctx, '#c9ced6'); ell(ctx, 0, -150, 80, 20, s.color || '#ff7a2a');
+    ctx.beginPath(); ctx.moveTo(-60, -150); ctx.quadraticCurveTo(-70, -90, -50, -70); ctx.quadraticCurveTo(-36, -100, -30, -150); ctx.closePath(); fs(ctx, s.color || '#ff7a2a', 4);
+    line(ctx, [60, -160, 130, -300], 12, '#c68b59'); ctx.beginPath(); rr(ctx, 110, -340, 50, 60, 8); fs(ctx, s.color || '#ff7a2a'); };
+  P.carrot = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); poly(ctx, [-60, -200, 60, -200, 0, 200], '#ff8a2a', 6);
+    for (const y of [-120, -40, 40]) line(ctx, [-30 + (y + 200) / 400 * 25, y, -6, y + 6], 4);
+    for (const a of [-.4, 0, .4]) { ctx.save(); ctx.translate(0, -200); ctx.rotate(a); ell(ctx, 0, -60, 22, 60, '#58b368', 4); ctx.restore(); } ctx.restore(); };
+  P.sun = (ctx, s, t) => { const R = s.r || 150; ctx.save(); ctx.rotate(t * .4); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); poly(ctx, [-24, -R - 20, 24, -R - 20, 0, -R - 90], '#ffb52e', 5); } ctx.restore();
+    circ(ctx, 0, 0, R, '#ffd23f', 6); if (s.face !== false) { circ(ctx, -R * .3, -R * .15, R * .08, INK, 0); circ(ctx, R * .3, -R * .15, R * .08, INK, 0); ctx.beginPath(); ctx.arc(0, R * .12, R * .3, .2, Math.PI - .2); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); } };
+  P.tree = (ctx, s) => { ctx.beginPath(); rr(ctx, -50, -500, 100, 500, 14); fs(ctx, '#8b5a2b'); for (const [x, y, r] of [[-180, -620, 200], [180, -620, 200], [0, -800, 240], [-60, -560, 180], [90, -540, 170]]) circ(ctx, x, y, r, '#58b368', 6);
+    ctx.globalAlpha = .18; ell(ctx, 0, 10, 420, 60, '#000', 0); ctx.globalAlpha = 1; };
+  P.sunscreen = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -50, -180, 100, 180, 20); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -50, -110, 100, 60, 0); fs(ctx, '#ff8a2a', 0); line(ctx, [-50, -110, 50, -110], 4); line(ctx, [-50, -50, 50, -50], 4);
+    otext(ctx, s.text || 'SPF 50', 0, -80, 24, '#fff', { weight: 800, outline: 0 }); ctx.beginPath(); rr(ctx, -30, -220, 60, 44, 10); fs(ctx, '#4fa3e0'); ctx.restore(); };
+  P.tomato = (ctx, s) => { circ(ctx, 0, 0, s.r || 130, '#e8433b'); ell(ctx, -40, -50, 26, 16, 'rgba(255,255,255,.55)', 0);
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; poly(ctx, [0, -(s.r || 130) + 6, Math.cos(a) * 60, -(s.r || 130) + 6 + Math.sin(a) * 30 + 20, Math.cos(a + .3) * 20, -(s.r || 130) + 20], '#58b368', 4); } };
+  P.dna = (ctx, s, t) => { const H = s.h || 900, ph = t * 2; for (let y = -H / 2; y <= H / 2; y += 50) { const a = y / 110 + ph, x1 = Math.sin(a) * 150, x2 = -x1, z = Math.cos(a);
+      line(ctx, [x1, y, x2, y], 6, z > 0 ? '#ffd23f' : '#c9a227'); circ(ctx, x1, y, 22, z > 0 ? '#ff8a2a' : '#c46a22', 4); circ(ctx, x2, y, 22, z > 0 ? '#4fa3e0' : '#2f6fa8', 4); }
+    if (s.hl !== undefined) { const y = s.hl; ctx.beginPath(); rr(ctx, -210, y - 40, 420, 80, 20); ctx.lineWidth = 8; ctx.strokeStyle = '#e8433b'; ctx.stroke(); } };
+  P.dyeBox = (ctx, s) => { ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -110, -300, 220, 300, 14); fs(ctx, '#ff8a2a');
+    circ(ctx, 0, -190, 70, '#f6cfa8', 5); ctx.beginPath(); ctx.ellipse(0, -215, 80, 50, 0, Math.PI, 0); fs(ctx, '#c4561f', 5);
+    ctx.beginPath(); rr(ctx, -96, -96, 192, 80, 10); fs(ctx, '#fff', 4); otext(ctx, 'TEINTURE', 0, -74, 26, '#c4561f', { weight: 800, outline: 0 }); otext(ctx, 'ROUSSE', 0, -42, 30, '#c4561f', { weight: 900, outline: 0 }); ctx.restore(); };
+
   window.PROPS = P;
 })();

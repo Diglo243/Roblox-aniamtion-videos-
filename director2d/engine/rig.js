@@ -244,6 +244,9 @@
     ell(ctx, -78 + lx * .8, 52 + ly, 24 + (ex.blush || 0) * 4, 13, '#f39a9a', 0);
     ell(ctx, 78 + lx * .8, 52 + ly, 24 + (ex.blush || 0) * 4, 13, '#f39a9a', 0);
     ctx.globalAlpha = 1;
+    if (ap.burn) { ctx.globalAlpha = .45 * ap.burn; ell(ctx, 0, 10, HEAD.rx - 6, HEAD.ry - 10, '#ff4a3a', 0); ctx.globalAlpha = 1; }
+    if (ap.freckles) { ctx.fillStyle = ap.freckles === true ? '#c9774a' : ap.freckles; const fr = [[-64, 34], [-84, 44], [-70, 52], [-96, 30], [-56, 48], [64, 34], [84, 44], [70, 52], [96, 30], [56, 48], [-16, 30], [16, 30]];
+      for (const [fx, fy] of fr) { ctx.beginPath(); ctx.arc(fx + lx * .8, fy + ly, 4.2, 0, 7); ctx.fill(); } }
     if (ex.red) { ctx.globalAlpha = .25; ell(ctx, 0, -30, 110, 60, '#e23b3b', 0); ctx.globalAlpha = 1; }
     // stubble / beard
     if (ap.beard === 'stubble') {
