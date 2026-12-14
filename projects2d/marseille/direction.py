@@ -170,9 +170,21 @@ PHONE = dict(name="phone", s=.4, dy=-10)
 HOT = dict(kind="tint", color="rgba(255,150,40,.16)", t0=0)
 
 
-def car_seat(x=0, y=60, s=1.15, track=(), color="#ffd23f", flip=False):
-    """hero sitting in an open car (faces screen right)"""
-    return [A("toi_ete", x, y, s, sit=1, z=10, track=track), P("carOpen", x - 40, y + 140, 1.25, z=30, color=color, flip=flip)]
+def drive(id, x=0, ground=300, color="#ffd23f", track=(), z=30, keys=None, ap=None):
+    """a character seated INSIDE a side-view car: back layer, driver, front layer (door hides the legs)"""
+    kw = dict(keys=keys) if keys else {}
+    a = A(id, x, ground - 215, 1.15, sit=1, z=z, track=track)
+    if ap: a["ap"] = ap
+    return [P("carSide", x, ground, 1.0, z=z - 1, color=color, layer="back", **kw), a,
+            P("carSide", x, ground, 1.0, z=z + 1, color=color, layer="front", **kw)]
+
+
+def car_seat(x=0, y=None, track=(), color="#ffd23f", **kw):
+    return drive("toi_ete", x, 300, color, track, **kw)
+
+
+def CARCAM(x=0, z=1.05, amt=1.05):
+    return [dict(t=0, x=x, y=-520, z=z), dict(t="@end", x=x, y=-520, z=round(z * amt, 3))]
 
 
 def direction():
@@ -190,8 +202,8 @@ def direction():
     # 1 T'as 20 ans et tu viens de débarquer à Marseille.
     S.append([
         dict(set=PORT,
-             cam=[dict(t=0, x=-200, y=-700, z=.78), dict(t="@end", x=0, y=-700, z=.86)],
-             items=[A("toi_ete", -1000, 60, 1.15, holdR=dict(name="suitcase", s=.6), track=[dict(t=0, expr="joy"), dict(t=0, to=-60, dur=1.6, gait="walk"), dict(t="@débarquer", act="wave", side="L")])],
+             cam=[dict(t=0, x=-150, y=-500, z=1.0), dict(t="@end", x=0, y=-500, z=1.08)],
+             items=[A("toi_ete", -900, 60, 1.15, holdR=dict(name="suitcase", s=.6), track=[dict(t=0, expr="joy"), dict(t=0, to=-20, dur=1.6, gait="walk"), dict(t="@débarquer", act="wave", side="L")])],
              ui=[tag("20 ANS", t0="@ans", y=230, size=100, tilt=-3)], sfx=[sfx("steps", 0, -26), sfx("pop", "@ans")]),
     ])
 
@@ -229,9 +241,13 @@ def direction():
     # 5 Sauf que ton premier appartement est au quatrième étage sans ascenseur.
     S.append([
         dict(set=ROAD,
-             cam=[dict(t=0, x=0, y=-700, z=.7), dict(t="@étage", x=0, y=-1200, z=.6, ease="inout")],
-             items=[A("toi_ete", 0, 60, 1.15, holdR=dict(name="suitcase", s=.6), track=[dict(t=0, expr="happy"), dict(t="@quatrième", expr="shock", lookY=-.8)])],
-             ui=[tag("4e ÉTAGE", t0="@quatrième", y=230, size=110, tilt=-3), UI("arrow", t0="@quatrième", x=760, y=420, dir=-60, len=150)],
+             cam=push("full", 150, 60, 1.15, amt=1.06, zk=1.0),
+             items=[A("toi_ete", 150, 60, 1.15, holdR=dict(name="suitcase", s=.6), track=[dict(t=0, expr="happy"), dict(t="@premier", expr="worried", lookY=-.9), dict(t="@appartement", act="pointUp", side="L")])],
+             sfx=[sfx("pop", "@appartement")]),
+        dict(cut="quatrième", set=ROAD, dof=0,
+             cam=static(-400, -760, .66, 1.0),
+             ui=[UI("circle", t0="@quatrième+.1", x=593, y=758, rx=52, ry=62), UI("arrow", t0="@quatrième", x=655, y=758, dir=180, len=200),
+                 tag("4e ÉTAGE", t0="@quatrième", y=330, size=110, tilt=-3)],
              sfx=[sfx("pop", "@quatrième")]),
         dict(cut="sans", set=PLAIN("#ffe0c7", "#ffcfa6"), dof=0,
              cam=push("med", 0, 60, 1.15, amt=1.1),
@@ -274,16 +290,16 @@ def direction():
     # 9 Le lendemain, tu dois aller travailler.
     S.append([
         dict(set=ROAD,
-             cam=push("full", 0, 60, 1.15, amt=1.05, zk=.8),
-             items=[A("toi_ete", -600, 60, 1.15, track=[dict(t=0, expr="sleepy"), dict(t=0, to=0, dur=1.0, gait="walk")])],
+             cam=push("full", 0, 60, 1.15, amt=1.05, zk=1.0),
+             items=[A("toi_ete", -500, 60, 1.15, track=[dict(t=0, expr="sleepy"), dict(t=0, to=0, dur=1.0, gait="walk")])],
              ui=[tag("LE LENDEMAIN", t0=.05, y=230, size=86, tilt=-3)], sfx=[sfx("pop", .05)]),
     ])
 
     # 10 Tu prends ta voiture.
     S.append([
         dict(set=ROAD,
-             cam=push("full", 0, 200, 1.15, amt=1.06, zk=.9),
-             items=car_seat(0, 200, track=[dict(t=0, expr="happy"), dict(t=0, act="hands", rx=60, ry=-300, lx=140, ly=-300)]),
+             cam=CARCAM(0, 1.0),
+             items=car_seat(0, track=[dict(t=0, expr="happy"), dict(t=0, act="hands", rx=140, ry=-330, lx=220, ly=-330)]),
              sfx=[sfx("engine", 0, -24)]),
     ])
 
@@ -297,64 +313,72 @@ def direction():
     ])
 
     TRAFFIC = [P("car", -900, 260, 1.0, z=20, k=1.2, color="#4fa3e0"), P("car", 900, 260, 1.0, z=20, k=1.2, color="#58b368")]
+    TRAFFIC = drive("t4", -1350, color="#4fa3e0", track=[dict(t=0, expr="annoyed")]) + drive("collegue2", 1350, color="#58b368", track=[dict(t=0, expr="sleepy")])
+    HERO_DRIVE = lambda tr: car_seat(0, track=tr)
     # 12 Tu restes bloqué dans les embouteillages.
     S.append([
         dict(set=ROAD,
-             cam=[dict(t=0, x=0, y=-500, z=.72), dict(t="@end", x=0, y=-500, z=.64)],
-             items=TRAFFIC + [P("car", -1700, 260, 1.0, z=20, k=1.2, color="#a77bd8"), P("car", 1700, 260, 1.0, z=20, k=1.2, color="#ff7a6b")] +
-                   car_seat(0, 200, track=[dict(t=0, expr="annoyed"), dict(t="@bloqué", sym="sweat")]),
+             cam=[dict(t=0, x=0, y=-520, z=.8), dict(t="@end", x=0, y=-520, z=.72)],
+             items=TRAFFIC + drive("t1", -2700, color="#a77bd8") + drive("t5", 2700, color="#ff7a6b") +
+                   HERO_DRIVE([dict(t=0, expr="annoyed"), dict(t="@bloqué", sym="sweat"), dict(t="@embouteillages", act="facepalm", side="R")]),
              ui=[tag("EMBOUTEILLAGES", t0="@embouteillages", y=230, size=80, tilt=-3)], sfx=[sfx("pop", "@embouteillages")]),
     ])
 
     # 13 Un scooter te dépasse par la droite.
     S.append([
         dict(set=ROAD,
-             cam=push("full", 0, 200, 1.15, amt=1.04, zk=.75),
-             items=TRAFFIC + car_seat(0, 200, track=[dict(t=0, expr="annoyed"), dict(t="@dépasse", expr="shock", look=.8)]) +
-                   [P("scooter", 0, 520, .8, z=60, lines=True, keys=[dict(t=0, x=-1600), dict(t="@droite.end", x=1700, ease="linear")])],
+             cam=CARCAM(0, .95),
+             items=TRAFFIC + HERO_DRIVE([dict(t=0, expr="annoyed"), dict(t="@dépasse", expr="shock", look=.8)]) +
+                   [P("scooter", -1700, 560, 1.0, z=62, rider=False, lines=True, keys=[dict(t=.1, x=-1700), dict(t=1.4, x=1800, ease="linear")]),
+                    A("t2", -1700, 470, 1.15, z=61, sit=1, ap=dict(hat=dict(type="cap", color="#ffd23f")), track=[dict(t=0, expr="smug"), dict(t=.1, to=1800, dur=1.3, gait="slide", ease="linear")])],
              ui=[tag("PAR LA DROITE", t0="@droite", y=230, size=84, tilt=-3)], sfx=[sfx("whoosh", "@scooter", -18), sfx("engine", "@scooter", -26)]),
     ])
 
     # 14 Un autre klaxonne derrière toi.
     S.append([
         dict(set=ROAD,
-             cam=push("full", -300, 200, 1.15, amt=1.06, zk=.75), shake=[dict(t="@klaxonne", amt=8, dur=.4)],
-             items=[P("car", -820, 260, 1.0, z=20, k=1.2, color="#4fa3e0")] + car_seat(0, 200, track=[dict(t=0, expr="annoyed"), dict(t="@klaxonne", expr="angry", look=-.8, sym="anger")]),
-             ui=[UI("sym", sym="!", t0="@klaxonne", x=170, y=620), tag("TUUUUT !", t0="@klaxonne", x=330, y=360, size=96, tilt=-6)],
+             cam=CARCAM(-500, .85), shake=[dict(t="@klaxonne", amt=8, dur=.4)],
+             items=drive("t4", -1350, color="#4fa3e0", track=[dict(t=0, expr="angry"), dict(t="@klaxonne", act="slam")]) +
+                   HERO_DRIVE([dict(t=0, expr="annoyed"), dict(t="@klaxonne", expr="angry", look=-.8, sym="anger")]),
+             ui=[tag("TUUUUT !", t0="@klaxonne", x=300, y=360, size=96, tilt=-6)],
              sfx=[sfx("alarm", "@klaxonne", -24)]),
     ])
 
     # 15 Et quelqu'un vient de se garer en double file devant ton pare-brise.
+    PK = [dict(t=0, x=2400), dict(t="@garer", x=2400), dict(t="@double", x=1380, ease="out")]
     S.append([
         dict(set=ROAD,
-             cam=push("full", 300, 200, 1.15, amt=1.04, zk=.72),
-             items=car_seat(0, 200, track=[dict(t=0, expr="neutral", look=.6), dict(t="@garer", expr="shock"), dict(t="@pare", expr="furious", sym="anger")]) +
-                   [P("car", 0, 260, 1.0, z=40, k=1.2, color="#e8433b", keys=[dict(t=0, x=1900), dict(t="@garer", x=1900), dict(t="@double", x=720, ease="out")])],
+             cam=CARCAM(550, .8),
+             items=HERO_DRIVE([dict(t=0, expr="neutral", look=.6), dict(t="@garer", expr="shock"), dict(t="@pare", expr="furious", sym="anger")]) +
+                   [P("carSide", 2400, 300, 1.0, z=40, color="#e8433b", layer="back", keys=PK),
+                    A("t5", 2400, 85, 1.15, z=41, sit=1, track=[dict(t=0, expr="smug"), dict(t="@garer", to=1380, dur=1.0, gait="slide", ease="out")]),
+                    P("carSide", 2400, 300, 1.0, z=42, color="#e8433b", layer="front", keys=PK)],
              ui=[tag("DOUBLE FILE", t0="@double", y=230, size=90, tilt=-3)], sfx=[sfx("whoosh", "@garer"), sfx("pop", "@double")]),
     ])
 
     # 16 Bienvenue à Marseille.
     S.append([
         dict(set=ROAD, dof=6,
-             cam=push("cu", 0, 200, 1.15, amt=1.1, sit=True),
-             items=car_seat(0, 200, track=[dict(t=0, expr="smug"), dict(t=0, act="facepalm", side="R")]),
+             cam=[dict(t=0, x=0, y=-470, z=1.7), dict(t="@end", x=0, y=-470, z=1.85)],
+             items=HERO_DRIVE([dict(t=0, expr="smug"), dict(t=0, act="facepalm", side="R")]),
              ui=[tag("BIENVENUE À MARSEILLE", t0="@Bienvenue", y=300, size=64, tilt=-3)], sfx=[sfx("pop", "@Bienvenue")]),
     ])
 
     # 17 Tu décides alors de prendre les transports.
     S.append([
         dict(set=dict(name="road", stop=-400),
-             cam=push("full", -150, 60, 1.15, amt=1.05, zk=.8),
-             items=[A("toi_ete", 500, 60, 1.15, track=[dict(t=0, expr="determined"), dict(t=0, to=-150, dur=1.0, gait="walk")])],
+             cam=push("full", -150, 60, 1.15, amt=1.05, zk=.95),
+             items=[A("toi_ete", 450, 60, 1.15, track=[dict(t=0, expr="determined"), dict(t=0, to=-100, dur=1.0, gait="walk")])],
              ui=[tag("LES TRANSPORTS", t0="@transports", y=230, size=80, tilt=-3)], sfx=[sfx("pop", "@transports")]),
     ])
 
     # 18 Le bus arrive avec du retard.
     S.append([
         dict(set=dict(name="road", stop=-400),
-             cam=push("full", -150, 60, 1.15, amt=1.04, zk=.68),
-             items=[A("toi_ete", -150, 60, 1.15, z=50, track=[dict(t=0, expr="sleepy", look=.7)]),
-                    P("bus", 0, 420, 1.0, z=80, keys=[dict(t=0, x=2600), dict(t="@retard", x=600, ease="out")])],
+             cam=[dict(t=0, x=-50, y=-470, z=1.15), dict(t="@end", x=-50, y=-470, z=1.2)],
+             items=[A("toi_ete", -280, 60, 1.15, z=90, track=[dict(t=0, expr="sleepy", look=.7), dict(t="@retard", expr="annoyed")]),
+                    A("t1", -560, 60, 1.15, z=89, track=[dict(t=0, expr="sleepy", look=.7)]),
+                    P("bus", 0, 440, .85, z=80, keys=[dict(t=0, x=2600), dict(t="@retard", x=520, ease="out")])],
              ui=[tag("EN RETARD", t0="@retard", y=230, size=90, tilt=-3)], sfx=[sfx("engine", 0, -26), sfx("pop", "@retard")]),
     ])
 
@@ -400,17 +424,20 @@ def direction():
     # 23 Tu arrives sur le sable.
     S.append([
         dict(set=BEACH,
-             cam=push("full", 0, 60, 1.15, amt=1.04, zk=.8),
-             items=[A("toi_ete", -700, 60, 1.15, ap=dict(glasses="#2b2b30"), holdR=dict(name="beachBag", s=.45), track=[dict(t=0, expr="happy"), dict(t=0, to=0, dur=.8, gait="walk")])],
+             cam=push("full", 0, 60, 1.15, amt=1.04, zk=1.0),
+             items=[A("toi_ete", -600, 60, 1.15, ap=dict(glasses="#2b2b30"), holdR=dict(name="beachBag", s=.45), track=[dict(t=0, expr="happy"), dict(t=0, to=0, dur=.8, gait="walk")])],
              sfx=[sfx("steps", 0, -26)]),
     ])
 
-    BEACH_CROWD = [P("parasol", -700, -200, .9, z=5, color="#e8433b"), P("parasol", 0, -260, .8, z=4, color="#4fa3e0"), P("parasol", 700, -200, .9, z=5, color="#ffd23f"),
-                   P("crowd", 0, -60, .85, z=8, n=22, w=2400, rows=2)]
+    def BATHERS(y=0, z=8):
+        cast = [("t1", -620), ("t4", -330), ("collegue2", 330), ("t5", 620), ("t3", -900), ("papa", 900)]
+        exprs = ["happy", "laugh", "sleepy", "happy", "neutral", "joy"]
+        return [A(n, x, y, 1.15, z=z, track=[dict(t=0, expr=e, look=(.4 if x < 0 else -.4))]) for (n, x), e in zip(cast, exprs)]
+    BEACH_CROWD = [P("parasol", -560, -60, .9, z=5, color="#e8433b"), P("parasol", 560, -60, .9, z=5, color="#ffd23f")] + BATHERS(60)
     # 24 Il n'y a plus de place.
     S.append([
         dict(set=BEACH,
-             cam=push("full", 0, 60, 1.15, amt=1.04, zk=.7),
+             cam=push("full", 0, 60, 1.15, amt=1.04, zk=.78),
              items=BEACH_CROWD + [A("toi_ete", 0, 160, 1.15, z=50, ap=dict(glasses="#2b2b30"), holdR=dict(name="beachBag", s=.45), track=[dict(t=0, expr="shock"), dict(t="@place", sym="sweat")])],
              ui=[tag("PLUS DE PLACE", t0="@place", y=230, size=90, tilt=-3)], sfx=[sfx("boom", "@place")]),
     ])
@@ -418,13 +445,13 @@ def direction():
     # 25 Tu poses ta serviette entre deux familles, un ballon et un enfant qui court depuis vingt minutes.
     S.append([
         dict(set=BEACH,
-             cam=push("full", 0, 60, 1.15, amt=1.04, zk=.72),
-             items=[P("towel", 0, 120, 1.0, z=2, color="#4fa3e0"), P("towel", -620, 110, 1.0, z=2, color="#ff7a6b"), P("towel", 620, 110, 1.0, z=2, color="#58b368"),
-                    A("papa", -760, 60, 1.15, track=[dict(t=0, expr="annoyed", look=.6)]), A("maman", -480, 60, 1.15, track=[dict(t=0, expr="neutral", look=.6)]),
-                    A("t4", 480, 60, 1.15, track=[dict(t=0, expr="laugh", look=-.6)]), A("t5", 760, 60, 1.15, track=[dict(t=0, expr="happy", look=-.6)]),
+             cam=push("full", 0, 60, 1.15, amt=1.04, zk=.82),
+             items=[P("towel", 0, 120, 1.0, z=2, color="#4fa3e0"),
+                    A("papa", -560, 60, 1.15, track=[dict(t=0, expr="annoyed", look=.6)]), A("maman", -300, 60, 1.15, track=[dict(t=0, expr="neutral", look=.6)]),
+                    A("t4", 300, 60, 1.15, track=[dict(t=0, expr="laugh", look=-.6)]), A("t5", 560, 60, 1.15, track=[dict(t=0, expr="happy", look=-.6)]),
                     A("toi_ete", 0, 60, 1.15, ap=dict(glasses="#2b2b30"), track=[dict(t=0, expr="embarrassed"), dict(t=0, act="hands", rx=-40, ry=-330, lx=40, ly=-330)]),
-                    P("beachBall", 0, -700, 1.0, z=60, pop="@ballon", spin=6, keys=[dict(t="@ballon", x=-300, y=-500), dict(t="@enfant", x=200, y=-900), dict(t="@minutes", x=-150, y=-600)]),
-                    A("k4", 0, 260, 1.25, z=70, track=[dict(t=0, alpha=0), dict(t="@enfant", alpha=1), dict(t="@enfant", expr="laugh", x=-1500, to=1500, dur=1.6, gait="run")])],
+                    P("beachBall", 0, -700, 1.0, z=60, pop="@ballon", spin=6, keys=[dict(t="@ballon", x=-250, y=-520), dict(t="@enfant", x=200, y=-860), dict(t="@minutes", x=-150, y=-600)]),
+                    A("k4", 0, 260, 1.25, z=70, track=[dict(t=0, alpha=0), dict(t="@enfant", alpha=1), dict(t="@enfant", expr="laugh", x=-1200, to=1200, dur=1.6, gait="run")])],
              ui=[tag("2 FAMILLES", t0="@familles", y=230, size=80, tilt=-3), tag("UN BALLON", t0="@ballon", y=330, size=72, tilt=3), tag("20 MIN", t0="@minutes", y=430, size=80, tilt=-3)],
              sfx=[sfx("pop", "@familles"), sfx("pop", "@ballon"), sfx("steps", "@enfant", -24), sfx("pop", "@minutes")]),
     ])
@@ -432,7 +459,7 @@ def direction():
     # 26 Pourtant, tu décides de découvrir les calanques.
     S.append([
         dict(set=dict(name="calanque", path=True),
-             cam=push("full", -950, 60, 1.15, amt=1.04, zk=.8),
+             cam=push("full", -1000, 60, 1.15, amt=1.04, zk=1.0),
              items=[A("toi_ete", -1500, 60, 1.15, ap=dict(glasses="#2b2b30"), holdR=dict(name="beachBag", s=.45), track=[dict(t=0, expr="determined"), dict(t=0, to=-1050, dur=1.2, gait="walk")])],
              ui=[tag("LES CALANQUES", t0="@calanques", y=230, size=84, tilt=-3)], sfx=[sfx("pop", "@calanques"), sfx("birds", 0, -28)]),
     ])
@@ -460,7 +487,7 @@ def direction():
     # 30 Puis tu réalises que tu dois remonter tout le chemin sous un soleil brûlant.
     S.append([
         dict(set=dict(name="calanque", path=True, sunX=-200, sunY=-1500), fx=[HOT],
-             cam=[dict(t=0, x=-900, y=-200, z=1.0), dict(t="@end", x=-1100, y=-300, z=.92)],
+             cam=[dict(t=0, x=-950, y=-300, z=1.25), dict(t="@end", x=-1100, y=-350, z=1.2)],
              items=[A("toi_ete", -900, 300, 1.15, ap=dict(glasses="#2b2b30"), track=[dict(t=0, expr="shock", lookY=-.7), dict(t="@remonter", expr="pain", sym="sweat"), dict(t="@remonter", to=-1150, dur=2.0, gait="walk")])],
              ui=[tag("LA REMONTÉE", t0="@remonter", y=230, size=90, tilt=-3), tag("SOLEIL BRÛLANT", t0="@brûlant", y=340, size=72, tilt=3)],
              sfx=[sfx("pop", "@remonter"), sfx("pop", "@brûlant")]),

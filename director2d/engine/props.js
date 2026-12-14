@@ -665,5 +665,26 @@
     ctx.beginPath(); rr(ctx, -330, -200, 660, 150, 50); fs(ctx, c); line(ctx, [160, -200, 230, -320], 8, '#9aa3ad'); ell(ctx, 300, -150, 18, 14, '#fff6b0', 4);
     for (const x of [-200, 200]) { circ(ctx, x, -50, 62, '#2b2b30'); circ(ctx, x, -50, 24, '#c9ced6', 4); } ctx.restore(); };
 
+  P.carSide = (ctx, s) => { // side-view car with a seated driver between layers; origin = ground under the car centre, faces right
+    // layer 'back' (behind the driver) or 'front' (body, door, pillars); driver sits at x≈0
+    const c = s.color || '#ffd23f', k = s.k || 1; ctx.save(); ctx.scale(s.flip ? -k : k, k);
+    if (s.layer === 'back') {
+      ctx.beginPath(); rr(ctx, -470, -890, 640, 610, 30); fs(ctx, shade(c, -.35), 0);
+      ctx.beginPath(); rr(ctx, -250, -760, 150, 580, 40); fs(ctx, '#3d4a73', 5);
+      ctx.restore(); return; }
+    const W = '#bfe6fb';
+    // pillars + roof
+    ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-520, -330); ctx.lineTo(-430, -880); ctx.lineTo(120, -880); ctx.lineTo(330, -330); ctx.closePath(); ctx.lineWidth = 34; ctx.strokeStyle = c; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.globalAlpha = .18; ctx.beginPath(); ctx.moveTo(-500, -340); ctx.lineTo(-420, -865); ctx.lineTo(110, -865); ctx.lineTo(310, -340); ctx.closePath(); ctx.fillStyle = W; ctx.fill(); ctx.globalAlpha = 1;
+    line(ctx, [-300, -880, -300, -330], 24, c); line(ctx, [-300, -880, -300, -330], 5);
+    // body
+    ctx.beginPath(); ctx.moveTo(-620, -20); ctx.lineTo(-620, -300); ctx.quadraticCurveTo(-610, -350, -540, -350); ctx.lineTo(340, -350); ctx.quadraticCurveTo(420, -350, 470, -300); ctx.lineTo(600, -290);
+    ctx.quadraticCurveTo(660, -280, 660, -220); ctx.lineTo(660, -20); ctx.closePath(); fs(ctx, c, 6);
+    line(ctx, [-300, -340, -300, -40], 5); line(ctx, [300, -340, 300, -40], 5); ctx.beginPath(); rr(ctx, 180, -270, 70, 20, 8); fs(ctx, '#55555c', 3);
+    ell(ctx, 640, -230, 20, 16, '#fff6b0', 4); ctx.beginPath(); rr(ctx, -640, -260, 30, 50, 6); fs(ctx, '#e8433b', 3);
+    for (const x of [-400, 430]) { circ(ctx, x, -40, 82, '#2b2b30'); circ(ctx, x, -40, 32, '#c9ced6', 5); }
+    ctx.restore(); };
+
   window.PROPS = P;
 })();
