@@ -166,7 +166,7 @@ def direction():
              items=[A("leo", -380, 60, 1.25, track=[dict(t=0, expr="smug"), dict(t=0, act="crossArms")]),
                     A("emma", -60, 60, 1.25, track=[dict(t=0, expr="smug"), dict(t=0, act="hips")]),
                     A("toi_kid", 300, 60, 1.25, track=[dict(t=0, expr="annoyed", look=-.5), dict(t="@horrible", sym="sweat"), dict(t="@dernier", act="facepalm", side="L")])],
-             ui=[tag("PETIT DERNIER", t0="@petit", y=230, size=88, tilt=-4), UI("arrow", t0="@dernier", x=760, y=560, dir=120, len=110)],
+             ui=[tag("PETIT DERNIER", t0="@petit", y=230, size=88, tilt=-4), UI("arrow", t0="@dernier", x=915, y=600, dir=90, len=150)],
              sfx=[sfx("pop", "@petit", -18)]),
     ])
 
