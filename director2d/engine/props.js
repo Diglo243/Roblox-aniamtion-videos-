@@ -686,5 +686,44 @@
     for (const x of [-400, 430]) { circ(ctx, x, -40, 82, '#2b2b30'); circ(ctx, x, -40, 32, '#c9ced6', 5); }
     ctx.restore(); };
 
+  // ---------- "Lyon" props ----------
+  P.bike = (ctx, s) => { // bicycle side view, origin ground centre, faces right; rider sits at x≈-40
+    const k = s.k || 1, c = s.color || '#e8433b'; ctx.save(); ctx.scale(s.flip ? -k : k, k);
+    for (const x of [-260, 260]) { circ(ctx, x, -150, 150, 'rgba(0,0,0,0)', 0); ctx.beginPath(); ctx.arc(x, -150, 150, 0, Math.PI * 2); ctx.lineWidth = 16; ctx.strokeStyle = '#2b2b30'; ctx.stroke(); ctx.lineWidth = 3; for (let a = 0; a < 6; a++) { ctx.beginPath(); ctx.moveTo(x, -150); ctx.lineTo(x + Math.cos(a) * 140, -150 + Math.sin(a) * 140); ctx.strokeStyle = '#9aa3ad'; ctx.stroke(); } circ(ctx, x, -150, 14, '#55555c', 3); }
+    ctx.lineJoin = 'round'; const fr = [[-260, -150], [-40, -170], [180, -360], [-90, -380], [-40, -170]]; ctx.beginPath(); ctx.moveTo(-260, -150); ctx.lineTo(-90, -380); ctx.lineTo(180, -360); ctx.lineTo(-40, -170); ctx.closePath(); ctx.lineWidth = 22; ctx.strokeStyle = c; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    line(ctx, [180, -360, 260, -150], 18, c); line(ctx, [180, -360, 200, -450], 14, '#55555c'); line(ctx, [170, -450, 250, -460], 14, '#2b2b30');
+    line(ctx, [-90, -380, -100, -430], 12, '#55555c'); ctx.beginPath(); rr(ctx, -170, -460, 150, 34, 16); fs(ctx, '#2b2b30', 4); circ(ctx, -40, -170, 30, '#9aa3ad', 4);
+    ctx.restore(); };
+  P.tinyRoom = (ctx, s) => { // top-down-ish tiny bedroom: two walls squeeze a bed
+    const w = s.w || 640; ctx.fillStyle = '#e9dcc4'; ctx.fillRect(-w / 2, -560, w, 760); ctx.beginPath(); rr(ctx, -w / 2 - 80, -640, 80, 920, 6); fs(ctx, '#c9b28a'); ctx.beginPath(); rr(ctx, w / 2, -640, 80, 920, 6); fs(ctx, '#c9b28a');
+    ctx.beginPath(); rr(ctx, -w / 2 + 6, -420, w - 12, 560, 26); fs(ctx, '#4fa3e0'); ctx.beginPath(); rr(ctx, -w / 2 + 40, -400, w - 80, 120, 30); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -w / 2 + 6, -230, w - 12, 370, [0, 0, 26, 26]); fs(ctx, '#ffd23f');
+    for (const x of [-w / 2 - 10, w / 2 + 10]) { ctx.save(); ctx.translate(x, -100); ctx.rotate(x < 0 ? .3 : -.3); line(ctx, [0, -30, 0, 30], 6, '#e8433b'); ctx.restore(); } };
+  P.bill = (ctx, s) => { // restaurant bill, origin centre
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); const items = s.items || [['PLAT', '24 €'], ['DESSERT', '11 €'], ['BOISSON', '7 €']];
+    ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);
+    otext(ctx, s.title || 'ADDITION', 0, -300, 48, '#2b2b2b', { weight: 900, outline: 0 }); line(ctx, [-190, -250, 190, -250], 4, '#c9ced6');
+    const n = s.n !== undefined ? s.n : items.length; items.slice(0, n).forEach(([a, b], i) => { ctx.textAlign = 'left'; otext(ctx, a, -110, -180 + i * 80, 36, '#2b2b2b', { weight: 700, outline: 0 }); otext(ctx, b, 130, -180 + i * 80, 36, '#2b2b2b', { weight: 800, outline: 0 }); });
+    if (s.total && (s.showTotal === undefined || s.showTotal > .5)) { line(ctx, [-190, 90, 190, 90], 5, '#2b2b2b'); otext(ctx, 'TOTAL', -80, 170, 46, '#2b2b2b', { weight: 900, outline: 0 }); otext(ctx, s.total, 100, 170, 60, '#e8433b', { weight: 900, outline: 0 }); }
+    ctx.restore(); };
+  P.quenelle = (ctx, s) => { // plate with quenelles in sauce, origin centre
+    ell(ctx, 0, 0, 330, 120, '#fff', 6); ell(ctx, 0, 0, 250, 86, '#f1ede4', 3); ell(ctx, 0, 6, 220, 70, '#e08a4a', 0);
+    for (const [x, r] of [[-90, -.2], [90, .15]]) { ctx.save(); ctx.translate(x, -14); ctx.rotate(r); ell(ctx, 0, 0, 90, 40, '#f4d9a8', 5); ell(ctx, -20, -12, 30, 10, 'rgba(255,255,255,.6)', 0); ctx.restore(); }
+    for (const [x, y] of [[-20, 30], [30, -40], [150, 20]]) circ(ctx, x, y, 8, '#58b368', 3); };
+  P.rainWindow = (ctx, s, t) => { // window with grey sky and rain, origin centre
+    const w = s.w || 520, h = s.h || 640; ctx.beginPath(); rr(ctx, -w / 2 - 26, -h / 2 - 26, w + 52, h + 52, 12); fs(ctx, '#fff');
+    ctx.save(); ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 6); ctx.clip(); ctx.fillStyle = '#8e99a8'; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ell(ctx, -100, -h / 2 + 80, 180, 60, '#6f7a89', 0); ell(ctx, 140, -h / 2 + 120, 160, 50, '#6f7a89', 0);
+    const r = rng(5); ctx.strokeStyle = 'rgba(220,235,255,.85)'; ctx.lineWidth = 5; for (let i = 0; i < 40; i++) { const x = -w / 2 + r() * w, sp = 600 + r() * 300, y = ((r() * h + t * sp) % (h + 60)) - h / 2 - 30; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 8, y + 40); ctx.stroke(); }
+    for (let i = 0; i < 9; i++) ell(ctx, -w / 2 + r() * w, -h / 2 + r() * h, 9, 13, 'rgba(255,255,255,.55)', 0);
+    ctx.restore(); line(ctx, [0, -h / 2, 0, h / 2], 18, '#fff'); line(ctx, [-w / 2, 0, w / 2, 0], 18, '#fff'); ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 6); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); };
+  P.beachPhone = (ctx, s, t) => { // phone showing a sunny beach photo, origin centre
+    const w = 560, h = 1000; ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 50); fs(ctx, '#2b2b30');
+    ctx.save(); ctx.beginPath(); rr(ctx, -w / 2 + 20, -h / 2 + 20, w - 40, h - 40, 36); ctx.clip();
+    ctx.fillStyle = '#8fd3f5'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.save(); ctx.translate(140, -300); PROPS.sun(ctx, { r: 70, face: false }, t); ctx.restore();
+    ctx.fillStyle = '#2fa7d8'; ctx.fillRect(-w / 2, -60, w, 200); ctx.fillStyle = '#f3d9a0'; ctx.fillRect(-w / 2, 140, w, 400);
+    ctx.save(); ctx.translate(-120, 330); PROPS.parasol(ctx, { k: .5, color: '#e8433b' }); ctx.restore(); ctx.save(); ctx.translate(140, 330); PROPS.towel(ctx, { w: 200, h: 70, color: '#ffd23f' }); ctx.restore();
+    ctx.restore(); ctx.beginPath(); rr(ctx, -60, -h / 2 + 32, 120, 18, 9); fs(ctx, '#2b2b30', 0);
+    if (s.caption) { ctx.beginPath(); rr(ctx, -w / 2 + 40, h / 2 - 170, w - 80, 110, 30); fs(ctx, '#fff', 4); otext(ctx, s.caption, 0, h / 2 - 115, 36, '#2b2b2b', { weight: 800, outline: 0 }); } };
+
   window.PROPS = P;
 })();

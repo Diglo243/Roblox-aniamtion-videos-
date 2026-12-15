@@ -275,6 +275,7 @@
     // nose
     ctx.beginPath(); ctx.moveTo(-4 + lx * 1.15, 36 + ly); ctx.quadraticCurveTo(8 + lx * 1.15, 40 + ly, 0 + lx * 1.15, 50 + ly); fs(ctx, null, 4);
     if (ap.mustache) { ctx.beginPath(); ctx.moveTo(lx, 56); ctx.quadraticCurveTo(lx - 30, 48, lx - 44, 70); ctx.quadraticCurveTo(lx - 20, 62, lx, 66); ctx.quadraticCurveTo(lx + 20, 62, lx + 44, 70); ctx.quadraticCurveTo(lx + 30, 48, lx, 56); fs(ctx, ap.hairCol, 4); }
+    if (ap.redNose) { circ(ctx, lx * 1.15 + 2, 44 + ly, 17, '#ff4a4a', 4); ell(ctx, lx * 1.15 - 4, 38 + ly, 6, 4, 'rgba(255,255,255,.7)', 0); }
     // mouth
     const mt = P.mouth || ex.mouth;
     mouth(ctx, lx * 1.05, 76 + ly + (ap.mustache ? 6 : 0), mt === 'talk' || (P.talking && !['grin', 'laugh', 'O', 'wail', 'teeth'].includes(mt)) ? 'talk' : mt, P.mouthOpen, ap.kid ? .9 : 1);

@@ -235,7 +235,7 @@
     wall(ctx, '#f3e0c8', 'bricks', '#e2c8a8'); floor(ctx, '#8b5a3c', 'planks'); baseboard(ctx, '#6b4226');
     // menu boards
     for (const [x, c] of [[-700, '#2f3a33'], [0, '#2f3a33'], [700, '#2f3a33']]) { ctx.beginPath(); rr(ctx, x - 300, -1700, 600, 420, 14); fs(ctx, c); for (let i = 0; i < 5; i++) line(ctx, [x - 240, -1600 + i * 64, x + 100 - (i % 2) * 80, -1600 + i * 64], 10, 'rgba(255,255,255,.7)'); for (let i = 0; i < 5; i++) otext(ctx, (2 + i * .5).toFixed(1) + '€', x + 200, -1600 + i * 64, 30, '#ffd23f', { weight: 800, outline: 0 }); }
-    otext(ctx, o.name || 'CAFÉ', 0, -1180, 80, '#7a3b2e', { weight: 900, outline: 0 });
+    otext(ctx, o.sign || 'CAFÉ', 0, -1180, 80, '#7a3b2e', { weight: 900, outline: 0 });
     // shelves with mugs
     for (const x of [-1300, 1300]) { ctx.beginPath(); rr(ctx, x - 200, -900, 400, 16, 4); fs(ctx, '#c68b59'); for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(x - 150 + i * 100, -900); PROPS.mug(ctx, { color: ['#ff7a6b', '#4fa3e0', '#ffd23f', '#58b368'][i] }); ctx.restore(); } }
     // back counter + espresso machine
@@ -377,6 +377,37 @@
     ctx.beginPath(); ctx.moveTo(X1, TOP + 400); ctx.lineTo(1000, -1900); ctx.lineTo(700, -1000); ctx.lineTo(560, -400); ctx.lineTo(650, BOT); ctx.lineTo(X1, BOT); ctx.closePath(); fs(ctx, '#ddd4bd', 6);
     for (const [x, y] of [[-1200, -1500], [-1000, -1100], [1200, -1600], [1000, -1250], [-1300, -600], [1300, -500]]) { circ(ctx, x, y, 70, '#5a9e4c', 5); circ(ctx, x + 60, y + 20, 50, '#6db25c', 4); }
     if (o.path) { ctx.beginPath(); ctx.moveTo(-1700, BOT); ctx.quadraticCurveTo(-600, 300, -1300, -400); ctx.quadraticCurveTo(-1700, -1000, -1100, -1700); ctx.lineWidth = 90; ctx.strokeStyle = '#c9b28a'; ctx.stroke(); }
+  } };
+  S.lyon = { back(ctx, o, t) { // quais du Rhône / Saône with Fourvière and colourful facades
+    const winter = !!o.winter; ctx.fillStyle = winter ? '#aab3c0' : (o.sky || '#9fd8f5'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (winter) { ell(ctx, -700, -2000, 400, 120, '#959fae', 0); ell(ctx, 600, -2200, 450, 130, '#959fae', 0); ell(ctx, 0, -1800, 300, 90, '#9ea8b6', 0); } else { ell(ctx, -900, -2100, 200, 50, '#fff', 0); ell(ctx, 800, -2300, 180, 46, '#fff', 0); }
+    // Fourvière hill + basilica
+    ctx.beginPath(); ctx.moveTo(X0, -900); ctx.quadraticCurveTo(-200, -1900, X1, -1000); ctx.lineTo(X1, FLOOR); ctx.lineTo(X0, FLOOR); ctx.closePath(); fs(ctx, winter ? '#7f9a78' : '#6db25c', 5);
+    ctx.save(); ctx.translate(o.basX !== undefined ? o.basX : -250, -1640); const bc = '#f3efe4'; ctx.beginPath(); rr(ctx, -220, -160, 440, 160, 6); fs(ctx, bc);
+    for (const x of [-200, 200]) { ctx.beginPath(); rr(ctx, x - 40, -320, 80, 320, 6); fs(ctx, bc); poly(ctx, [x - 46, -320, x + 46, -320, x, -380], bc, 5); }
+    ctx.beginPath(); rr(ctx, -60, -260, 120, 100, 6); fs(ctx, bc); circ(ctx, 0, -300, 50, bc); line(ctx, [0, -350, 0, -420], 6); circ(ctx, 0, -440, 16, '#ffd23f', 4); ctx.restore();
+    // facades (Vieux-Lyon colours)
+    const cols = ['#f4b183', '#f7d08a', '#e88f7a', '#f2c6a0', '#e9a96a', '#f6dfa4', '#d9826a'];
+    for (let i = 0; i < 12; i++) { const x = -1700 + i * 300, h = 520 + (i * 37 % 4) * 70; ctx.beginPath(); rr(ctx, x - 150, -560 - h, 300, h, 0); fs(ctx, cols[i % 7], 4);
+      poly(ctx, [x - 160, -560 - h, x + 160, -560 - h, x + 120, -620 - h, x - 120, -620 - h], '#b5583e', 4);
+      for (let fy = -500 - h; fy < -620; fy += 130) for (const fx of [x - 70, x + 70]) { ctx.beginPath(); rr(ctx, fx - 26, fy, 52, 80, 4); fs(ctx, winter ? '#8aa4bd' : '#9fd0ec', 3); ctx.fillStyle = '#5a9e7a'; ctx.fillRect(fx - 38, fy, 10, 80); ctx.fillRect(fx + 28, fy, 10, 80); } }
+    // river + quay
+    ctx.fillStyle = winter ? '#6f8fa8' : '#3f9fd0'; ctx.fillRect(X0, -560, X1 - X0, 260); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 5; for (let x = X0 + (t * 40) % 200; x < X1; x += 200) { ctx.beginPath(); ctx.moveTo(x, -460); ctx.quadraticCurveTo(x + 30, -472, x + 60, -460); ctx.stroke(); }
+    if (o.bridge !== false) { ctx.beginPath(); ctx.moveTo(-900, -560); ctx.lineTo(500, -560); ctx.lineTo(500, -520); for (let x = 500; x > -900; x -= 280) ctx.quadraticCurveTo(x - 140, -380, x - 280, -520); ctx.closePath(); fs(ctx, '#c9b28a', 5); }
+    ctx.fillStyle = '#c9c2b4'; ctx.fillRect(X0, -300, X1 - X0, 180); line(ctx, [X0, -300, X1, -300], 6); for (let x = X0; x < X1; x += 120) line(ctx, [x, -300, x, -380], 6, '#55555c'); line(ctx, [X0, -380, X1, -380], 6, '#55555c');
+    ctx.fillStyle = winter ? '#9aa1aa' : '#b8b0a2'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    const r = rng(4); ctx.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 0; i < 80; i++) { ctx.beginPath(); ctx.arc(X0 + r() * 3600, FLOOR + 40 + r() * 1200, 14, 0, 7); ctx.fill(); }
+    if (o.lamps !== false) for (const x of [-1100, 1100]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b3a33'); ell(ctx, x, FLOOR - 750, 50, 40, winter ? '#fff6b0' : '#e8f0d0', 5); }
+  } };
+  S.slope = { back(ctx, o, t) { // steep street: draw tilted ground, use with camera roll for drama
+    ctx.fillStyle = o.sky || '#9fd8f5'; ctx.fillRect(X0, TOP, X1 - X0, BOT - TOP);
+    ctx.save(); ctx.rotate(rad(-(o.angle || 14)));
+    const cols = ['#f4b183', '#f7d08a', '#e88f7a', '#f2c6a0', '#e9a96a'];
+    for (let i = 0; i < 9; i++) { const x = -2200 + i * 520; ctx.beginPath(); rr(ctx, x - 250, FLOOR - 1500, 500, 1500, 0); fs(ctx, cols[i % 5], 4); for (let fy = FLOOR - 1400; fy < FLOOR - 200; fy += 200) for (const fx of [x - 120, x + 120]) { ctx.beginPath(); rr(ctx, fx - 40, fy, 80, 120, 4); fs(ctx, '#9fd0ec', 4); } }
+    ctx.fillStyle = '#b8b0a2'; ctx.fillRect(X0 - 800, FLOOR, X1 - X0 + 1600, 140); line(ctx, [X0 - 800, FLOOR, X1 + 800, FLOOR], 6);
+    ctx.fillStyle = '#6b707a'; ctx.fillRect(X0 - 800, FLOOR + 140, X1 - X0 + 1600, 2600); line(ctx, [X0 - 800, FLOOR + 140, X1 + 800, FLOOR + 140], 6);
+    ctx.fillStyle = '#fff'; for (let x = X0 - 800; x < X1 + 800; x += 300) ctx.fillRect(x, FLOOR + 560, 160, 22);
+    ctx.restore();
   } };
   S.fridgeWall = S.kitchen;
 
