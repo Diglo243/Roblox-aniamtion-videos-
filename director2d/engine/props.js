@@ -698,6 +698,15 @@
     const w = s.w || 640; ctx.fillStyle = '#e9dcc4'; ctx.fillRect(-w / 2, -560, w, 760); ctx.beginPath(); rr(ctx, -w / 2 - 80, -640, 80, 920, 6); fs(ctx, '#c9b28a'); ctx.beginPath(); rr(ctx, w / 2, -640, 80, 920, 6); fs(ctx, '#c9b28a');
     ctx.beginPath(); rr(ctx, -w / 2 + 6, -420, w - 12, 560, 26); fs(ctx, '#4fa3e0'); ctx.beginPath(); rr(ctx, -w / 2 + 40, -400, w - 80, 120, 30); fs(ctx, '#fff'); ctx.beginPath(); rr(ctx, -w / 2 + 6, -230, w - 12, 370, [0, 0, 26, 26]); fs(ctx, '#ffd23f');
     for (const x of [-w / 2 - 10, w / 2 + 10]) { ctx.save(); ctx.translate(x, -100); ctx.rotate(x < 0 ? .3 : -.3); line(ctx, [0, -30, 0, 30], 6, '#e8433b'); ctx.restore(); } };
+  P.waterBottle = (ctx, s) => { // plastic water bottle, origin bottom centre; s.rot
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -55, -300, 110, 300, 30); fs(ctx, 'rgba(170,220,250,.9)');
+    ctx.fillStyle = 'rgba(80,170,230,.55)'; ctx.fillRect(-50, -170, 100, 165); ctx.beginPath(); rr(ctx, -56, -210, 112, 70, 6); fs(ctx, s.label || '#2a4fa8', 4);
+    ctx.beginPath(); rr(ctx, -26, -350, 52, 60, 8); fs(ctx, '#4fa3e0', 4); for (let i = 0; i < 3; i++) circ(ctx, -20 + i * 22, -260 - i * 12, 6, 'rgba(255,255,255,.8)', 0);
+    if (s.drops) for (let i = 0; i < 4; i++) { const x = -80 + i * 55; ell(ctx, x, -20 + (i % 2) * 40, 9, 14, '#bfe6fb', 3); } ctx.restore(); };
+  P.drink = (ctx, s) => { // glass on a terrace, origin bottom; s.color
+    ctx.beginPath(); ctx.moveTo(-60, -240); ctx.lineTo(60, -240); ctx.lineTo(44, 0); ctx.lineTo(-44, 0); ctx.closePath(); fs(ctx, 'rgba(230,245,255,.85)');
+    ctx.beginPath(); ctx.moveTo(-54, -180); ctx.lineTo(54, -180); ctx.lineTo(44, -4); ctx.lineTo(-44, -4); ctx.closePath(); fs(ctx, s.color || '#ff9a3c', 0);
+    circ(ctx, 50, -230, 30, '#ffd23f', 4); line(ctx, [10, -320, 30, -180], 8, '#e8433b'); };
   P.bill = (ctx, s) => { // restaurant bill, origin centre
     ctx.save(); ctx.rotate(rad(s.rot || 0)); const items = s.items || [['PLAT', '24 €'], ['DESSERT', '11 €'], ['BOISSON', '7 €']];
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);

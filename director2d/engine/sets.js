@@ -378,6 +378,24 @@
     for (const [x, y] of [[-1200, -1500], [-1000, -1100], [1200, -1600], [1000, -1250], [-1300, -600], [1300, -500]]) { circ(ctx, x, y, 70, '#5a9e4c', 5); circ(ctx, x + 60, y + 20, 50, '#6db25c', 4); }
     if (o.path) { ctx.beginPath(); ctx.moveTo(-1700, BOT); ctx.quadraticCurveTo(-600, 300, -1300, -400); ctx.quadraticCurveTo(-1700, -1000, -1100, -1700); ctx.lineWidth = 90; ctx.strokeStyle = '#c9b28a'; ctx.stroke(); }
   } };
+  S.toulouse = { back(ctx, o, t) { // la Ville rose: pink-brick facades, arcades, sun; o.heat (orange sky), o.capitole, o.terrace
+    const heat = !!o.heat; ctx.fillStyle = heat ? '#ffc27a' : (o.sky || '#8fd3f7'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (o.sun !== false) { const sx = o.sunX !== undefined ? o.sunX : 700, sy = -2100; ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .3); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); line(ctx, [0, 190, 0, 260], 14, heat ? '#ff8a2a' : '#ffd23f'); } ctx.restore(); circ(ctx, sx, sy, 160, heat ? '#ff9a3c' : '#ffd23f', 6); }
+    const cols = ['#e8907a', '#d9765f', '#f0a48c', '#cf6c58', '#e99c86', '#dc8270'];
+    for (let i = 0; i < 12; i++) { const x = -1700 + i * 300, h = 900 + (i * 53 % 4) * 110; ctx.beginPath(); rr(ctx, x - 150, FLOOR - h, 300, h, 0); fs(ctx, cols[i % 6], 4);
+      ctx.strokeStyle = 'rgba(140,50,35,.25)'; ctx.lineWidth = 3; for (let y = FLOOR - h + 30; y < FLOOR; y += 34) { ctx.beginPath(); ctx.moveTo(x - 148, y); ctx.lineTo(x + 148, y); ctx.stroke(); }
+      ctx.beginPath(); rr(ctx, x - 150, FLOOR - h, 300, h, 0); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); poly(ctx, [x - 160, FLOOR - h, x + 160, FLOOR - h, x + 140, FLOOR - h - 40, x - 140, FLOOR - h - 40], '#a8452f', 4);
+      for (let fy = FLOOR - h + 80; fy < FLOOR - 420; fy += 150) for (const fx of [x - 70, x + 70]) { ctx.beginPath(); rr(ctx, fx - 28, fy, 56, 96, [28, 28, 4, 4]); fs(ctx, heat ? '#ffe2b8' : '#a9dcf3', 3); ctx.fillStyle = '#3f7fb0'; ctx.fillRect(fx - 40, fy + 10, 10, 86); ctx.fillRect(fx + 30, fy + 10, 10, 86); }
+      ctx.beginPath(); ctx.moveTo(x - 110, FLOOR); ctx.lineTo(x - 110, FLOOR - 220); ctx.arc(x, FLOOR - 220, 110, Math.PI, 0); ctx.lineTo(x + 110, FLOOR); ctx.closePath(); fs(ctx, '#7a3a2c', 4); }
+    if (o.capitole) { const w = 1300; ctx.beginPath(); rr(ctx, -w / 2, FLOOR - 1300, w, 1300, 0); fs(ctx, '#e7a08a', 6); ctx.beginPath(); rr(ctx, -260, FLOOR - 1300, 520, 1300, 0); fs(ctx, '#f3ead9', 6);
+      for (let i = 0; i < 8; i++) { const cx = -210 + i * 60; ctx.beginPath(); rr(ctx, cx - 14, FLOOR - 1180, 28, 700, 6); fs(ctx, '#fff', 4); }
+      poly(ctx, [-300, FLOOR - 1300, 300, FLOOR - 1300, 0, FLOOR - 1480], '#f3ead9', 6); otext(ctx, 'CAPITOLE', 0, FLOOR - 1240, 46, '#a8452f', { weight: 900, outline: 0 });
+      for (let i = -3; i <= 3; i++) { if (Math.abs(i) < 2) continue; for (let r = 0; r < 4; r++) { ctx.beginPath(); rr(ctx, i * 160 - 34, FLOOR - 1180 + r * 240, 68, 130, [34, 34, 4, 4]); fs(ctx, '#a9dcf3', 4); } } }
+    ctx.fillStyle = '#d8c3a8'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    const r = rng(7); ctx.fillStyle = 'rgba(120,60,40,.1)'; for (let i = 0; i < 80; i++) { ctx.beginPath(); ctx.arc(X0 + r() * 3600, FLOOR + 40 + r() * 1200, 14, 0, 7); ctx.fill(); }
+    if (o.terrace) for (const [x, c] of [[-1100, '#e8433b'], [-400, '#2fb59a'], [400, '#ffd23f'], [1100, '#4fa3e0']]) { ctx.save(); ctx.translate(x, FLOOR + 10); PROPS.parasol(ctx, { color: c, k: .9 }); ctx.restore(); ell(ctx, x, FLOOR - 160, 110, 22, '#fff', 4); line(ctx, [x, FLOOR - 150, x, FLOOR], 8); }
+    if (heat) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 6; for (let i = 0; i < 8; i++) { const x = -1400 + i * 400, y = -1500 + Math.sin(t * 2 + i) * 30; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + 40, y - 60, x - 40, y - 120, x, y - 180); ctx.stroke(); } }
+  } };
   S.lyon = { back(ctx, o, t) { // quais du Rhône / Saône with Fourvière and colourful facades
     const winter = !!o.winter; ctx.fillStyle = winter ? '#aab3c0' : (o.sky || '#9fd8f5'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
     if (winter) { ell(ctx, -700, -2000, 400, 120, '#959fae', 0); ell(ctx, 600, -2200, 450, 130, '#959fae', 0); ell(ctx, 0, -1800, 300, 90, '#9ea8b6', 0); } else { ell(ctx, -900, -2100, 200, 50, '#fff', 0); ell(ctx, 800, -2300, 180, 46, '#fff', 0); }
