@@ -723,6 +723,19 @@
     ctx.beginPath(); ctx.arc(0, 40, 50, Math.PI, 0); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
     line(ctx, [-30, 60, -50, -10], 10, '#e9c46a'); circ(ctx, 50, 20, 40, '#e8433b'); line(ctx, [10, 50, 30, -60], 18, '#58b368');
     poly(ctx, [-110, 40, 110, 40, 95, 300, -95, 300], s.color || '#c9a26b', 5); otext(ctx, s.text || '', 0, 170, 40, '#fff', { weight: 900, outline: 0 }); };
+  P.bedSide = (ctx, s) => { // side-view single bed, origin bottom centre, 700 wide
+    ctx.beginPath(); rr(ctx, -360, -260, 40, 260, 8); fs(ctx, '#a8774a'); ctx.beginPath(); rr(ctx, 320, -180, 40, 180, 8); fs(ctx, '#a8774a');
+    ctx.beginPath(); rr(ctx, -330, -190, 660, 110, 14); fs(ctx, '#f3f1ec'); ctx.beginPath(); rr(ctx, -310, -250, 170, 70, 30); fs(ctx, '#fff');
+    ctx.beginPath(); rr(ctx, -150, -215, 480, 140, [30, 10, 10, 30]); fs(ctx, s.color || '#4fa3e0'); };
+  P.fish = (ctx, s, t) => { // little fish, origin centre; s.color, s.flip
+    ctx.save(); ctx.scale(s.flip ? -1 : 1, 1); const w = Math.sin(t * 6 + (s.ph || 0)) * .2;
+    ctx.save(); ctx.translate(-90, 0); ctx.rotate(w); poly(ctx, [0, 0, -70, -50, -70, 50], s.color || '#ff9a3c', 5); ctx.restore();
+    ell(ctx, 0, 0, 110, 66, s.color || '#ff9a3c', 5); circ(ctx, 50, -14, 14, '#fff', 4); circ(ctx, 54, -14, 6, INK, 0); ctx.beginPath(); ctx.arc(80, 14, 14, 0, Math.PI); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    if (s.shades) { ctx.beginPath(); rr(ctx, 26, -34, 60, 34, 10); fs(ctx, '#2b2b30', 4); } ctx.restore(); };
+  P.speaker = (ctx, s, t) => { // portable speaker blasting music, origin bottom centre
+    const p = 1 + Math.sin(t * 14) * .06; ctx.beginPath(); rr(ctx, -120, -170, 240, 170, 30); fs(ctx, s.color || '#e8433b');
+    circ(ctx, -55, -85, 46 * p, '#2b2b30'); circ(ctx, 55, -85, 46 * p, '#2b2b30'); circ(ctx, -55, -85, 16, '#55555c', 0); circ(ctx, 55, -85, 16, '#55555c', 0);
+    for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i / 3) % 1; ctx.globalAlpha = 1 - ph; otext(ctx, i % 2 ? '♫' : '♪', -100 + i * 100, -230 - ph * 260, 80, '#2b2b30', { weight: 900, outline: 0 }); } ctx.globalAlpha = 1; };
   P.bill = (ctx, s) => { // restaurant bill, origin centre
     ctx.save(); ctx.rotate(rad(s.rot || 0)); const items = s.items || [['PLAT', '24 €'], ['DESSERT', '11 €'], ['BOISSON', '7 €']];
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);

@@ -395,6 +395,22 @@
     ctx.fillStyle = night ? '#4a4d66' : '#b9b6b0'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
     if (night) for (const x of [-800, 800]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b3a33'); ell(ctx, x, FLOOR - 750, 50, 40, '#fff6b0', 5); ctx.fillStyle = 'rgba(255,240,170,.12)'; ctx.beginPath(); ctx.moveTo(x - 40, FLOOR - 740); ctx.lineTo(x - 300, FLOOR + 80); ctx.lineTo(x + 300, FLOOR + 80); ctx.lineTo(x + 40, FLOOR - 740); ctx.fill(); }
   } };
+  S.nice = { back(ctx, o, t) { // Baie des Anges: mountains, turquoise sea, promenade (blue chairs, palms) or pebble beach (o.beach)
+    const H = -1000; seaSky(ctx, Object.assign({ sea: '#2ec4c9', sunX: 950, sunY: -2050 }, o), t, H);
+    ctx.beginPath(); ctx.moveTo(X0, H); ctx.lineTo(X0, H - 420); ctx.lineTo(-1300, H - 640); ctx.lineTo(-1000, H - 380); ctx.lineTo(-700, H - 560); ctx.lineTo(-350, H - 260); ctx.lineTo(-100, H - 120); ctx.lineTo(-100, H); ctx.closePath(); fs(ctx, '#7d93a8', 5);
+    poly(ctx, [-1300, H - 640, -1210, H - 560, -1380, H - 570], '#fff', 0); poly(ctx, [-700, H - 560, -630, H - 500, -770, H - 500], '#fff', 0);
+    ctx.beginPath(); ctx.moveTo(-1100, H); ctx.quadraticCurveTo(-800, H - 220, -450, H); ctx.closePath(); fs(ctx, '#5e9a62', 4);
+    for (let i = 0; i < 6; i++) { const x = -1500 + i * 120; ctx.beginPath(); rr(ctx, x, H - 70 - (i % 3) * 30, 100, 70 + (i % 3) * 30, 0); fs(ctx, ['#f6d7a8', '#f4b79a', '#fbe7b5'][i % 3], 3); }
+    ctx.fillStyle = '#7fe0dc'; ctx.fillRect(X0, -520, X1 - X0, 60);
+    if (o.beach) { ctx.fillStyle = '#c9c2b6'; ctx.beginPath(); ctx.moveTo(X0, -460); for (let x = X0; x <= X1; x += 200) ctx.lineTo(x, -460 + Math.sin(x / 300 + t) * 12); ctx.lineTo(X1, BOT); ctx.lineTo(X0, BOT); ctx.closePath(); fs(ctx, '#c9c2b6', 5);
+      const r = rng(13); for (let i = 0; i < 260; i++) { const x = X0 + r() * 3600, y = -420 + r() * 1700; ell(ctx, x, y, 14 + r() * 10, 9 + r() * 6, ['#b0a89a', '#ddd6ca', '#a39b8c'][i % 3], 0); } return; }
+    // promenade: railing, pavement, palms, blue chairs
+    ctx.fillStyle = '#e9e1cf'; ctx.fillRect(X0, -460, X1 - X0, FLOOR + 460); ctx.fillStyle = '#d6ccb5'; for (let x = X0; x < X1; x += 180) ctx.fillRect(x, -460, 6, FLOOR + 460);
+    line(ctx, [X0, -560, X1, -560], 10, '#f3f1ec'); line(ctx, [X0, -470, X1, -470], 8, '#f3f1ec'); for (let x = X0; x < X1; x += 90) line(ctx, [x, -560, x, -470], 6, '#f3f1ec');
+    ctx.fillStyle = '#9aa3ad'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    if (o.palms !== false) for (const x of [-1200, 1200, -400, 400]) { ctx.save(); ctx.translate(x, -420); PROPS.palm(ctx, { k: 1.25 }, t); ctx.restore(); }
+    if (o.chairs !== false) for (const x of [-900, -700, 700, 900]) { ctx.save(); ctx.translate(x, -200); ctx.beginPath(); rr(ctx, -50, -170, 90, 150, 10); fs(ctx, '#2f7fd8', 5); ctx.beginPath(); rr(ctx, -70, -40, 130, 30, 8); fs(ctx, '#2f7fd8', 5); line(ctx, [-60, -10, -60, 60], 8); line(ctx, [50, -10, 50, 60], 8); ctx.restore(); }
+  } };
   S.toulouse = { back(ctx, o, t) { // la Ville rose: pink-brick facades, arcades, sun; o.heat (orange sky), o.capitole, o.terrace
     const heat = !!o.heat; ctx.fillStyle = heat ? '#ffc27a' : (o.sky || '#8fd3f7'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
     if (o.sun !== false) { const sx = o.sunX !== undefined ? o.sunX : 700, sy = -2100; ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .3); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); line(ctx, [0, 190, 0, 260], 14, heat ? '#ff8a2a' : '#ffd23f'); } ctx.restore(); circ(ctx, sx, sy, 160, heat ? '#ff9a3c' : '#ffd23f', 6); }
