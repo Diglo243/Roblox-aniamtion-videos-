@@ -707,6 +707,22 @@
     ctx.beginPath(); ctx.moveTo(-60, -240); ctx.lineTo(60, -240); ctx.lineTo(44, 0); ctx.lineTo(-44, 0); ctx.closePath(); fs(ctx, 'rgba(230,245,255,.85)');
     ctx.beginPath(); ctx.moveTo(-54, -180); ctx.lineTo(54, -180); ctx.lineTo(44, -4); ctx.lineTo(-44, -4); ctx.closePath(); fs(ctx, s.color || '#ff9a3c', 0);
     circ(ctx, 50, -230, 30, '#ffd23f', 4); line(ctx, [10, -320, 30, -180], 8, '#e8433b'); };
+  P.trainBoard = (ctx, s, t) => { // departures board, origin centre; s.rows [[time, dest, status]], s.hi row index highlighted, s.blink
+    const rows = s.rows || [['07:42', 'PARIS', 'À L\'HEURE']]; const w = 1000, h = 150 + rows.length * 120; ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, 20); fs(ctx, '#1d2433', 6);
+    otext(ctx, s.title || 'DÉPARTS', 0, -h / 2 + 70, 52, '#ffb02e', { weight: 900, outline: 0 });
+    rows.forEach(([tm, dest, st], i) => { const y = -h / 2 + 170 + i * 120; const hi = i === (s.hi || 0); if (hi) { ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(-w / 2 + 20, y - 50, w - 40, 100); }
+      otext(ctx, tm, -w / 2 + 110, y, 44, '#ffd23f', { weight: 800, outline: 0 }); otext(ctx, dest, -60, y, 44, '#fff', { weight: 800, outline: 0 });
+      const red = /RETARD|SUPPR|\+/.test(st); const on = !hi || !s.blink || Math.floor(t * 1.6) % 3 !== 2;
+      if (on) otext(ctx, st, w / 2 - 170, y, st.length > 8 ? 36 : 44, red ? '#ff5a4a' : '#58d36a', { weight: 900, outline: 0 }); }); };
+  P.planet = (ctx, s, t) => { // ringed planet, origin centre
+    const R = s.r || 260; ctx.save(); ctx.rotate(-.35); ctx.beginPath(); ctx.ellipse(0, 0, R * 1.7, R * .42, 0, Math.PI, Math.PI * 2); ctx.lineWidth = 34; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); ctx.restore();
+    circ(ctx, 0, 0, R, s.color || '#a46be0', 7); ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R - 4, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.18)'; for (const y of [-120, 0, 110]) ctx.fillRect(-R, y, R * 2, 40); ctx.restore();
+    circ(ctx, -80, -70, 40, 'rgba(0,0,0,.15)', 0); circ(ctx, 90, 60, 28, 'rgba(0,0,0,.15)', 0);
+    ctx.save(); ctx.rotate(-.35); ctx.beginPath(); ctx.ellipse(0, 0, R * 1.7, R * .42, 0, 0, Math.PI); ctx.lineWidth = 34; ctx.strokeStyle = '#ffd23f'; ctx.stroke(); ctx.restore(); };
+  P.shopBag = (ctx, s) => { // grocery bag, origin = handle top centre
+    ctx.beginPath(); ctx.arc(0, 40, 50, Math.PI, 0); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
+    line(ctx, [-30, 60, -50, -10], 10, '#e9c46a'); circ(ctx, 50, 20, 40, '#e8433b'); line(ctx, [10, 50, 30, -60], 18, '#58b368');
+    poly(ctx, [-110, 40, 110, 40, 95, 300, -95, 300], s.color || '#c9a26b', 5); otext(ctx, s.text || '', 0, 170, 40, '#fff', { weight: 900, outline: 0 }); };
   P.bill = (ctx, s) => { // restaurant bill, origin centre
     ctx.save(); ctx.rotate(rad(s.rot || 0)); const items = s.items || [['PLAT', '24 €'], ['DESSERT', '11 €'], ['BOISSON', '7 €']];
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);

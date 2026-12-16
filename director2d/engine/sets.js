@@ -378,6 +378,23 @@
     for (const [x, y] of [[-1200, -1500], [-1000, -1100], [1200, -1600], [1000, -1250], [-1300, -600], [1300, -500]]) { circ(ctx, x, y, 70, '#5a9e4c', 5); circ(ctx, x + 60, y + 20, 50, '#6db25c', 4); }
     if (o.path) { ctx.beginPath(); ctx.moveTo(-1700, BOT); ctx.quadraticCurveTo(-600, 300, -1300, -400); ctx.quadraticCurveTo(-1700, -1000, -1100, -1700); ctx.lineWidth = 90; ctx.strokeStyle = '#c9b28a'; ctx.stroke(); }
   } };
+  S.banlieue = { back(ctx, o, t) { // residential towers & blocks; o.night, o.shop (supermarket facade at o.shopX), o.trees
+    const night = !!o.night; ctx.fillStyle = night ? '#2b2f5c' : (o.sky || '#9fd8f5'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (night) { const r = rng(11); ctx.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { ctx.beginPath(); ctx.arc(X0 + r() * 3600, TOP + r() * 1200, 4, 0, 7); ctx.fill(); } circ(ctx, 900, -2100, 110, '#fff4c2', 5); }
+    else { ell(ctx, -900, -2100, 200, 50, '#fff', 0); ell(ctx, 700, -2250, 180, 46, '#fff', 0); }
+    const B = [[-1500, 520, 2300, '#e9d8b8'], [-900, 700, 1500, '#f3c9a8'], [-150, 460, 2600, '#d8e2ea'], [600, 760, 1700, '#f2dfa0'], [1350, 520, 2200, '#e8c4c0']];
+    for (const [x, w, h, c] of B) { ctx.beginPath(); rr(ctx, x - w / 2, FLOOR - h, w, h, 0); fs(ctx, night ? '#5a5f86' : c, 5);
+      const cols = Math.floor((w - 60) / 110), r2 = rng(Math.abs(x) + 3);
+      for (let y = FLOOR - h + 60; y < FLOOR - 200; y += 130) for (let i = 0; i < cols; i++) { const fx = x - w / 2 + 60 + i * 110; const lit = night ? r2() < .55 : false;
+        ctx.beginPath(); rr(ctx, fx, y, 70, 80, 4); fs(ctx, night ? (lit ? '#ffe28a' : '#3a3f66') : '#a9dcf3', 3); if (!night && i % 2 === 0) { ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(fx - 8, y + 80, 86, 14); } }
+      ctx.beginPath(); rr(ctx, x - 70, FLOOR - 200, 140, 200, 6); fs(ctx, night ? '#2b2f4a' : '#8b6a4a', 4); }
+    if (o.shop) { const sx = o.shopX !== undefined ? o.shopX : 0; ctx.beginPath(); rr(ctx, sx - 600, FLOOR - 560, 1200, 560, 0); fs(ctx, '#f3f1ec', 6); ctx.beginPath(); rr(ctx, sx - 620, FLOOR - 640, 1240, 130, 10); fs(ctx, '#e8433b', 6);
+      otext(ctx, o.shop === true ? 'SUPERMARCHÉ' : o.shop, sx, FLOOR - 575, 80, '#fff', { weight: 900, outline: 0 }); ctx.beginPath(); rr(ctx, sx - 520, FLOOR - 460, 1040, 380, 6); fs(ctx, night ? '#ffe9a8' : '#bfe6fb', 5); line(ctx, [sx, FLOOR - 460, sx, FLOOR - 80], 6); }
+    if (o.trees !== false) for (const x of [-1250, -450, 350, 1150]) { line(ctx, [x, FLOOR, x, FLOOR - 260], 26, '#7a5230'); circ(ctx, x, FLOOR - 340, 130, night ? '#2f5a46' : '#58b368'); circ(ctx, x - 80, FLOOR - 280, 90, night ? '#2f5a46' : '#4fa35c'); circ(ctx, x + 80, FLOOR - 280, 90, night ? '#2f5a46' : '#4fa35c'); }
+    if (o.sign) { ctx.save(); ctx.translate(o.signX !== undefined ? o.signX : 700, FLOOR); line(ctx, [-160, 0, -160, -520], 14, '#9aa3ad'); line(ctx, [160, 0, 160, -520], 14, '#9aa3ad'); ctx.beginPath(); rr(ctx, -300, -760, 600, 280, 16); fs(ctx, '#fff', 6); ctx.beginPath(); rr(ctx, -280, -740, 560, 240, 10); ctx.lineWidth = 12; ctx.strokeStyle = '#e8433b'; ctx.stroke(); otext(ctx, o.sign, 0, -620, o.signSize || 60, '#2b2b2b', { weight: 900, outline: 0 }); ctx.restore(); }
+    ctx.fillStyle = night ? '#4a4d66' : '#b9b6b0'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    if (night) for (const x of [-800, 800]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b3a33'); ell(ctx, x, FLOOR - 750, 50, 40, '#fff6b0', 5); ctx.fillStyle = 'rgba(255,240,170,.12)'; ctx.beginPath(); ctx.moveTo(x - 40, FLOOR - 740); ctx.lineTo(x - 300, FLOOR + 80); ctx.lineTo(x + 300, FLOOR + 80); ctx.lineTo(x + 40, FLOOR - 740); ctx.fill(); }
+  } };
   S.toulouse = { back(ctx, o, t) { // la Ville rose: pink-brick facades, arcades, sun; o.heat (orange sky), o.capitole, o.terrace
     const heat = !!o.heat; ctx.fillStyle = heat ? '#ffc27a' : (o.sky || '#8fd3f7'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
     if (o.sun !== false) { const sx = o.sunX !== undefined ? o.sunX : 700, sy = -2100; ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .3); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); line(ctx, [0, 190, 0, 260], 14, heat ? '#ff8a2a' : '#ffd23f'); } ctx.restore(); circ(ctx, sx, sy, 160, heat ? '#ff9a3c' : '#ffd23f', 6); }
