@@ -741,7 +741,7 @@
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);
     otext(ctx, s.title || 'ADDITION', 0, -300, 48, '#2b2b2b', { weight: 900, outline: 0 }); line(ctx, [-190, -250, 190, -250], 4, '#c9ced6');
     const n = s.n !== undefined ? s.n : items.length; items.slice(0, n).forEach(([a, b], i) => { ctx.textAlign = 'left'; otext(ctx, a, -110, -180 + i * 80, 36, '#2b2b2b', { weight: 700, outline: 0 }); otext(ctx, b, 130, -180 + i * 80, 36, '#2b2b2b', { weight: 800, outline: 0 }); });
-    if (s.total && (s.showTotal === undefined || s.showTotal > .5)) { line(ctx, [-190, 90, 190, 90], 5, '#2b2b2b'); otext(ctx, 'TOTAL', -80, 170, 46, '#2b2b2b', { weight: 900, outline: 0 }); otext(ctx, s.total, 100, 170, 60, '#e8433b', { weight: 900, outline: 0 }); }
+    if (s.total && (s.showTotal === undefined || s.showTotal > .5)) { const ty = Math.max(90, -180 + items.length * 80 - 20); line(ctx, [-190, ty, 190, ty], 5, '#2b2b2b'); otext(ctx, 'TOTAL', -80, ty + 70, 46, '#2b2b2b', { weight: 900, outline: 0 }); otext(ctx, s.total, 100, ty + 70, 60, '#e8433b', { weight: 900, outline: 0 }); }
     ctx.restore(); };
   P.quenelle = (ctx, s) => { // plate with quenelles in sauce, origin centre
     ell(ctx, 0, 0, 330, 120, '#fff', 6); ell(ctx, 0, 0, 250, 86, '#f1ede4', 3); ell(ctx, 0, 6, 220, 70, '#e08a4a', 0);

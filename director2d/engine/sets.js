@@ -411,6 +411,34 @@
     if (o.palms !== false) for (const x of [-1200, 1200, -400, 400]) { ctx.save(); ctx.translate(x, -420); PROPS.palm(ctx, { k: 1.25 }, t); ctx.restore(); }
     if (o.chairs !== false) for (const x of [-900, -700, 700, 900]) { ctx.save(); ctx.translate(x, -200); ctx.beginPath(); rr(ctx, -50, -170, 90, 150, 10); fs(ctx, '#2f7fd8', 5); ctx.beginPath(); rr(ctx, -70, -40, 130, 30, 8); fs(ctx, '#2f7fd8', 5); line(ctx, [-60, -10, -60, 60], 8); line(ctx, [50, -10, 50, 60], 8); ctx.restore(); }
   } };
+  S.defense = { back(ctx, o, t) { // La Défense: glass towers, Grande Arche, esplanade
+    ctx.fillStyle = o.sky || '#9fd8f5'; ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP); ell(ctx, -800, -2200, 200, 50, '#fff', 0); ell(ctx, 900, -2050, 160, 44, '#fff', 0);
+    const T = [[-1450, 420, 2500, '#6fa8c9'], [-950, 360, 1900, '#8fbad3'], [950, 380, 2200, '#5f97b8'], [1450, 460, 2700, '#7fb0cc'], [-1750, 300, 1600, '#a3c6da'], [1750, 300, 1700, '#9cc0d6']];
+    for (const [x, w, h, c] of T) { ctx.beginPath(); rr(ctx, x - w / 2, FLOOR - h, w, h, 0); fs(ctx, c, 5); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3;
+      for (let y = FLOOR - h + 60; y < FLOOR; y += 60) { ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.stroke(); } for (let xx = x - w / 2 + 60; xx < x + w / 2; xx += 60) { ctx.beginPath(); ctx.moveTo(xx, FLOOR - h); ctx.lineTo(xx, FLOOR); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.moveTo(x - w / 2 + 20, FLOOR - h + 40); ctx.lineTo(x - w / 2 + 90, FLOOR - h + 40); ctx.lineTo(x - w / 2 + 20, FLOOR - h + 400); ctx.fill(); }
+    if (o.arche !== false) { const ax = o.archeX || 0, S = 1300; ctx.beginPath(); ctx.rect(ax - S / 2, FLOOR - S, S, S); ctx.rect(ax - S / 2 + 200, FLOOR - S + 200, S - 400, S - 200); fs(ctx, '#f3f1ec', 6); ctx.fill('evenodd');
+      ctx.beginPath(); ctx.rect(ax - S / 2, FLOOR - S, S, S); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.rect(ax - S / 2 + 200, FLOOR - S + 200, S - 400, S - 200); ctx.stroke();
+      ctx.fillStyle = '#9fd8f5'; ctx.fillRect(ax - S / 2 + 203, FLOOR - S + 203, S - 406, S - 206); ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 3; for (let y = FLOOR - S + 40; y < FLOOR - S + 200; y += 40) { ctx.beginPath(); ctx.moveTo(ax - S / 2, y); ctx.lineTo(ax + S / 2, y); ctx.stroke(); } }
+    ctx.fillStyle = '#d9d4cb'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6); ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = 4; for (let x = X0; x < X1; x += 200) { ctx.beginPath(); ctx.moveTo(x, FLOOR); ctx.lineTo(x * 1.6, BOT); ctx.stroke(); }
+  } };
+  S.market = { back(ctx, o, t) { // supermarket aisle with shelves; o.checkout draws a till counter in front
+    wall(ctx, '#f3f1ec'); floor(ctx, '#e3e6ea', 'tiles', '#d3d8de'); ctx.beginPath(); rr(ctx, -700, -1720, 1400, 120, 12); fs(ctx, '#e8433b', 5); otext(ctx, o.sign || 'SUPERMARCHÉ', 0, -1660, 70, '#fff', { weight: 900, outline: 0 });
+    const cols = ['#e8433b', '#ffd23f', '#4fa3e0', '#58b368', '#ff9a3c', '#a77bd8', '#f3f1ec']; const r = rng(21);
+    for (const sx of [-1100, 0, 1100]) { ctx.beginPath(); rr(ctx, sx - 480, -1500, 960, 1500 + FLOOR, 6); fs(ctx, '#c9ced6', 5);
+      for (let y = -1400; y < FLOOR - 60; y += 260) { line(ctx, [sx - 470, y + 200, sx + 470, y + 200], 12, '#9aa3ad'); for (let x = sx - 440; x < sx + 430; x += 90) { const h = 110 + r() * 70; ctx.beginPath(); rr(ctx, x, y + 194 - h, 74, h, 8); fs(ctx, cols[Math.floor(r() * 7)], 4); } } }
+    if (o.checkout) { ctx.beginPath(); rr(ctx, -900, FLOOR - 380, 1800, 380, 10); fs(ctx, '#2a4fa8', 6); ctx.fillStyle = '#2b2b30'; ctx.fillRect(-880, FLOOR - 390, 1760, 40); ctx.beginPath(); rr(ctx, 450, FLOOR - 620, 260, 200, 12); fs(ctx, '#2b2b30', 5); otext(ctx, o.amount || '30,00 €', 580, FLOOR - 520, 46, '#58d36a', { weight: 900, outline: 0 }); }
+  } };
+  S.jardin = { back(ctx, o, t) { // suburban garden: house, fence, lawn, tree, flowers
+    ctx.fillStyle = '#9fd8f5'; ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP); circ(ctx, 900, -2000, 130, '#ffd23f', 5); ell(ctx, -800, -2100, 200, 50, '#fff', 0);
+    ctx.beginPath(); rr(ctx, -1500, FLOOR - 1200, 1300, 1200, 0); fs(ctx, '#f3e0c8', 6); poly(ctx, [-1600, FLOOR - 1200, -100, FLOOR - 1200, -850, FLOOR - 1700], '#c0573a', 6);
+    for (const x of [-1250, -700]) { ctx.beginPath(); rr(ctx, x - 110, FLOOR - 1000, 220, 240, 6); fs(ctx, '#a9dcf3', 5); line(ctx, [x, FLOOR - 1000, x, FLOOR - 760], 6, '#fff'); ctx.fillStyle = '#3f7fb0'; ctx.fillRect(x - 160, FLOOR - 1000, 40, 240); ctx.fillRect(x + 120, FLOOR - 1000, 40, 240); }
+    ctx.beginPath(); rr(ctx, -560, FLOOR - 460, 200, 460, 8); fs(ctx, '#8b5a3c', 5);
+    for (let x = -100; x < X1; x += 90) { ctx.beginPath(); rr(ctx, x, FLOOR - 340, 60, 340, [30, 30, 0, 0]); fs(ctx, '#fff', 4); } line(ctx, [-100, FLOOR - 250, X1, FLOOR - 250], 14, '#fff');
+    line(ctx, [900, FLOOR, 900, FLOOR - 500], 40, '#7a5230'); circ(ctx, 900, FLOOR - 700, 300, '#58b368', 6); circ(ctx, 700, FLOOR - 560, 180, '#4fa35c', 5); circ(ctx, 1100, FLOOR - 560, 180, '#4fa35c', 5);
+    ctx.fillStyle = '#7cc46a'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    const r = rng(31); for (let i = 0; i < 40; i++) { const x = X0 + r() * 3600, y = FLOOR + 60 + r() * 900; circ(ctx, x, y, 14, ['#ff7a6b', '#ffd23f', '#fff', '#a77bd8'][i % 4], 3); circ(ctx, x, y, 5, '#ffb02e', 0); }
+  } };
   S.toulouse = { back(ctx, o, t) { // la Ville rose: pink-brick facades, arcades, sun; o.heat (orange sky), o.capitole, o.terrace
     const heat = !!o.heat; ctx.fillStyle = heat ? '#ffc27a' : (o.sky || '#8fd3f7'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
     if (o.sun !== false) { const sx = o.sunX !== undefined ? o.sunX : 700, sy = -2100; ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .3); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); line(ctx, [0, 190, 0, 260], 14, heat ? '#ff8a2a' : '#ffd23f'); } ctx.restore(); circ(ctx, sx, sy, 160, heat ? '#ff9a3c' : '#ffd23f', 6); }
