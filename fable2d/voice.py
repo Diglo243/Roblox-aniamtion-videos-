@@ -27,6 +27,8 @@ VOICES = os.environ.get("PIPER_VOICES", os.path.join(ROOT, "assets", "voices"))
 def parse_script(txt):
     """-> list of tokens {text, hl, it, para} (punctuation kept on tokens, typographic spaces merged)."""
     toks, hl, it = [], False, False
+    txt = re.sub(r"^\s*\[[^\]]*\]\s*$", "", txt, flags=re.M)  # stage directions like [Ruhiger Ton]
+    txt = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", txt)
     for pi, para in enumerate(re.split(r"\n\s*\n", txt.strip())):
         raw = para.replace("\n", " ").split()
         merged = []
@@ -38,7 +40,11 @@ def parse_script(txt):
             if merged and merged[-1] == "«":
                 merged[-1] = "«\u00a0" + r; continue
             merged.append(r)
+        force = False
         for j, r in enumerate(merged):
+            if r == "|":  # manual caption break
+                force = True
+                continue
             word = r
             starts_q = "«" in word
             if starts_q:
@@ -50,7 +56,8 @@ def parse_script(txt):
             if "*" in core[1:] or (core.startswith("*") is False and "*" in core):
                 hl = False
             word = word.replace("*", "")
-            toks.append({"text": word, "hl": tok_hl, "it": it, "para": pi, "pfirst": j == 0})
+            toks.append({"text": word, "hl": tok_hl, "it": it, "para": pi, "pfirst": j == 0, "force": force})
+            force = False
             if "»" in word:
                 it = False
     return toks
@@ -94,12 +101,12 @@ def tts(toks, out_wav, voice="fr_FR-tom-medium", length_scale=1.0):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(x.tobytes())
 
 
-def whisper_words(wav, model="small"):
+def whisper_words(wav, model="small", lang="fr"):
     from faster_whisper import WhisperModel
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                      capture_output=True, check=True).stdout, np.float32)
     m = WhisperModel(model, device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(a, language="fr", word_timestamps=True, vad_filter=False)
+    segs, _ = m.transcribe(a, language=lang, word_timestamps=True, vad_filter=False)
     return [{"w": norm(w.word), "t0": w.start, "t1": w.end} for s in segs for w in s.words if norm(w.word)]
 
 
@@ -167,12 +174,19 @@ def group(toks, max_words=14, max_chars=80):
         if prev is not None:
             if re.search(r"[.!?…:]\s*»?$", prev["text"]) or prev["para"] != t["para"]:
                 brk = True
+            elif t.get("force"):
+                brk = True
             elif "«" in t["text"] and cur_w > 0:
                 brk = True
             elif cur_w >= max_words or cur_c + len(t["text"]) > max_chars:
                 brk = True
             elif prev["text"].endswith(",") and cur_w >= 6:
-                brk = True
+                rest = 0
+                for u in toks[i:]:
+                    rest += 1
+                    if re.search(r"[.!?…:]\s*»?$", u["text"]) or u["para"] != t["para"]:
+                        break
+                brk = rest >= 4
         if brk:
             cur_w, cur_c = 0, 0
         t["brk"] = brk
@@ -206,7 +220,8 @@ def main(proj, voice="fr_FR-tom-medium", length_scale=1.0):
     if fresh and os.path.exists(cache):
         rec = json.load(open(cache))
     else:
-        rec = whisper_words(wav)
+        lang = open(os.path.join(proj, "lang.txt")).read().strip() if os.path.exists(os.path.join(proj, "lang.txt")) else "fr"
+        rec = whisper_words(wav, lang=lang)
         json.dump(rec, open(cache, "w"))
     open(sig_path, "w").write(script_sig + str(vo))
     toks = group(align(toks, rec))

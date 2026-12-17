@@ -74,8 +74,13 @@ def mix(proj):
     # sfx bed (+ an extra "snap" effect)
     SFX.LIBRARY.setdefault("snap", lambda: SFX.crack(0.9, seed=41))
     bed_path = os.path.join(work, "sfx.wav")
-    SFX.render_bed(meta["sfx"], dur, bed_path, default_gain_db=-24)
-    mus = music(dur) * 10 ** (-27 / 20)
+    cfg = {"music_db": -27, "sfx_offset_db": 0}
+    cp = os.path.join(proj, "audio.json")
+    if os.path.exists(cp):
+        cfg.update(json.load(open(cp)))
+    ev = [dict(e, gain=e.get("gain", -24) + cfg["sfx_offset_db"]) for e in meta["sfx"]]
+    SFX.render_bed(ev, dur, bed_path, default_gain_db=-24)
+    mus = music(dur) * 10 ** (cfg["music_db"] / 20)
     SFX.write_wav(os.path.join(work, "music.wav"), mus)
     out = os.path.join(work, "mix.wav")
     run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(work, "voice.wav"), "-i", bed_path, "-i", os.path.join(work, "music.wav"),

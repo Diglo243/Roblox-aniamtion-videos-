@@ -75,3 +75,30 @@ STAGES.field = (ctx, t, o = {}) => {
 };
 
 export function drawStage(ctx, t, st) { (STAGES[st.name] || STAGES.dark)(ctx, t, st.opts || {}); }
+
+// Back yard at dusk: cold blue sky, house wall with door (x≈180) on the left, dark trees, dirt ground.
+STAGES.yard = (ctx, t, o = {}) => {
+  const g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#2C3850'); g.addColorStop(1, '#8C93A2');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, FLOOR);
+  circle(ctx, 960, 860, 46, '#E9E2CB', false); glow(ctx, 960, 860, 170, '#E9E2CB', 0.18);
+  // distant trees
+  ctx.fillStyle = '#3C4A55';
+  for (let i = 0; i < 12; i++) { const x = i * 100 + 20, r = 70 + (i * 37 % 40); ctx.beginPath(); ctx.arc(x, FLOOR - 250 - (i * 53 % 60), r, 0, PI * 2); ctx.fill(); }
+  ctx.fillRect(0, FLOOR - 260, W, 260);
+  // house
+  ctx.save();
+  shape(ctx, c => { c.rect(-20, 700, 300, FLOOR - 700); }, '#7A6A62', '#3e322e', 4);
+  for (let y = 740; y < FLOOR; y += 46) { ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-20, y); ctx.lineTo(280, y); ctx.stroke(); }
+  shape(ctx, c => { c.moveTo(-40, 720); c.lineTo(130, 590); c.lineTo(310, 720); c.closePath(); }, '#43363A', null, 4);
+  rrect(ctx, 120, FLOOR - 250, 120, 250, 6, '#4A3428', null, 4);
+  circle(ctx, 222, FLOOR - 125, 6, '#D9B44A', false);
+  rrect(ctx, 20, 900, 80, 90, 4, o.window ?? '#F2C66D', '#3e322e', 4);
+  glow(ctx, 60, 945, 150, '#F2C66D', 0.25);
+  ctx.strokeStyle = '#3e322e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(60, 900); ctx.lineTo(60, 990); ctx.moveTo(20, 945); ctx.lineTo(100, 945); ctx.stroke();
+  ctx.restore();
+  topShade(ctx, 0.45);
+  floor(ctx, '#6B5C49', '#4A3F33', '#1c1813');
+  // grass tufts
+  ctx.strokeStyle = '#55603F'; ctx.lineWidth = 3;
+  for (let x = 300; x < W; x += 37) { ctx.beginPath(); ctx.moveTo(x, FLOOR + 4); ctx.lineTo(x - 5, FLOOR - 12 - (x % 5) * 2); ctx.moveTo(x, FLOOR + 4); ctx.lineTo(x + 5, FLOOR - 10); ctx.stroke(); }
+};

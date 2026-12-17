@@ -196,9 +196,9 @@ TYPES.rope = {
     const ol = shade(st.color, -0.45);
     const tight = st.tension, vib = tight > 0.6 ? S(t * 60) * 3 * tight : 0;
     const sag = lerp(70, 2, tight);
-    const draw = (pts) => { limb(ctx, pts, 9, st.color, ol, 3); };
+    const RW = st.width || 9; const draw = (pts) => { limb(ctx, pts, RW, st.color, ol, RW > 5 ? 3 : 1.5); };
     const curve = (p0, p1, sg, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const k = i / n; return [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) + S(k * PI) * sg + S(k * PI) * vib]; });
-    if (st.snap == null || t < st.snap) { draw(curve(a, b, sag)); circle(ctx, a[0], a[1], 9, st.color, ol, 3); circle(ctx, b[0], b[1], 9, st.color, ol, 3); return; }
+    if (st.snap == null || t < st.snap) { draw(curve(a, b, sag)); if (!st.noKnots) { circle(ctx, a[0], a[1], RW, st.color, ol, 3); circle(ctx, b[0], b[1], RW, st.color, ol, 3); } return; }
     const k = clamp((t - st.snap) / 0.6), mid = [lerp(a[0], b[0], 0.5), lerp(a[1], b[1], 0.5)];
     for (const [anc, dir] of [[a, -1], [b, 1]]) {
       const kk = clamp((t - st.snap) / 0.35, 0, 1);

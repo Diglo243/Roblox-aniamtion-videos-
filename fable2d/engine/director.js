@@ -2,6 +2,7 @@
 // all keyed to the voice-over's word timings. render(ctx, t) is a pure function of t (deterministic frames).
 import { W, H, FLOOR, Track, clamp, lerp, prog, env, ease, hash, noise, rgba } from './core.js';
 import { TYPES } from './actors.js';
+import './actors2.js';
 import { FX } from './fx.js';
 import { drawStage } from './stages.js';
 import { makeCaptions } from './captions.js';
