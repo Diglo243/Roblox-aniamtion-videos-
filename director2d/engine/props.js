@@ -796,5 +796,33 @@
     ctx.restore();
     if (r) for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) { const a = -.6 + k * .6; line(ctx, [sx * (250) * Math.cos(a), 250 * Math.sin(a), sx * 320 * Math.cos(a), 320 * Math.sin(a)], 10, '#2b2b30'); }
   };
+
+  P.mapPins = (ctx, s, t) => { // map of towns with pins, origin centre; s.pins=[[x,y,label,color]], s.n (pins shown, animatable)
+    ctx.beginPath(); rr(ctx, -420, -520, 840, 1040, 30); fs(ctx, '#e7f3d8', 7);
+    ctx.save(); ctx.beginPath(); rr(ctx, -420, -520, 840, 1040, 30); ctx.clip();
+    ctx.strokeStyle = '#8fd3f5'; ctx.lineWidth = 40; ctx.beginPath(); ctx.moveTo(-460, -200); ctx.bezierCurveTo(-100, -350, 0, 100, 460, -80); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; for (const [a, b, c, d] of [[-420, 300, 420, 120], [-200, -520, -60, 520], [180, -520, 260, 520]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+    for (const [x, y, r] of [[-280, 380, 70], [300, 330, 90], [-300, -380, 80], [320, -400, 60]]) circ(ctx, x, y, r, '#b9e0a0', 0);
+    ctx.restore(); ctx.beginPath(); rr(ctx, -420, -520, 840, 1040, 30); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
+    const pins = s.pins || [], n = s.n !== undefined ? s.n : pins.length;
+    pins.forEach(([x, y, lab, c], i) => { const k = clamp(n - i, 0, 1); if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-40, -50, -46, -80, -46, -100); ctx.arc(0, -100, 46, Math.PI, 0); ctx.bezierCurveTo(46, -80, 40, -50, 0, 0); fs(ctx, c || '#e8433b', 5); circ(ctx, 0, -100, 16, '#fff', 0);
+      if (lab) { otext(ctx, lab, 0, 46, 34, '#2b2b2b', { weight: 900, outline: 6, ocol: '#fff' }); } ctx.restore(); });
+  };
+  P.idCard = (ctx, s) => { // identity card with a car as the photo, origin centre
+    ctx.save(); ctx.rotate(rad(s.rot || 0)); ctx.beginPath(); rr(ctx, -380, -240, 760, 480, 30); fs(ctx, '#dfefff', 7); ctx.beginPath(); rr(ctx, -380, -240, 760, 90, [30, 30, 0, 0]); fs(ctx, '#2a4fa8', 7);
+    otext(ctx, s.title || "CARTE D'IDENTITÉ", 0, -195, 44, '#fff', { weight: 900, outline: 0 });
+    ctx.beginPath(); rr(ctx, -340, -110, 300, 310, 16); fs(ctx, '#fff', 5); ctx.save(); ctx.translate(-190, 120); ctx.scale(.42, .42); PROPS.car(ctx, { color: s.color || '#e8433b' }); ctx.restore();
+    for (let i = 0; i < 4; i++) { ctx.beginPath(); rr(ctx, 20, -90 + i * 70, i % 2 ? 220 : 300, 26, 13); fs(ctx, '#a9c1dc', 0); }
+    ctx.restore(); };
+  P.cinemaFront = (ctx, s, t) => { // cinema facade with marquee, origin bottom centre (~1300 wide)
+    ctx.beginPath(); rr(ctx, -650, -1300, 1300, 1300, 10); fs(ctx, '#7b3fa0', 7); ctx.beginPath(); rr(ctx, -560, -1220, 1120, 260, 20); fs(ctx, '#2b2b30', 6);
+    for (let i = 0; i < 16; i++) { const x = -530 + i * 70; circ(ctx, x, -1190, 12, (Math.floor(t * 6) + i) % 2 ? '#ffd23f' : '#fff3b0', 0); circ(ctx, x, -990, 12, (Math.floor(t * 6) + i + 1) % 2 ? '#ffd23f' : '#fff3b0', 0); }
+    otext(ctx, s.text || 'CINÉMA', 0, -1090, 120, '#ffd23f', { weight: 900, outline: 0 });
+    ctx.beginPath(); rr(ctx, -260, -620, 520, 620, [20, 20, 0, 0]); fs(ctx, '#bfe6fb', 6); line(ctx, [0, -620, 0, 0], 6);
+    for (const x of [-500, 500]) { ctx.beginPath(); rr(ctx, x - 110, -820, 220, 330, 10); fs(ctx, '#fff', 5); ctx.beginPath(); rr(ctx, x - 90, -800, 180, 290, 6); fs(ctx, x < 0 ? '#e8433b' : '#4fa3e0', 0); circ(ctx, x, -680, 50, '#ffd23f', 4); } };
+  P.deskFlag = (ctx, s) => { // tiny desk flag, origin bottom centre
+    ctx.beginPath(); rr(ctx, -40, -20, 80, 20, 6); fs(ctx, '#55555c', 4); line(ctx, [0, -20, 0, -200], 8, '#55555c');
+    const c = s.colors || ['#2a4fa8', '#fff', '#e8433b']; c.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(4 + i * 40, -200, 40, 90); }); ctx.beginPath(); ctx.rect(4, -200, 120, 90); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); };
   window.PROPS = P;
 })();
