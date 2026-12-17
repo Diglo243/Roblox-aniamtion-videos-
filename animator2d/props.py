@@ -438,3 +438,149 @@ def back_head(c, x, y, s, hair="#5a3418", skin="#ffe3cf", top="#e2412f", t=0.0, 
         for i in range(5):
             curve(c, (-90 + i * 45, -260), (-70 + i * 45, -180), (-80 + i * 45, -80), mix(hair, "#000000", .25), 6)
     c.restore()
+
+
+# ------------------------------------------------------------------ wardrobe & beauty
+def dress(c, x, y, s=1.0, rot=0.0, col="#e3413b"):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    poly(c, [(-40, -100), (40, -100), (50, -30), (110, 110), (-110, 110), (-50, -30)], col)
+    line(c, [(-40, -100), (-30, -140)], INK, 6)
+    line(c, [(40, -100), (30, -140)], INK, 6)
+    rrect(c, -52, -40, 104, 18, 8, mix(col, "#ffffff", 0.4), 4)
+    c.restore()
+
+
+def shirt(c, x, y, s=1.0, rot=0.0, col="#4d8cff"):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    poly(c, [(-60, -80), (-20, -90), (20, -90), (60, -80), (110, -30), (80, 0), (60, -20), (60, 90), (-60, 90),
+             (-60, -20), (-80, 0), (-110, -30)], col)
+    curve(c, (-20, -90), (0, -60), (20, -90), INK, 5)
+    c.restore()
+
+
+def sneaker(c, x, y, s=1.0, rot=0.0, col="#ffffff"):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    pth = skia.Path()
+    pth.moveTo(-90, 20); pth.lineTo(-90, -40); pth.quadTo(-60, -60, -20, -50); pth.lineTo(20, -10)
+    pth.quadTo(90, -10, 95, 20); pth.close()
+    shape(c, pth, col)
+    rect(c, -92, 12, 188, 18, "#e3413b", OW)
+    for i in range(3):
+        line(c, [(-40 + i * 16, -40 + i * 10), (-24 + i * 16, -48 + i * 10)], INK, 4)
+    c.restore()
+
+
+def heel(c, x, y, s=1.0, rot=0.0, col="#ff4f8b"):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    pth = skia.Path()
+    pth.moveTo(-90, -50); pth.quadTo(-80, -10, -40, 0); pth.lineTo(70, 20); pth.quadTo(95, 25, 90, 35)
+    pth.lineTo(-20, 30); pth.quadTo(-70, 20, -90, 30); pth.close()
+    shape(c, pth, col)
+    poly(c, [(-88, 28), (-74, 28), (-78, 100), (-84, 100)], col, 5)
+    c.restore()
+
+
+def lipstick(c, x, y, s=1.0, rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rrect(c, -16, -10, 32, 60, 6, "#d4a537")
+    rrect(c, -12, -40, 24, 34, 6, "#e3263b")
+    c.restore()
+
+
+def mirror(c, x, y, w=420, h=520):
+    rrect(c, x - w / 2 - 22, y - h / 2 - 22, w + 44, h + 44, w / 2, "#e7c27a")
+    rrect(c, x - w / 2, y - h / 2, w, h, w / 2, "#cfeefc")
+    line(c, [(x - w * .25, y - h * .25), (x - w * .05, y - h * .38)], "#ffffff", 14, a=0.8)
+    for i in range(6):
+        a = i / 5 * math.pi
+        circle(c, x - math.cos(a) * (w / 2 + 40), y - h / 2 + 60 - math.sin(a) * 60 + (0 if i in (0, 5) else 0), 14, "#fff6c9", 4)
+
+
+def umbrella(c, x, y, s=1.0, rot=0.0, col="#4d8cff"):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    pth = skia.Path()
+    pth.moveTo(-170, 0); pth.quadTo(-160, -150, 0, -160); pth.quadTo(160, -150, 170, 0)
+    for i in range(4):
+        x0 = 170 - i * 85
+        pth.quadTo(x0 - 42, -30, x0 - 85, 0)
+    pth.close()
+    shape(c, pth, col)
+    line(c, [(0, -160), (0, 170)], INK, 8)
+    curve(c, (0, 170), (0, 200), (-30, 195), INK, 8)
+    c.restore()
+
+
+def rain_cloud(c, x, y, t, s=1.0, bolt=False):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rnd_ = [(-120, 20, 70), (-40, -20, 90), (60, -10, 80), (130, 25, 60), (0, 35, 70)]
+    for (dx, dy, r) in rnd_:
+        circle(c, dx, dy, r, "#7d8597", OW)
+    for (dx, dy, r) in rnd_:
+        circle(c, dx, dy, r - 6, "#7d8597", 0)
+    for i in range(14):
+        rx = -160 + (i * 53) % 320
+        ry = 80 + ((t * 900 + i * 137) % 600)
+        line(c, [(rx, ry), (rx - 10, ry + 40)], "#59c4ff", 7)
+    if bolt and int(t * 6) % 3 == 0:
+        poly(c, [(10, 60), (-30, 160), (10, 160), (-20, 260), (60, 130), (20, 130), (50, 60)], "#ffd23f", 5)
+    c.restore()
+
+
+def tumbleweed(c, x, y, r, t):
+    c.save(); c.translate(x, y); c.rotate(t * 400)
+    circle(c, 0, 0, r, "#c9a36b", OW)
+    for i in range(7):
+        a = i * 0.9
+        c.drawArc(skia.Rect(-r * .8, -r * .8, r * .8, r * .8), a * 57, 140, False, strokep("#8a6a3e", 6))
+        c.drawArc(skia.Rect(-r * .5, -r * .5, r * .5, r * .5), a * 80, 120, False, strokep("#8a6a3e", 5))
+    c.restore()
+
+
+def popcorn(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for i in range(7):
+        circle(c, -50 + (i % 4) * 33, -90 - (i // 4) * 30, 26, "#fff6d6", 4)
+    poly(c, [(-70, -80), (70, -80), (50, 80), (-50, 80)], "#ffffff")
+    for i in range(3):
+        poly(c, [(-60 + i * 46, -80), (-38 + i * 46, -80), (-30 + i * 40, 80), (-46 + i * 40, 80)], "#e3413b", 0)
+    poly(c, [(-70, -80), (70, -80), (50, 80), (-50, 80)], None)
+    c.restore()
+
+
+def broken_clock(c, x, y, s, t):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for sg in (-1, 1):
+        circle(c, sg * 70, -95, 34, "#e3413b")
+    circle(c, 0, 0, 110, "#e3413b")
+    circle(c, 0, 0, 88, "#ffffff")
+    line(c, [(-60, -50), (-10, 0), (-40, 30), (20, 60)], INK, 6)
+    line(c, [(10, -80), (30, -30), (70, -10)], INK, 6)
+    for i in range(3):
+        a = t * 3 + i * 2
+        pth = skia.Path()
+        cx_, cy_ = 120 + i * 40, -60 + i * 50
+        pth.moveTo(cx_, cy_)
+        for k in range(12):
+            pth.lineTo(cx_ + (k % 2) * 30 + math.sin(a) * 6, cy_ - k * 8)
+        c.drawPath(pth, strokep("#9aa3b0", 5))
+    text(c, "BIP?", 0, 20, 50, "#8a8f9c", ow=0, shadow=False)
+    c.restore()
+
+
+def battery(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rrect(c, -120, -60, 240, 120, 20, "#ffffff")
+    rrect(c, 120, -24, 22, 48, 6, INK, 0)
+    if int(t * 3) % 2 == 0:
+        rrect(c, -104, -44, 24, 88, 8, "#e3262b", 0)
+    text(c, "0 %", 0, 24, 64, "#e3262b", ow=0, shadow=False)
+    c.restore()
+
+
+def digital_clock(c, x, y, txt, s=1.0, col="#e3262b", blink_t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rrect(c, -220, -110, 440, 220, 36, "#2b2d3a")
+    rrect(c, -190, -80, 380, 160, 20, "#111318", 0)
+    show = txt if int(blink_t * 2) % 2 == 0 or ":" not in txt else txt.replace(":", " ")
+    text(c, show, 0, 50, 140, col, ow=0, shadow=False, ui=True)
+    c.restore()

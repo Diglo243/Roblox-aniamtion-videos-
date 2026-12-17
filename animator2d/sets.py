@@ -189,16 +189,16 @@ def front_desk(c, x, y, w=700, col="#d8a86e"):
 
 
 # ------------------------------------------------------------------ BEDROOM (night)
-def bedroom(c, t=0.0, night=True, tv_screen=None):
-    wall = "#3a3f73" if night else "#b8a6e8"
+def bedroom(c, t=0.0, night=True, tv_screen=None, wall=None, poster=("GAME", "OVER")):
+    wall = wall or ("#3a3f73" if night else "#b8a6e8")
     rect(c, X0, Y0, X1 - X0, 1250 - Y0, wall)
     for xx in range(X0, X1, 120):
         line(c, [(xx, Y0), (xx, 1250)], mix(wall, "#000000", 0.08), 18)
     window(c, 640, 300, 300, 330, sky="#1b2350" if night else "#9fd3ff", night=night, t=t,
            curtains="#7b5cc4")
     rrect(c, 150, 260, 230, 300, 6, "#e94f64")
-    text(c, "GAME", 265, 380, 54, "#ffd23f", ow=6)
-    text(c, "OVER", 265, 450, 54, "#ffffff", ow=6)
+    text(c, poster[0], 265, 380, 54, "#ffd23f", ow=6)
+    text(c, poster[1], 265, 450, 54, "#ffffff", ow=6)
     floor(c, 1250, "#5a4a6e" if night else "#c49a6c", "#4c3e5e" if night else "#b08758", kind="wood")
     rrect(c, -330, 1040, 200, 210, 10, "#6b4a33")
     rect(c, -300, 980, 20, 60, INK)
@@ -457,3 +457,117 @@ def speed_lines(c, t, a=0.6, cx=W / 2, cy=H / 2):
         r1 = r0 + 400 + rnd.random() * 500
         line(c, [(cx + math.cos(ang) * r0, cy + math.sin(ang) * r0), (cx + math.cos(ang) * r1, cy + math.sin(ang) * r1)],
              "#ffffff", 6 + rnd.random() * 8, a=a)
+
+
+
+# ------------------------------------------------------------------ BATHROOM
+def bathroom(c, t=0.0, dusty=True):
+    rect(c, X0, Y0, X1 - X0, 1250 - Y0, "#dff3f7")
+    for yy in range(Y0, 1250, 90):
+        line(c, [(X0, yy), (X1, yy)], "#bfe0e8", 4)
+    for xx in range(X0, X1, 90):
+        line(c, [(xx, Y0), (xx, 1250)], "#bfe0e8", 4)
+    # shower cabin
+    rect(c, 420, 240, 520, 1010, "#cfeefc", OW)
+    line(c, [(860, 260), (860, 420)], INK, 14)
+    line(c, [(860, 260), (860, 420)], "#c9ced6", 8)
+    curve(c, (860, 260), (860, 200), (760, 200), "#c9ced6", 10)
+    poly(c, [(700, 230), (800, 230), (780, 270), (720, 270)], "#c9ced6")
+    if dusty:
+        # cobweb in the corner + dangling spider
+        for i in range(5):
+            a = math.radians(i * 22)
+            line(c, [(420, 240), (420 + math.cos(a) * 200, 240 + math.sin(a) * 200)], "#8a8f9c", 3)
+        for r in (60, 110, 160):
+            pts = [(420 + math.cos(math.radians(i * 22)) * r, 240 + math.sin(math.radians(i * 22)) * r) for i in range(5)]
+            line(c, pts, "#8a8f9c", 3)
+        sy = 420 + 40 * math.sin(t * 2)
+        line(c, [(560, 240), (560, sy)], "#8a8f9c", 3)
+        circle(c, 560, sy, 22, INK, 0)
+        for k in (-1, 1):
+            for j in range(3):
+                line(c, [(560, sy), (560 + k * 38, sy - 12 + j * 14), (560 + k * 46, sy + j * 14)], INK, 4)
+        text(c, "POUSSIÈRE", 680, 900, 46, "#9aa3b0", ow=0, shadow=False, rot=-8)
+    rrect(c, -330, 520, 260, 340, 120, "#cfeefc")
+    rrect(c, -320, 960, 260, 290, 20, "#ffffff")
+    rrect(c, 120, 640, 160, 70, 20, "#ff9ac1")
+    floor(c, 1250, "#e8ecef", "#d3d9de", kind="tiles")
+
+
+# ------------------------------------------------------------------ RESTAURANT (exterior)
+def restaurant(c, t=0.0, clock_txt=None, empty=False, sky=("#8fd0ff", "#dff2ff")):
+    grad(c, sky[0], sky[1], Y0, 1200)
+    rect(c, -400, 300, 1880, 950, "#f3d9b1", OW)
+    rect(c, -400, 280, 1880, 40, "#9c4a2a", OW)
+    rrect(c, 220, 380, 640, 120, 16, "#2f5fa7")
+    text(c, "RESTAURANT", 540, 470, 74, "#ffd23f", ow=8)
+    for i in range(10):
+        poly(c, [(150 + i * 78, 540), (228 + i * 78, 540), (228 + i * 78, 620), (150 + i * 78, 620)],
+             "#e3413b" if i % 2 == 0 else "#ffffff", 4)
+    rect(c, 150, 520, 780, 26, "#e3413b", OW)
+    rect(c, 200, 700, 260, 300, "#bde0f7", OW)
+    rect(c, 620, 700, 260, 300, "#bde0f7", OW)
+    rect(c, 470, 760, 140, 490, "#8a5a3b", OW)
+    if clock_txt:
+        rrect(c, -230, 560, 300, 130, 20, "#2b2d3a")
+        text(c, clock_txt, -80, 650, 80, "#ff5c5c", ow=0, shadow=False, ui=True)
+    floor(c, 1250, "#cfc4b5", "#bdb1a1", kind="tiles")
+    # terrace tables
+    for x in (-180, 1260):
+        rect(c, x - 10, 1250, 20, 160, INK)
+        ellipse(c, x, 1250, 130, 30, "#ffffff")
+
+
+def terrace_table(c, x, y):
+    rect(c, x - 12, y - 220, 24, 220, INK)
+    ellipse(c, x, y - 220, 170, 38, "#ffffff")
+    ellipse(c, x, y, 70, 14, INK, 0)
+
+
+def chair(c, x, y, flip=1):
+    line(c, [(x - 50 * flip, y), (x - 50 * flip, y - 300)], INK, 12)
+    line(c, [(x + 50 * flip, y), (x + 50 * flip, y - 150)], INK, 12)
+    rrect(c, x - 70, y - 160, 140, 24, 8, "#c99a64")
+    rrect(c, x - 70 * flip - (0 if flip > 0 else 0) - (20 if flip > 0 else -20), y - 320, 40, 170, 10, "#c99a64")
+
+
+# ------------------------------------------------------------------ TRAFFIC JAM (dream)
+def traffic(c, t=0.0):
+    street(c, t, shop="PARKING", sky=("#ffb27a", "#ffe0c2"))
+    rect(c, -700, 1300, 2500, 500, "#55596a", OW)
+    for x in range(-700, 1800, 200):
+        rect(c, x, 1530, 110, 18, "#ffffff")
+    cols = ["#4d8cff", "#3ec46d", "#ffb02e", "#8e44ad", "#e3413b"]
+    for i, x in enumerate(range(-560, 1700, 430)):
+        P.car(c, x + 4 * math.sin(t * 9 + i), 1500, 0.95, 0, col=cols[i % 5], dir=1)
+        if (int(t * 4) + i) % 3 == 0:
+            text(c, "TUUUT", x + 40, 1180, 46, "#ffd23f", ow=7, rot=-8)
+
+
+# ------------------------------------------------------------------ MAP insert
+def map_insert(c, t=0.0, k=1.0):
+    rect(c, X0, Y0, X1 - X0, Y1 - Y0, "#e7f0d8")
+    for yy in range(-200, 2200, 260):
+        rect(c, X0, yy, X1 - X0, 60, "#ffffff")
+    for xx in range(-300, 1500, 300):
+        rect(c, xx, Y0, 60, Y1 - Y0, "#ffffff")
+    for (x, y) in ((140, 520), (760, 1260), (880, 380), (200, 1500)):
+        rrect(c, x - 70, y - 60, 140, 120, 12, "#b5e8b8", 4)
+    # house and restaurant pins
+    def pin(x, y, label, col):
+        pth = skia.Path()
+        pth.moveTo(x, y)
+        pth.quadTo(x - 70, y - 110, x - 70, y - 160)
+        pth.quadTo(x - 70, y - 240, x, y - 240)
+        pth.quadTo(x + 70, y - 240, x + 70, y - 160)
+        pth.quadTo(x + 70, y - 110, x, y)
+        shape(c, pth, col)
+        circle(c, x, y - 165, 34, "#ffffff", 5)
+        text(c, label, x, y + 70, 52, "#2b2d3a", ow=0, shadow=False)
+    n = int(14 * clamp(k))
+    for i in range(n):
+        x = lerp(330, 760, i / 13)
+        y = lerp(1180, 760, i / 13)
+        circle(c, x, y, 12, "#e3262b", 0)
+    pin(300, 1250, "CHEZ SARAH", "#ff5fa2")
+    pin(780, 700, "RESTO", "#4d8cff")

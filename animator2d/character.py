@@ -80,7 +80,7 @@ class Character:
     def __init__(self, name, skin="#ffe3cf", hair="quiff", hair_col="#6b3b1f", top="jacket",
                  top_col="#e2412f", top_col2="#ffffff", sleeves="long", pants="#3d5a8a",
                  shoes="#ffffff", skirt=None, glasses=False, ears=True, beard=False, seed=0.0,
-                 lashes=False, cheeks=None):
+                 lashes=False, cheeks=None, bow=None):
         self.__dict__.update(locals())
         del self.__dict__["self"]
 
@@ -209,6 +209,14 @@ class Character:
             curve(c, (-40, SH_Y - 30), (0, SH_Y + 6), (40, SH_Y - 30), INK, 5)
             if k2:
                 circle(c, 0, SH_Y + 90, 34, k2, 5)
+        elif self.top == "pj":
+            curve(c, (-40, SH_Y - 30), (0, SH_Y + 6), (40, SH_Y - 30), INK, 5)
+            for i, (x, y) in enumerate([(-50, SH_Y + 60), (30, SH_Y + 40), (-10, SH_Y + 130), (55, SH_Y + 150),
+                                        (-55, SH_Y + 200), (20, SH_Y + 230)]):
+                circle(c, x, y, 9, k2, 0)
+        elif self.top == "dress":
+            curve(c, (-40, SH_Y - 30), (0, SH_Y + 16), (40, SH_Y - 30), INK, 5)
+            rrect(c, -84, HIP_Y - 60, 168, 26, 10, k2, 4)
         elif self.top == "jersey":
             text(c, "7", 0, SH_Y + 150, 120, k2, ow=10, shadow=False)
 
@@ -229,6 +237,11 @@ class Character:
             pass
         self._face(c, p, tx, hy)
         self._hair(c, p, back=False, hy=hy, tx=tx)
+        if self.bow:
+            bx, by = -HEAD_R * 0.55 + tx * 0.4, hy - HEAD_R * 0.86
+            for sg in (-1, 1):
+                poly(c, [(bx, by), (bx + sg * 62, by - 34), (bx + sg * 62, by + 34)], self.bow, 5)
+            circle(c, bx, by, 16, mix(self.bow, "#000000", 0.15), 5)
         if self.glasses or "shades" in p.fx:
             self._glasses(c, p, tx, hy, shades="shades" in p.fx)
         self._fx(c, p, tx, hy)
@@ -507,6 +520,41 @@ class Character:
                 dx, dy = math.cos(math.radians(a)), math.sin(math.radians(a))
                 curve(c, (x + dx * 8 * sc, y + dy * 8 * sc), (x + dx * 26 * sc + dy * 6, y + dy * 26 * sc - dx * 6),
                       (x + dx * 30 * sc, y + dy * 30 * sc), "#e3262b", 8)
+        if "glam" in p.fx:
+            for sg in (-1, 1):
+                for k in range(3):
+                    line(c, [(sg * (34 + k * 14) + tx, hy - 18), (sg * (40 + k * 18) + tx, hy - 36 - k * 2)], INK, 5)
+                ellipse(c, sg * 86 + tx, hy + 64, 24, 12, "#ff6f91", 0, a=0.55)
+            sp = (math.sin(t * 6) + 1) / 2
+            P.sparkle(c, 120 + tx, hy - 60, 18 + 10 * sp, "#ffffff", rot=t * 120)
+        if "mask" in p.fx:
+            pth = skia.Path()
+            pth.addOval(skia.Rect(-HEAD_R, hy - HEAD_R, HEAD_R, hy + HEAD_R))
+            c.save()
+            c.clipPath(pth, doAntiAlias=True)
+            c.drawRect(skia.Rect(-HEAD_R, hy - 70, HEAD_R, hy + HEAD_R), fillp("#9be39b", 0.85))
+            c.restore()
+            for sg in (-1, 1):
+                circle(c, sg * 50 + tx, hy + 8, 34, "#c8f0a0", 5)
+                circle(c, sg * 50 + tx, hy + 8, 22, "#e9ffd0", 3)
+        if "stink" in p.fx:
+            for i in range(3):
+                x0 = -170 + i * 170
+                ph = (t * 1.2 + i * 0.33) % 1
+                pts = [(x0 + 18 * math.sin(ph * 12 + k), hy - 80 - k * 26 - ph * 60) for k in range(6)]
+                line(c, pts, "#7cc24a", 8, a=1 - ph)
+            for i in range(3):
+                a = t * 4 + i * 2.1
+                fx_, fy_ = math.cos(a) * 200, hy - 40 + math.sin(a * 1.3) * 90
+                circle(c, fx_, fy_, 9, INK, 0)
+                ellipse(c, fx_ - 6, fy_ - 10, 8, 5, "#ffffff", 2, a=0.8)
+                ellipse(c, fx_ + 6, fy_ - 10, 8, 5, "#ffffff", 2, a=0.8)
+        if "messy" in p.fx:
+            for i, a in enumerate((-150, -120, -70, -40, -100)):
+                ra = math.radians(a)
+                x0, y0 = math.cos(ra) * HEAD_R * 0.95, hy + math.sin(ra) * HEAD_R * 1.05
+                curve(c, (x0, y0), (x0 + math.cos(ra) * 40 + 10, y0 + math.sin(ra) * 40),
+                      (x0 + math.cos(ra) * 70, y0 + math.sin(ra) * 70 + 15 * math.sin(t * 3 + i)), self.hair_col, 9)
         if "bandage" in p.fx:
             rrect(c, -HEAD_R + 4, hy - 112, 2 * HEAD_R - 8, 44, 14, "#ffffff", 5)
             rect(c, 40 + tx, hy - 106, 34, 10, "#e3262b")
