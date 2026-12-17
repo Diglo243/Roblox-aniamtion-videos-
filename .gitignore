@@ -18,3 +18,8 @@ output/message/
 projects/escaliers/input/*.mp4
 projects/escaliers/input/*.mp3
 output/escaliers/
+
+assets/voices/*.onnx
+assets/voices/*.onnx.json
+projects2d/*/work/
+projects2d/*/output/

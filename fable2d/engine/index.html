@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Poppins';font-weight:800;font-style:normal;src:url('/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:800;font-style:italic;src:url('/node_modules/@fontsource/poppins/files/poppins-latin-800-italic.woff2') format('woff2');}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { Director } from './director.js';
+const proj = new URLSearchParams(location.search).get('p');
+await Promise.all([document.fonts.load("800 70px Poppins"), document.fonts.load("italic 800 70px Poppins")]);
+const tm = await (await fetch(`/${proj}/work/timings.json`)).json();
+const mod = await import(`/${proj}/direction.js?v=${Date.now()}`);
+const D = new Director(tm);
+mod.default(D);
+const ctx = document.getElementById('c').getContext('2d');
+window.renderAt = (t) => D.render(ctx, t);
+window.grab = (q) => document.getElementById('c').toDataURL('image/jpeg', q);
+window.meta = { duration: D.duration, sfx: D.sfxs };
+window.engineReady = true;
+</script></body></html>

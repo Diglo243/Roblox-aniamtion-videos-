@@ -1,5 +1,10 @@
 # 🎬 Roblox 3D TikTok Director
 
+> **Nouveau : `fable2d/`.** C'est un moteur de fables animées en **2D vectorielle**, au style des
+> vidéos de référence : scène-théâtre unique qui se transforme, personnages toujours animés et
+> sous-titres mot à mot. Voir [`fable2d/README.md`](fable2d/README.md), l'analyse de style
+> [`fable2d/STYLE.md`](fable2d/STYLE.md) et la démo `output/elephant/final_tiktok_video.mp4`.
+
 Pipeline automatique qui transforme **un script + une voix off + une vidéo de référence** en une
 vidéo narrative 3D de style Roblox, verticale 9:16, prête pour TikTok / Shorts / Reels.
 
