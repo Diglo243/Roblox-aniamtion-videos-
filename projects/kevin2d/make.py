@@ -36,14 +36,16 @@ fade[-fl:] = np.linspace(1, 0, fl)
 mus_path = os.path.join(work, "music.wav")
 sfx.write_wav(mus_path, mus * fade * 0.85)
 
+SFX_DB = -8   # global sound-effects level (0 = as designed in film.SFX)
 final = os.path.join(out_dir, "kevin_le_mytho_tiktok.mp4")
 subprocess.run([
     "ffmpeg", "-v", "error", "-y", "-i", silent, "-i", vo, "-i", bed, "-i", mus_path,
     "-filter_complex",
     "[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[vo][vok];"
+    f"[2:a]volume={SFX_DB}dB[fx];"
     "[3:a]volume=-21dB[mu];"
     "[mu][vok]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[mud];"
-    "[vo][2:a][mud]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]",
+    "[vo][fx][mud]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]",
     "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
     "-t", f"{dur:.3f}", "-movflags", "+faststart", final], check=True)
 os.makedirs(os.path.join(ROOT, "output", "kevin2d"), exist_ok=True)
