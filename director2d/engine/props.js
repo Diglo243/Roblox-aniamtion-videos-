@@ -736,6 +736,20 @@
     const p = 1 + Math.sin(t * 14) * .06; ctx.beginPath(); rr(ctx, -120, -170, 240, 170, 30); fs(ctx, s.color || '#e8433b');
     circ(ctx, -55, -85, 46 * p, '#2b2b30'); circ(ctx, 55, -85, 46 * p, '#2b2b30'); circ(ctx, -55, -85, 16, '#55555c', 0); circ(ctx, 55, -85, 16, '#55555c', 0);
     for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i / 3) % 1; ctx.globalAlpha = 1 - ph; otext(ctx, i % 2 ? '♫' : '♪', -100 + i * 100, -230 - ph * 260, 80, '#2b2b30', { weight: 900, outline: 0 }); } ctx.globalAlpha = 1; };
+  P.tram = (ctx, s) => { // modern tramway, side view, origin bottom centre (~2400 wide); s.full shows packed passengers
+    const W = 2400, c = s.color || '#f3f1ec'; ctx.beginPath(); rr(ctx, -W / 2, -760, W, 700, 80); fs(ctx, c, 6); ctx.fillStyle = s.stripe || '#2fb59a'; ctx.fillRect(-W / 2 + 10, -200, W - 20, 60);
+    for (let i = 0; i < 7; i++) { const x = -W / 2 + 80 + i * 330; ctx.beginPath(); rr(ctx, x, -660, 260, 330, 20); fs(ctx, '#bfe6fb', 5);
+      if (s.full) { const r = rng(i + 4); for (let j = 0; j < 3; j++) { const hx = x + 50 + j * 80, hy = -470 + r() * 30; circ(ctx, hx, hy, 42, ['#f2c9a0', '#c98e62', '#8d5a3b', '#f6d5b5'][(i + j) % 4], 4); ctx.beginPath(); ctx.arc(hx, hy - 6, 44, Math.PI, 0); fs(ctx, ['#3b2a20', '#1d140e', '#e0b25a', '#6b3e26'][(i * 2 + j) % 4], 4); } } }
+    ctx.beginPath(); rr(ctx, -W / 2 + 40, -300, 200, 30, 8); fs(ctx, '#2b2b30', 0); otext(ctx, s.line || 'LIGNE 1', -W / 2 + 280, -720, 40, '#2fb59a', { weight: 900, outline: 0 });
+    for (const x of [-900, -300, 300, 900]) { circ(ctx, x, -50, 50, '#2b2b30'); circ(ctx, x, -50, 18, '#c9ced6', 4); } line(ctx, [-W / 2 + 200, -760, -W / 2 + 200, -900], 8); line(ctx, [-W / 2 + 120, -900, -W / 2 + 280, -900], 8); };
+  P.roadworks = (ctx, s) => { // red/white barrier + cones + sign, origin bottom centre; s.text
+    for (const x of [-360, 360]) { line(ctx, [x, 0, x, -260], 14, '#55555c'); }
+    ctx.save(); ctx.beginPath(); rr(ctx, -420, -300, 840, 90, 8); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(-420, -300, 840, 90); ctx.fillStyle = '#e8433b'; for (let x = -460; x < 440; x += 120) { ctx.beginPath(); ctx.moveTo(x, -210); ctx.lineTo(x + 60, -300); ctx.lineTo(x + 120, -300); ctx.lineTo(x + 60, -210); ctx.fill(); } ctx.restore(); ctx.beginPath(); rr(ctx, -420, -300, 840, 90, 8); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    for (const x of [-560, 560]) { poly(ctx, [x - 70, 0, x + 70, 0, x + 20, -220, x - 20, -220], '#ff7a2a', 5); ctx.fillStyle = '#fff'; ctx.fillRect(x - 42, -120, 84, 30); }
+    if (s.text) { ctx.beginPath(); rr(ctx, -300, -620, 600, 230, 14); fs(ctx, '#ffd23f', 6); line(ctx, [0, -390, 0, -300], 14, '#55555c'); otext(ctx, s.text, 0, -505, s.ts || 70, '#2b2b2b', { weight: 900, outline: 0 }); } };
+  P.umbrella = (ctx, s) => { // umbrella, origin = handle (held), canopy above
+    ctx.save(); ctx.translate(0, -(s.lift !== undefined ? s.lift : 200)); line(ctx, [0, 200, 0, -330], 10, '#2b2b30'); ctx.beginPath(); ctx.arc(14, 200, 14, 0, Math.PI); ctx.lineWidth = 10; ctx.strokeStyle = '#2b2b30'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-260, -330); ctx.quadraticCurveTo(0, -560, 260, -330); for (let x = 260; x > -260; x -= 104) ctx.quadraticCurveTo(x - 52, -370, x - 104, -330); ctx.closePath(); fs(ctx, s.color || '#e8433b'); ctx.restore(); };
   P.bill = (ctx, s) => { // restaurant bill, origin centre
     ctx.save(); ctx.rotate(rad(s.rot || 0)); const items = s.items || [['PLAT', '24 €'], ['DESSERT', '11 €'], ['BOISSON', '7 €']];
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);

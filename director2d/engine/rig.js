@@ -475,6 +475,10 @@
     ell(ctx, 0, 0, HEAD.rx, HEAD.ry, ap.skinCol);
     face(ctx, ap, P, ex, t);
     hairFront(ctx, ap.hair, ap.hairCol, look);
+    if (ap.messyHair) { // wind-wrecked hair: spiky tufts sticking out of the top
+      for (let i = 0; i < 9; i++) { const a = Math.PI * (1.08 + i * .105), r0 = HEAD.rx + 2, len = 50 + (i * 37 % 4) * 14, bend = (i % 2 ? 1 : -1) * .3;
+        const x0 = Math.cos(a) * r0, y0 = Math.sin(a) * (HEAD.ry + 2) - 4, x1 = Math.cos(a + bend) * (r0 + len), y1 = Math.sin(a + bend) * (HEAD.ry + len) - 4;
+        ctx.beginPath(); ctx.moveTo(x0 - 34, y0 + 14); ctx.quadraticCurveTo((x0 + x1) / 2 + 30, (y0 + y1) / 2, x1, y1); ctx.quadraticCurveTo((x0 + x1) / 2 - 20, (y0 + y1) / 2 + 16, x0 + 34, y0 + 14); ctx.closePath(); fs(ctx, ap.hairCol, 4); } }
     if (ap.glasses && !P.back) {
       const lx = look * 26, gy = 14;
       ctx.lineWidth = 5;

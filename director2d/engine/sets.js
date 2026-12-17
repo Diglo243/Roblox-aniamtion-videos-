@@ -439,6 +439,26 @@
     ctx.fillStyle = '#7cc46a'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
     const r = rng(31); for (let i = 0; i < 40; i++) { const x = X0 + r() * 3600, y = FLOOR + 60 + r() * 900; circ(ctx, x, y, 14, ['#ff7a6b', '#ffd23f', '#fff', '#a77bd8'][i % 4], 3); circ(ctx, x, y, 5, '#ffb02e', 0); }
   } };
+  S.nantes = { back(ctx, o, t) { // Nantes: tuffeau facades, château des ducs, yellow Titan crane, Loire quay; o.rain (grey), o.castle, o.crane
+    const rain = !!o.rain; ctx.fillStyle = rain ? '#a9b2be' : (o.sky || '#9fd8f5'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (rain) { for (const [x, y, w] of [[-900, -2000, 450], [500, -2150, 520], [0, -1850, 360]]) ell(ctx, x, y, w, 130, '#8e98a6', 0); } else { circ(ctx, 950, -2100, 120, '#ffd23f', 5); ell(ctx, -800, -2150, 200, 50, '#fff', 0); }
+    if (o.crane !== false) { ctx.save(); ctx.translate(o.craneX !== undefined ? o.craneX : 1150, -560); const Y = '#ffd23f'; ctx.beginPath(); rr(ctx, -70, -1300, 140, 1300, 0); fs(ctx, Y, 5);
+      for (let y = -1250; y < 0; y += 110) { line(ctx, [-70, y, 70, y + 110], 6); line(ctx, [70, y, -70, y + 110], 6); }
+      ctx.beginPath(); rr(ctx, -900, -1420, 1400, 110, 0); fs(ctx, Y, 5); for (let x = -880; x < 480; x += 110) line(ctx, [x, -1420, x + 110, -1310], 6); ctx.beginPath(); rr(ctx, -120, -1520, 240, 110, 10); fs(ctx, Y, 5); line(ctx, [-800, -1310, -800, -1000], 6); ctx.restore(); }
+    if (o.castle !== false) { ctx.save(); ctx.translate(o.castleX !== undefined ? o.castleX : -900, -560); const C = '#efe6d2'; ctx.beginPath(); rr(ctx, -520, -560, 1040, 560, 0); fs(ctx, C, 6);
+      for (let x = -500; x < 520; x += 80) { ctx.beginPath(); rr(ctx, x, -610, 50, 60, 0); fs(ctx, C, 5); }
+      for (const tx of [-520, 520]) { ctx.beginPath(); rr(ctx, tx - 130, -760, 260, 760, 0); fs(ctx, C, 6); poly(ctx, [tx - 150, -760, tx + 150, -760, tx, -980], '#5a6a7e', 6); ctx.beginPath(); rr(ctx, tx - 30, -600, 60, 110, [30, 30, 0, 0]); fs(ctx, '#3a3f52', 4); }
+      ctx.beginPath(); ctx.moveTo(-120, 0); ctx.lineTo(-120, -220); ctx.arc(0, -220, 120, Math.PI, 0); ctx.lineTo(120, 0); ctx.closePath(); fs(ctx, '#6b4a2e', 5); ctx.restore(); }
+    // tuffeau facades with slate roofs
+    const fac = ['#f3ecdc', '#ece2cb', '#f6efe0', '#e8dcc2'];
+    for (let i = 0; i < 6; i++) { const x = (o.facX !== undefined ? o.facX : 150) + i * 300; if (o.castle !== false && x < -300) continue; const h = 820 + (i * 41 % 3) * 90; ctx.beginPath(); rr(ctx, x - 150, -560 - h, 300, h, 0); fs(ctx, fac[i % 4], 4);
+      poly(ctx, [x - 160, -560 - h, x + 160, -560 - h, x + 110, -660 - h, x - 110, -660 - h], '#5a6a7e', 4);
+      for (let fy = -500 - h; fy < -640; fy += 150) for (const fx of [x - 70, x + 70]) { ctx.beginPath(); rr(ctx, fx - 28, fy, 56, 96, 4); fs(ctx, rain ? '#8aa4bd' : '#a9dcf3', 3); line(ctx, [fx - 40, fy + 100, fx + 40, fy + 100], 6, '#2b2b30'); } }
+    ctx.fillStyle = rain ? '#6f8597' : '#5aa6c9'; ctx.fillRect(X0, -560, X1 - X0, 260); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 5; for (let x = X0 + (t * 40) % 200; x < X1; x += 200) { ctx.beginPath(); ctx.moveTo(x, -460); ctx.quadraticCurveTo(x + 30, -472, x + 60, -460); ctx.stroke(); }
+    ctx.fillStyle = '#cfc8b8'; ctx.fillRect(X0, -300, X1 - X0, 180); line(ctx, [X0, -300, X1, -300], 6);
+    ctx.fillStyle = rain ? '#8d95a0' : '#bdb6a8'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    if (rain) { ctx.fillStyle = 'rgba(255,255,255,.18)'; for (const x of [-700, 200, 900]) ell(ctx, x, FLOOR + 220, 260, 40, 'rgba(180,200,220,.5)', 0); }
+  } };
   S.toulouse = { back(ctx, o, t) { // la Ville rose: pink-brick facades, arcades, sun; o.heat (orange sky), o.capitole, o.terrace
     const heat = !!o.heat; ctx.fillStyle = heat ? '#ffc27a' : (o.sky || '#8fd3f7'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
     if (o.sun !== false) { const sx = o.sunX !== undefined ? o.sunX : 700, sy = -2100; ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .3); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); line(ctx, [0, 190, 0, 260], 14, heat ? '#ff8a2a' : '#ffd23f'); } ctx.restore(); circ(ctx, sx, sy, 160, heat ? '#ff9a3c' : '#ffd23f', 6); }
