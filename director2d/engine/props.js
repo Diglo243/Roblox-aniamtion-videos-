@@ -777,5 +777,24 @@
     ctx.restore(); ctx.beginPath(); rr(ctx, -60, -h / 2 + 32, 120, 18, 9); fs(ctx, '#2b2b30', 0);
     if (s.caption) { ctx.beginPath(); rr(ctx, -w / 2 + 40, h / 2 - 170, w - 80, 110, 30); fs(ctx, '#fff', 4); otext(ctx, s.caption, 0, h / 2 - 115, 36, '#2b2b2b', { weight: 800, outline: 0 }); } };
 
+
+  P.gates = (ctx, s, t) => { // row of metro turnstiles, origin bottom centre (~1500 wide); s.n, s.open (index of open gate)
+    const n = s.n || 4, gap = 380, x0 = -(n - 1) * gap / 2;
+    for (let i = 0; i < n; i++) { const x = x0 + i * gap; ctx.beginPath(); rr(ctx, x - 70, -380, 140, 380, 18); fs(ctx, '#c9ced6', 6); ctx.beginPath(); rr(ctx, x - 70, -380, 140, 50, [18, 18, 0, 0]); fs(ctx, '#55555c', 6);
+      circ(ctx, x, -300, 16, s.open === i ? '#58b368' : '#e8433b', 4);
+      const o = s.open === i ? (s.swing || 0) : 0; ctx.save(); ctx.translate(x + 70, -220); ctx.rotate(-o * Math.PI / 2); ctx.beginPath(); rr(ctx, 0, -60, 130, 120, 14); fs(ctx, 'rgba(160,210,240,.8)', 5); ctx.restore(); }
+  };
+  P.toilet = (ctx, s) => { // toilet, side-ish front view, origin bottom centre
+    ctx.beginPath(); rr(ctx, -110, -560, 220, 230, 24); fs(ctx, '#fff', 6); ctx.beginPath(); rr(ctx, -40, -540, 80, 26, 10); fs(ctx, '#c9ced6', 4);
+    ctx.beginPath(); ctx.moveTo(-90, -330); ctx.lineTo(90, -330); ctx.quadraticCurveTo(80, -120, 50, 0); ctx.lineTo(-50, 0); ctx.quadraticCurveTo(-80, -120, -90, -330); ctx.closePath(); fs(ctx, '#fff', 6);
+    ell(ctx, 0, -330, 170, 40, '#f3f1ec', 6); ell(ctx, 0, -330, 120, 24, '#bfe6fb', 4); };
+  P.alarmClock = (ctx, s, t) => { // ringing alarm clock, origin centre; s.time, s.ring
+    const r = s.ring === false ? 0 : 1, w = Math.sin(t * 60) * .12 * r; ctx.save(); ctx.rotate(w);
+    for (const sx of [-1, 1]) { circ(ctx, sx * 120, -170, 60, '#ffd23f', 6); line(ctx, [sx * 80, 160, sx * 120, 230], 14); }
+    circ(ctx, 0, 0, 200, '#e8433b', 7); circ(ctx, 0, 0, 160, '#fff', 6); line(ctx, [0, 0, 0, -110], 12); line(ctx, [0, 0, 80, 20], 10); circ(ctx, 0, 0, 14, INK, 0);
+    if (s.time) otext(ctx, s.time, 0, 80, 44, '#2b2b2b', { weight: 900, outline: 0 });
+    ctx.restore();
+    if (r) for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) { const a = -.6 + k * .6; line(ctx, [sx * (250) * Math.cos(a), 250 * Math.sin(a), sx * 320 * Math.cos(a), 320 * Math.sin(a)], 10, '#2b2b30'); }
+  };
   window.PROPS = P;
 })();
