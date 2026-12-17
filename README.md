@@ -117,3 +117,28 @@ Dépendances : Node ≥ 18, Python ≥ 3.10, FFmpeg avec libx264 + libass.
 
 Blender n'est pas utilisé : sans GPU, un rendu Cycles d'une minute de vidéo 1080×1920 prendrait
 des heures ; le moteur Three.js produit la même esthétique « Roblox » en quelques minutes sur CPU.
+
+## Animation 2D cartoon (`animator2d/`)
+
+Second moteur, en **2D vectorielle plate** (style « bonhommes à grosse tête » des vidéos
+TikTok de récits) : rendu image par image avec skia, 1080×1920, 30 fps, en parallèle.
+
+| Module | Rôle |
+|---|---|
+| `animator2d/character.py` | personnage articulé : tête ronde, membres fins, mains gants, bras en cinématique inverse, 10 types d'yeux, 6 sourcils, 11 bouches, bouche synchronisée sur la voix, effets (larmes, sueur, veine de colère, rougeur, lunettes de soleil, bandage) |
+| `animator2d/actions.py` | 35 actions vivantes : marcher, courir, parler en gesticulant, pointer, hausser les épaules, téléphoner, taper sur l'écran, manger des chips, pleurer, rire, colère, sursaut, se faufiler, jouer à la manette… (respiration et clignements permanents) |
+| `animator2d/sets.py` | 12 décors : rue, lycée, salle de classe, chambre de nuit, hôpital, salon de mamie, chambre d'ami, Dubaï, plage, salle de jeux, fonds « sunburst » ; cadre « imagination » |
+| `animator2d/props.py` | téléphone avec écrans animés, calendrier à feuilles, voiture, contrat déchirable, billets ailés, loupe, canne, manette, bulles, nuage de pensée… |
+| `animator2d/captions.py` | sous-titres mot à mot (blanc contour noir, mot actif jaune + pop) et titre d'accroche qui se construit |
+| `animator2d/render.py` | plans → transitions (flash, whip, fondu) → segments H.264 en parallèle |
+| `animator2d/music.py` | musique de fond procédurale (légère / suspense), mixée sous la voix avec ducking |
+
+Exemple complet : `projects/kevin2d/` (« Kevin le mytho ») — `film.py` contient la réalisation plan
+par plan (41 plans calés sur les horodatages mot à mot de la voix off, `words.json`, obtenus avec
+faster-whisper). Construction :
+
+```
+pip install skia-python numpy          # + ffmpeg
+python3 projects/kevin2d/make.py      # → projects/kevin2d/output/kevin_le_mytho_tiktok.mp4
+python3 -m animator2d.preview projects/kevin2d/film.py planche.png 12.3 27.6   # images de contrôle
+```
