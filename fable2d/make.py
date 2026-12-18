@@ -78,17 +78,44 @@ def mix(proj):
     cp = os.path.join(proj, "audio.json")
     if os.path.exists(cp):
         cfg.update(json.load(open(cp)))
-    ev = [dict(e, gain=e.get("gain", -24) + cfg["sfx_offset_db"]) for e in meta["sfx"]]
+    # thin out the sfx: never two effects closer than sfx_min_gap seconds
+    # (a "pop" yields to any other effect that lands in its window)
+    gap = cfg.get("sfx_min_gap", 0)
+    evs = sorted(meta["sfx"], key=lambda e: e["t"])
+    kept = []
+    for e in evs:
+        if kept and e["t"] - kept[-1]["t"] < gap:
+            if kept[-1].get("name") == "pop" and e.get("name") != "pop":
+                kept[-1] = e
+            continue
+        kept.append(e)
+    print("[make] sfx: %d kept of %d" % (len(kept), len(evs)))
+    ev = [dict(e, gain=e.get("gain", -24) + cfg["sfx_offset_db"]) for e in kept]
     SFX.render_bed(ev, dur, bed_path, default_gain_db=-24)
     mus = music(dur) * 10 ** (cfg["music_db"] / 20)
     SFX.write_wav(os.path.join(work, "music.wav"), mus)
     out = os.path.join(work, "mix.wav")
+    duck = cfg.get("sfx_duck", False)
+    graph = ("[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=3[v][vk][vk2];"
+             "[2:a]volume=1.0[m];[m][vk]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[md];")
+    if duck:  # soften the effects and push them further down while the narrator speaks
+        graph += ("[1:a]lowpass=f=5500[sf];[sf][vk2]sidechaincompress=threshold=0.03:ratio=6:attack=5:release=300[sd];"
+                  "[v][sd][md]")
+    else:
+        graph += "[vk2]anullsink;[v][1:a][md]"
+    graph += "amix=inputs=3:normalize=0:duration=longest,atrim=0:%.3f" % dur
+    pre = os.path.join(work, "premix.wav")
     run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(work, "voice.wav"), "-i", bed_path, "-i", os.path.join(work, "music.wav"),
-         "-filter_complex",
-         "[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[v][vk];"
-         "[2:a]volume=1.0[m];[m][vk]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[md];"
-         "[v][1:a][md]amix=inputs=3:normalize=0:duration=longest,atrim=0:%.3f,loudnorm=I=-14:TP=-1.5:LRA=11[o]" % dur,
-         "-map", "[o]", "-ar", "48000", out])
+         "-filter_complex", graph + "[o]", "-map", "[o]", "-ar", "48000", pre])
+    # two-pass linear loudnorm: one constant gain, so quiet gaps (where the
+    # effects live) are never pumped up between the narrator's sentences
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", pre, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
+    run(["ffmpeg", "-y", "-v", "error", "-i", pre, "-af",
+         "loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s"
+         % (m["input_i"], m["input_tp"], m["input_lra"], m["input_thresh"], m["target_offset"]),
+         "-ar", "48000", out])
     return out
 
 
