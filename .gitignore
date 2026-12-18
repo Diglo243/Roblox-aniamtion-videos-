@@ -18,3 +18,10 @@ output/message/
 projects/escaliers/input/*.mp4
 projects/escaliers/input/*.mp3
 output/escaliers/
+histoire/voices/
+histoire/projets/*/work/
+histoire/projets/*/output/
+histoire/projets/*/input/*.mp3
+histoire/projets/*/input/*.wav
+histoire/projets/*/input/*.m4a
+output/staline/
