@@ -178,6 +178,8 @@ def _font(size, ui=False):
 
 
 def text_w(s, size, ui=False):
+    if "€" in s:          # the display font has no euro glyph
+        ui = True
     return _font(size, ui).measureText(s)
 
 
@@ -186,6 +188,8 @@ def text(c, s, x, y, size, fill="#ffffff", ink=INK, ow=None, align="c", ui=False
     """draw text with a thick ink outline; (x, y) = baseline anchor."""
     if not s or a <= 0 or scale <= 0:
         return
+    if "€" in s:          # the display font has no euro glyph
+        ui = True
     f = _font(size, ui)
     w = f.measureText(s)
     ox = {"c": -w / 2, "l": 0, "r": -w}[align]
