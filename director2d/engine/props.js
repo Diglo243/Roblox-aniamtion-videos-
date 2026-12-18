@@ -824,5 +824,15 @@
   P.deskFlag = (ctx, s) => { // tiny desk flag, origin bottom centre
     ctx.beginPath(); rr(ctx, -40, -20, 80, 20, 6); fs(ctx, '#55555c', 4); line(ctx, [0, -20, 0, -200], 8, '#55555c');
     const c = s.colors || ['#2a4fa8', '#fff', '#e8433b']; c.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(4 + i * 40, -200, 40, 90); }); ctx.beginPath(); ctx.rect(4, -200, 120, 90); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); };
+
+  P.tvScreen = (ctx, s, t) => { // streaming-style TV: title, season, episode list; origin centre; s.title, s.season, s.ep (highlighted episode)
+    ctx.beginPath(); rr(ctx, -470, -320, 940, 600, 26); fs(ctx, '#2b2b30', 7); ctx.beginPath(); rr(ctx, -440, -290, 880, 540, 12); fs(ctx, '#14141a', 0);
+    line(ctx, [-120, 280, -160, 380], 14); line(ctx, [120, 280, 160, 380], 14); line(ctx, [-220, 380, 220, 380], 14);
+    otext(ctx, s.title || 'TON TRAJET', 0, -220, 66, '#e8433b', { weight: 900, outline: 0 }); otext(ctx, s.season || 'SAISON 1', 0, -150, 40, '#fff', { weight: 800, outline: 0 });
+    const n = 10, ep = s.ep !== undefined ? s.ep : 10; for (let i = 0; i < n; i++) { const x = -390 + (i % 5) * 160, y = -80 + Math.floor(i / 5) * 160; ctx.beginPath(); rr(ctx, x, y, 140, 120, 10); fs(ctx, i < ep ? '#e8433b' : '#3a3a44', 3);
+      otext(ctx, 'ÉP. ' + (i + 1), x + 70, y + 62, 30, '#fff', { weight: 800, outline: 0 }); } };
+  P.baguette = (ctx, s) => { // baguette, origin = grip centre
+    ctx.save(); ctx.rotate(rad(s.rot !== undefined ? s.rot : -60)); ctx.beginPath(); rr(ctx, -40, -260, 80, 520, 40); fs(ctx, '#e0a85a', 6);
+    for (let i = -1; i <= 1; i++) line(ctx, [-24, i * 150 - 40, 24, i * 150 + 20], 6, '#b87a35'); ctx.restore(); };
   window.PROPS = P;
 })();
