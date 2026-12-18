@@ -246,7 +246,7 @@ def build_timeline(proj, work, toks, vdur, cfg):
     env = np.clip(env / (np.percentile(env, 95) + 1e-6), 0, 1)
     env[env < 0.12] = 0
     tl = {"duration": round(total, 3), "cast": cfg["CAST"], "extras": cfg.get("EXTRAS", []), "shots": shots,
-          "captions": caps, "amp": [round(float(x), 3) for x in env], "amp_fps": FPS, "capStyle": cfg.get("CAP_STYLE", {})}
+          "captions": caps, "amp": [round(float(x), 3) for x in env], "amp_fps": FPS, "capStyle": cfg.get("CAP_STYLE", {}), "lift": cfg.get("LIFT", 0)}
     return tl
 
 
@@ -269,7 +269,8 @@ def layout_check(tl, cfg):
             for y in ys:
                 top = y - 560 * sc
                 # project through the camera zoom around the screen centre
-                y_s, top_s = 960 + (y - 960) * cz, 960 + (top - 960) * cz
+                lift = s.get("lift", tl.get("lift", 0))
+                y_s, top_s = 960 + (y - lift - 960) * cz, 960 + (top - lift - 960) * cz
                 if y_s > band[0] + 10 and top_s < band[1] and any(-100 < x < 1180 for x in xs):
                     probs.append(f"shot #{k} ({s['t0']:.1f}s): {a['id']} feet at {y_s:.0f}px overlap the caption band {band[0]}–{band[1]}")
                     break
@@ -421,8 +422,14 @@ def main():
     sg = cfg.get("SFX_GAIN_DB", 0)
     inputs = ["-i", os.path.join(work, "video.mp4"), "-i", vpath, "-i", os.path.join(work, "sfx.wav")]
     if m.get("off"):
-        fc = (f"[1:a]aresample=48000,apad,atrim=0:{D},loudnorm=I=-15:TP=-2:LRA=9[v];[2:a]volume={sg}dB[s];"
-              f"[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,aresample=48000[a]")
+        # loudness normalisation in its own pass (inside a filter graph loudnorm can drop the tail of the voice)
+        vnorm = os.path.join(work, "voice_norm.wav")
+        run(["ffmpeg", "-y", "-v", "error", "-i", vpath, "-af", "loudnorm=I=-15:TP=-2:LRA=11", "-ar", "48000", "-ac", "1", vnorm])
+        if duration(vnorm) < duration(vpath) - 0.05:
+            raise SystemExit("voice normalisation shortened the narration")
+        inputs[3] = vnorm
+        fc = (f"[1:a]aresample=48000,apad,atrim=0:{D}[v];[2:a]volume={sg}dB,apad,atrim=0:{D}[s];"
+              f"[v][s]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.89:level=false,atrim=0:{D}[a]")
     else:
         intro = next((s["t1"] for s in tl["shots"] if s.get("reveal")), 0.0)
         audio.music(D, os.path.join(work, "music.wav"), bpm=m.get("bpm", 100), intro=intro, sections=[tuple(x) for x in m.get("sections", [])] or None)
@@ -448,9 +455,11 @@ def qc(path, work, D):
     black = subprocess.run(["ffmpeg", "-i", path, "-vf", "blackdetect=d=0.1:pix_th=0.06", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
     nb = black.count("black_start")
     run(["ffmpeg", "-y", "-v", "error", "-i", path, "-vf", f"fps={36 / D:.4f},scale=216:-1,tile=6x6:padding=4", "-frames:v", "1", os.path.join(work, "qc_sheet.jpg")])
-    rep = {"video": f"{v['width']}x{v['height']} {v['codec_name']} {v.get('profile')} {v['r_frame_rate']}", "audio": a["codec_name"],
+    rep = {"audio_duration": 0, "video": f"{v['width']}x{v['height']} {v['codec_name']} {v.get('profile')} {v['r_frame_rate']}", "audio": a["codec_name"],
            "duration": round(dur, 2), "expected": round(D, 2), "black_segments": nb}
-    ok = v["width"] == 1080 and v["height"] == 1920 and v["r_frame_rate"] == "30/1" and abs(dur - D) < 0.15 and nb == 0
+    adur = float(run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=duration", "-of", "csv=p=0", path]).strip() or 0)
+    rep["audio_duration"] = round(adur, 2)
+    ok = adur >= D - 0.1 and v["width"] == 1080 and v["height"] == 1920 and v["r_frame_rate"] == "30/1" and abs(dur - D) < 0.15 and nb == 0
     rep["ok"] = ok
     json.dump(rep, open(os.path.join(work, "qc.json"), "w"), indent=1)
     log("QC", "OK" if ok else "PROBLEM", rep)

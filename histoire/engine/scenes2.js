@@ -136,7 +136,7 @@ Object.assign(SCENES, {
   },
   memorial(ctx, o, t, layer) {
     layer(0, () => { const g = ctx.createRadialGradient(540, 1000, 80, 540, 1000, 1300); g.addColorStop(0, '#2b2420'); g.addColorStop(1, '#070606'); ctx.fillStyle = g; ctx.fillRect(-600, -600, W + 1200, H + 1200); });
-    layer(0.6, () => { const R = rng(3); const n = o.candles || 14; for (let i = 0; i < n; i++) { const row = i % 3, x = 120 + ((i * 197) % 860) + (R() - 0.5) * 40, y = 1240 + row * 90; candle(ctx, x, y + 120, t, 0.75 + row * 0.15, i); } });
+    layer(0.6, () => { const R = rng(3); const n = o.candles ?? 14; for (let i = 0; i < n; i++) { const row = i % 3, x = 120 + ((i * 197) % 860) + (R() - 0.5) * 40, y = 1240 + row * 90; candle(ctx, x, y + 120, t, 0.75 + row * 0.15, i); } });
   },
   ruins(ctx, o, t, layer) {
     layer(0, () => { sky(ctx, '#6f6b68', '#c9b9a0'); });

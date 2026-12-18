@@ -106,9 +106,9 @@ function drawRoulette(s, lt, gt) {
   // needle
   ctx.save(); ctx.shadowColor = '#f2c94c'; ctx.shadowBlur = 24; limb(ctx, [[540, 560], [540, 1220]], 8, '#f2c94c', 0); ctx.restore();
   poly(ctx, [[510, 540], [570, 540], [540, 590]], '#f2c94c', 4);
-  drawPill(ctx, o.question || 'QUI DIRIGE TA VIE ?', 540, 1330, { size: 26, bg: '#1d1a19' });
+  drawPill(ctx, o.question || 'QUI DIRIGE TA VIE ?', 540, 1215, { size: 26, bg: '#1d1a19' });
   // dots
-  for (let i = 0; i < N; i++) circle(ctx, 540 - (N - 1) * 18 + i * 36, 1400, 8, i === Math.round(off / step) % N ? '#e0262b' : '#4a3d3c', 0);
+  if (!o.noDots) for (let i = 0; i < N; i++) circle(ctx, 540 - (N - 1) * 18 + i * 36, 1400, 8, i === Math.round(off / step) % N ? '#e0262b' : '#4a3d3c', 0);
 }
 function drawReveal(s, lt, gt) {
   const o = s.reveal, look = CAST[o.id];
@@ -127,16 +127,16 @@ function drawReveal(s, lt, gt) {
   }
   const t2 = lt - lock;
   const k = prog(t2, 0, 0.4, 'back');
-  if (o.flag) { ctx.save(); popScale(ctx, 540, 330, prog(t2, 0.5, 0.3, 'back')); if (o.flag === true || o.flag === 'ussr') ussrFlag(ctx, 440, 270, 200, gt); else flagTri(ctx, 450, 270, 180, FLAGS[o.flag], gt, false); ctx.restore(); }
+  if (o.flag) { ctx.save(); popScale(ctx, 540, (o.flagY || 270) + 60, prog(t2, 0.5, 0.3, 'back')); if (o.flag === true || o.flag === 'ussr') ussrFlag(ctx, 440, o.flagY || 270, 200, gt); else flagTri(ctx, 450, o.flagY || 270, 180, FLAGS[o.flag], gt, false); ctx.restore(); }
   ctx.save(); popScale(ctx, 540, 1200, k);
   drawChar(ctx, look, { x: 540, y: o.y || 1480, s: o.s || 1.45, face: 'evil', redEyes: true, t: gt, action: o.action || 'idle', blink: 0, at: t2 });
   ctx.restore();
   const tk = prog(t2, 0.15, 0.3, 'back');
-  ctx.save(); popScale(ctx, 540, 520, tk);
-  text(ctx, o.first, 540, 470, { size: 78, color: '#fff', stroke: 10, shadow: 8 });
-  text(ctx, o.last, 540, 562, { size: fitSize(ctx, o.last, 900, 96), color: '#e0262b', stroke: 10, shadow: 8 });
+  ctx.save(); popScale(ctx, 540, (o.nameY || 470) + 50, tk);
+  text(ctx, o.first, 540, o.nameY || 470, { size: 78, color: '#fff', stroke: 10, shadow: 8 });
+  text(ctx, o.last, 540, (o.nameY || 470) + 92, { size: fitSize(ctx, o.last, 900, 96), color: '#e0262b', stroke: 10, shadow: 8 });
   ctx.restore();
-  if (t2 > 0.45) { const a = prog(t2, 0.45, 0.25, 'out'); ctx.save(); ctx.globalAlpha = a; text(ctx, o.from, 540, 636, { size: 30, font: F_UI, weight: 800, color: '#fff', stroke: 7, spacing: 4 }); ctx.restore(); }
+  if (t2 > 0.45) { const a = prog(t2, 0.45, 0.25, 'out'); ctx.save(); ctx.globalAlpha = a; text(ctx, o.from, 540, (o.nameY || 470) + 166, { size: 30, font: F_UI, weight: 800, color: '#fff', stroke: 7, spacing: 4 }); ctx.restore(); }
 }
 
 // ---------- overlays ----------
@@ -200,7 +200,7 @@ function renderShot(s, lt, gt) {
   if (tr === 'rise') ty = lerp(300, 0, prog(lt, 0, 0.25, 'out3'));
   const [sx, sy] = shakeAt(s, lt);
   if (s.handheld !== false) { tx += noise1(gt * 0.7, 5) * 4; ty += noise1(gt * 0.6, 6) * 4; }
-  cam.z *= extraZ; cam.x -= tx + sx; cam.y -= ty + sy;
+  cam.z *= extraZ; cam.x -= tx + sx; cam.y -= ty + sy; cam.y += (s.lift ?? TL.lift ?? 0);
   const layer = makeLayer(cam);
   ctx.save();
   if ((tr === 'whip' || tr === 'whipL') && lt < 0.2) ctx.filter = `blur(${(1 - lt / 0.2) * 14}px)`;
