@@ -250,7 +250,9 @@
     drawSubs(ctx, t);
   }
 
-  window.setupTimeline = (tl) => { setup(tl); };
+  window.IMGS = window.IMGS || {};
+  window.setupTimeline = (tl) => { setup(tl); const srcs = new Set(); (function walk(o) { if (o && typeof o === 'object') { for (const k in o) { if (k === 'src' && typeof o[k] === 'string') srcs.add(o[k]); else walk(o[k]); } } })(tl);
+    return Promise.all([...srcs].map(src => new Promise(res => { if (IMGS[src]) return res(); const im = new Image(); im.onload = () => { IMGS[src] = im; res(); }; im.onerror = () => { console.error('image failed ' + src); res(); }; im.src = src; }))); };
   window.renderAt = renderAt;
   window.grab = (q) => canvas.toDataURL('image/jpeg', q || .92);
   // single-shot preview helpers

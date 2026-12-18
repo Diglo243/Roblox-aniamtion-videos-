@@ -755,7 +755,7 @@
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);
     otext(ctx, s.title || 'ADDITION', 0, -300, 48, '#2b2b2b', { weight: 900, outline: 0 }); line(ctx, [-190, -250, 190, -250], 4, '#c9ced6');
     const n = s.n !== undefined ? s.n : items.length; items.slice(0, n).forEach(([a, b], i) => { ctx.textAlign = 'left'; otext(ctx, a, -110, -180 + i * 80, 36, '#2b2b2b', { weight: 700, outline: 0 }); otext(ctx, b, 130, -180 + i * 80, 36, '#2b2b2b', { weight: 800, outline: 0 }); });
-    if (s.total && (s.showTotal === undefined || s.showTotal > .5)) { const ty = Math.max(90, -180 + items.length * 80 - 20); line(ctx, [-190, ty, 190, ty], 5, '#2b2b2b'); otext(ctx, 'TOTAL', -80, ty + 70, 46, '#2b2b2b', { weight: 900, outline: 0 }); otext(ctx, s.total, 100, ty + 70, 60, '#e8433b', { weight: 900, outline: 0 }); }
+    if (s.total && (s.showTotal === undefined || s.showTotal > .5)) { const ty = Math.max(90, -180 + items.length * 80 - 20); line(ctx, [-190, ty, 190, ty], 5, '#2b2b2b'); otext(ctx, s.totalLabel || 'TOTAL', -80, ty + 70, 46, '#2b2b2b', { weight: 900, outline: 0 }); otext(ctx, s.total, 100, ty + 70, 60, '#e8433b', { weight: 900, outline: 0 }); }
     ctx.restore(); };
   P.quenelle = (ctx, s) => { // plate with quenelles in sauce, origin centre
     ell(ctx, 0, 0, 330, 120, '#fff', 6); ell(ctx, 0, 0, 250, 86, '#f1ede4', 3); ell(ctx, 0, 6, 220, 70, '#e08a4a', 0);
@@ -834,5 +834,17 @@
   P.baguette = (ctx, s) => { // baguette, origin = grip centre
     ctx.save(); ctx.rotate(rad(s.rot !== undefined ? s.rot : -60)); ctx.beginPath(); rr(ctx, -40, -260, 80, 520, 40); fs(ctx, '#e0a85a', 6);
     for (let i = -1; i <= 1; i++) line(ctx, [-24, i * 150 - 40, 24, i * 150 + 20], 6, '#b87a35'); ctx.restore(); };
+
+  P.photo = (ctx, s) => { // photo (cover-fit) in a w*h box, origin centre; s.src, s.fx/s.fy focus (0..1), s.zoom, s.r corner radius, s.border, s.label (small caption)
+    const im = window.IMGS && IMGS[s.src]; const w = s.w || 1080, h = s.h || 1920;
+    ctx.save(); ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, s.r || 0); ctx.clip();
+    if (im) { const k = Math.max(w / im.width, h / im.height) * (s.zoom || 1), dw = im.width * k, dh = im.height * k;
+      let x = -(s.fx !== undefined ? s.fx : .5) * dw, y = -(s.fy !== undefined ? s.fy : .5) * dh;
+      x = clamp(x, w / 2 - dw, -w / 2); y = clamp(y, h / 2 - dh, -h / 2); ctx.drawImage(im, x, y, dw, dh); }
+    else { ctx.fillStyle = '#333'; ctx.fillRect(-w / 2, -h / 2, w, h); }
+    if (s.shade) { const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, 'rgba(0,0,0,.35)'); g.addColorStop(.35, 'rgba(0,0,0,0)'); g.addColorStop(.6, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h); }
+    ctx.restore();
+    if (s.border) { ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, s.r || 0); ctx.lineWidth = s.border; ctx.strokeStyle = s.bc || '#fff'; ctx.stroke(); }
+    if (s.label) { ctx.save(); ctx.globalAlpha = .75; otext(ctx, s.label, w / 2 - 190, h / 2 - 120, 26, '#fff', { weight: 700, outline: 4 }); ctx.restore(); } };
   window.PROPS = P;
 })();
