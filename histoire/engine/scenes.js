@@ -159,7 +159,7 @@ const SCENES = {
   },
   room(ctx, o, t, layer) {
     const n = o.night !== false;
-    layer(0.3, () => { wallpaper(ctx, n ? '#3a3f5a' : '#cdbf9b', n ? 'rgba(255,255,255,0.05)' : 'rgba(120,90,50,0.15)', 1250); windowFrame(ctx, 600, 420, 330, 420, { night: n, t, city: true, lightSweep: o.headlights !== undefined ? prog(t, o.headlights, 1.6, 'io') : undefined, frame: n ? '#8a8faa' : '#e9e2d0' }); if (o.portrait) portraitFrame(ctx, 220, 560, 170, 210, CAST[o.portrait], { t, gray: n }); });
+    layer(0.3, () => { wallpaper(ctx, n ? '#3a3f5a' : '#cdbf9b', n ? 'rgba(255,255,255,0.05)' : 'rgba(120,90,50,0.15)', 1250); windowFrame(ctx, 600, 420, 330, 420, { night: n, t, city: true, lightSweep: o.headlights !== undefined ? prog(t - (o.t0 || 0), o.headlights, 1.6, 'io') : undefined, frame: n ? '#8a8faa' : '#e9e2d0' }); if (o.portrait) portraitFrame(ctx, 220, 560, 170, 210, CAST[o.portrait], { t, gray: n }); });
     layer(0.6, () => { floorBoards(ctx, 1250, n ? '#3d3244' : '#8b6542'); if (o.bed !== false) bed(ctx, 340, 1420, { sheet: n ? '#9fa3bf' : '#e6e0d2' }); });
     if (n) layer(0, () => { ctx.fillStyle = 'rgba(10,14,40,0.28)'; ctx.fillRect(-600, -600, W + 1200, H + 1200); });
   },

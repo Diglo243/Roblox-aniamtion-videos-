@@ -246,9 +246,23 @@ function drawSacks(ctx, p, t) { for (let i = 0; i < (p.n || 3); i++) { const x =
 function drawBowls(ctx, p, t) { for (let i = 0; i < (p.n || 3); i++) { const x = p.x + (i - ((p.n || 3) - 1) / 2) * (p.dx || 170); ellipse(ctx, x, p.y, 70, 22, '#e9e4d8'); ellipse(ctx, x, p.y - 8, 56, 12, '#c9bfa9', 4); } }
 function drawTable(ctx, p, t) { rr(ctx, p.x - p.w / 2, p.y, p.w, 30, 4); fillStroke(ctx, p.col || '#7a5230'); rr(ctx, p.x - p.w / 2 + 20, p.y + 30, p.w - 40, 400, 0); fillStroke(ctx, shade(p.col || '#7a5230', -0.2)); }
 
+const FLOAT = new Set(['doc', 'photo', 'calendar', 'portrait', 'counter', 'label', 'bubble', 'stamp', 'flag', 'banner', 'radio', 'card', 'newspaper', 'title']);
 function drawPropsFor(ctx, list, t) {
+  let idx = 0;
   for (const p of list || []) {
+    idx++;
     if (p.t1 !== undefined && t > p.t1 && !['bubble', 'symbol', 'label', 'reticle'].includes(p.type)) continue;
+    ctx.save();
+    if (FLOAT.has(p.type) && p.float !== false) { // nothing stays still: gentle floating drift
+      const ph = idx * 1.7, cx = p.x ?? 540, cy = p.y ?? 960;
+      ctx.translate(cx, cy); ctx.rotate(Math.sin(t * 1.1 + ph) * 0.012); ctx.scale(1 + Math.sin(t * 0.9 + ph) * 0.008, 1 + Math.sin(t * 0.9 + ph) * 0.008); ctx.translate(-cx, -cy + Math.sin(t * 1.5 + ph) * 6);
+    }
+    drawOne(ctx, p, t);
+    ctx.restore();
+  }
+}
+function drawOne(ctx, p, t) {
+  {
     switch (p.type) {
       case 'doc': drawDoc(ctx, p, t); break;
       case 'stamp': drawStamp(ctx, p, t); break;
@@ -287,7 +301,7 @@ function drawPropsFor(ctx, list, t) {
       case 'bowls': drawBowls(ctx, p, t); break;
       case 'table': drawTable(ctx, p, t); break;
       case 'custom': if (window.CUSTOM && CUSTOM[p.fn]) CUSTOM[p.fn](ctx, p, t); break;
-      default: break;
+      default: if (window.EXTRA_PROPS && EXTRA_PROPS[p.type]) EXTRA_PROPS[p.type](ctx, p, t); break;
     }
   }
 }

@@ -63,6 +63,7 @@ def norm_tok(w):
 
 
 def tokenize(text):
+    text = re.sub(r"\[[^\]]*\]", " ", text)  # voice-direction tags ([Grave], [Ironique]...) are not spoken nor captioned
     toks = []
     for m in re.finditer(r"\S+", text):
         raw = m.group(0)
@@ -91,7 +92,7 @@ def make_voice(proj, work):
     cfg = load_direction(proj)
     log("synthesising narration with Piper:", os.path.basename(VOICE_MODEL))
     text = open(os.path.join(proj, "script.txt"), encoding="utf-8").read()
-    speak = text
+    speak = re.sub(r"\[[^\]]*\]", " ", text)
     for a, b in cfg.get("SAY", {}).items():  # pronunciation hints for the TTS only (captions keep the script)
         speak = speak.replace(a, b)
     raw = os.path.join(work, "tts_raw.wav")
@@ -249,6 +250,35 @@ def build_timeline(proj, work, toks, vdur, cfg):
     return tl
 
 
+# ---------------------------------------------------------------- layout check
+def layout_check(tl, cfg):
+    """warn when a character (body or face) would sit under the caption band."""
+    cap_y = tl.get("capStyle", {}).get("y", 1572)
+    band = (cap_y - 52, cap_y + 52)
+    probs = []
+    for k, s in enumerate(tl["shots"]):
+        if s.get("noCaption"):
+            continue
+        dur = s["t1"] - s["t0"]
+        cz = max(s.get("cam", {}).get("from", {}).get("z", 1), s.get("cam", {}).get("to", {}).get("z", 1)) if "keys" not in s.get("cam", {}) else 1.0
+        for a in s.get("actors", []):
+            look = tl["cast"].get(a["id"], {})
+            sc = a.get("s", 1) * (0.82 if look.get("kid") else 1) * look.get("size", 1)
+            ys = [a["y"]] + [p[2] for p in a.get("path", []) if len(p) > 2]
+            xs = [a["x"]] + [p[1] for p in a.get("path", [])]
+            for y in ys:
+                top = y - 560 * sc
+                # project through the camera zoom around the screen centre
+                y_s, top_s = 960 + (y - 960) * cz, 960 + (top - 960) * cz
+                if y_s > band[0] + 10 and top_s < band[1] and any(-100 < x < 1180 for x in xs):
+                    probs.append(f"shot #{k} ({s['t0']:.1f}s): {a['id']} feet at {y_s:.0f}px overlap the caption band {band[0]}–{band[1]}")
+                    break
+    for p in probs:
+        log("LAYOUT", p)
+    if probs and cfg.get("STRICT_LAYOUT", True):
+        raise SystemExit(f"{len(probs)} layout problem(s): characters under the captions")
+
+
 # ---------------------------------------------------------------- sound design
 AUTO = {"whip": ("swish", -12), "whipL": ("swish", -12), "punch": ("thud", -14), "flash": ("hit", -16), "glitch": ("glitch", -18),
         "drop": ("thud", -12), "zoomout": ("whoosh", -16), "rise": ("swish", -16)}
@@ -259,6 +289,10 @@ def sound_events(tl, cfg):
     for s in tl["shots"]:
         T = s["t0"]
         tr = s.get("trans", "cut")
+        if s.get("quiet"):  # solemn shots: only the effects written by hand
+            for x in s.get("_sfx", []):
+                ev.append({"name": x[1], "t": T + x[0], "gain": x[2] if len(x) > 2 else -14, **({"d": x[3]} if len(x) > 3 else {})})
+            continue
         if tr in AUTO:
             ev.append({"name": AUTO[tr][0], "t": T, "gain": AUTO[tr][1]})
         for p in (s.get("props", []) + s.get("overlay", []) + s.get("propsBack", [])):
@@ -361,6 +395,7 @@ def main():
                 props = ", ".join(p["type"] for p in s.get("props", []) + s.get("overlay", []))
                 f.write(f"#{k:02d} {s['t0']:6.2f}-{s['t1']:6.2f}s  [{s['bg']}] cam={s.get('cam', {})} trans={s.get('trans', 'cut')}\n"
                         f"     « {words} »\n     acteurs: {actors}\n     accessoires: {props}\n\n")
+        layout_check(tl, cfg)
         log(f"timeline: {len(tl['shots'])} shots, {len(tl['captions'])} caption groups, {tl['duration']:.2f}s")
     tl = json.load(open(os.path.join(work, "timeline.json")))
     frames = os.path.join(work, "frames")
@@ -379,18 +414,25 @@ def main():
     ev = sound_events(tl, cfg)
     json.dump(ev, open(os.path.join(work, "sfx.json"), "w"), indent=0)
     audio.render_sfx(ev, D, os.path.join(work, "sfx.wav"))
-    intro = next((s["t1"] for s in tl["shots"] if s.get("reveal")), 0.0)
     m = cfg.get("MUSIC", {})
-    audio.music(D, os.path.join(work, "music.wav"), bpm=m.get("bpm", 100), intro=intro, sections=[tuple(x) for x in m.get("sections", [])] or None)
     out_dir = os.path.join(proj, "output")
     os.makedirs(out_dir, exist_ok=True)
     final = os.path.join(out_dir, "final_tiktok_video.mp4")
-    mg, sg = m.get("gain_db", -21), cfg.get("SFX_GAIN_DB", 0)
-    fc = (f"[1:a]aresample=48000,apad,atrim=0:{D},asplit=2[v][vk];"
-          f"[2:a]volume={mg}dB[m0];[m0][vk]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[m];"
-          f"[3:a]volume={sg}dB[s];"
-          f"[v][m][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
-    run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(work, "video.mp4"), "-i", vpath, "-i", os.path.join(work, "music.wav"), "-i", os.path.join(work, "sfx.wav"),
+    sg = cfg.get("SFX_GAIN_DB", 0)
+    inputs = ["-i", os.path.join(work, "video.mp4"), "-i", vpath, "-i", os.path.join(work, "sfx.wav")]
+    if m.get("off"):
+        fc = (f"[1:a]aresample=48000,apad,atrim=0:{D},loudnorm=I=-15:TP=-2:LRA=9[v];[2:a]volume={sg}dB[s];"
+              f"[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,aresample=48000[a]")
+    else:
+        intro = next((s["t1"] for s in tl["shots"] if s.get("reveal")), 0.0)
+        audio.music(D, os.path.join(work, "music.wav"), bpm=m.get("bpm", 100), intro=intro, sections=[tuple(x) for x in m.get("sections", [])] or None)
+        inputs += ["-i", os.path.join(work, "music.wav")]
+        mg = m.get("gain_db", -21)
+        fc = (f"[1:a]aresample=48000,apad,atrim=0:{D},asplit=2[v][vk];"
+              f"[3:a]volume={mg}dB[m0];[m0][vk]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[m];"
+              f"[2:a]volume={sg}dB[s];"
+              f"[v][m][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+    run(["ffmpeg", "-y", "-v", "error", *inputs,
          "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
          "-r", "30", "-s", "1080x1920", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{D:.3f}", "-movflags", "+faststart", final])
     os.makedirs(os.path.join(ROOT, "output", name), exist_ok=True)

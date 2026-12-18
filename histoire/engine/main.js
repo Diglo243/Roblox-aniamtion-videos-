@@ -86,8 +86,8 @@ function drawRoulette(s, lt, gt) {
   const o = s.roulette, cw = 300, gap = 40, step = cw + gap;
   const N = o.cards.length, spin = o.spin || 3.0, total = (o.turns || 2) * N * step + o.winner * step;
   const k = clamp(lt / spin, 0, 1), off = total * (1 - Math.pow(1 - k, 3));
-  text(ctx, o.title1 || 'ROULETTE', 540, 300, { size: 64, font: F_UI, weight: 800, color: '#ffffff', spacing: 2 });
-  text(ctx, o.title2 || "DE L'HISTOIRE", 540, 370, { size: 64, font: F_UI, weight: 800, color: '#e0262b', spacing: 2 });
+  text(ctx, o.title1 || 'ROULETTE', 540, 300, { size: 52, font: F_UI, weight: 800, color: '#ffffff', spacing: 2 });
+  text(ctx, o.title2 || "DE L'HISTOIRE", 540, 360, { size: 52, font: F_UI, weight: 800, color: '#e0262b', spacing: 2 });
   const cy = 900;
   for (let i = -3; i <= 3; i++) {
     const pos = off / step, base = Math.floor(pos) + i, frac = pos - Math.floor(pos);
@@ -127,16 +127,16 @@ function drawReveal(s, lt, gt) {
   }
   const t2 = lt - lock;
   const k = prog(t2, 0, 0.4, 'back');
-  if (o.flag) { ctx.save(); popScale(ctx, 540, 330, prog(t2, 0.5, 0.3, 'back')); ussrFlag(ctx, 440, 290, 200, gt); ctx.restore(); }
-  ctx.save(); popScale(ctx, 540, 1450, k);
-  drawChar(ctx, look, { x: 540, y: 1750, s: 1.65, face: 'evil', redEyes: true, t: gt, action: o.action || 'idle', blink: 0 });
+  if (o.flag) { ctx.save(); popScale(ctx, 540, 330, prog(t2, 0.5, 0.3, 'back')); if (o.flag === true || o.flag === 'ussr') ussrFlag(ctx, 440, 270, 200, gt); else flagTri(ctx, 450, 270, 180, FLAGS[o.flag], gt, false); ctx.restore(); }
+  ctx.save(); popScale(ctx, 540, 1200, k);
+  drawChar(ctx, look, { x: 540, y: o.y || 1480, s: o.s || 1.45, face: 'evil', redEyes: true, t: gt, action: o.action || 'idle', blink: 0, at: t2 });
   ctx.restore();
   const tk = prog(t2, 0.15, 0.3, 'back');
-  ctx.save(); popScale(ctx, 540, 1150, tk);
-  text(ctx, o.first, 540, 990, { size: 120, color: '#fff', stroke: 14, shadow: 10 });
-  text(ctx, o.last, 540, 1115, { size: fitSize(ctx, o.last, 980, 150), color: '#e0262b', stroke: 14, shadow: 10 });
+  ctx.save(); popScale(ctx, 540, 520, tk);
+  text(ctx, o.first, 540, 470, { size: 78, color: '#fff', stroke: 10, shadow: 8 });
+  text(ctx, o.last, 540, 562, { size: fitSize(ctx, o.last, 900, 96), color: '#e0262b', stroke: 10, shadow: 8 });
   ctx.restore();
-  if (t2 > 0.45) { const a = prog(t2, 0.45, 0.25, 'out'); ctx.save(); ctx.globalAlpha = a; text(ctx, o.from, 540, 1215, { size: 38, font: F_UI, weight: 800, color: '#fff', stroke: 8, spacing: 4 }); ctx.restore(); }
+  if (t2 > 0.45) { const a = prog(t2, 0.45, 0.25, 'out'); ctx.save(); ctx.globalAlpha = a; text(ctx, o.from, 540, 636, { size: 30, font: F_UI, weight: 800, color: '#fff', stroke: 7, spacing: 4 }); ctx.restore(); }
 }
 
 // ---------- overlays ----------
@@ -150,17 +150,17 @@ function drawHeader(h, lt) {
 function drawCaption(gt) {
   const C = TL.captions || []; const st = TL.capStyle || {};
   const g = C.find(c => gt >= c.t0 && gt < c.t1); if (!g) return;
-  const lt = gt - g.t0, size0 = st.size || 96, y = st.y || 1350;
+  const lt = gt - g.t0, size0 = st.size || 64, y = st.y || 1572;
   const sc = lt < 0.07 ? lerp(0.82, 1.07, lt / 0.07) : lt < 0.14 ? lerp(1.07, 1, (lt - 0.07) / 0.07) : 1;
   const words = g.words.map(w => ({ s: w.w.toUpperCase(), red: w.red, t0: w.t0 }));
   font(ctx, size0, F_CAP, 700); const sp = ctx.measureText(' ').width;
   let total = words.reduce((a, w) => a + ctx.measureText(w.s).width, 0) + sp * (words.length - 1);
-  const maxW = st.maxW || 900, size = total > maxW ? size0 * maxW / total : size0; total = Math.min(total, maxW);
+  const maxW = st.maxW || 860, size = total > maxW ? size0 * maxW / total : size0; total = Math.min(total, maxW);
   ctx.save(); ctx.translate(540, y); ctx.scale(sc, sc);
   font(ctx, size, F_CAP, 700); let x = -total / 2; const spS = ctx.measureText(' ').width;
   for (const w of words) {
     const ww = ctx.measureText(w.s).width;
-    text(ctx, w.s, x + ww / 2, 0, { size, color: w.red ? (st.red || '#e3262c') : '#ffffff', stroke: st.stroke || 13, shadow: 8 });
+    text(ctx, w.s, x + ww / 2, 0, { size, color: w.red ? (st.red || '#ff3b3f') : '#ffffff', stroke: st.stroke || 9, shadow: 5 });
     x += ww + spS;
   }
   ctx.restore();
@@ -205,7 +205,7 @@ function renderShot(s, lt, gt) {
   ctx.save();
   if ((tr === 'whip' || tr === 'whipL') && lt < 0.2) ctx.filter = `blur(${(1 - lt / 0.2) * 14}px)`;
   const scene = SCENES[s.bg] || SCENES.dark;
-  scene(ctx, s.bgOpts || {}, gt, layer);
+  scene(ctx, Object.assign({ t0: s.t0 }, s.bgOpts || {}), gt, layer);
   layer(s.propDepth ?? 1, () => {
     drawPropsFor(ctx, s.propsBack, lt);
     for (const c of s.crowds || []) drawCrowd(c, gt);

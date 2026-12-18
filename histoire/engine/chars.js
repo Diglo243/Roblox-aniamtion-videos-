@@ -168,7 +168,8 @@ function drawFace(ctx, L, st, P) {
       default: ctx.beginPath(); ctx.moveTo(mx - 16, my); ctx.quadraticCurveTo(mx, my + 7, mx + 16, my); fillStroke(ctx, null, 6);
     }
   }
-  if (L.mustache) { // big bushy moustache (drawn over the mouth line)
+  if (L.mustache === 'toothbrush') { rr(ctx, mx - 20, my - 30, 40, 22, 5); fillStroke(ctx, L.mustacheC || L.hairC, 4); }
+  else if (L.mustache) { // big bushy moustache (drawn over the mouth line)
     const c = L.mustacheC || L.hairC;
     ctx.beginPath();
     ctx.moveTo(mx, my - 24);
@@ -242,11 +243,11 @@ function hat(ctx, L) {
       circle(ctx, 0, HY - 132, 8, shade(L.hatC || '#5b5a58', -0.2), 4); break;
     }
     case 'nkvd': case 'army': { // peaked military cap
-      const crown = L.hat === 'nkvd' ? '#2e4c8c' : '#6f6a3e', band = L.hat === 'nkvd' ? '#b0263a' : '#7a2328';
+      const crown = L.hatC || (L.hat === 'nkvd' ? '#2e4c8c' : '#6f6a3e'), band = L.bandC || (L.hat === 'nkvd' ? '#b0263a' : '#7a2328');
       ctx.beginPath(); ctx.moveTo(-HRX - 34, HY - 120); ctx.quadraticCurveTo(0, HY - 190, HRX + 34, HY - 120); ctx.lineTo(HRX - 2, HY - 78); ctx.lineTo(-HRX + 2, HY - 78); ctx.closePath(); fillStroke(ctx, crown);
       rr(ctx, -HRX + 2, HY - 96, (HRX - 2) * 2, 32, 6); fillStroke(ctx, band);
       ctx.beginPath(); ctx.moveTo(-HRX + 8, HY - 66); ctx.quadraticCurveTo(0, HY - 28, HRX - 8, HY - 66); ctx.quadraticCurveTo(0, HY - 54, -HRX + 8, HY - 66); fillStroke(ctx, '#1d1b1a');
-      star(ctx, 0, HY - 112, 17, '#e0262b', '#f2c94c'); break;
+      if (L.badge !== false) { if (L.badge === 'round') circle(ctx, 0, HY - 112, 12, '#d9d4c7', 4); else star(ctx, 0, HY - 112, 17, '#e0262b', '#f2c94c'); } break;
     }
     case 'ushanka': {
       for (const s of [-1, 1]) { rr(ctx, s > 0 ? HRX - 34 : -HRX - 18, HY - 70, 52, 120, 24); fillStroke(ctx, '#6b5844'); }
@@ -339,7 +340,7 @@ function drawTorso(ctx, L) {
     }
     case 'pioneer': {
       rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, shade(c, -0.06), 4);
-      poly(ctx, [[-50, top + 2], [50, top + 2], [0, top + 70]], '#d8262b', 4);
+      poly(ctx, [[-50, top + 2], [50, top + 2], [0, top + 70]], L.scarfC || '#d8262b', 4);
       break;
     }
     case 'dress': {
@@ -356,6 +357,7 @@ function drawTorso(ctx, L) {
       for (let i = 0; i < 4; i++) circle(ctx, 0, top + 34 + i * 38, 4.5, shade(c, -0.3), 3);
     }
   }
+  if (L.armband) { ctx.save(); torsoPath(ctx, L); ctx.restore(); rr(ctx, -112, -250, 30, 40, 4); fillStroke(ctx, L.armband, 4); }
   if (L.medals) { for (let i = 0; i < L.medals; i++) { circle(ctx, -50 + i * 22, top + 110, 9, '#e0b43c', 3); } }
 }
 
