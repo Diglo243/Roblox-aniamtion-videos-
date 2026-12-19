@@ -261,7 +261,34 @@ function hat(ctx, L) {
       ctx.fillStyle = shade(c, 0.45); for (let i = 0; i < 9; i++) { const a = Math.PI * (1.08 + i * 0.105); circle(ctx, Math.cos(a) * (HRX - 2), HY - 4 + Math.sin(a) * (HRY + 0), 6, shade(c, 0.5), 0); }
       poly(ctx, [[-22, HY + HRY - 6], [22, HY + HRY - 6], [0, HY + HRY + 30]], c); break;
     }
-    case 'helmet': { ctx.beginPath(); ctx.ellipse(0, HY - 50, HRX + 22, 96, 0, Math.PI, Math.PI * 2); ctx.closePath(); fillStroke(ctx, '#5d6b45'); rr(ctx, -HRX - 30, HY - 60, (HRX + 30) * 2, 18, 8); fillStroke(ctx, '#4b5737'); break; }
+    case 'helmet': { const hc = L.hatC || '#5d6b45'; ctx.beginPath(); ctx.ellipse(0, HY - 50, HRX + 22, 96, 0, Math.PI, Math.PI * 2); ctx.closePath(); fillStroke(ctx, hc); rr(ctx, -HRX - 30, HY - 60, (HRX + 30) * 2, 18, 8); fillStroke(ctx, shade(hc, -0.15)); if (L.camoHat) { ctx.save(); ctx.beginPath(); ctx.ellipse(0, HY - 50, HRX + 20, 94, 0, Math.PI, Math.PI * 2); ctx.clip(); for (let i = 0; i < 8; i++) ellipse(ctx, -110 + i * 32, HY - 90 - (i % 3) * 20, 16, 9, shade(hc, i % 2 ? -0.2 : 0.15), 0); ctx.restore(); } if (L.goggles) { rr(ctx, -70, HY - 120, 140, 34, 12); fillStroke(ctx, '#3a3a3a', 4); for (const s of [-1, 1]) { ellipse(ctx, s * 32, HY - 103, 24, 13, '#7fa3b8', 3); } } break; }
+    case 'beret': { // military beret, slanted to the right, badge on the left
+      const bc = L.hatC || '#1d1c1c';
+      ctx.beginPath(); ctx.ellipse(16, HY - 92, HRX + 30, 58, 0.12, Math.PI * 0.95, Math.PI * 2.1); ctx.quadraticCurveTo(HRX + 40, HY - 40, HRX - 10, HY - 52); ctx.lineTo(-HRX + 4, HY - 60); ctx.closePath(); fillStroke(ctx, bc);
+      rr(ctx, -HRX + 2, HY - 76, (HRX - 2) * 2, 22, 10); fillStroke(ctx, shade(bc, -0.2), 4);
+      if (L.badge !== false) { ellipse(ctx, -62, HY - 96, 16, 20, '#d9b44a', 4); circle(ctx, -62, HY - 96, 6, '#a07a2a', 2); } break;
+    }
+    case 'turban': { // Kurdish wrapped head-cloth (jamadani)
+      const tc = L.hatC || '#2b2b2b';
+      ctx.beginPath(); ctx.ellipse(0, HY - 78, HRX + 18, 74, 0, Math.PI, Math.PI * 2); ctx.closePath(); fillStroke(ctx, tc);
+      ctx.save(); ctx.clip(); ctx.strokeStyle = '#e8e2d2'; ctx.lineWidth = 6; for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(i * 30 - 30, HY - 150); ctx.lineTo(i * 30 + 30, HY - 70); ctx.stroke(); } ctx.restore();
+      rr(ctx, -HRX - 18, HY - 92, (HRX + 18) * 2, 34, 16); fillStroke(ctx, tc, 5);
+      ctx.fillStyle = '#e8e2d2'; for (let i = 0; i < 9; i++) ctx.fillRect(-HRX - 6 + i * 30, HY - 80, 12, 10);
+      break;
+    }
+    case 'keffiyeh': { // shemagh draped head-cloth with black agal rope
+      const kc = L.hatC || '#f2efe8';
+      ctx.beginPath(); ctx.ellipse(0, HY - 30, HRX + 22, HRY + 28, 0, Math.PI * 0.92, Math.PI * 2.08); ctx.lineTo(HRX + 10, HY + 20); ctx.lineTo(HRX - 14, HY - 40); ctx.quadraticCurveTo(0, HY - 92, -HRX + 14, HY - 40); ctx.lineTo(-HRX - 10, HY + 20); ctx.closePath(); fillStroke(ctx, kc);
+      if (L.check) { ctx.save(); ctx.clip(); ctx.fillStyle = L.check; for (let y = HY - 170; y < HY + 40; y += 22) for (let x = -HRX - 30; x < HRX + 30; x += 22) if (((x + y) / 22 | 0) % 2 === 0) ctx.fillRect(x, y, 9, 9); ctx.restore(); }
+      for (const dy of [0, 16]) { ctx.beginPath(); ctx.ellipse(0, HY - 104 + dy, HRX - 6, 22, 0, Math.PI, Math.PI * 2); ctx.lineWidth = 14; ctx.strokeStyle = '#1b1a1a'; ctx.stroke(); }
+      break;
+    }
+    case 'hijab': { // headscarf framing the face (front part)
+      const hc = L.hatC || '#3a4a6a';
+      ctx.beginPath(); ctx.ellipse(0, HY - 2, HRX + 20, HRY + 22, 0, 0, Math.PI * 2); ctx.ellipse(0, HY + 22, HRX - 20, HRY - 30, 0, 0, Math.PI * 2, true); ctx.fillStyle = hc; ctx.fill('evenodd');
+      ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.ellipse(0, HY - 2, HRX + 20, HRY + 22, 0, Math.PI * 0.75, Math.PI * 2.25); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, HY + 22, HRX - 20, HRY - 30, 0, 0, Math.PI * 2); ctx.lineWidth = 4; ctx.stroke();
+      break;
+    }
     case 'fedora': {
       rr(ctx, -HRX - 46, HY - 82, (HRX + 46) * 2, 22, 11); fillStroke(ctx, L.hatC || '#3a3633');
       ctx.beginPath(); ctx.moveTo(-HRX + 6, HY - 74); ctx.quadraticCurveTo(-HRX + 10, HY - 190, 0, HY - 168); ctx.quadraticCurveTo(HRX - 10, HY - 190, HRX - 6, HY - 74); ctx.closePath(); fillStroke(ctx, L.hatC || '#3a3633');
@@ -285,8 +312,8 @@ function torsoPath(ctx, L) {
 }
 function drawTorso(ctx, L) {
   const c = L.colorC;
-  if (L.outfit === 'dress' || L.outfit === 'coat' || L.outfit === 'robe') { // long garment over the legs
-    const hem = L.outfit === 'coat' ? -42 : L.outfit === 'robe' ? -8 : -54;
+  if (L.outfit === 'dress' || L.outfit === 'coat' || L.outfit === 'robe' || L.outfit === 'dishdasha' || L.outfit === 'abaya') { // long garment over the legs
+    const hem = L.outfit === 'coat' ? -42 : (L.outfit === 'robe' || L.outfit === 'dishdasha' || L.outfit === 'abaya') ? -8 : -54;
     ctx.beginPath(); ctx.moveTo(-82, -270); ctx.lineTo(82, -270); ctx.lineTo(112, hem); ctx.quadraticCurveTo(0, hem + 14, -112, hem); ctx.closePath(); fillStroke(ctx, c);
   }
   const T = torsoPath(ctx, L); fillStroke(ctx, c);
@@ -299,13 +326,14 @@ function drawTorso(ctx, L) {
       for (const s of [-1, 1]) { rr(ctx, s * 52 - 24, top + 48, 48, 48, 6); fillStroke(ctx, shade(c, -0.05), 4); poly(ctx, [[s * 52 - 26, top + 48], [s * 52 + 26, top + 48], [s * 52 + 20, top + 64], [s * 52 - 20, top + 64]], shade(c, -0.12), 4); }
       break;
     }
-    case 'nkvd': case 'army': { // gymnastyorka with belt and cross strap
+    case 'camo': case 'nkvd': case 'army': { // gymnastyorka with belt and cross strap
+      if (L.outfit === 'camo') { ctx.save(); torsoPath(ctx, L); ctx.clip(); const R = rng(L.seed || 11); for (let i = 0; i < 14; i++) { ctx.fillStyle = [shade(c, -0.22), shade(c, 0.16), '#6b5640'][i % 3]; ctx.beginPath(); ctx.ellipse(-90 + R() * 180, top + R() * 200, 18 + R() * 16, 10 + R() * 8, R() * 3, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
       rr(ctx, -40, top - 6, 80, 24, 8); fillStroke(ctx, shade(c, -0.08), 5);
-      for (const s of [-1, 1]) { rr(ctx, s * 26 - 12, top - 4, 24, 18, 3); fillStroke(ctx, L.outfit === 'nkvd' ? '#b0263a' : '#7a2328', 3); }
+      if (L.tabs !== false) for (const s of [-1, 1]) { rr(ctx, s * 26 - 12, top - 4, 24, 18, 3); fillStroke(ctx, L.tabC || (L.outfit === 'nkvd' ? '#b0263a' : '#7a2328'), 3); }
       ctx.beginPath(); ctx.moveTo(0, top + 18); ctx.lineTo(0, top + 90); fillStroke(ctx, null, 4);
       for (let i = 0; i < 3; i++) circle(ctx, 0, top + 34 + i * 24, 5, '#d9b44a', 3);
       ctx.save(); ctx.beginPath(); torsoPath(ctx, L); ctx.clip();
-      ctx.beginPath(); ctx.moveTo(-70, top); ctx.lineTo(80, T.bot - 30); ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 10; ctx.strokeStyle = '#6a4423'; ctx.stroke();
+      if (L.strap !== false) { ctx.beginPath(); ctx.moveTo(-70, top); ctx.lineTo(80, T.bot - 30); ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 10; ctx.strokeStyle = '#6a4423'; ctx.stroke(); }
       ctx.restore();
       rr(ctx, -92, T.bot - 34, 184, 26, 4); fillStroke(ctx, '#6a4423', 5); rr(ctx, -16, T.bot - 36, 32, 30, 4); fillStroke(ctx, '#d9b44a', 4);
       break;
@@ -346,6 +374,24 @@ function drawTorso(ctx, L) {
     case 'dress': {
       rr(ctx, -64, top + 70, 128, 160, 20); fillStroke(ctx, L.apronC || '#efe6d2', 4);
       rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, shade(c, -0.08), 4);
+      break;
+    }
+    case 'dishdasha': { // Iraqi long shirt-robe with collar placket
+      rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, shade(c, -0.06), 4);
+      ctx.beginPath(); ctx.moveTo(0, top + 8); ctx.lineTo(0, top + 110); fillStroke(ctx, null, 4);
+      for (let i = 0; i < 3; i++) circle(ctx, 0, top + 30 + i * 30, 4.5, shade(c, -0.3), 3);
+      ctx.save(); ctx.globalAlpha *= 0.35; ctx.strokeStyle = shade(c, -0.25); ctx.lineWidth = 4; for (const sx of [-44, 44]) { ctx.beginPath(); ctx.moveTo(sx, top + 140); ctx.lineTo(sx * 1.2, T.bot); ctx.stroke(); } ctx.restore();
+      break;
+    }
+    case 'abaya': { // long black over-garment
+      ctx.beginPath(); ctx.moveTo(0, top + 10); ctx.lineTo(0, T.bot); ctx.strokeStyle = shade(c, 0.25); ctx.lineWidth = 4; ctx.stroke();
+      break;
+    }
+    case 'shal': { // Kurdish shal-u-shapik: short jacket + wide wrapped sash
+      poly(ctx, [[-30, top], [0, top + 60], [30, top]], L.shirtC || '#e9e4d8', 4);
+      ctx.beginPath(); ctx.moveTo(0, top + 60); ctx.lineTo(0, T.bot); fillStroke(ctx, null, 4);
+      rr(ctx, -94, T.bot - 70, 188, 52, 8); fillStroke(ctx, L.sashC || '#b0473a', 5);
+      ctx.strokeStyle = shade(L.sashC || '#b0473a', -0.3); ctx.lineWidth = 3; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-92, T.bot - 70 + i * 13); ctx.lineTo(92, T.bot - 70 + i * 13); ctx.stroke(); }
       break;
     }
     case 'robe': { // monk-style robe
@@ -429,13 +475,14 @@ function drawChar(ctx, spec, st) {
   // head
   ctx.save(); ctx.translate(0, -300); ctx.rotate(P.tilt + (st.headTilt || 0)); ctx.translate(0, 300);
   if (P.armsFront && (st.action === 'hold' || st.action === 'write' || st.action === 'applaud' || st.action === 'read' || st.action === 'hold_up' || st.action === 'stop' || st.action === 'sit')) { ctx.restore(); arms(); ctx.save(); ctx.translate(0, -300); ctx.rotate(P.tilt); ctx.translate(0, 300); P._armsDone = true; }
-  if (L.hat !== 'kerchief') hairBack(ctx, L);
+  if ((L.hat === 'hijab' || L.hat === 'keffiyeh')) { const dc = L.hatC || (L.hat === 'hijab' ? '#3a4a6a' : '#f2efe8'); ctx.beginPath(); ctx.moveTo(-HRX - 22, HY - 20); ctx.quadraticCurveTo(-HRX - 40, HY + 120, -120, HY + 170); ctx.lineTo(120, HY + 170); ctx.quadraticCurveTo(HRX + 40, HY + 120, HRX + 22, HY - 20); ctx.closePath(); fillStroke(ctx, dc); }
+  else if (L.hat !== 'kerchief') hairBack(ctx, L);
   for (const sx of [-1, 1]) ellipse(ctx, sx * (HRX - 2), HY + 14, 16, 22, L.skinC, 6); // ears
   if (L.hat === 'kerchief' || L.hat === 'ushanka') { /* ears hidden */ }
   ctx.beginPath(); ctx.ellipse(0, HY, HRX, HRY, 0, 0, Math.PI * 2); fillStroke(ctx, L.skinC, 6);
   if (L.stubble) { ctx.save(); ctx.globalAlpha *= 0.18; ctx.beginPath(); ctx.ellipse(0, HY + 50, 96, 64, 0, 0, Math.PI); ctx.fillStyle = '#555'; ctx.fill(); ctx.restore(); }
   drawFace(ctx, L, st, P);
-  if (L.hat !== 'kerchief' || L.hair === 'bob') { if (L.hat !== 'kerchief') hairFront(ctx, L); }
+  if (!(L.hat === 'hijab' || L.hat === 'keffiyeh') && (L.hat !== 'kerchief' || L.hair === 'bob')) { if (L.hat !== 'kerchief') hairFront(ctx, L); }
   if (L.hat === 'kerchief') { ctx.save(); ctx.beginPath(); ctx.ellipse(0, HY, HRX, HRY, 0, 0, Math.PI * 2); ctx.clip(); ctx.beginPath(); ctx.ellipse(0, HY - 70, HRX, 60, 0, Math.PI, Math.PI * 2); ctx.lineTo(HRX, HY - 60); ctx.quadraticCurveTo(0, HY - 30, -HRX, HY - 60); ctx.closePath(); fillStroke(ctx, L.hairC, 5); ctx.restore(); }
   hat(ctx, L);
   if (P.pipe) { // pipe in mouth

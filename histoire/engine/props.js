@@ -51,7 +51,7 @@ function drawDoc(ctx, p, t) {
 
 function drawCounter(ctx, p, t) {
   const t0 = p.t0 || 0; if (t < t0) return;
-  const a = prog(t, t0, 0.22, 'back'); const v = lerp(p.from || 0, p.to, prog(t, t0 + 0.1, p.dur || 1.4, 'out3'));
+  const a = prog(t, t0, 0.22, 'back'); let v = lerp(p.from || 0, p.to, prog(t, t0 + 0.1, p.dur || 1.4, 'out3')); if (p.int !== false && Number.isInteger(p.to)) v = Math.round(v);
   const val = (p.prefix || '') + fmtNum(p.to >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + (p.suffix || '');
   const x = p.x || 540, y = p.y || 1500, w = p.w || 520, h = p.h || 190;
   ctx.save(); popScale(ctx, x, y, a); ctx.globalAlpha *= clamp(a * 1.5, 0, 1);
