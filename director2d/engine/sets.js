@@ -449,9 +449,15 @@
       for (let x = -500; x < 520; x += 80) { ctx.beginPath(); rr(ctx, x, -610, 50, 60, 0); fs(ctx, C, 5); }
       for (const tx of [-520, 520]) { ctx.beginPath(); rr(ctx, tx - 130, -760, 260, 760, 0); fs(ctx, C, 6); poly(ctx, [tx - 150, -760, tx + 150, -760, tx, -980], '#5a6a7e', 6); ctx.beginPath(); rr(ctx, tx - 30, -600, 60, 110, [30, 30, 0, 0]); fs(ctx, '#3a3f52', 4); }
       ctx.beginPath(); ctx.moveTo(-120, 0); ctx.lineTo(-120, -220); ctx.arc(0, -220, 120, Math.PI, 0); ctx.lineTo(120, 0); ctx.closePath(); fs(ctx, '#6b4a2e', 5); ctx.restore(); }
+    if (o.bourse) { ctx.save(); ctx.translate(o.bourseX !== undefined ? o.bourseX : -700, -560); const C = '#f1e7cf';
+      ctx.beginPath(); rr(ctx, -620, -640, 1240, 640, 0); fs(ctx, C, 6); poly(ctx, [-640, -640, 640, -640, 580, -760, -580, -760], '#5a6a7e', 6);
+      ctx.beginPath(); rr(ctx, -170, -720, 340, 720, 0); fs(ctx, '#f6eedb', 6); poly(ctx, [-200, -720, 200, -720, 0, -860], '#f6eedb', 6); circ(ctx, 0, -770, 26, '#e8c24a', 4);
+      for (const fy of [-560, -340]) for (let fx = -560; fx < 600; fx += 110) { if (Math.abs(fx) < 170) continue; ctx.beginPath(); rr(ctx, fx - 26, fy, 52, 120, [26, 26, 0, 0]); fs(ctx, '#a9dcf3', 3); }
+      for (const fx of [-110, 0, 110]) { ctx.beginPath(); rr(ctx, fx - 30, -600, 60, 150, [30, 30, 0, 0]); fs(ctx, '#a9dcf3', 3); line(ctx, [fx - 55, -620, fx - 55, 0], 10, '#e3d6b8'); }
+      ctx.beginPath(); rr(ctx, -60, -160, 120, 160, [60, 60, 0, 0]); fs(ctx, '#6b4a2e', 4); ctx.restore(); }
     // tuffeau facades with slate roofs
     const fac = ['#f3ecdc', '#ece2cb', '#f6efe0', '#e8dcc2'];
-    for (let i = 0; i < 6; i++) { const x = (o.facX !== undefined ? o.facX : 150) + i * 300; if (o.castle !== false && x < -300) continue; const h = 820 + (i * 41 % 3) * 90; ctx.beginPath(); rr(ctx, x - 150, -560 - h, 300, h, 0); fs(ctx, fac[i % 4], 4);
+    for (let i = 0; i < 6; i++) { const x = (o.facX !== undefined ? o.facX : 150) + i * 300; if ((o.castle !== false || o.bourse) && x < -300 + (o.bourse ? (o.bourseX !== undefined ? o.bourseX + 700 : 0) + 280 : 0)) continue; const h = 820 + (i * 41 % 3) * 90; ctx.beginPath(); rr(ctx, x - 150, -560 - h, 300, h, 0); fs(ctx, fac[i % 4], 4);
       poly(ctx, [x - 160, -560 - h, x + 160, -560 - h, x + 110, -660 - h, x - 110, -660 - h], '#5a6a7e', 4);
       for (let fy = -500 - h; fy < -640; fy += 150) for (const fx of [x - 70, x + 70]) { ctx.beginPath(); rr(ctx, fx - 28, fy, 56, 96, 4); fs(ctx, rain ? '#8aa4bd' : '#a9dcf3', 3); line(ctx, [fx - 40, fy + 100, fx + 40, fy + 100], 6, '#2b2b30'); } }
     ctx.fillStyle = rain ? '#6f8597' : '#5aa6c9'; ctx.fillRect(X0, -560, X1 - X0, 260); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 5; for (let x = X0 + (t * 40) % 200; x < X1; x += 200) { ctx.beginPath(); ctx.moveTo(x, -460); ctx.quadraticCurveTo(x + 30, -472, x + 60, -460); ctx.stroke(); }
