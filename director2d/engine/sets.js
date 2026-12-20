@@ -504,6 +504,28 @@
     const r = rng(4); ctx.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 0; i < 80; i++) { ctx.beginPath(); ctx.arc(X0 + r() * 3600, FLOOR + 40 + r() * 1200, 14, 0, 7); ctx.fill(); }
     if (o.lamps !== false) for (const x of [-1100, 1100]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b3a33'); ell(ctx, x, FLOOR - 750, 50, 40, winter ? '#fff6b0' : '#e8f0d0', 5); }
   } };
+  S.lille = { back(ctx, o, t) { // Grand-Place: Flemish stepped-gable facades, belfry, cobbles; o.rain (grey sky), o.night, o.belfry, o.belX
+    const grey = !!o.rain, night = !!o.night; ctx.fillStyle = night ? '#2b2f5c' : grey ? '#9aa3b0' : (o.sky || '#9fd8f5'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (grey) { for (const [x, y, w] of [[-900, -2100, 460], [500, -2250, 520], [-100, -1850, 380], [1100, -1950, 380]]) { ell(ctx, x, y, w, 130, '#7f8896', 0); ell(ctx, x + w * .4, y - 60, w * .5, 110, '#7f8896', 0); } }
+    else if (!night) { ell(ctx, -900, -2100, 200, 50, '#fff', 0); ell(ctx, 800, -2300, 180, 46, '#fff', 0); }
+    if (o.belfry !== false) { ctx.save(); ctx.translate(o.belX !== undefined ? o.belX : 650, FLOOR - 1100); const bc = '#d98a5a';
+      ctx.beginPath(); rr(ctx, -110, -1300, 220, 1300, 0); fs(ctx, bc); for (let y = -1200; y < -100; y += 160) { ctx.beginPath(); rr(ctx, -30, y, 60, 100, 30); fs(ctx, '#3d4a73', 4); }
+      ctx.beginPath(); rr(ctx, -140, -1420, 280, 140, 6); fs(ctx, '#f3e3c9'); circ(ctx, 0, -1350, 52, '#fff', 5); line(ctx, [0, -1350, 0, -1385], 5); line(ctx, [0, -1350, 25, -1350], 5);
+      poly(ctx, [-150, -1420, 150, -1420, 0, -1700], '#4f7f6a', 5); line(ctx, [0, -1700, 0, -1790], 6); circ(ctx, 0, -1800, 16, '#ffd23f', 4); ctx.restore(); }
+    const cols = ['#c8553d', '#f2c14e', '#e8e0cf', '#d9826a', '#a7c4a0', '#f4b183', '#b5583e'];
+    for (let i = 0; i < 12; i++) { const x = -1650 + i * 300, h = 640 + (i * 37 % 4) * 70, c = cols[i % 7], top = FLOOR - h;
+      if (o.belfry !== false && Math.abs(x - (o.belX !== undefined ? o.belX : 650)) < 160 && h < 700) continue;
+      ctx.beginPath(); ctx.moveTo(x - 150, FLOOR); ctx.lineTo(x - 150, top); const st = 4, sw = 150 / st, sh = 60; for (let k = 0; k < st; k++) { ctx.lineTo(x - 150 + k * sw, top - k * sh); ctx.lineTo(x - 150 + (k + 1) * sw, top - k * sh); ctx.lineTo(x - 150 + (k + 1) * sw, top - (k + 1) * sh); }
+      for (let k = st - 1; k >= 0; k--) { ctx.lineTo(x + 150 - k * sw, top - (k + 1) * sh); ctx.lineTo(x + 150 - k * sw, top - k * sh); ctx.lineTo(x + 150 - (k + 1) * sw + sw, top - k * sh); } ctx.lineTo(x + 150, FLOOR); ctx.closePath(); fs(ctx, c, 4);
+      circ(ctx, x, top - 120, 26, night ? '#ffe9a0' : '#9fd0ec', 3);
+      for (let fy = top + 50; fy < FLOOR - 300; fy += 150) for (const fx of [x - 70, x + 70]) { ctx.beginPath(); rr(ctx, fx - 30, fy, 60, 96, 4); fs(ctx, night ? '#ffe9a0' : grey ? '#8aa4bd' : '#9fd0ec', 3); ctx.fillStyle = shade(c, -.25); ctx.fillRect(fx - 36, fy + 96, 72, 10); }
+      ctx.beginPath(); rr(ctx, x - 130, FLOOR - 260, 260, 260, 0); fs(ctx, shade(c, -.12), 4); ctx.beginPath(); ctx.moveTo(x - 60, FLOOR); ctx.lineTo(x - 60, FLOOR - 160); ctx.arc(x, FLOOR - 160, 60, Math.PI, 0); ctx.lineTo(x + 60, FLOOR); fs(ctx, night ? '#ffd98a' : '#6b4a2a', 4);
+      if (o.awnings !== false && i % 2) { poly(ctx, [x - 140, FLOOR - 300, x + 140, FLOOR - 300, x + 160, FLOOR - 220, x - 160, FLOOR - 220], ['#e8433b', '#2f7f5a', '#2a4fa8'][i % 3], 4); } }
+    ctx.fillStyle = grey ? '#8d8a84' : '#b3a998'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.lineWidth = 4; for (let row = 0, y = FLOOR + 50; y < BOT; y += 50 + row * 6, row++) { line(ctx, [X0, y, X1, y], 4, 'rgba(0,0,0,.16)'); const w = 90 + row * 10; for (let x = X0 + (row % 2) * w / 2; x < X1; x += w) line(ctx, [x, y, x, y - 50 - (row - 1) * 6], 4, 'rgba(0,0,0,.16)'); }
+    if (grey) { ctx.fillStyle = 'rgba(120,150,190,.35)'; for (const [x, y] of [[-700, FLOOR + 300], [300, FLOOR + 500], [900, FLOOR + 250]]) ell(ctx, x, y, 260, 40, 'rgba(120,150,190,.4)', 0); }
+    if (o.lamps !== false) for (const x of [-1100, 1100]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b2b30'); ell(ctx, x, FLOOR - 750, 50, 40, night ? '#fff6b0' : '#e8f0d0', 5); }
+  } };
   S.slope = { back(ctx, o, t) { // steep street: draw tilted ground, use with camera roll for drama
     ctx.fillStyle = o.sky || '#9fd8f5'; ctx.fillRect(X0, TOP, X1 - X0, BOT - TOP);
     ctx.save(); ctx.rotate(rad(-(o.angle || 14)));

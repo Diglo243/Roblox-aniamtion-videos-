@@ -749,7 +749,10 @@
     if (s.text) { ctx.beginPath(); rr(ctx, -300, -620, 600, 230, 14); fs(ctx, '#ffd23f', 6); line(ctx, [0, -390, 0, -300], 14, '#55555c'); otext(ctx, s.text, 0, -505, s.ts || 70, '#2b2b2b', { weight: 900, outline: 0 }); } };
   P.umbrella = (ctx, s) => { // umbrella, origin = handle (held), canopy above
     ctx.save(); ctx.translate(0, -(s.lift !== undefined ? s.lift : 200)); line(ctx, [0, 200, 0, -330], 10, '#2b2b30'); ctx.beginPath(); ctx.arc(14, 200, 14, 0, Math.PI); ctx.lineWidth = 10; ctx.strokeStyle = '#2b2b30'; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-260, -330); ctx.quadraticCurveTo(0, -560, 260, -330); for (let x = 260; x > -260; x -= 104) ctx.quadraticCurveTo(x - 52, -370, x - 104, -330); ctx.closePath(); fs(ctx, s.color || '#e8433b'); ctx.restore(); };
+    const iv = s.inv || 0, ey = -330 - 250 * iv, cy = -560 + 420 * iv, sy = -370 + 40 * iv, ex = 260 + 40 * iv;
+    ctx.beginPath(); ctx.moveTo(-ex, ey); ctx.quadraticCurveTo(0, cy, ex, ey); for (let i = 0; i < 5; i++) { const x = ex - i * 2 * ex / 5; ctx.quadraticCurveTo(x - ex / 5, ey - 40 + 80 * iv, x - 2 * ex / 5, ey); } ctx.closePath(); fs(ctx, s.color || '#e8433b');
+    if (iv > .5) for (const x of [-ex, -ex / 2, ex / 2, ex]) line(ctx, [0, -330, x * .9, ey + 10], 4, '#2b2b30');
+    ctx.restore(); };
   P.bill = (ctx, s) => { // restaurant bill, origin centre
     ctx.save(); ctx.rotate(rad(s.rot || 0)); const items = s.items || [['PLAT', '24 €'], ['DESSERT', '11 €'], ['BOISSON', '7 €']];
     ctx.beginPath(); ctx.moveTo(-230, -360); ctx.lineTo(230, -360); ctx.lineTo(230, 330); for (let x = 230; x > -230; x -= 46) { ctx.lineTo(x - 23, 360); ctx.lineTo(x - 46, 330); } ctx.closePath(); fs(ctx, '#fff', 6);
@@ -846,5 +849,20 @@
     ctx.restore();
     if (s.border) { ctx.beginPath(); rr(ctx, -w / 2, -h / 2, w, h, s.r || 0); ctx.lineWidth = s.border; ctx.strokeStyle = s.bc || '#fff'; ctx.stroke(); }
     if (s.label) { ctx.save(); ctx.globalAlpha = .75; otext(ctx, s.label, w / 2 - 190, h / 2 - 120, 26, '#fff', { weight: 700, outline: 4 }); ctx.restore(); } };
+
+  P.fries = (ctx, s) => { // barquette de frites, origin bottom centre
+    const r = rng(7); for (let i = 0; i < 16; i++) { const x = -110 + r() * 220, h = 120 + r() * 90, a = (r() - .5) * .5; ctx.save(); ctx.translate(x, -140); ctx.rotate(a); ctx.beginPath(); rr(ctx, -13, -h, 26, h, 5); fs(ctx, '#ffd23f', 4); ctx.restore(); }
+    poly(ctx, [-150, -170, 150, -170, 110, 0, -110, 0], '#fff', 6); ctx.save(); ctx.beginPath(); ctx.moveTo(-150, -170); ctx.lineTo(150, -170); ctx.lineTo(110, 0); ctx.lineTo(-110, 0); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = '#e8433b'; for (let x = -160; x < 160; x += 60) ctx.fillRect(x, -180, 30, 190); ctx.restore(); poly(ctx, [-150, -170, 150, -170, 110, 0, -110, 0], null, 6);
+    if (s.mayo !== false) { ell(ctx, 40, -180, 50, 26, '#fff7d6', 4); } };
+  P.carbonnade = (ctx, s, t) => { // assiette de carbonnade flamande + frites, origin centre
+    ell(ctx, 0, 0, 340, 120, '#fff', 6); ell(ctx, 0, 0, 260, 88, '#f1ede4', 3); ell(ctx, -60, 6, 170, 62, '#6b3a1e', 0);
+    for (const [x, y] of [[-140, -10], [-70, 20], [-10, -20], [-100, -40], [20, 20]]) { ctx.beginPath(); rr(ctx, x - 30, y - 22, 60, 44, 12); fs(ctx, '#8a4a26', 4); }
+    for (let i = 0; i < 7; i++) { ctx.save(); ctx.translate(110 + (i % 3) * 30, -30 + i * 9); ctx.rotate(-.5 + i * .12); ctx.beginPath(); rr(ctx, -60, -10, 120, 20, 5); fs(ctx, '#ffd23f', 3); ctx.restore(); }
+    ctx.globalAlpha = .55; for (const x of [-120, -40, 40]) { const o = Math.sin(t * 3 + x) * 12; ctx.beginPath(); ctx.moveTo(x, -80); ctx.quadraticCurveTo(x + 30 + o, -150, x, -210); ctx.quadraticCurveTo(x - 30 - o, -270, x, -330); ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.lineCap = 'round'; ctx.stroke(); } ctx.globalAlpha = 1; };
+  P.parkSign = (ctx, s) => { // panneau P + bandeau COMPLET, origin bottom (pole)
+    line(ctx, [0, 0, 0, -520], 16, '#7a7f88'); ctx.beginPath(); rr(ctx, -150, -820, 300, 300, 24); fs(ctx, '#2a62c8', 6);
+    otext(ctx, 'P', 0, -660, 230, '#fff', { weight: 900, outline: 0 });
+    if (s.full === undefined || s.full > .5) { ctx.save(); ctx.translate(0, -600); ctx.rotate(-.18); ctx.beginPath(); rr(ctx, -210, -50, 420, 100, 12); fs(ctx, '#e8433b', 6); otext(ctx, s.text || 'COMPLET', 0, 2, 64, '#fff', { weight: 900, outline: 0 }); ctx.restore(); } };
   window.PROPS = P;
 })();
