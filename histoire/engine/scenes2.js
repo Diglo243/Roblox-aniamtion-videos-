@@ -11,7 +11,7 @@ function flagTri(ctx, x, y, w, cols, t, pole = true) { // waving tricolour flag 
   for (let i = 0; i <= 10; i++) ctx.lineTo(i * w / 10, wav(i));
   for (let i = 10; i >= 0; i--) ctx.lineTo(i * w / 10, h + wav(i));
   ctx.closePath(); ctx.save(); ctx.clip();
-  cols.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(-10, k * h / 3 - 12, w + 20, h / 3 + 24); });
+  const nb = cols.length; cols.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(-10, k * h / nb - 12, w + 20, h / nb + 24); });
   ctx.restore(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
 }
 const FLAGS = { weimar: ['#1d1d1d', '#d0262b', '#f2c335'], empire: ['#1d1d1d', '#f4f1ea', '#d0262b'], france: null };

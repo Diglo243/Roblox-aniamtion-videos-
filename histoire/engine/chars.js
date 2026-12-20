@@ -2,7 +2,7 @@
 // Local frame: feet at (0,0), y up is negative. Unit scale: ~560 px tall.
 'use strict';
 
-const SKIN = { light: '#f3cfa8', fair: '#f6d9bd', tan: '#e0a97a', olive: '#d5a275', brown: '#b07a4f', pale: '#efd6c2' };
+const SKIN = { light: '#f3cfa8', fair: '#f6d9bd', tan: '#e0a97a', olive: '#d5a275', brown: '#b07a4f', pale: '#efd6c2', dark: '#8a5a3a', deep: '#6e4529' };
 
 // ---------- poses ----------
 // arm angles measured from "hanging down", positive = outward (away from body); forearm angle = a + b.
@@ -185,6 +185,7 @@ function drawFace(ctx, L, st, P) {
     ctx.beginPath(); ctx.moveTo(mx - 70, hy + 30); ctx.quadraticCurveTo(mx - 60, hy + 140, mx, hy + 150); ctx.quadraticCurveTo(mx + 60, hy + 140, mx + 70, hy + 30);
     ctx.quadraticCurveTo(mx + 30, my + 30, mx, my + 26); ctx.quadraticCurveTo(mx - 30, my + 30, mx - 70, hy + 30); fillStroke(ctx, L.hairC, 5);
   }
+  if (L.shades) { for (const s of [-1, 1]) { rr(ctx, s * ex + tx - er - 12, ey - er + 2, (er + 12) * 2, er * 1.7, 14); fillStroke(ctx, '#151515', 5); } ctx.beginPath(); ctx.moveTo(-ex + tx + er, ey); ctx.lineTo(ex + tx - er, ey); fillStroke(ctx, null, 6); ctx.save(); ctx.globalAlpha *= 0.35; for (const s of [-1, 1]) ellipse(ctx, s * ex + tx - 10, ey - 6, 10, 6, '#fff', 0); ctx.restore(); }
   if (L.glasses) {
     for (const s of [-1, 1]) circle(ctx, s * ex + tx, ey, er + 9, null, 5, L.glassesC || INK);
     ctx.beginPath(); ctx.moveTo(-ex + er + 9 + tx, ey); ctx.lineTo(ex - er - 9 + tx, ey); fillStroke(ctx, null, 5, L.glassesC || INK);
@@ -312,8 +313,8 @@ function torsoPath(ctx, L) {
 }
 function drawTorso(ctx, L) {
   const c = L.colorC;
-  if (L.outfit === 'dress' || L.outfit === 'coat' || L.outfit === 'robe' || L.outfit === 'dishdasha' || L.outfit === 'abaya') { // long garment over the legs
-    const hem = L.outfit === 'coat' ? -42 : (L.outfit === 'robe' || L.outfit === 'dishdasha' || L.outfit === 'abaya') ? -8 : -54;
+  if (L.outfit === 'dress' || L.outfit === 'coat' || L.outfit === 'robe' || L.outfit === 'dishdasha' || L.outfit === 'abaya' || L.outfit === 'kanzu' || L.outfit === 'gomesi' || L.outfit === 'sari') { // long garment over the legs
+    const hem = L.outfit === 'coat' ? -42 : ['robe', 'dishdasha', 'abaya', 'kanzu', 'gomesi', 'sari'].includes(L.outfit) ? -8 : -54;
     ctx.beginPath(); ctx.moveTo(-82, -270); ctx.lineTo(82, -270); ctx.lineTo(112, hem); ctx.quadraticCurveTo(0, hem + 14, -112, hem); ctx.closePath(); fillStroke(ctx, c);
   }
   const T = torsoPath(ctx, L); fillStroke(ctx, c);
@@ -376,6 +377,31 @@ function drawTorso(ctx, L) {
       rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, shade(c, -0.08), 4);
       break;
     }
+    case 'kanzu': { // East-African white robe with maroon neck embroidery
+      rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, shade(c, -0.06), 4);
+      limb(ctx, [[0, top + 8], [0, top + 90]], 8, L.trimC || '#7a2328', 2); circle(ctx, 0, top + 96, 7, L.trimC || '#7a2328', 2);
+      if (L.jacketC) { ctx.save(); torsoPath(ctx, L); ctx.clip(); ctx.fillStyle = L.jacketC; ctx.fillRect(-120, top - 20, 70, 400); ctx.fillRect(50, top - 20, 70, 400); ctx.restore(); }
+      break;
+    }
+    case 'gomesi': { // Buganda busuuti: long dress, puffed pointed shoulders, wide sash
+      rr(ctx, -40, top - 10, 80, 22, 10); fillStroke(ctx, shade(c, -0.08), 4);
+      rr(ctx, -96, T.bot - 60, 192, 44, 8); fillStroke(ctx, L.sashC || '#e0b43c', 5);
+      ctx.save(); ctx.globalAlpha *= 0.4; ctx.fillStyle = shade(c, 0.3); for (let i = 0; i < 8; i++) circle(ctx, -60 + (i % 4) * 40, top + 40 + Math.floor(i / 4) * 60, 8, shade(c, 0.35), 0); ctx.restore();
+      break;
+    }
+    case 'sari': { // sari: drape from the left shoulder across to the right hip
+      rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, L.blouseC || shade(c, -0.2), 4);
+      ctx.save(); torsoPath(ctx, L); ctx.clip(); ctx.beginPath(); ctx.moveTo(-100, top - 10); ctx.lineTo(-20, top - 10); ctx.lineTo(110, T.bot - 40); ctx.lineTo(110, T.bot + 10); ctx.lineTo(40, T.bot + 10); ctx.closePath(); fillStroke(ctx, L.drapeC || shade(c, 0.15), 4);
+      ctx.strokeStyle = L.borderC || '#e0b43c'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-20, top - 10); ctx.lineTo(110, T.bot - 40); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = L.borderC || '#e0b43c'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-104, -20); ctx.quadraticCurveTo(0, -8, 104, -20); ctx.stroke();
+      break;
+    }
+    case 'floral': { // loud flowered shirt (security agents of the era)
+      ctx.save(); torsoPath(ctx, L); ctx.clip(); const R = rng(L.seed || 7); for (let i = 0; i < 12; i++) { const fx = -80 + R() * 160, fy = top + R() * 200, fc = L.flowerC || '#f2c94c'; for (let k = 0; k < 5; k++) { const a = k * 1.256; circle(ctx, fx + Math.cos(a) * 10, fy + Math.sin(a) * 10, 7, fc, 0); } circle(ctx, fx, fy, 5, '#d8262b', 0); } ctx.restore();
+      poly(ctx, [[-36, top - 4], [0, top + 40], [36, top - 4]], shade(c, -0.1), 4);
+      ctx.beginPath(); ctx.moveTo(0, top + 40); ctx.lineTo(0, T.bot); fillStroke(ctx, null, 4);
+      break;
+    }
     case 'dishdasha': { // Iraqi long shirt-robe with collar placket
       rr(ctx, -36, top - 8, 72, 18, 8); fillStroke(ctx, shade(c, -0.06), 4);
       ctx.beginPath(); ctx.moveTo(0, top + 8); ctx.lineTo(0, top + 110); fillStroke(ctx, null, 4);
@@ -403,6 +429,7 @@ function drawTorso(ctx, L) {
       for (let i = 0; i < 4; i++) circle(ctx, 0, top + 34 + i * 38, 4.5, shade(c, -0.3), 3);
     }
   }
+  if (L.outfit === 'gomesi') for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 50, top + 6); ctx.quadraticCurveTo(sx * 120, top - 30, sx * 112, top + 40); ctx.quadraticCurveTo(sx * 96, top + 56, sx * 60, top + 40); ctx.closePath(); fillStroke(ctx, shade(c, 0.05), 5); }
   if (L.armband) { ctx.save(); torsoPath(ctx, L); ctx.restore(); rr(ctx, -112, -250, 30, 40, 4); fillStroke(ctx, L.armband, 4); }
   if (L.medals) { for (let i = 0; i < L.medals; i++) { circle(ctx, -50 + i * 22, top + 110, 9, '#e0b43c', 3); } }
 }

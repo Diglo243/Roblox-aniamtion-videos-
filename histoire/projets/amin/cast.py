@@ -1,0 +1,37 @@
+# Cast of the « Idi Amin » episode (imported by direction.py).
+OLIVE = "#56603e"
+ARMY = dict(outfit="army", color=OLIVE, pants="#4a5236", boots=True, shoes="#1d1b1a", strap=False, tabs=False)
+CAST = {
+    "amin": dict(ARMY, skin="deep", hair="short", hairColor="#141010", size=1.1, hat="army", hatC="#4f5a3a", bandC="#7a2328", badge="round",
+                 medals=6, tabs=True, tabC="#a8262b", strap=True),
+    "amin_portrait": dict(ARMY, skin="deep", hair="short", hairColor="#141010", medals=6, tabs=True, tabC="#a8262b"),
+    "obote": dict(skin="deep", hair="side", hairColor="#1a1414", outfit="suit", color="#2d2f36", tieC="#2f4f6f", mustache=True, mustacheC="#1a1414"),
+    "toi": dict(skin="dark", hair="short", hairColor="#141010", outfit="shirt", color="#e3d6b8", pants="#4a4740", blush=True),
+    "femme": dict(skin="dark", female=True, hair="bun", hairColor="#141010", outfit="gomesi", color="#c8573a", sashC="#e0b43c", blush=True),
+    "fils": dict(kid=True, skin="dark", hair="short", hairColor="#141010", outfit="shirt", color="#9bb7cf", pants="#3b3f48", blush=True),
+    "fille": dict(kid=True, female=True, skin="dark", hair="bun", hairColor="#141010", outfit="dress", color="#3f7a9a", apronC="#efe6d2", blush=True),
+    "voisin": dict(skin="deep", hair="thin", hairColor="#6b6660", outfit="kanzu", color="#f2efe8", pants="#d8d4c8", jacketC="#3a3f4f", glasses=True),
+    "ami": dict(skin="deep", hair="short", hairColor="#141010", outfit="jacket", color="#6b5a48", shirtC="#e9e4d8", pants="#3b3f48"),
+    "commercant": dict(skin="tan", hair="side", hairColor="#1a1414", outfit="shirt", color="#f2efe8", pants="#4a4740", glasses=True, mustache=True, mustacheC="#1a1414"),
+    "commercante": dict(skin="tan", female=True, hair="bun", hairColor="#1a1414", outfit="sari", color="#2f7f6a", drapeC="#3f9a80", blouseC="#c8573a", borderC="#e0b43c"),
+    "enfant_a": dict(kid=True, skin="tan", hair="messy", hairColor="#1a1414", outfit="shirt", color="#efe9dc", pants="#3b3f48"),
+    "collegue": dict(skin="tan", hair="short", hairColor="#1a1414", outfit="suit", color="#4a4438", tieC="#8e2a2a"),
+    "grand_a": dict(skin="tan", hair="bald", hairColor="#8a8580", outfit="kanzu", color="#efe9dc", pants="#d8d4c8", trimC="#c9a043", glasses=True, mustache=True, mustacheC="#8a8580"),
+    "agent1": dict(skin="deep", hair="short", hairColor="#141010", outfit="floral", color="#2f6f9a", flowerC="#f2c94c", pants="#2b2b30", shades=True),
+    "agent2": dict(skin="dark", hair="short", hairColor="#141010", outfit="floral", color="#8e2a2a", flowerC="#f4f1ea", pants="#2b2b30", shades=True, seed=3),
+    "soldat1": dict(ARMY, skin="deep", hair="short", hat="helmet", hatC="#4f5a3a"),
+    "soldat2": dict(ARMY, skin="dark", hair="short", hat="army", hatC="#4f5a3a", bandC="#7a2328", badge="round"),
+    "prof": dict(skin="deep", hair="thin", hairColor="#6b6660", outfit="suit", color="#4a4438", glasses=True),
+    "etudiant": dict(skin="dark", hair="short", hairColor="#141010", outfit="shirt", color="#f2efe8", pants="#3b3f48", glasses=True),
+    "fonction": dict(skin="deep", hair="side", hairColor="#141010", outfit="suit", color="#3a3f4f", tieC="#5a2a2a"),
+    "pretre": dict(skin="deep", hair="thin", hairColor="#8a8580", outfit="robe", color="#5a2a6a", glasses=True),
+    "tanz1": dict(ARMY, skin="deep", hair="short", color="#5a6a48", pants="#4a5a3a", hat="helmet", hatC="#5a6a48"),
+    "tanz2": dict(ARMY, skin="dark", hair="short", color="#5a6a48", pants="#4a5a3a", hat="helmet", hatC="#5a6a48", stubble=True),
+    "rebelle": dict(skin="dark", hair="short", hairColor="#141010", outfit="army", color="#6b6a52", pants="#3b3f48", boots=True, strap=False, tabs=False),
+    "marchande": dict(skin="deep", female=True, hat="kerchief", hatC="#e0b43c", hair="bob", hairColor="#141010", outfit="gomesi", color="#3f7a5a", sashC="#c8573a"),
+    # anonymous roulette candidates (not real people)
+    "anon1": dict(skin="light", hair="short", outfit="army", color="#5d6b45", pants="#4b5737", hat="army", medals=4, mustache=True, mustacheC="#5a4a3a"),
+    "anon2": dict(skin="tan", hair="bald", outfit="suit", color="#2d2d33", tieC="#6b1f22", glasses=True),
+    "anon3": dict(skin="olive", hair="short", outfit="army", color="#6b6440", hat="helmet", beard=True),
+    "anon4": dict(skin="fair", hair="side", outfit="suit", color="#3a3f4f", hat="fedora", mustache=True),
+}
