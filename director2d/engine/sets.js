@@ -530,6 +530,25 @@
     if (grey) { ctx.fillStyle = 'rgba(120,150,190,.35)'; for (const [x, y] of [[-700, FLOOR + 300], [300, FLOOR + 500], [900, FLOOR + 250]]) ell(ctx, x, y, 260, 40, 'rgba(120,150,190,.4)', 0); }
     if (o.lamps !== false) for (const x of [-1100, 1100]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b2b30'); ell(ctx, x, FLOOR - 750, 50, 40, night ? '#fff6b0' : '#e8f0d0', 5); }
   } };
+  S.rennes = { back(ctx, o, t) { // Rennes: maisons à colombages (pans de bois), toits d'ardoise, pavés; o.rain, o.night, o.sun
+    const grey = !!o.rain, night = !!o.night; ctx.fillStyle = night ? '#2b2f5c' : grey ? '#9aa3b0' : (o.sky || '#9fd8f5'); ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
+    if (grey) { for (const [x, y, w] of [[-900, -2100, 460], [500, -2250, 520], [-100, -1850, 380], [1100, -1950, 380]]) { ell(ctx, x, y, w, 130, '#7f8896', 0); ell(ctx, x + w * .4, y - 60, w * .5, 110, '#7f8896', 0); } }
+    else if (!night) { ell(ctx, -900, -2100, 200, 50, '#fff', 0); ell(ctx, 800, -2300, 180, 46, '#fff', 0); }
+    if (o.sun && !grey && !night) { ctx.save(); ctx.translate(o.sunX || 700, -1900); PROPS.sun(ctx, { r: 130, face: false }, t); ctx.restore(); }
+    const cols = ['#f2c14e', '#e88f7a', '#a7c4e0', '#f4e3c3', '#c6a2d8', '#9fd0a8', '#f4b183'], beam = '#5a3825';
+    for (let i = 0; i < 11; i++) { const x = -1650 + i * 330, h = 700 + (i * 37 % 4) * 80, c = cols[i % 7], top = FLOOR - h, w = 160;
+      ctx.beginPath(); rr(ctx, x - w, top, 2 * w, h, 0); fs(ctx, c, 5);
+      poly(ctx, [x - w - 20, top, x + w + 20, top, x, top - 260], night ? '#3a4152' : '#5d6675', 5); if (!night) { ctx.beginPath(); rr(ctx, x - 40, top - 170, 80, 90, 6); fs(ctx, c, 4); }
+      ctx.lineCap = 'round'; for (let fy = top + 20; fy < FLOOR - 40; fy += 200) { line(ctx, [x - w, fy, x + w, fy], 12, beam); line(ctx, [x - w, fy + 180, x - w + 70, fy], 9, beam); line(ctx, [x + w, fy + 180, x + w - 70, fy], 9, beam); line(ctx, [x, fy, x, fy + 200], 10, beam); }
+      line(ctx, [x - w, top, x - w, FLOOR], 12, beam); line(ctx, [x + w, top, x + w, FLOOR], 12, beam);
+      for (let fy = top + 60; fy < FLOOR - 280; fy += 200) for (const fx of [x - 80, x + 80]) { ctx.beginPath(); rr(ctx, fx - 30, fy, 60, 90, 4); fs(ctx, night ? '#ffe9a0' : grey ? '#8aa4bd' : '#9fd0ec', 4); }
+      ctx.beginPath(); ctx.moveTo(x - 55, FLOOR); ctx.lineTo(x - 55, FLOOR - 150); ctx.arc(x, FLOOR - 150, 55, Math.PI, 0); ctx.lineTo(x + 55, FLOOR); fs(ctx, night ? '#ffd98a' : '#6b4a2a', 4);
+      if (o.awnings !== false && i % 3 === 1) poly(ctx, [x - 150, FLOOR - 240, x + 150, FLOOR - 240, x + 170, FLOOR - 170, x - 170, FLOOR - 170], ['#e8433b', '#2a4fa8', '#2f7f5a'][i % 3], 4); }
+    ctx.fillStyle = grey ? '#8d8a84' : night ? '#55576a' : '#b3a998'; ctx.fillRect(X0, FLOOR, X1 - X0, BOT - FLOOR); line(ctx, [X0, FLOOR, X1, FLOOR], 6);
+    for (let row = 0, y = FLOOR + 50; y < BOT; y += 50 + row * 6, row++) { line(ctx, [X0, y, X1, y], 4, 'rgba(0,0,0,.16)'); const w = 90 + row * 10; for (let x = X0 + (row % 2) * w / 2; x < X1; x += w) line(ctx, [x, y, x, y - 50 - (row - 1) * 6], 4, 'rgba(0,0,0,.16)'); }
+    if (grey) for (const [x, y] of [[-700, FLOOR + 300], [300, FLOOR + 500], [900, FLOOR + 250]]) ell(ctx, x, y, 260, 40, 'rgba(120,150,190,.4)', 0);
+    if (o.lamps !== false) for (const x of [-1100, 1100]) { line(ctx, [x, FLOOR + 40, x, FLOOR - 720], 14, '#2b2b30'); ell(ctx, x, FLOOR - 750, 50, 40, night ? '#fff6b0' : '#e8f0d0', 5); }
+  } };
   S.slope = { back(ctx, o, t) { // steep street: draw tilted ground, use with camera roll for drama
     ctx.fillStyle = o.sky || '#9fd8f5'; ctx.fillRect(X0, TOP, X1 - X0, BOT - TOP);
     ctx.save(); ctx.rotate(rad(-(o.angle || 14)));
