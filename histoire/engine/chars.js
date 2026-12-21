@@ -263,6 +263,12 @@ function hat(ctx, L) {
       poly(ctx, [[-22, HY + HRY - 6], [22, HY + HRY - 6], [0, HY + HRY + 30]], c); break;
     }
     case 'helmet': { const hc = L.hatC || '#5d6b45'; ctx.beginPath(); ctx.ellipse(0, HY - 50, HRX + 22, 96, 0, Math.PI, Math.PI * 2); ctx.closePath(); fillStroke(ctx, hc); rr(ctx, -HRX - 30, HY - 60, (HRX + 30) * 2, 18, 8); fillStroke(ctx, shade(hc, -0.15)); if (L.camoHat) { ctx.save(); ctx.beginPath(); ctx.ellipse(0, HY - 50, HRX + 20, 94, 0, Math.PI, Math.PI * 2); ctx.clip(); for (let i = 0; i < 8; i++) ellipse(ctx, -110 + i * 32, HY - 90 - (i % 3) * 20, 16, 9, shade(hc, i % 2 ? -0.2 : 0.15), 0); ctx.restore(); } if (L.goggles) { rr(ctx, -70, HY - 120, 140, 34, 12); fillStroke(ctx, '#3a3a3a', 4); for (const s of [-1, 1]) { ellipse(ctx, s * 32, HY - 103, 24, 13, '#7fa3b8', 3); } } break; }
+    case 'astrakhan': { // tall fur cap (căciulă / karakul)
+      const ac = L.hatC || '#3a3836';
+      rr(ctx, -HRX - 4, HY - 170, (HRX + 4) * 2, 112, 34); fillStroke(ctx, ac);
+      ctx.fillStyle = shade(ac, 0.18); const R = rng(5); for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.arc(-HRX + 14 + R() * (HRX * 2 - 28), HY - 156 + R() * 84, 6 + R() * 4, 0, Math.PI * 2); ctx.fill(); }
+      break;
+    }
     case 'beret': { // military beret, slanted to the right, badge on the left
       const bc = L.hatC || '#1d1c1c';
       ctx.beginPath(); ctx.ellipse(16, HY - 92, HRX + 30, 58, 0.12, Math.PI * 0.95, Math.PI * 2.1); ctx.quadraticCurveTo(HRX + 40, HY - 40, HRX - 10, HY - 52); ctx.lineTo(-HRX + 4, HY - 60); ctx.closePath(); fillStroke(ctx, bc);
