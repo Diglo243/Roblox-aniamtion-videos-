@@ -438,6 +438,11 @@ function drawTorso(ctx, L) {
   if (L.outfit === 'gomesi') for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 50, top + 6); ctx.quadraticCurveTo(sx * 120, top - 30, sx * 112, top + 40); ctx.quadraticCurveTo(sx * 96, top + 56, sx * 60, top + 40); ctx.closePath(); fillStroke(ctx, shade(c, 0.05), 5); }
   if (L.armband) { ctx.save(); torsoPath(ctx, L); ctx.restore(); rr(ctx, -112, -250, 30, 40, 4); fillStroke(ctx, L.armband, 4); }
   if (L.medals) { for (let i = 0; i < L.medals; i++) { circle(ctx, -50 + i * 22, top + 110, 9, '#e0b43c', 3); } }
+  if (L.banda) { // presidential sash, right shoulder to left hip, three stripes
+    ctx.save(); torsoPath(ctx, L); ctx.clip(); const cols = L.banda === true ? ['#0039a6', '#ffffff', '#d52b1e'] : L.banda;
+    cols.forEach((cc, k) => { ctx.beginPath(); ctx.moveTo(90, top - 20 + k * 16); ctx.lineTo(-100, T.bot - 70 + k * 16); ctx.lineWidth = 17; ctx.strokeStyle = cc; ctx.stroke(); });
+    ctx.beginPath(); ctx.moveTo(90, top - 30); ctx.lineTo(-100, T.bot - 80); ctx.moveTo(90, top + 22); ctx.lineTo(-100, T.bot - 28); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+  }
 }
 
 function armPts(side, a, b, k, P) {
@@ -542,6 +547,8 @@ function drawItem(ctx, item, [hx, hy], t) {
     case 'flag': limb(ctx, [[0, 40], [0, -260]], 8, '#6b4b2b', 4); ctx.save(); ctx.translate(0, -255); const wv = Math.sin(t * 6) * 8; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(60, -10 + wv, 130, 0); ctx.lineTo(130, 90); ctx.quadraticCurveTo(60, 80 + wv, 0, 90); ctx.closePath(); fillStroke(ctx, '#d0262b', 5); star(ctx, 34, 26, 12, '#f2c94c', '#f2c94c', 1); ctx.restore(); break;
     case 'torch': limb(ctx, [[0, 30], [0, -60]], 12, '#6b4b2b', 4); ellipse(ctx, 0, -80 - Math.abs(Math.sin(t * 20)) * 6, 18, 30, '#f5a623', 4); break;
     case 'bowl': ellipse(ctx, 0, -10, 46, 18, '#e9e4d8', 5); break;
+    case 'pot': { const k = Math.sin(t * 14) * 0.25; rr(ctx, -50, -40, 100, 60, 12); fillStroke(ctx, '#9aa4ac', 5); ellipse(ctx, 0, -40, 50, 12, '#c9d2d8', 4); limb(ctx, [[-50, -20], [-90, -26]], 10, '#3a3430', 4); ctx.save(); ctx.translate(30, -60); ctx.rotate(-0.6 + k); limb(ctx, [[0, 0], [0, -90]], 8, '#c9a16a', 4); ellipse(ctx, 0, -96, 14, 20, '#c9a16a', 4); ctx.restore(); break; }
+    case 'ballot': ctx.rotate(-0.12); rr(ctx, -44, -80, 88, 110, 4); fillStroke(ctx, '#f6f1e6', 5); text(ctx, 'NO', 0, -24, { size: 40, color: '#1d1a19' }); ctx.beginPath(); ctx.moveTo(-26, 6); ctx.lineTo(26, 6); fillStroke(ctx, null, 3); break;
     case 'sack': ctx.beginPath(); ctx.moveTo(-60, 10); ctx.quadraticCurveTo(-80, -80, -30, -110); ctx.lineTo(40, -110); ctx.quadraticCurveTo(90, -80, 70, 10); ctx.closePath(); fillStroke(ctx, '#d9c395', 5); break;
     case 'phone': rr(ctx, -10, -60, 20, 70, 8); fillStroke(ctx, '#222', 4); break;
     default: break;

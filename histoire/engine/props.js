@@ -30,7 +30,7 @@ function drawDoc(ctx, p, t) {
   ctx.beginPath(); ctx.moveTo(-w / 2 + 40, y); ctx.lineTo(w / 2 - 40, y); fillStroke(ctx, null, 3, '#8a7f6c'); y += 40;
   const rows = p.rows || [];
   rows.forEach((r, i) => {
-    const rt = (p.rowT0 !== undefined ? p.rowT0 : t0 + 0.25) + i * (p.rowStep || 0.12);
+    const rt = p.rowTs ? p.rowTs[i] : (p.rowT0 !== undefined ? p.rowT0 : t0 + 0.25) + i * (p.rowStep || 0.12);
     if (t < rt) return; const a = prog(t, rt, 0.15, 'out');
     ctx.save(); ctx.globalAlpha *= a;
     const yy = y + i * (p.rowH || 58);
