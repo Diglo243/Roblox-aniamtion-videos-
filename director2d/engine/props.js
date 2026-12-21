@@ -870,5 +870,22 @@
     ctx.beginPath(); rr(ctx, -w / 2, -700 - h, w, h, 18); fs(ctx, '#2a5bd7', 6); ctx.beginPath(); rr(ctx, -w / 2 + 16, -684 - h, w - 32, h - 32, 12); ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.stroke();
     if (s.badge) { ctx.beginPath(); rr(ctx, -w / 2 + 40, -700 - h + 40, 150, 80, 10); fs(ctx, '#e8433b', 4); otext(ctx, s.badge, -w / 2 + 115, -700 - h + 80, 52, '#fff', { weight: 900, outline: 0 }); }
     L.forEach(([a, b], i) => { const y = -700 - h + (s.badge ? 170 : 100) + i * 110 - (s.badge ? 40 : 0); otext(ctx, a, -w / 2 + (s.badge ? 220 : 60), y, 70, '#fff', { weight: 900, outline: 0, align: 'left' }); otext(ctx, b, w / 2 - 60, y, 70, '#fff', { weight: 900, outline: 0, align: 'right' }); }); };
+
+  P.laundry = (ctx, s, t) => { // étendoir: two poles, a line, wet clothes dripping; origin bottom centre
+    const w = s.w || 900; for (const x of [-w / 2, w / 2]) line(ctx, [x, 0, x, -720], 16, '#7a7f88');
+    ctx.beginPath(); ctx.moveTo(-w / 2, -690); ctx.quadraticCurveTo(0, -620, w / 2, -690); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    const items = [[-290, '#4fa3e0', 'tee'], [-60, '#e8433b', 'sock'], [130, '#ffd23f', 'tee'], [320, '#58b368', 'pants']];
+    for (const [x, c, k] of items) { const y = -690 + 70 * (1 - (2 * x / w) ** 2); ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.5 + x) * .03);
+      if (k === 'tee') poly(ctx, [-90, 0, 90, 0, 130, 60, 90, 90, 80, 50, 80, 230, -80, 230, -80, 50, -90, 90, -130, 60], c, 5);
+      else if (k === 'pants') poly(ctx, [-70, 0, 70, 0, 80, 260, 20, 260, 0, 90, -20, 260, -80, 260], c, 5);
+      else poly(ctx, [-25, 0, 25, 0, 25, 110, 70, 140, 60, 170, -25, 150], c, 5);
+      for (const cx of [-30, 30]) circ(ctx, cx, 4, 10, '#c9a36a', 3);
+      ctx.fillStyle = 'rgba(30,60,120,.18)'; ctx.fillRect(-60, 120, 120, 90);
+      for (let i = 0; i < 3; i++) { const ph = ((t * .9 + i * .33 + x * .01) % 1), dy = 240 + ph * 380; ctx.globalAlpha = 1 - ph; ell(ctx, -40 + i * 40, dy, 9, 14, '#6fc3f0', 3); ctx.globalAlpha = 1; }
+      ctx.restore(); } };
+  P.galette = (ctx, s) => { // galette complète sur assiette, origin centre
+    ell(ctx, 0, 0, 330, 120, '#fff', 6); ell(ctx, 0, 0, 260, 90, '#f1ede4', 3);
+    poly(ctx, [-170, -40, 170, -40, 200, 40, -200, 40], '#b9783a', 5); ctx.fillStyle = 'rgba(90,50,20,.35)'; for (const [x, y] of [[-120, -10], [-40, 20], [60, -20], [140, 10], [0, -5]]) { ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); }
+    ell(ctx, 0, -4, 110, 34, '#f2c6a0', 0); ell(ctx, 0, -4, 70, 26, '#fff', 3); circ(ctx, 0, -6, 18, '#ffb52e', 3); };
   window.PROPS = P;
 })();
