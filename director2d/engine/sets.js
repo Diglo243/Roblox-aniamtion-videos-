@@ -358,6 +358,10 @@
     ctx.fillStyle = '#8fd3f5'; ctx.fillRect(X0, TOP, X1 - X0, FLOOR - TOP);
     if (o.sun) { ctx.save(); ctx.translate(800, -1900); PROPS.sun(ctx, { r: 130, face: false }, t); ctx.restore(); }
     const cols = ['#f6d7a8', '#f4b79a', '#fbe7b5', '#e9c9a8', '#f2d6c4'];
+    if (o.highway) { ctx.beginPath(); ctx.moveTo(X0, -700); ctx.quadraticCurveTo(-600, -1100, 200, -760); ctx.quadraticCurveTo(900, -500, X1, -900); ctx.lineTo(X1, FLOOR); ctx.lineTo(X0, FLOOR); ctx.closePath(); fs(ctx, '#8cc46a', 5);
+      ctx.beginPath(); ctx.moveTo(X0, -420); ctx.quadraticCurveTo(0, -620, X1, -400); ctx.lineTo(X1, FLOOR); ctx.lineTo(X0, FLOOR); ctx.closePath(); fs(ctx, '#6db25c', 5);
+      for (const x of [-1400, -900, -250, 450, 1150]) { line(ctx, [x, -380, x, -520], 14, '#8b5a2b'); circ(ctx, x, -580, 90, '#4f9a48', 5); }
+      ctx.fillStyle = '#c9ced6'; ctx.fillRect(X0, FLOOR - 140, X1 - X0, 40); line(ctx, [X0, FLOOR - 140, X1, FLOOR - 140], 5); for (let x = X0; x < X1; x += 200) line(ctx, [x, FLOOR - 100, x, FLOOR], 8, '#8a9099'); } else
     for (let i = 0; i < 6; i++) { const x = -1600 + i * 600, h = 900 + (i % 3) * 180; ctx.beginPath(); rr(ctx, x - 280, FLOOR - h, 560, h, 0); fs(ctx, cols[i % 5]);
       for (let fy = FLOOR - h + 80; fy < FLOOR - 200; fy += 180) for (let fx = x - 200; fx < x + 220; fx += 140) { ctx.beginPath(); rr(ctx, fx - 30, fy, 60, 100, 4); fs(ctx, '#6fa8c9', 4); ctx.fillStyle = '#3e9c4c'; ctx.fillRect(fx - 44, fy, 12, 100); ctx.fillRect(fx + 32, fy, 12, 100); } }
     ctx.fillStyle = '#b8bfc7'; ctx.fillRect(X0, FLOOR, X1 - X0, 120); line(ctx, [X0, FLOOR, X1, FLOOR], 6);

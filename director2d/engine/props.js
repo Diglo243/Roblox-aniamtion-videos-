@@ -864,5 +864,11 @@
     line(ctx, [0, 0, 0, -520], 16, '#7a7f88'); ctx.beginPath(); rr(ctx, -150, -820, 300, 300, 24); fs(ctx, '#2a62c8', 6);
     otext(ctx, 'P', 0, -660, 230, '#fff', { weight: 900, outline: 0 });
     if (s.full === undefined || s.full > .5) { ctx.save(); ctx.translate(0, -600); ctx.rotate(-.18); ctx.beginPath(); rr(ctx, -210, -50, 420, 100, 12); fs(ctx, '#e8433b', 6); otext(ctx, s.text || 'COMPLET', 0, 2, 64, '#fff', { weight: 900, outline: 0 }); ctx.restore(); } };
+
+  P.roadSign = (ctx, s) => { // panneau d'autoroute bleu, origin bottom centre; s.lines [[text, km]], s.badge
+    const w = s.w || 760, L = s.lines || [['PARIS', '25']], h = 120 + L.length * 110; for (const x of [-w / 2 + 80, w / 2 - 80]) line(ctx, [x, 0, x, -700], 18, '#7a7f88');
+    ctx.beginPath(); rr(ctx, -w / 2, -700 - h, w, h, 18); fs(ctx, '#2a5bd7', 6); ctx.beginPath(); rr(ctx, -w / 2 + 16, -684 - h, w - 32, h - 32, 12); ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.stroke();
+    if (s.badge) { ctx.beginPath(); rr(ctx, -w / 2 + 40, -700 - h + 40, 150, 80, 10); fs(ctx, '#e8433b', 4); otext(ctx, s.badge, -w / 2 + 115, -700 - h + 80, 52, '#fff', { weight: 900, outline: 0 }); }
+    L.forEach(([a, b], i) => { const y = -700 - h + (s.badge ? 170 : 100) + i * 110 - (s.badge ? 40 : 0); otext(ctx, a, -w / 2 + (s.badge ? 220 : 60), y, 70, '#fff', { weight: 900, outline: 0, align: 'left' }); otext(ctx, b, w / 2 - 60, y, 70, '#fff', { weight: 900, outline: 0, align: 'right' }); }); };
   window.PROPS = P;
 })();
