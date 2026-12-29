@@ -1,24 +1,47 @@
 'use strict';
-let BG, CAP, cv;
+let BG, BGI, CAP, cv; const io2 = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 async function init(cap) {
   CAP = cap; cv = document.getElementById('c'); cv.width = 1080; cv.height = 1920; c = cv.getContext('2d', { willReadFrequently: false });
   await Promise.all(['800 40px Rubik', '700 40px Rubik', '400 40px Patrick'].map(f => document.fonts.load(f, 'AÉ€')));
-  BG = new Image(); BG.src = 'assets/parchment.jpg'; await BG.decode();
+  BG = new Image(); BG.src = 'assets/parchment.jpg'; await BG.decode(); BGI = new Image(); BGI.src = 'assets/inner.jpg'; await BGI.decode();
 }
 function shakeXY() { let x = 0, y = 0; for (const [t, a, d] of SHAKE) { const q = (T - t) / d; if (q > 0 && q < 1) { x += Math.sin(T * 95) * a * (1 - q); y += Math.cos(T * 81) * a * (1 - q); } } return [x, y]; }
-function frame(t) {
-  T = t; hand = null; sk = null; meas = null;
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(BG, 0, 0, 1080, 1920);
-  const pk = kf(PINK, t, .4); if (pk > 0) { c.globalAlpha = pk * .7; c.fillStyle = '#f0dad0'; c.fillRect(0, 0, 1080, 1920); c.globalAlpha = 1; }
-  const cam = kf(CAM, t, .5), [sx, sy] = shakeXY(); c.setTransform(K, 0, 0, K, sx * K, sy * K);
-  // très léger zoom de respiration autour des personnages
-  const z = 1 + .012 * Math.sin(t * .8); c.translate(288, 760); c.scale(z, z); c.translate(-288, -760);
-  const vis = SC.map((s, i) => [s, B(i) - cam]).filter(([, x]) => x > -640 && x < 640);
+/* caméra : zooms sur les temps forts [t, zoom, foyer x, foyer y, durée] */
+function camZ(t) {
+  let z = [1, 288, 760]; for (let i = 0; i < ZM.length; i++) { const [k, zz, fx, fy, d] = ZM[i]; if (t < k) break; const e = io(ramp(t, k, k + (d || .7))); z = [lerp(z[0], zz, e), lerp(z[1], fx, e), lerp(z[2], fy, e)]; } return z;
+}
+function bgImg(inner) { if (inner) { c.fillStyle = '#ecd9cf'; c.fillRect(-340, -100, 1256, 1224); c.drawImage(BGI, -340, -100, 1256, 1224); } else c.drawImage(BG, 0, 0, 576, 1024); }
+function paintOuter(cam) {
+  bgImg(false); const vis = SC.map((s, i) => [s, B(i) - cam]).filter(([s, x]) => s && !s.inner && x > -700 && x < 700);
   for (const [s, x] of vis) if (s.back) at(x, 0, s.back);
   at(-cam, 0, () => hero());
   for (const [s, x] of vis) if (s.front) at(x, 0, s.front);
-  const n = kf(NIGHT, t, .4); if (n > 0) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; c.globalAlpha = n; const g = c.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#6f78b4'); g.addColorStop(.6, '#7b80b6'); g.addColorStop(1, '#8b7f9e'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920); c.restore(); }
+  const n = kf(NIGHT, T, .4); if (n > 0) { c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = n; const g = c.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#6f78b4'); g.addColorStop(.6, '#7b80b6'); g.addColorStop(1, '#8b7f9e'); c.fillStyle = g; c.fillRect(-40, -40, 660, 1110); c.restore(); }
   sky();
+}
+function paintInner(j) { bgImg(true); const s = SC[j]; s.back && s.back(); s.front && s.front(); }
+const zoomed = fn => { const [z, fx, fy] = camZ(T); c.save(); c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy); fn(); c.restore(); };
+function frame(t) {
+  T = t; LWK = 1; hand = null; sk = null; meas = null;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#cdb894'; c.fillRect(0, 0, 1080, 1920);
+  const cam = kf(CAM, t, .5), [sx, sy] = shakeXY(); c.setTransform(K, 0, 0, K, sx * K, sy * K);
+  const po = PORTALS.find(q => t >= q.a - .24 && t < q.b + .24), ins = INNER.find(([a, b]) => t >= a && t < b);
+  if (!po || (ins && !(t >= po.a - .001 && t < po.b))) zoomed(() => ins ? paintInner(ins[2]) : paintOuter(cam));
+  if (po && !(ins && !(t >= po.a - .001 && t < po.b))) {
+    // position de la fenêtre dans la scène extérieure
+    let w; if (po.win) w = po.win(); else { meas = { len: 0 }; at(0, 0, () => hero()); meas = null; w = { x: HEADPOS[0] - cam, y: HEADPOS[1], r: HEADPOS[2] }; }
+    const lin = ramp(t, po.a, po.b), e = po.dir > 0 ? io2(lin) : 1 - io2(lin), k = w.r ? w.r / 600 : w.w / 576, Z = Math.exp(e * Math.log(1 / k)), X = lerp(w.x, 288, e), Y = lerp(w.y, 512, e);
+    const open = po.dir > 0 ? back(ramp(t, po.a - .24, po.a)) : 1 - io(ramp(t, po.b, po.b + .22));
+    c.save(); c.translate(X, Y); c.scale(Z, Z); c.translate(-w.x, -w.y);
+    if (t < po.a || t >= po.b) { c.restore(); c.save(); const [z, fx, fy] = camZ(t); c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy); }
+    LWK = Math.pow(Z, -.45); paintOuter(cam); LWK = 1;
+    if (open > .01) {
+      c.save(); c.beginPath(); if (w.r) c.arc(w.x, w.y, w.r * open, 0, TAU); else c.roundRect(w.x - w.w / 2, w.y - w.h / 2 * open, w.w, w.h * open, 8); c.clip();
+      c.translate(w.x, w.y); c.scale(k, k); c.translate(-288, -512); hand = null; paintInner(po.inn); hand = null; c.restore();
+      LWK = Math.pow(Z, -.45); if (w.r) circ(w.x, w.y, w.r * open, { w: 5.2, seed: 4 }); else rr(w.x - w.w / 2, w.y - w.h / 2 * open, w.w, w.h * open, 8, { w: 3.4, seed: 2 }); LWK = 1;
+    }
+    c.restore();
+  }
   c.setTransform(K, 0, 0, K, 0, 0);
   // carton titre
   if (t < TITLE.out + .45) { c.save(); c.globalAlpha = 1 - ramp(t, TITLE.out, TITLE.out + .45); c.translate(288, 226); c.rotate(-.018); c.font = '700 30px Rubik'; const w = Math.max(c.measureText(TITLE.l1).width, c.measureText(TITLE.l2).width) + 44;

@@ -15,3 +15,6 @@ for _ in range(420):
 for _ in range(130):
     a, c = r.random() * W, r.random() * H; q = r.random() * 6.3; l = 8 + r.random() * 16; d.line([a, c, a + np.cos(q) * l, c + np.sin(q) * l], fill=(110, 84, 52, 30) if _ % 2 else (250, 235, 205, 50), width=2)
 im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets/parchment.jpg'), quality=94)
+# fond « intérieur » (dans la tête / le téléphone) : rosé clair
+q = 212 + 24 * np.exp(-(x / .7) ** 2 - (y / .6) ** 2) + noise(5, 31) * 16 + noise(10, 32) * 8 + r.normal(0, 1.2, (H, W))
+im = Image.fromarray(np.clip(np.stack([q + 6, q - 9, q - 20], -1), 0, 255).astype(np.uint8)); im.crop((0, 420, 1080, 1472)).resize((2355, 2295), Image.LANCZOS).save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets/inner.jpg'), quality=92)

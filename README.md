@@ -124,6 +124,7 @@ Second moteur, indépendant de la 3D : `director/doodle/` (canvas 2D, 1080×1920
 
 * `lib.js` : bonshommes articulés, expressions, objets vectoriels, main qui trace, mascotte « le Papier »
 * `engine.js` : fond, caméra, teinte nuit, carton titre, sous-titres jaunes mot à mot
+* caméra : `ZM` (zooms sur les temps forts), `PORTALS`/`INNER` (plongée dans une tête ou un écran, puis sortie)
 * `audio.py` : musique originale et bruitages discrets sous la voix
 * `projects/<nom>/scenes.js` : mise en scène calée sur la voix (exemple : `projects/adulte`)
 

@@ -1,6 +1,7 @@
 /* Doodle engine — bonshommes dessinés sur parchemin. Espace de dessin : 576×1024 (rendu ×1.875 = 1080×1920). */
 'use strict';
 const W = 576, H = 1024, K = 1080 / W, GROUND = 915, INK = '#1f1813', SKIN = '#ead8b8';
+let LWK = 1; // amincit les traits pendant une plongée
 let c, T = 0, hand = null, meas = null, sk = null;
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -20,7 +21,16 @@ function kf(keys, t, d = .45, ez = io) {
 const step = (keys, t) => { let r = keys[0]; for (const k of keys) if (t >= k[0]) r = k; return r; };
 
 /* ---------- tracé ---------- */
-const cache = new Map(); const NS = 'http://www.w3.org/2000/svg';
+const cache = new Map(); const NS = 'http://www.w3.org/2000/svg'; let SVG = null;
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16), f = v => Math.round(clamp(k > 0 ? v + (255 - v) * k : v * (1 + k), 0, 255)); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; }
+/* léger dégradé haut clair → bas foncé, comme les aplats des références */
+function paint(g, col) {
+  if (!/^#[0-9a-f]{6}$/i.test(col) || col === INK || col === SKIN) return col;
+  if (!g.bb) { if (!SVG) { SVG = document.createElementNS(NS, 'svg'); SVG.style.cssText = 'position:absolute;width:0;height:0'; document.body.appendChild(SVG); } SVG.appendChild(g.el); const b = g.el.getBBox(); SVG.removeChild(g.el); g.bb = [b.y, b.height, b.width]; g.gr = {}; }
+  if (g.bb[1] < 14 || g.bb[2] < 14) return col;
+  if (!g.gr[col]) { const q = c.createLinearGradient(0, g.bb[0], 0, g.bb[0] + g.bb[1]); q.addColorStop(0, shade(col, .13)); q.addColorStop(.45, col); q.addColorStop(1, shade(col, -.14)); g.gr[col] = q; }
+  return g.gr[col];
+}
 function geo(d) {
   let g = cache.get(d); if (g) return g;
   const e = document.createElementNS(NS, 'path'); e.setAttribute('d', d);
@@ -37,9 +47,9 @@ function P(d, o = {}) {
     const s0 = sk.pos, s1 = s0 + L; sk.pos = s1;
     if (sk.at < s0 || (!L && sk.at < s0 + .01 && sk.at < sk.total)) { c.restore(); return; }
     const done = sk.at >= s1;
-    if (fill && done) { const ga = c.globalAlpha; c.globalAlpha = ga * clamp((sk.at - s1) / (sk.total * .06 + 1) + (sk.at >= sk.total ? 1 : 0)); c.fillStyle = fill; c.fill(g.p2); c.globalAlpha = ga; }
+    if (fill && done) { const ga = c.globalAlpha; c.globalAlpha = ga * clamp((sk.at - s1) / (sk.total * .06 + 1) + (sk.at >= sk.total ? 1 : 0)); c.fillStyle = paint(g, fill); c.fill(g.p2); c.globalAlpha = ga; }
     if (L) {
-      c.strokeStyle = stroke; c.lineWidth = w;
+      c.strokeStyle = stroke; c.lineWidth = w * LWK;
       if (!done) {
         const l = sk.at - s0; c.setLineDash([l, L + 50]);
         const q = g.el.getPointAtLength(l), m = c.getTransform();
@@ -48,8 +58,8 @@ function P(d, o = {}) {
       c.stroke(g.p2);
     }
   } else {
-    if (fill) { c.fillStyle = fill; c.fill(g.p2); }
-    if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; if (o.dash) c.setLineDash(o.dash); c.stroke(g.p2); }
+    if (fill) { c.fillStyle = paint(g, fill); c.fill(g.p2); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = w * LWK; if (o.dash) c.setLineDash(o.dash); c.stroke(g.p2); }
   }
   c.restore();
 }
@@ -173,6 +183,7 @@ function head(x, y, r, name, o = {}) {
 }
 const drop = (x, y, s = 1, a = 1) => at(x, y, () => P('M0 -12Q9 2 6 7Q0 13 -6 7Q-9 2 0 -12Z', { fill: '#8cc4ea', stroke: '#3f7fb5', w: 2.4, a }), 0, s);
 const POSE = { down: [42, 68], hips: [18, 48], head: [62, -62], up: [58, -76], cheer: [76, -58], chin: [16, -8], phone: [36, 18], fwd: [84, 6], thumb: [62, -16], type: [56, 40], hold: [30, 30], shrug: [78, 8], face: [24, -36], cross: [-12, 30], limp: [26, 84], point: [92, -22], knee: [34, 74] };
+let HEADPOS = [0, 0, 54];
 /* o: x,y,s,face,arms:[g,d] (noms de pose ou [x,y]), legs, walk(phase), scarf, dir, lean … → renvoie position monde des mains */
 function fig(o) {
   const s = o.s || 1, y = o.y === undefined ? GROUND : o.y, sit = o.legs === 'sit', walk = o.walk || 0;
@@ -200,6 +211,7 @@ function fig(o) {
     const sway = osc(.5, .2) * 3 - (o.vx || 0) * 26;
     P(`M${f1(nx - 27)} ${f1(neck + 4)}Q${f1(nx)} ${f1(neck + 9)} ${f1(nx + 24)} ${f1(neck + 3)}`, { stroke: sc, w: 8.5 }); P(`M${f1(nx + 17)} ${f1(neck + 6)}Q${f1(nx + 18)} ${f1(neck + 28)} ${f1(nx + 16 + sway)} ${f1(neck + 52 - Math.abs(sway) * .4)}`, { stroke: sc, w: 8 });
     if (o.tie) { P(`M${f1(nx - 6)} ${f1(neck + 12)}L${f1(nx + 6)} ${f1(neck + 12)}L${f1(nx + 10)} ${f1(neck + 58)}L${f1(nx)} ${f1(neck + 70)}L${f1(nx - 10)} ${f1(neck + 58)}Z`, { fill: '#e8912d', w: 3.5 }); }
+    if (o.mark) HEADPOS = [o.x + (nx + lean * 8) * s, y - (o.hop || 0) + (neck - 54) * s, 54 * s];
     head(nx + lean * 8, neck - 54, 54, o.face, { look: o.look, lookY: o.lookY, talk: o.talk, hat: o.hat, seed: o.seed, sweat: o.sweat, blush: o.blush, tilt: (o.tilt || 0) + lean * .12, behind: o.behind });
     if (o.armsFront) { arm(0); arm(1); }
   }, 0, s * (o.sx || 1), s * (o.sy || 1));
@@ -210,6 +222,10 @@ const HATS = {
   bun: () => { circ(2, -72, 21, { fill: '#a45f35' }); P('M-54 -8Q-56 -58 0 -58Q56 -58 54 -8Q36 -34 0 -36Q-36 -34 -54 -8Z', { fill: '#a45f35' }); },
   dad: () => { P('M-54 -10Q-60 -34 -44 -40Q-50 -10 -46 4ZM54 -10Q60 -34 44 -40Q50 -10 46 4Z', { fill: '#9b9690' }); circ(-17, -4, 14, { w: 3.4 }); circ(17, -4, 14, { w: 3.4 }); line(-3, -4, 3, -4, { w: 3.4 }); P('M-24 20Q-10 8 0 16Q10 8 24 20Q10 24 0 20Q-10 24 -24 20Z', { fill: '#9b9690', w: 3 }); },
   crown: () => { P('M-34 -46L-40 -86L-19 -66L0 -94L19 -66L40 -86L34 -46Q0 -56 -34 -46Z', { fill: '#f7cf3e' }); circ(0, -94, 5, { fill: '#d3382f', w: 3 }); circ(-40, -86, 5, { fill: '#3f79d8', w: 3 }); circ(40, -86, 5, { fill: '#3f79d8', w: 3 }); },
+  shades: () => { P('M-36 -14L36 -14', { w: 5 }); for (const q of [-18, 18]) P(`M${q - 15} -14L${q + 15} -14Q${q + 15} 8 ${q} 8Q${q - 15} 8 ${q - 15} -14Z`, { fill: '#2a2a33' }); line(-24, -9, -18, 1, { stroke: '#fff', w: 2.6 }); line(12, -9, 18, 1, { stroke: '#fff', w: 2.6 }); },
+  /* masque jaune souriant (« tout va bien ») */
+  mask: () => { circ(0, 0, 58, { fill: '#ffd93b', w: 5.4, seed: 8 }); P('M-31 -8Q-21 -24 -11 -8M11 -8Q21 -24 31 -8', { w: 5 }); P('M-33 8Q0 16 33 8Q30 44 0 44Q-30 44 -33 8Z', { fill: '#5a1a1c', w: 4.6 }); P('M-14 39Q0 28 15 38Q0 47 -14 39Z', { fill: '#e2595f', stroke: null }); },
+  beard: k => { P(`M-40 14Q-20 6 -14 14Q0 6 14 14Q20 6 40 14Q${44} ${40 + 46 * k} ${14 + 4 * Math.sin(T * 3)} ${50 + 118 * k}Q-2 ${60 + 124 * k} ${-14 + 4 * Math.sin(T * 3)} ${48 + 112 * k}Q-44 ${40 + 40 * k} -40 14Z`, { fill: '#f4f2ec', w: 4.4 }); P(`M-14 40Q-10 ${60 + 40 * k} -6 ${50 + 80 * k}M12 40Q12 ${60 + 30 * k} 6 ${50 + 70 * k}`, { stroke: '#bdb8ac', w: 3 }); P('M-14 24Q0 32 14 24'); },
   phones: () => { P('M-52 -6Q-56 -66 0 -66Q56 -66 52 -6', { w: 7 }); rr(-64, -14, 18, 34, 8, { fill: '#5aa9dd' }); rr(46, -14, 18, 34, 8, { fill: '#5aa9dd' }); }
 };
 /* le Papier : la déclaration d'impôts sur pattes, poil à gratter récurrent */
@@ -274,3 +290,23 @@ const I = {
   table(w = 180, h = 78) { line(-w / 2 + 14, 0, -w / 2 + 8, h, { w: 6 }); line(w / 2 - 14, 0, w / 2 - 8, h, { w: 6 }); rr(-w / 2, -8, w, 14, 3, { fill: '#a8733f' }); },
   scarfHead(x, col, face) { at(x, 0, () => { head(0, 0, 25, face || 'proud', { seed: 7 }); P('M-14 30Q0 34 13 29M8 31L8 48', { stroke: col, w: 7 }); }); }
 };
+
+/* ---------- objets animés ---------- */
+const eyes = (x, y, d = 12, o = {}) => { for (const q of [-d, d]) { ell(x + q, y, 5, 7, { fill: INK, stroke: null }); if (!o.sweet) line(x + q * 1.9, y - 17, x + q * .45, y - 10, { w: 3.6 }); } if (o.sweet) P(`M${x - 9} ${y + 11}Q${x} ${y + 19} ${x + 9} ${y + 11}`, { w: 3.6 }); else { P(`M${x - 15} ${y + 11}Q${x} ${y + 15} ${x + 15} ${y + 10}Q${x + 12} ${y + 27} ${x} ${y + 27}Q${x - 12} ${y + 27} ${x - 15} ${y + 11}Z`, { fill: '#3b0f12', w: 3.4 }); P(`M${x - 11} ${y + 13}L${x - 6} ${y + 19}L${x} ${y + 14}L${x + 6} ${y + 19}L${x + 11} ${y + 13}Z`, { fill: '#ffffff', stroke: null }); } };
+/* enseigne vivante suspendue à deux ficelles : tombe, rebondit, balance */
+function hang(t0, t1, x, y, fn, o = {}) {
+  if (T < t0 || T > t1 + .4) return; const q = T - t0, fall = back(ramp(T, t0, t0 + .5)), up = io(ramp(T, t1, t1 + .35)), yy = lerp(-160, y, fall) - up * (y + 200), sw = Math.sin(q * 5.2) * .13 * Math.exp(-q * .9) + osc(.35, x * .01) * .02;
+  c.save(); c.translate(x, -40); c.rotate(sw); const h = yy + 40; for (const k of [-1, 1]) line(k * (o.w || 22), -200, k * (o.w || 22), h - (o.h || 38), { stroke: '#6b4a2c', w: 2.8 }); at(0, h, fn, 0, o.s || 1); c.restore();
+}
+function dust(x, y, t0, dir = -1) { const k = ramp(T, t0, t0 + .5); if (k > 0 && k < 1) for (let i = 0; i < 4; i++) circ(x + dir * (10 + i * 9) * outc(k) * 1.8, y - 4 - rnd(i) * 16 * k, (4 + rnd(i + 3) * 5) * (1 - k * .5), { stroke: '#7d6a4c', w: 2.8, a: 1 - k }); }
+Object.assign(I, {
+  umbrella(k = 1, col = '#dc4a42', len = 96) { line(0, -70, 0, len, { w: 4 }); const w = 104 * k + 8, h = 66; P(`M${-w} 0Q${-w * .9} ${-h} 0 ${-h}Q${w * .9} ${-h} ${w} 0Q${w * .84} -13 ${w * .67} 0Q${w * .5} -13 ${w * .33} 0Q${w * .17} -13 0 0Q${-w * .17} -13 ${-w * .33} 0Q${-w * .5} -13 ${-w * .67} 0Q${-w * .84} -13 ${-w} 0Z`, { fill: col }); P(`M0 ${-h}Q${-w * .32} -46 ${-w * .33} -2M0 ${-h}Q${w * .32} -46 ${w * .33} -2`, { w: 3 }); },
+  cart(items) { P('M-112 -92L-88 -88L-66 -26L58 -26', { w: 5.5 }); if (items) items(); P('M-84 -78L80 -78L60 -36L-68 -36Z', { fill: '#cfd6df', w: 5 }); P('M-52 -76L-44 -38M-18 -76L-16 -38M16 -76L12 -38M50 -76L40 -38M-78 -58L70 -58', { w: 2.8 }); for (const x of [-52, 46]) { circ(x, -11, 11, { fill: '#474c58' }); circ(x, -11, 3, { fill: '#fff', stroke: null }); } },
+  apple() { circ(0, 0, 17, { fill: '#d9473f' }); P('M0 -16Q2 -26 9 -28', { w: 4 }); P('M2 -20Q14 -30 18 -20Q10 -14 2 -20Z', { fill: '#6db35c', w: 3 }); }, bread() { P('M-46 8Q-52 -8 -34 -12L34 -20Q50 -20 46 -4Q44 6 30 8L-34 14Q-44 16 -46 8Z', { fill: '#dba45a' }); P('M-24 -10L-18 6M-4 -13L2 4M16 -16L22 1', { w: 3 }); }, carrot() { P('M-8 -18Q0 -24 8 -18Q8 10 0 36Q-8 10 -8 -18Z', { fill: '#ee8a34' }); P('M0 -20Q-14 -34 -8 -42M0 -20Q0 -36 2 -44M0 -20Q12 -34 12 -40', { stroke: '#5da04e', w: 5 }); }, milk() { P('M-17 -20L0 -40L17 -20L17 34L-17 34Z', { fill: '#fdfcf8' }); P('M-17 -2L17 -2L17 16L-17 16Z', { fill: '#4f97dd', w: 3.4 }); },
+  bird(ph = 0) { const f = Math.sin(T * 16 + ph) * 12; P(`M-26 ${f1(-f)}Q-12 ${f1(-14 - f * .3)} 0 0Q12 ${f1(-14 - f * .3)} 26 ${f1(-f)}`, { w: 4.6 }); },
+  disco() { circ(0, 0, 40, { fill: '#c7d3e6' }); P('M-39 0Q0 10 39 0M-30 -26Q0 -16 30 -26M-30 26Q0 36 30 26M0 -40Q-20 0 0 40M0 -40Q20 0 0 40', { w: 2.8 }); for (let i = 0; i < 3; i++) star([-52, 50, 40][i], [-30, -36, 34][i], 8 + osc(2, i / 3) * 4); },
+  sofa(col = '#6fa893') { rr(-128, -128, 256, 92, 20, { fill: col }); rr(-116, -66, 232, 42, 10, { fill: col }); for (const q of [-1, 1]) rr(q > 0 ? 104 : -148, -88, 44, 74, 16, { fill: col }); for (const q of [-1, 1]) line(q * 116, -12, q * 116, 0, { stroke: '#6b4a2c', w: 8 }); },
+  lamp(on = 1) { line(0, -400, 0, -24, { w: 4 }); if (on) { c.save(); if (!meas) { const g = c.createLinearGradient(0, 0, 0, 480); g.addColorStop(0, 'rgba(255,240,150,.62)'); g.addColorStop(1, 'rgba(255,240,150,.1)'); c.fillStyle = g; c.beginPath(); c.moveTo(-34, 6); c.lineTo(34, 6); c.lineTo(190, 560); c.lineTo(-190, 560); c.fill(); } c.restore(); } circ(0, 6, 13, { fill: '#ffe36b', w: 3 }); P('M-22 -26L22 -26L50 6L-50 6Z', { fill: '#c9283e' }); },
+  frame(fn, col = '#f3b9b4') { rr(-46, -54, 92, 112, 3, { fill: '#fdfcf8' }); rr(-37, -45, 74, 74, 2, { fill: col, w: 3.4 }); fn && fn(); },
+  chk(col = '#d3382f') { P('M-15 -15L15 15M15 -15L-15 15', { stroke: col, w: 7 }); }
+});

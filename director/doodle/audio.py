@@ -23,6 +23,7 @@ for t, kind, d in sorted(E):
         if t - last < .1: continue
         last = t; add(fx, t, sweep(420 + r.uniform(-60, 120), 900, .09), .5)
     elif kind == 'pan': n = int(.45 * SR); add(fx, t, ns(.45, 14)[:n] * np.sin(np.linspace(0, np.pi, n)) ** 2, .2)
+    elif kind == 'dive': n = int(1.0 * SR); x = ns(1.0, 10)[:n] * np.sin(np.linspace(0, np.pi, n)) ** 2; x = x + sweep(*((180, 620) if d > 0 else (620, 180)), 1.0)[:n] * .5; add(fx, t, x, .34)
     elif kind == 'pen': n = int(d * SR); q = np.arange(n) / SR; x = ns(d, 3)[:n]; add(fx, t, x * (.5 + .5 * np.abs(np.sin(q * 22))) * np.minimum(1, (d - q) / .05), .08)
     elif kind == 'boom': add(fx, t, sweep(130, 45, .4), 1.5); add(fx, t, ns(.12, 20) * np.linspace(1, 0, int(.12 * SR)) ** 2, .4)
     elif kind == 'ring': n = int(d * SR); q = np.arange(n) / SR; add(fx, t, (np.sin(2 * np.pi * 1900 * q) + np.sin(2 * np.pi * 2350 * q)) * (np.sin(2 * np.pi * 24 * q) > 0), .22)
