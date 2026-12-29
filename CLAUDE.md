@@ -1,29 +1,19 @@
 # Règles de la chaîne (à appliquer à toute nouvelle vidéo)
 
-Le propriétaire du compte envoie un script et une voix off. Lui répondre en français. Produire la vidéo avec le moteur 2D
-`director/doodle/`, **jamais** en recopiant le style du compte de référence (parchemin, sous-titres jaunes, main humaine,
-foulards rouge/bleu, têtes chauves : réservés aux anciens projets `adulte` et `amitie`, à ne pas refaire sans demande).
+Chaîne de **psychologie** : couple, relations humaines, émotions. Le propriétaire envoie un script et une voix off. Lui répondre en français.
 
 ## Réglages permanents
-- **Pas de musique de fond** : voix off + bruitages discrets seulement (`"music": false` dans `director/doodle/style.json`).
-- **Thème `cahier`** (par défaut) : 1080×1920, 30 i/s, durée = durée de la voix off.
+- **Pas de musique de fond.** 1080×1920, 30 i/s, durée = durée de la voix off.
+- Style propre à la chaîne : ne jamais recopier le compte de référence (parchemin, bonshommes, sous-titres jaunes, main qui dessine).
+- **Style « cahier » / Pixel / Nino / Lila : REFUSÉ par le propriétaire (« je déteste à mort »). Ne plus l'utiliser**, ni rien d'enfantin.
 
-## La signature visuelle
-- Fond : cahier d'écolier français (réglure Seyès, marge rouge, perforations). Intérieur des têtes/écrans : papier jaune à points.
-- Couleurs : violet `#7B3FE4`, orange `#FF7A1A`, jaune `#FFD23F`, encre bleu nuit `#1D1838`. Aplats francs légèrement décalés du trait, trait qui tremble (8 i/s) — automatique.
-- Personnages : `nino()` (héros « tu », cheveux orange, foulard violet), `lila()` (amie, queue de cheval, lunettes, foulard jaune) ; la bande : `perso('max'|'zoe'|'tom', …)` (blond/rouge, chignons roses/turquoise, bonnet/bleu).
-- **Pixel** le chat orange : c'est sa patte qui dessine (`sketch`), et il est présent, plus ou moins caché, dans chaque scène (`pixel(x, y, s, { pose: 'sit' | 'sleep' | 'peek' })`).
-- Sous-titres mot à mot en minuscules, autocollant blanc ; mots forts passés au surligneur (`const KEYS = new Set([...])` dans scenes.js pour les choisir).
-- Carton-titre = étiquette de cahier scotchée ; dernière seconde = tampon patte de Pixel (automatiques ; laisser le coin haut droit libre à la fin).
+## Style : typographie animée (`director/typo/`)
+Les mots jouent l'émotion ; un seul visuel récurrent, « la relation » (deux présences plus ou moins proches, variable `GAP`).
+Trois directions proposées, **choix du propriétaire en attente** (lui demander si ce fichier n'indique pas lequel) :
+- `seance` : clair-obscur, deux silhouettes de profil, lumière chaude / froide, Instrument Serif italique.
+- `encre` : test de Rorschach, encre noire sur papier os, Big Shoulders 900, étiquettes rouges « PLANCHE ».
+- `venn` : deux cercles corail et bleu qui se chevauchent, Bricolage Grotesque 800.
 
-## La touche de montage
-- **Page tournée** entre les chapitres : `[t, B(i), .01, 'page']` dans `CAM` (héros placé directement dans la nouvelle scène). Panoramique simple à l'intérieur d'un chapitre.
-- Plongée dans une tête ou un écran (`PORTALS`/`INNER`) : 2 à 4 par minute au plus.
-- Zoom doux sur un temps fort (`ZM`, 1,03 à 1,13, ~0,7 s) toutes les 2 s environ, puis dézoom.
-- Disparition à la **gomme** (`gomme`), annotations au crayon orange (`note`) pour les blagues.
-- Les objets jouent la scène ; presque pas de texte dans l'image. Une métaphore qui ouvre et referme la vidéo.
-
-## Fabrication
-1. `projects/<nom>/input/{script.txt,voiceover.mp3}` ; transcrire avec faster-whisper (mots horodatés), puis `director/doodle/captions.py`.
-2. Écrire `projects/<nom>/scenes.js` (modèle : `projects/style_demo/scenes.js` ; exemple complet dans ce style : `groupe` ; anciens : `adulte`, `amitie`).
-3. Contrôler des images fixes (`render.js … --stills`), puis `director/doodle/make.sh projects/<nom>` ; envoyer le mp4 (non versionné, comme la voix off).
+`node director/typo/render.js <theme> <words.json> <sortie.mp4> <durée> [--stills t1,t2]` ; `SCRIPT` (découpage des phrases) et `GAP`
+sont pour l'instant écrits dans `typo.js` pour l'extrait d'essai (projet `amitie`, 17,75 s) : à sortir par projet une fois le style choisi.
+Mots horodatés : faster-whisper puis `director/doodle/captions.py`.

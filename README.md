@@ -120,7 +120,7 @@ des heures ; le moteur Three.js produit la même esthétique « Roblox » en que
 
 ## Style « bonshommes » 2D (parchemin, main qui dessine)
 
-Style par défaut de la chaîne : **cahier d'écolier** (voir `CLAUDE.md`), réglé dans `director/doodle/style.json` ; un `projects/<nom>/style.json` peut le surcharger. Aperçu : `projects/style_demo`.
+Ancien moteur dessiné (thèmes « cahier » et « parchemin »), abandonné : voir `CLAUDE.md` pour le style actuel.
 
 Second moteur, indépendant de la 3D : `director/doodle/` (canvas 2D, 1080×1920, 30 fps).
 
