@@ -23,3 +23,5 @@ projects/adulte/input/*.mp3
 output/adulte/
 projects/amitie/input/*.mp3
 output/amitie/
+projects/style_demo/input/
+output/style_demo/

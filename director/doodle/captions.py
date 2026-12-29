@@ -17,4 +17,4 @@ miss = [i for i, o in enumerate(out) if o is None]
 for i in miss:
     a = out[i - 1][1] if i else 0; j = next((o for o in out[i + 1:] if o), None); out[i] = [a, j[0] if j else a + .3]
 print(len(ref), 'mots ; interpolés :', [ref[i] for i in miss])
-json.dump([[w.upper(), *t] for w, t in zip(ref, out)], open(sys.argv[3], 'w'), ensure_ascii=False)
+json.dump([[w, *t] for w, t in zip(ref, out)], open(sys.argv[3], 'w'), ensure_ascii=False)

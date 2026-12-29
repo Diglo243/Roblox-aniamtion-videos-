@@ -1,6 +1,10 @@
 /* Doodle engine — bonshommes dessinés sur parchemin. Espace de dessin : 576×1024 (rendu ×1.875 = 1080×1920). */
 'use strict';
-const W = 576, H = 1024, K = 1080 / W, GROUND = 915, INK = '#1f1813', SKIN = '#ead8b8';
+const W = 576, H = 1024, K = 1080 / W, GROUND = 915;
+/* thème : 'cahier' (style de la chaîne) ou 'parchemin' (anciennes vidéos) */
+let INK = '#1f1813', SKIN = '#ead8b8', CAHIER = false, OPN = 0;
+const VIOLET = '#7b3fe4', ORANGE = '#ff7a1a', JAUNE = '#ffd23f';
+function setTheme(t) { CAHIER = t === 'cahier'; if (CAHIER) { INK = '#1d1838'; SKIN = '#ffeccb'; } }
 let GHOST = false; // silhouette en pointillés
 let LWK = 1; // amincit les traits pendant une plongée
 let c, T = 0, hand = null, meas = null, sk = null;
@@ -26,6 +30,7 @@ const cache = new Map(); const NS = 'http://www.w3.org/2000/svg'; let SVG = null
 function shade(hex, k) { const n = parseInt(hex.slice(1), 16), f = v => Math.round(clamp(k > 0 ? v + (255 - v) * k : v * (1 + k), 0, 255)); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; }
 /* léger dégradé haut clair → bas foncé, comme les aplats des références */
 function paint(g, col) {
+  if (CAHIER) return col; // aplats francs, façon impression riso
   if (!/^#[0-9a-f]{6}$/i.test(col) || col === INK || col === SKIN) return col;
   if (!g.bb) { if (!SVG) { SVG = document.createElementNS(NS, 'svg'); SVG.style.cssText = 'position:absolute;width:0;height:0'; document.body.appendChild(SVG); } SVG.appendChild(g.el); const b = g.el.getBBox(); SVG.removeChild(g.el); g.bb = [b.y, b.height, b.width]; g.gr = {}; }
   if (g.bb[1] < 14 || g.bb[2] < 14) return col;
@@ -45,11 +50,13 @@ function P(d, o = {}) {
   const g = geo(d); const L = stroke ? g.len : 0;
   if (meas) { meas.len += L; return; }
   c.save(); c.lineCap = o.cap || 'round'; c.lineJoin = 'round'; c.globalAlpha *= a;
+  let off = 0; if (CAHIER) { const q = (OPN++ % 97) + Math.floor(T * 8) * 13.7; c.translate((rnd(q) - .5) * 1.5, (rnd(q + 5) - .5) * 1.5); off = fill && stroke && L > 90 ? 3.2 * LWK * LWK : 0; }
+  const fillIt = () => { if (off) { c.save(); c.translate(off, off); c.fill(g.p2); c.restore(); } else c.fill(g.p2); };
   if (sk) {
     const s0 = sk.pos, s1 = s0 + L; sk.pos = s1;
     if (sk.at < s0 || (!L && sk.at < s0 + .01 && sk.at < sk.total)) { c.restore(); return; }
     const done = sk.at >= s1;
-    if (fill && done) { const ga = c.globalAlpha; c.globalAlpha = ga * clamp((sk.at - s1) / (sk.total * .06 + 1) + (sk.at >= sk.total ? 1 : 0)); c.fillStyle = paint(g, fill); c.fill(g.p2); c.globalAlpha = ga; }
+    if (fill && done) { const ga = c.globalAlpha; c.globalAlpha = ga * clamp((sk.at - s1) / (sk.total * .06 + 1) + (sk.at >= sk.total ? 1 : 0)); c.fillStyle = paint(g, fill); fillIt(); c.globalAlpha = ga; }
     if (L) {
       c.strokeStyle = stroke; c.lineWidth = w * LWK;
       if (!done) {
@@ -60,7 +67,7 @@ function P(d, o = {}) {
       c.stroke(g.p2);
     }
   } else {
-    if (fill) { c.fillStyle = paint(g, fill); c.fill(g.p2); }
+    if (fill) { c.fillStyle = paint(g, fill); fillIt(); }
     if (stroke) { c.strokeStyle = stroke; c.lineWidth = w * LWK; if (o.dash) c.setLineDash(o.dash); c.stroke(g.p2); }
   }
   c.restore();
@@ -117,7 +124,7 @@ function sketch(t0, dur, fn, o = {}) {
 sketch.last = {};
 function setHand(pen, off, from) { hand = { x: pen[0], y: pen[1], off, from: from || 'r' }; }
 function drawHand() {
-  if (!hand) return; const { x, y, off, from } = hand; const b = from === 'b';
+  if (!hand) return; if (CAHIER) return drawPaw(); const { x, y, off, from } = hand; const b = from === 'b';
   c.save(); c.translate(x + (b ? 90 : 420) * off, y + (b ? 420 : 30) * off); if (b) c.rotate(.86); c.scale(.281, .281); c.translate(-110, -440);
   const SK = '#f8c79c', w = 14;
   c.shadowColor = 'rgba(50,30,10,.38)'; c.shadowBlur = 26; c.shadowOffsetX = 10; c.shadowOffsetY = 20;
@@ -316,3 +323,39 @@ Object.assign(I, {
   frame(fn, col = '#f3b9b4') { rr(-46, -54, 92, 112, 3, { fill: '#fdfcf8' }); rr(-37, -45, 74, 74, 2, { fill: col, w: 3.4 }); fn && fn(); },
   chk(col = '#d3382f') { P('M-15 -15L15 15M15 -15L-15 15', { stroke: col, w: 7 }); }
 });
+
+/* ---------- LA SIGNATURE : Pixel le chat, Nino, Lila ---------- */
+/* la patte de Pixel tient le crayon (remplace la main) */
+function drawPaw() {
+  const { x, y, off, from } = hand, b = from === 'b', w = 5; c.save(); c.translate(x + (b ? 60 : 420) * off, y + (b ? 420 : 30) * off); if (b) c.rotate(.95);
+  c.shadowColor = 'rgba(40,25,80,.28)'; c.shadowBlur = 16; c.shadowOffsetX = 6; c.shadowOffsetY = 12;
+  P('M900 -8L140 -34Q104 -78 66 -72Q30 -62 34 -26Q36 8 76 14Q112 18 140 14L900 60Z', { fill: ORANGE, w }); c.shadowColor = 'transparent';
+  for (const q of [190, 236, 282, 380, 426]) P(`M${q} ${f1(-31 + (q - 140) * .034)}Q${q + 14} -12 ${q + 4} 2L${q + 20} 3Q${q + 32} -12 ${q + 18} ${f1(-31 + (q - 122) * .034)}Z`, { fill: '#d9570a', stroke: null });
+  at(0, 0, () => { P('M0 0L22 -9L22 9Z', { fill: '#ffe7c2', w: 4 }); P('M0 0L9 -4L9 4Z', { fill: INK, stroke: null }); rr(22, -10, 104, 20, 2, { fill: VIOLET, w: 4.4 }); line(24, -2, 124, -2, { stroke: '#a67bf0', w: 3 }); rr(126, -11, 13, 22, 2, { fill: '#d5d3de', w: 4 }); rr(139, -10, 17, 20, 6, { fill: '#ff9fb4', w: 4 }); }, -.76);
+  P('M84 -66Q44 -78 34 -46Q30 -20 58 -16Q86 -16 96 -34', { fill: '#fff4e3', w }); P('M48 -62Q44 -52 50 -44M64 -68Q59 -57 64 -48', { w: 3.6 });
+  c.restore();
+}
+/* Pixel : assis, queue qui bat. pose 'sit' | 'sleep' | 'peek' */
+function pixel(x, y, s = 1, o = {}) {
+  const f = o.flip ? -1 : 1; at(x, y, () => {
+    if (o.pose === 'sleep') { ell(0, -22, 52, 24, { fill: ORANGE }); P('M44 -20Q70 -4 30 -2L-20 -3', { stroke: INK, w: 13 }); P('M44 -20Q70 -4 30 -2L-20 -3', { stroke: ORANGE, w: 6 }); }
+    else if (o.pose !== 'peek') { const q = osc(.7) * 16; for (const [col, w] of [[INK, 15], [ORANGE, 7]]) P(`M30 -8Q${f1(66 + q)} -10 ${f1(58 + q)} -46Q${f1(54 + q)} -62 ${f1(68 + q * 1.3)} -72`, { stroke: col, w }); P('M-26 0Q-36 -56 0 -66Q38 -56 34 0Z', { fill: ORANGE }); P('M-10 0Q-14 -34 4 -38Q18 -30 16 0Z', { fill: '#fff4e3', stroke: null }); P('M24 -44l12 -4M27 -32l10 -2', { stroke: '#d9570a', w: 5 }); }
+    const hy = o.pose === 'sleep' ? -34 : -78, hx = o.pose === 'sleep' ? -34 : 0; at(hx, hy + (o.pose === 'sleep' ? osc(.5) * 1.5 : 0), () => {
+      P('M-30 -14L-28 -48L-8 -30ZM30 -14L28 -48L8 -30Z', { fill: ORANGE }); ell(0, 0, 36, 30, { fill: ORANGE }); P('M-6 -28L-4 -18M4 -28L4 -16', { stroke: '#d9570a', w: 5 }); const lk = (o.look || 0) * 4;
+      if (o.pose === 'sleep' || (T + 1.3) % 3.4 < .12) P('M-20 -2Q-13 4 -7 -2M7 -2Q13 4 20 -2', { w: 3.4 }); else for (const q of [-13, 13]) { ell(q, -3, 8, 9, { fill: '#fff', w: 3 }); ell(q + lk, -2, 3.6, 6, { fill: INK, stroke: null }); }
+      P('M-3 7L3 7L0 11Z', { fill: '#ff9fb4', w: 2.4 }); P(o.happy ? 'M-9 12Q-4 20 0 12Q4 20 9 12' : 'M-7 13Q-3 17 0 12Q3 17 7 13', { w: 2.8 }); P('M-22 8L-42 5M-22 12L-41 15M22 8L42 5M22 12L41 15', { w: 2.4 });
+    }); if (o.pose !== 'peek' && o.pose !== 'sleep') { P('M-20 -50Q0 -42 22 -50', { stroke: VIOLET, w: 8 }); circ(1, -42, 6, { fill: JAUNE, w: 3 }); }
+  }, 0, s * f, s);
+}
+const pawPrint = (col = VIOLET) => { ell(0, 10, 19, 15, { fill: col, stroke: null }); for (const [a, b, q] of [[-22, -8, 7.5], [-8, -19, 8], [9, -19, 8], [23, -8, 7.5]]) ell(a, b, q, q * 1.3, { fill: col, stroke: null }); };
+/* coiffures signature, à passer en `hat` ; tenue = foulard */
+Object.assign(HATS, {
+  nino: () => { P('M-50 -20Q-62 -44 -44 -50Q-46 -78 -24 -68Q-16 -96 2 -74Q24 -96 28 -68Q52 -74 46 -48Q60 -40 50 -20Q36 -40 18 -36Q8 -50 -6 -36Q-20 -48 -30 -34Q-44 -36 -50 -20Z', { fill: ORANGE }); },
+  lila: () => { P('M40 -40Q92 -60 88 -4Q86 26 70 34Q76 4 46 -14Z', { fill: '#3a2f5c' }); P('M-54 -4Q-60 -62 0 -62Q58 -62 54 -6Q40 -34 6 -38Q-26 -36 -54 -4Z', { fill: '#3a2f5c' }); circ(46, -36, 8, { fill: JAUNE, w: 3.4 }); for (const q of [-17, 17]) circ(q, -4, 15, { w: 3.6 }); line(-3, -4, 3, -4, { w: 3.6 }); }
+});
+const nino = o => fig({ scarf: VIOLET, seed: 4, ...o, hat: () => { HATS.nino(); o.hat && o.hat(); } });
+const lila = o => fig({ scarf: JAUNE, seed: 9, ...o, hat: () => { HATS.lila(); o.hat && o.hat(); } });
+/* flèche-annotation griffonnée façon correction de prof */
+function note(t0, t1, x, y, label, tx, ty, col = ORANGE) { if (T < t0 || T > t1) return; const sy = y < ty ? ty - 44 : ty; sketch(t0, .3, () => { P(`M${tx} ${sy}Q${f1((tx + x) / 2 + 26)} ${f1((sy + y) / 2 - 10)} ${x} ${y}`, { stroke: col, w: 6 }); const a = Math.atan2(y - sy, x - tx); for (const q of [2.5, -2.5]) line(x, y, x + Math.cos(a + q) * 20, y + Math.sin(a + q) * 20, { stroke: col, w: 6 }); }, { nohand: true }); if (T > t0 + .12) txt(label, tx, ty - 22, 32, col, { r: -.06 }); }
+/* disparition à la gomme : fn est effacé par bandes de t0 à t0+d */
+function gomme(t0, d, x, y, w, h, fn) { const k = ramp(T, t0, t0 + d); if (k >= 1) return; if (k <= 0) return fn(); c.save(); c.beginPath(); c.rect(x - 60, y + h * k, w + 120, h * (1 - k) + 60); c.clip(); fn(); c.restore(); const gx = x + w / 2 + Math.sin(k * 26) * w * .5, gy = y + h * k; at(gx, gy, () => { rr(-34, -17, 68, 34, 8, { fill: '#ff9fb4' }); rr(-34, -17, 28, 34, 6, { fill: '#6aa6e0' }); }, -.4); for (let i = 0; i < 6; i++) { const q = (T * 2 + i / 6) % 1; ell(gx + (rnd(i) - .5) * 90, gy + 20 + q * 60, 5, 2.6, { fill: '#b9a9b6', stroke: null, a: 1 - q }); } }

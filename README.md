@@ -120,12 +120,14 @@ des heures ; le moteur Three.js produit la même esthétique « Roblox » en que
 
 ## Style « bonshommes » 2D (parchemin, main qui dessine)
 
+Style par défaut de la chaîne : **cahier d'écolier** (voir `CLAUDE.md`), réglé dans `director/doodle/style.json` ; un `projects/<nom>/style.json` peut le surcharger. Aperçu : `projects/style_demo`.
+
 Second moteur, indépendant de la 3D : `director/doodle/` (canvas 2D, 1080×1920, 30 fps).
 
 * `lib.js` : bonshommes articulés, expressions, objets vectoriels, main qui trace, mascotte « le Papier »
 * `engine.js` : fond, caméra, teinte nuit, carton titre, sous-titres jaunes mot à mot
 * caméra : `ZM` (zooms sur les temps forts), `PORTALS`/`INNER` (plongée dans une tête ou un écran, puis sortie)
-* `audio.py` : musique originale et bruitages discrets sous la voix
+* `audio.py` : bruitages discrets sous la voix ; musique désactivée par défaut
 * `projects/<nom>/scenes.js` : mise en scène calée sur la voix (exemple : `projects/adulte`)
 
 ```
