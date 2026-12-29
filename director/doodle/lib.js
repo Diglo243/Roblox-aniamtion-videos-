@@ -4,7 +4,13 @@ const W = 576, H = 1024, K = 1080 / W, GROUND = 915;
 /* thème : 'cahier' (style de la chaîne) ou 'parchemin' (anciennes vidéos) */
 let INK = '#1f1813', SKIN = '#ead8b8', CAHIER = false, OPN = 0;
 const VIOLET = '#7b3fe4', ORANGE = '#ff7a1a', JAUNE = '#ffd23f';
-function setTheme(t) { CAHIER = t === 'cahier'; if (CAHIER) { INK = '#1d1838'; SKIN = '#ffeccb'; } }
+function setTheme(t) { CAHIER = t === 'cahier'; if (CAHIER) { INK = '#1d1838'; SKIN = '#ffeccb'; return; }
+  // style de référence : « toi » foulard rouge, l'ami foulard bleu, les autres reconnaissables à leur couvre-chef
+  Object.assign(BANDE, { nino: ['#d3382f', 4], lila: ['#2f63c9', 9], max: ['#4f9a58', 3], zoe: ['#c45f94', 6], tom: ['#b98a2c', 8] });
+  Object.assign(HATS, { nino: () => {}, lila: () => {}, max: PLUS.green, zoe: HATS.bun, tom: PLUS.beanie });
+  pixel = () => {}; // pas de mascotte
+  gomme = (t0, d, x, y, w, h, fn) => alpha(1 - ramp(T, t0, t0 + d), fn);
+}
 let GHOST = false; // silhouette en pointillés
 let LWK = 1; // amincit les traits pendant une plongée
 let c, T = 0, hand = null, meas = null, sk = null;
@@ -134,7 +140,7 @@ function drawHand() {
     line(448, -30, 448, 30, { stroke: '#fff', w: 7 });
   }, -.715);
   for (const [a, e] of [[300, 408], [368, 418], [432, 408]]) ell(a, e, 34, 40, { fill: SK, w });
-  P('M1800 432L1067 290L690 216C610 200 575 130 485 58C440 40 300 74 235 95C190 112 184 180 166 240C146 300 146 330 190 326L250 378C330 385 400 362 440 376C520 420 560 402 622 372L1067 460L1800 612Z', { fill: SK, w });
+  P('M2600 587L1067 290L690 216C610 200 575 130 485 58C440 40 300 74 235 95C190 112 184 180 166 240C146 300 146 330 190 326L250 378C330 385 400 362 440 376C520 420 560 402 622 372L1067 460L2600 778Z', { fill: SK, w });
   c.shadowColor = 'transparent';
   P('M258 155C276 190 262 232 236 282', { w }); P('M270 192L345 196', { w });
   pen();
@@ -368,3 +374,4 @@ Object.assign(HATS, {
 });
 const BANDE = { max: ['#e5484d', 3], zoe: ['#17b3a6', 6], tom: ['#3f86e0', 8], lila: [JAUNE, 9], nino: [VIOLET, 4] };
 const perso = (n, o) => fig({ scarf: BANDE[n][0], seed: BANDE[n][1], ...o, hat: () => { HATS[n](); o.hat && o.hat(); } });
+I.bird2 = () => { circ(0, 0, 22, { fill: '#9aa7bd' }); P('M20 -3L36 3L20 9Z', { fill: '#ee8a34', w: 3 }); circ(7, -6, 3.4, { fill: INK, stroke: null }); P('M-14 2Q-6 14 4 6', { w: 3 }); P('M-20 -4L-38 -10L-20 6M-4 22L-4 34M6 22L6 34', { w: 3.4 }); };
