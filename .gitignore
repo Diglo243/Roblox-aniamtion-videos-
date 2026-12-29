@@ -25,3 +25,5 @@ projects/amitie/input/*.mp3
 output/amitie/
 projects/style_demo/input/
 output/style_demo/
+projects/groupe/input/*.mp3
+output/groupe/

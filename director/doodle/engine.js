@@ -72,7 +72,7 @@ function pageTurn(t0, t) {
 }
 /* étiquette de cahier scotchée */
 function label(t) {
-  if (t > TITLE.out + .35) return; const e = io(ramp(t, TITLE.out, TITLE.out + .35)); c.save(); c.translate(288, 222 - 420 * e); c.rotate(-.025 - e * .3); c.font = '900 31px Poppins'; const w = Math.max(c.measureText(TITLE.l1).width, c.measureText(TITLE.l2).width) + 62;
+  if (t > TITLE.out + .35) return; const e = io(ramp(t, TITLE.out, TITLE.out + .35)); c.save(); c.translate(288, 222 - 420 * e); c.rotate(-.025 - e * .3); c.font = '900 31px Poppins'; const w = Math.max(c.measureText(TITLE.l1).width, c.measureText(TITLE.l2).width) + 62; if (w > 500) c.scale(500 / w, 500 / w);
   c.fillStyle = 'rgba(29,24,56,.18)'; c.beginPath(); c.roundRect(-w / 2 + 6, -56, w, 126, 16); c.fill(); c.fillStyle = '#fff'; c.strokeStyle = VIOLET; c.lineWidth = 5; c.beginPath(); c.roundRect(-w / 2, -62, w, 126, 16); c.fill(); c.stroke(); c.lineWidth = 1.8; c.beginPath(); c.roundRect(-w / 2 + 8, -54, w - 16, 110, 10); c.stroke();
   c.fillStyle = 'rgba(255,210,63,.82)'; for (const q of [-1, 1]) { c.save(); c.translate(q * (w / 2 - 6), -58); c.rotate(q * .7); c.fillRect(-34, -11, 68, 22); c.restore(); }
   c.textAlign = 'center'; c.textBaseline = 'middle'; const w2 = c.measureText(TITLE.l2).width; c.fillStyle = JAUNE; c.fillRect(-w2 / 2 - 8, 14, (w2 + 16) * outc(ramp(t, .25, .7)), 28); c.fillStyle = INK; c.fillText(TITLE.l1, 0, -20); c.fillStyle = VIOLET; c.fillText(TITLE.l2, 0, 22); c.restore();

@@ -359,3 +359,12 @@ const lila = o => fig({ scarf: JAUNE, seed: 9, ...o, hat: () => { HATS.lila(); o
 function note(t0, t1, x, y, label, tx, ty, col = ORANGE) { if (T < t0 || T > t1) return; const sy = y < ty ? ty - 44 : ty; sketch(t0, .3, () => { P(`M${tx} ${sy}Q${f1((tx + x) / 2 + 26)} ${f1((sy + y) / 2 - 10)} ${x} ${y}`, { stroke: col, w: 6 }); const a = Math.atan2(y - sy, x - tx); for (const q of [2.5, -2.5]) line(x, y, x + Math.cos(a + q) * 20, y + Math.sin(a + q) * 20, { stroke: col, w: 6 }); }, { nohand: true }); if (T > t0 + .12) txt(label, tx, ty - 22, 32, col, { r: -.06 }); }
 /* disparition à la gomme : fn est effacé par bandes de t0 à t0+d */
 function gomme(t0, d, x, y, w, h, fn) { const k = ramp(T, t0, t0 + d); if (k >= 1) return; if (k <= 0) return fn(); c.save(); c.beginPath(); c.rect(x - 60, y + h * k, w + 120, h * (1 - k) + 60); c.clip(); fn(); c.restore(); const gx = x + w / 2 + Math.sin(k * 26) * w * .5, gy = y + h * k; at(gx, gy, () => { rr(-34, -17, 68, 34, 8, { fill: '#ff9fb4' }); rr(-34, -17, 28, 34, 6, { fill: '#6aa6e0' }); }, -.4); for (let i = 0; i < 6; i++) { const q = (T * 2 + i / 6) % 1; ell(gx + (rnd(i) - .5) * 90, gy + 20 + q * 60, 5, 2.6, { fill: '#b9a9b6', stroke: null, a: 1 - q }); } }
+
+/* la bande : Max (mèche blonde, rouge), Zoé (chignon rose, turquoise), Tom (bonnet, bleu) */
+Object.assign(HATS, {
+  max: () => { P('M-52 -14Q-62 -58 -20 -66Q30 -78 54 -42Q58 -26 52 -12Q42 -34 22 -38Q-2 -18 -34 -30Q-46 -28 -52 -14Z', { fill: '#ffd86b' }); },
+  zoe: () => { circ(-22, -70, 19, { fill: '#ff8fb8' }); circ(24, -70, 19, { fill: '#ff8fb8' }); P('M-54 -6Q-58 -60 0 -60Q58 -60 54 -6Q38 -36 0 -30Q-38 -36 -54 -6Z', { fill: '#ff8fb8' }); },
+  tom: () => { P('M-52 -24Q-48 -72 0 -72Q48 -72 52 -24Z', { fill: '#3f86e0' }); rr(-57, -38, 114, 21, 6, { fill: '#9cc6ff' }); circ(0, -80, 11, { fill: '#fff' }); }
+});
+const BANDE = { max: ['#e5484d', 3], zoe: ['#17b3a6', 6], tom: ['#3f86e0', 8], lila: [JAUNE, 9], nino: [VIOLET, 4] };
+const perso = (n, o) => fig({ scarf: BANDE[n][0], seed: BANDE[n][1], ...o, hat: () => { HATS[n](); o.hat && o.hat(); } });
