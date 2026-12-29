@@ -117,3 +117,17 @@ Dépendances : Node ≥ 18, Python ≥ 3.10, FFmpeg avec libx264 + libass.
 
 Blender n'est pas utilisé : sans GPU, un rendu Cycles d'une minute de vidéo 1080×1920 prendrait
 des heures ; le moteur Three.js produit la même esthétique « Roblox » en quelques minutes sur CPU.
+
+## Style « bonshommes » 2D (parchemin, main qui dessine)
+
+Second moteur, indépendant de la 3D : `director/doodle/` (canvas 2D, 1080×1920, 30 fps).
+
+* `lib.js` : bonshommes articulés, expressions, objets vectoriels, main qui trace, mascotte « le Papier »
+* `engine.js` : fond, caméra, teinte nuit, carton titre, sous-titres jaunes mot à mot
+* `audio.py` : musique originale et bruitages discrets sous la voix
+* `projects/<nom>/scenes.js` : mise en scène calée sur la voix (exemple : `projects/adulte`)
+
+```
+python3 director/doodle/captions.py whisper.json projects/<nom>/input/script.txt projects/<nom>/words.json
+director/doodle/make.sh projects/<nom>      # → output/<nom>/final_tiktok_video.mp4
+```

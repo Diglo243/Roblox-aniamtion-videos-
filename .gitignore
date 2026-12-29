@@ -18,3 +18,6 @@ output/message/
 projects/escaliers/input/*.mp4
 projects/escaliers/input/*.mp3
 output/escaliers/
+projects/adulte/input/*.mp4
+projects/adulte/input/*.mp3
+output/adulte/
