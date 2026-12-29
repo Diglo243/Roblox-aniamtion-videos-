@@ -1,6 +1,7 @@
 /* Doodle engine — bonshommes dessinés sur parchemin. Espace de dessin : 576×1024 (rendu ×1.875 = 1080×1920). */
 'use strict';
 const W = 576, H = 1024, K = 1080 / W, GROUND = 915, INK = '#1f1813', SKIN = '#ead8b8';
+let GHOST = false; // silhouette en pointillés
 let LWK = 1; // amincit les traits pendant une plongée
 let c, T = 0, hand = null, meas = null, sk = null;
 const TAU = Math.PI * 2;
@@ -39,6 +40,7 @@ function geo(d) {
   cache.set(d, g); return g;
 }
 function P(d, o = {}) {
+  if (GHOST) o = o.stroke === null ? { ...o, fill: null } : { ...o, fill: null, stroke: '#7d6a4c', w: 3.4, dash: [9, 9] };
   const { fill, w = 4.6, a = 1 } = o; const stroke = o.stroke === undefined ? INK : o.stroke;
   const g = geo(d); const L = stroke ? g.len : 0;
   if (meas) { meas.len += L; return; }
@@ -227,6 +229,10 @@ const HATS = {
   mask: () => { circ(0, 0, 58, { fill: '#ffd93b', w: 5.4, seed: 8 }); P('M-31 -8Q-21 -24 -11 -8M11 -8Q21 -24 31 -8', { w: 5 }); P('M-33 8Q0 16 33 8Q30 44 0 44Q-30 44 -33 8Z', { fill: '#5a1a1c', w: 4.6 }); P('M-14 39Q0 28 15 38Q0 47 -14 39Z', { fill: '#e2595f', stroke: null }); },
   beard: k => { P(`M-40 14Q-20 6 -14 14Q0 6 14 14Q20 6 40 14Q${44} ${40 + 46 * k} ${14 + 4 * Math.sin(T * 3)} ${50 + 118 * k}Q-2 ${60 + 124 * k} ${-14 + 4 * Math.sin(T * 3)} ${48 + 112 * k}Q-44 ${40 + 40 * k} -40 14Z`, { fill: '#f4f2ec', w: 4.4 }); P(`M-14 40Q-10 ${60 + 40 * k} -6 ${50 + 80 * k}M12 40Q12 ${60 + 30 * k} 6 ${50 + 70 * k}`, { stroke: '#bdb8ac', w: 3 }); P('M-14 24Q0 32 14 24'); },
   phones: () => { P('M-52 -6Q-56 -66 0 -66Q56 -66 52 -6', { w: 7 }); rr(-64, -14, 18, 34, 8, { fill: '#5aa9dd' }); rr(46, -14, 18, 34, 8, { fill: '#5aa9dd' }); }
+};
+const PLUS = {
+  beanie: () => { P('M-52 -26Q-48 -72 0 -72Q48 -72 52 -26Z', { fill: '#f0b73a' }); rr(-57, -38, 114, 20, 6, { fill: '#ffe08a' }); circ(0, -80, 12, { fill: '#fffefb' }); },
+  green: () => { P('M-46 -30Q-40 -74 2 -72Q42 -70 47 -30Q0 -46 -46 -30Z', { fill: '#5bb062' }); P('M42 -33Q74 -36 86 -22Q62 -14 38 -26Z', { fill: '#3f8d47' }); }
 };
 /* le Papier : la déclaration d'impôts sur pattes, poil à gratter récurrent */
 function papier(x, y, s, o = {}) {

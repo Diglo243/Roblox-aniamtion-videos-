@@ -7,7 +7,7 @@ for w, a, b in json.load(open(sys.argv[1])):
     elif n(w): hyp.append([w, a, b])
 ref = []
 for w in open(sys.argv[2]).read().replace('’', "'").split():
-    if w == '?': ref[-1] += ' ?'
+    if w in ('?', ':'): ref[-1] += ' ?' if w == '?' else ''
     else: ref.append(re.sub(r'[.,;:!…]+$', '', w))
 out = [None] * len(ref)
 for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, [n(w) for w in ref], [n(h[0]) for h in hyp], autojunk=False).get_opcodes():
