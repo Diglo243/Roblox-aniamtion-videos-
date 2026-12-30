@@ -32,3 +32,16 @@ function burstStar(f, F, x, y, win) {
   const k = (f - F) / 6; if (k < 0 || k > 1) return; const pts = (R, r, n = 13) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + .15, q = i % 2 ? r : R * (.78 + .32 * rnd(i, 3)); d += (i ? 'L' : 'M') + Math.cos(a) * q + ' ' + Math.sin(a) * q; } return new Path2D(d + 'Z'); };
   at(x, y, () => { c.globalAlpha = k < .2 ? 1 : .75 * (1 - k); P(pts(80 + 75 * k, 38 + 14 * k), k < .5 ? '#ffd52e' : '#b9b4c8', 6); if (k < .75) E(0, 0, 32 - 12 * k, 32 - 12 * k, '#fffdf0', 0); c.globalAlpha = 1; }, 0, 1);
 }
+
+/* ---------- membres, icônes, tête articulée (communs claw / ram) ---------- */
+function limb(a, b, r1, r2, col, S) { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, d = new Path2D(); d.moveTo(a[0] + nx * r1, a[1] + ny * r1); d.quadraticCurveTo((a[0] + b[0]) / 2 + nx * (r1 + r2) * .56, (a[1] + b[1]) / 2 + ny * (r1 + r2) * .56, b[0] + nx * r2, b[1] + ny * r2); const an = Math.atan2(dy, dx); d.arc(b[0], b[1], r2, an + Math.PI / 2, an - Math.PI / 2, true); d.quadraticCurveTo((a[0] + b[0]) / 2 - nx * (r1 + r2) * .56, (a[1] + b[1]) / 2 - ny * (r1 + r2) * .56, a[0] - nx * r1, a[1] - ny * r1); d.arc(a[0], a[1], r1, an - Math.PI / 2, an + Math.PI / 2, true); P(d, col, 5); return { an, l, d }; }
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), q = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(clamp(v * k, 0, 255))); return `rgb(${q})`; };
+/* à appeler dans le repère « d » de la tête ; a = ouverture de la bouche, S = état de l'œil, extra = dessins fixés au crâne */
+function headRig(B, a, S, extra) {
+  const rot = (r, fn) => { c.save(); c.translate(...B.h); c.rotate(r * D2R); c.translate(-B.h[0], -B.h[1]); fn(); c.restore(); };
+  const ua = a - B.su, la = -a * 1.15 - B.sl, rp = (x, y, r) => { const dx = x - B.h[0], dy = y - B.h[1], q = r * D2R; return [B.h[0] + dx * Math.cos(q) - dy * Math.sin(q), B.h[1] + dx * Math.sin(q) + dy * Math.cos(q)]; }, mx = (a1, b1, q) => a1.map((v, i) => lerp(v, b1[i], q));
+  const u0 = rp(...B.u[0], ua), u1 = rp(...B.u[1], ua), l0 = rp(...B.l[0], la), l1 = rp(...B.l[1], la); { P(new Path2D(`M${mx(u0, u1, .16)}L${u1}L${B.h}L${l1}L${mx(l0, l1, .16)}Z`), GX(u0[0], 0, u1[0], 0, '#6b0d26', '#2c0410'), 0); P(new Path2D(`M${mx(l0, l1, .25)}Q${(l0[0] + l1[0]) / 2 + 10} ${(l0[1] + l1[1]) / 2 - 36} ${l1}Z`), '#e9707e', 0); P(new Path2D(`M${u1}L${B.h[0] + 40} ${B.h[1] + 6}L${l1}Z`), '#8f4354', 6); }
+  rot(la, () => { if (B.tl.length) row(B, false, {}); B.lower(); L(`M${B.l[0]}L${B.l[1]}`, 11, B.lip); });
+  rot(ua, () => { if (B.tu.length) row(B, true, {}); B.upper(S); L(`M${B.u[0]}L${B.u[1]}`, 11, B.lip); extra && extra(); });
+}
+const sweatDrop = (B, f) => (dx, dy, q, zz = 1) => q > 0 && at(B.sweat[0] + dx, B.sweat[1] + dy + 10 * Math.sin(f * .12 + dx), () => { P('M4 -26C12 -12 16 -4 16 5C16 15 8 21 0 21C-9 21 -16 14 -16 5C-16 -6 -4 -14 4 -26Z', '#6fcaf7', 5.5); E(-4, 6, 4, 7, '#ddf5ff', 0); }, .1, 1.15 * zz * outk(q));

@@ -7,6 +7,7 @@ const dots = (col, r, ...a) => a.forEach(([x, y]) => E(x, y, r, r, col, 0));
 function eye(x, y, r, iris, S, o = {}) {
   if (S.mode === 'blink') { L(`M${x - r} ${y - 2}Q${x} ${y + r * .75} ${x + r} ${y - 4}`, 8); return; }
   if (S.mode === 'pain') { at(x, y, () => L(`M${r} ${-r * .6}L${-r * .75} ${-r * .55}L${r * .55} ${r * .8}`, 11), -.3); return; }
+  if (S.mode === 'dizzy') { E(x, y, r * 1.12, r * 1.12, '#fff', 7); let d = ''; for (let i = 0; i < 40; i++) { const q = i / 39, t = q * 15 + (S.spin || 0); d += (i ? 'L' : 'M') + (x + Math.cos(t) * r * .92 * q).toFixed(1) + ' ' + (y + Math.sin(t) * r * .92 * q).toFixed(1); } L(d, 6); return; }
   const R = r * (1 + .2 * S.strain); E(x, y, R, R, o.white || '#fff', 7);
   if (S.strain > .35) inside(rr(x - R, y - R, 2 * R, 2 * R, R), () => { c.globalAlpha = ramp(S.strain, .35, .6); c.fillStyle = RG(x, y, R, '#fff0', '#fff0', '#ff6b7a88'); c.fillRect(x - R, y - R, 2 * R, 2 * R); for (let i = 0; i < 8; i++) { const a = i * .8 + .3, q = R * .98; L(`M${x + Math.cos(a) * q} ${y + Math.sin(a) * q}L${x + Math.cos(a + .18) * q * .75} ${y + Math.sin(a + .18) * q * .75}L${x + Math.cos(a - .05) * q * .55} ${y + Math.sin(a - .05) * q * .55}`, 2.6, '#e23a4e'); } c.globalAlpha = 1; });
   const ix = x - r * .3, iy = y + r * .1, ir = r * (o.ir || .6) * (1 - .1 * S.strain);

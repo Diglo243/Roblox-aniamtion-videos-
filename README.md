@@ -147,3 +147,7 @@ images de contrôle : `node director/bite/render.js projects/morsure <dossier> -
 Même principe avec des griffes : `beasts.js` (bêtes), `items.js` (objets découpés en tranches), `engine.js` (gestes ; la
 chronologie est calculée à partir de `stop`, l'objet qui casse les griffes de chaque bête). Réutilise `draw.js`, `parts.js`,
 `render.js` et `synth.py` de `director/bite/`. Rendu : `director/claw/make.sh projects/claws en`.
+
+### Format « Headbutt Test » (`director/ram/`)
+Coups de tête : `beasts.js` (têtes, point d'impact `k`, angle de charge `r`), `items.js` (point d'impact `rx`/`iy`), `engine.js`
+(charges, fissures et morceaux partageant la même géométrie, finale du poussin). Rendu : `director/ram/make.sh projects/headbutt en`.
