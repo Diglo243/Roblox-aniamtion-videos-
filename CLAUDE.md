@@ -27,3 +27,8 @@ foulards rouge/bleu, têtes chauves : réservés aux anciens projets `adulte` et
 1. `projects/<nom>/input/{script.txt,voiceover.mp3}` ; transcrire avec faster-whisper (mots horodatés), puis `director/doodle/captions.py`.
 2. Écrire `projects/<nom>/scenes.js` (modèle : `projects/style_demo/scenes.js` ; exemples riches : `adulte`, `amitie`).
 3. Contrôler des images fixes (`render.js … --stills`), puis `director/doodle/make.sh projects/<nom>` ; envoyer le mp4 (non versionné, comme la voix off).
+
+# Format « Bite Test » (`director/bite/`, vidéos de tests de force sans voix off)
+- Textes dans la vidéo, titres et légendes toujours **en anglais** (réponses au propriétaire en français).
+- À la fin de **chaque** vidéo générée, donner aussi : titre YouTube, légende TikTok et hashtags.
+- Recette de titre : question simple + « Wait for … » (duel final) + un emoji.
