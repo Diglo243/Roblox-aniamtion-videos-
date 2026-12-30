@@ -27,3 +27,5 @@ projects/style_demo/input/
 output/style_demo/
 projects/adulte_facile/input/*.mp3
 output/adulte_facile/
+projects/policier/input/*.mp3
+output/policier/

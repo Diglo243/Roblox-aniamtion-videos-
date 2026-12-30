@@ -142,8 +142,9 @@ Troisième moteur, `director/facile/`, d'après les vidéos « le métier le plu
 jaunes avec mots clés en pastille verte. Nino, Lila et Pixel y sont repris. Pas de musique.
 
 * `lib.js` : personnages (`who`, `walk`, poses `POSE`, expressions), accessoires, habillage (`tag`, `stamp`, `panel`, `bubble`)
-* `decors.js` : 13 décors (`mairie`, `enfant`, `riviera`, `magasin`, `nuit`, `chambre`, `bureau`, `cuisine`, `salon`, `rue`, `immeuble`, `guichet`, `laverie`)
-* `projects/<nom>/` : `scenes.js` (modèle : `adulte_facile`), `words.json`, `input/script.txt`, `input/voiceover.mp3`
+* `audio.py` : bruitages très bas sous la voix (environ 20 dB d'écart), jamais de musique
+* `decors.js` : 18 décors (`commissariat`, `route`, `palier`, `ecole`, `cour`, `mairie`, `enfant`, `riviera`, `magasin`, `nuit`, `chambre`, `bureau`, `cuisine`, `salon`, `rue`, `immeuble`, `guichet`, `laverie`)
+* `projects/<nom>/` : `scenes.js` (modèles : `adulte_facile`, `policier`), `words.json`, `input/script.txt`, `input/voiceover.mp3`
 
 ```
 director/facile/make.sh projects/<nom>          # images + son ; sans voix off : apercu_sans_voix.mp4
