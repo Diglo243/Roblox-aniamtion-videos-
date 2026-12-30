@@ -15,9 +15,14 @@ function groupCaps(words, script) { // 1 à 3 mots, coupés à la ponctuation ; 
   if (pn.length !== words.length) console.error('script/mots', pn.length, words.length);
   const g = []; let cur = null; words.forEach((w, i) => { const s = w[0].toUpperCase().replace(/ \?$/, ' ?'), key = KEYS.has(s.replace(/ \?$/, '')), nx = words[i + 1]; const it = { s, a: w[1], key };
     if (cur && (cur.w.length >= 3 || cur.len + s.length > 17)) cur = null; if (!cur) g.push(cur = { w: [], len: 0, a: w[1] }); cur.w.push(it); cur.len += s.length + 1; if (/[,.?!:;]$/.test(pn[i] || '') || !nx) cur = null; });
-  g.forEach((q, i) => q.b = i + 1 < g.length ? Math.min(g[i + 1].a, q.w[q.w.length - 1].a + 1.3) : DUR); return g;
+  g.forEach((q, i) => q.b = i + 1 < g.length ? Math.min(g[i + 1].a, q.w[q.w.length - 1].a + 1.3) : RD); return g;
 }
-async function init(words, sty, script) {
+/* autre voix sur les mêmes scènes : temps réel <-> temps des scènes, calé sur les mots clés */
+let ANC = null, RD = 0;
+const warp = (t, i = 0, j = 1) => { if (!ANC) return t; let k = 0; while (k + 2 < ANC.length && t >= ANC[k + 1][i]) k++; const a = ANC[k], b = ANC[k + 1]; return a[j] + (t - a[i]) * (b[j] - a[j]) / (b[i] - a[i]); };
+function setWarp(words, base, dur) { RD = dur; ANC = [[0, 0]]; words.forEach((w, i) => { const l = ANC[ANC.length - 1], key = KEYS.has(w[0].toUpperCase().replace(/ \?$/, '')), s = base[i][1], gap = i && s - base[i - 1][1] > .5; if (s - l[1] > (key || gap ? .45 : 1.2) && w[1] - l[0] > .25) ANC.push([w[1], s]); }); ANC.push([RD, DUR]); }
+async function init(words, sty, script, base, dur) {
+  RD = DUR; if (base) setWarp(words, base, dur);
   cv = document.getElementById('c'); cv.width = 1080; cv.height = 1920; main = cv.getContext('2d'); WC = mk(1080, 1920); world = WC.getContext('2d'); c = main;
   await Promise.all(['900 30px Montserrat', '800 30px Montserrat'].map(f => document.fonts.load(f, 'AÉ€'))); CAPG = groupCaps(words, script);
   VIG = mk(270, 480); const v = VIG.getContext('2d'), g = v.createRadialGradient(135, 235, 120, 135, 240, 300); g.addColorStop(0, 'rgba(12,8,20,0)'); g.addColorStop(.6, 'rgba(12,8,20,.12)'); g.addColorStop(1, 'rgba(12,8,20,.55)'); v.fillStyle = g; v.fillRect(0, 0, 270, 480);
@@ -28,12 +33,12 @@ function drawWorld(i) {
   c.setTransform(K, 0, 0, K, 0, 0); c.save(); c.translate(fx, fy); c.scale(z, z); c.translate(-fx + dx, -fy); c.drawImage(s.flou ? D.b : D.a, X0, Y0, 666, 1114); if (s.nuit) { c.fillStyle = `rgba(14,12,48,${s.nuit})`; c.fillRect(X0, Y0, 666, 1114); } c.lineJoin = 'round'; s.w && s.w(); c.restore();
   c.save(); const z2 = z * 1.05; c.translate(288, 700); c.scale(z2, z2); c.translate(-288 + dx * 3, -700); c.drawImage(D.f, X0, Y0 + 6, 666, 1114); c.restore(); if (s.nuit) { c.fillStyle = `rgba(14,12,48,${s.nuit * .45})`; c.fillRect(0, 0, 576, 1024); } c.drawImage(VIG, 0, 0, 576, 1024);
 }
-function frame(t) {
-  T = t; const i = shotAt(t), s = SHOTS[i], q = t - s.a, bl = i && q < .15 ? (1 - q / .15) * 15 : 0; if (i) evt(s.a, 'whoosh');
+function frame(rt) {
+  const t = warp(rt); T = t; const i = shotAt(t), s = SHOTS[i], q = t - s.a, bl = i && q < .15 ? (1 - q / .15) * 15 : 0; if (i) evt(s.a, 'whoosh');
   if (bl > .5) { using(world, () => drawWorld(i)); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${bl}px)`; c.drawImage(WC, -20, -36, 1120, 1992); c.filter = 'none'; } else drawWorld(i);
   let sx = 0, sy = 0; for (const [, [k, kind]] of EV) if (kind === 'slam') { const d = t - k; if (d > 0 && d < .22) { sx = Math.sin(d * 95) * 6 * (1 - d / .22); sy = Math.cos(d * 80) * 5 * (1 - d / .22); } }
   if (sx || sy) { c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cv, sx * K, sy * K); }
-  c.setTransform(K, 0, 0, K, 0, 0); c.lineJoin = 'round'; s.o && s.o(); hud(t); caption(t);
+  c.setTransform(K, 0, 0, K, 0, 0); c.lineJoin = 'round'; s.o && s.o(); hud(t); caption(rt);
   if (t < .12) { c.fillStyle = `rgba(255,255,255,${.5 * (1 - t / .12)})`; c.fillRect(0, 0, 576, 1024); }
 }
 function hud(t) {
@@ -47,4 +52,4 @@ function caption(t) {
 }
 async function grab(t, q) { frame(t); const b = await new Promise(r => cv.toBlob(r, 'image/jpeg', q || .95)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }
 /* prépare les événements (tremblements + bruitages) avant le rendu : chaque segment parallèle les connaît tous */
-function scan() { for (let t = 0; t < DUR; t += .1) frame(t); return [...EV.values(), ...SFX]; }
+function scan() { for (let t = 0; t < RD; t += .1) frame(t); return [...EV.values(), ...SFX].map(([t, k, d]) => [warp(t, 1, 0), k, d]); }
