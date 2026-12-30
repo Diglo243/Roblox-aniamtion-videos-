@@ -134,3 +134,18 @@ Second moteur, indépendant de la 3D : `director/doodle/` (canvas 2D, 1080×1920
 python3 director/doodle/captions.py whisper.json projects/<nom>/input/script.txt projects/<nom>/words.json
 director/doodle/make.sh projects/<nom>      # → output/<nom>/final_tiktok_video.mp4
 ```
+
+## Style « facile » (cartoon plat, titres jaunes, tampons)
+
+Troisième moteur, `director/facile/`, d'après les vidéos « le métier le plus facile ? » fournies par le propriétaire : personnages
+à contour noir, décors détaillés, coupes franches à entrée floue, titre à deux lignes, étiquettes, tampons, compteurs, sous-titres
+jaunes avec mots clés en pastille verte. Nino, Lila et Pixel y sont repris. Pas de musique.
+
+* `lib.js` : personnages (`who`, `walk`, poses `POSE`, expressions), accessoires, habillage (`tag`, `stamp`, `panel`, `bubble`)
+* `decors.js` : 13 décors (`mairie`, `enfant`, `riviera`, `magasin`, `nuit`, `chambre`, `bureau`, `cuisine`, `salon`, `rue`, `immeuble`, `guichet`, `laverie`)
+* `projects/<nom>/` : `scenes.js` (modèle : `adulte_facile`), `words.json`, `input/script.txt`, `input/voiceover.mp3`
+
+```
+director/facile/make.sh projects/<nom>          # images + son ; sans voix off : apercu_sans_voix.mp4
+director/facile/make.sh projects/<nom> --son    # refait seulement le son
+```
