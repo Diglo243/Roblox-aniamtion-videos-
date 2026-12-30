@@ -142,3 +142,8 @@ bruitages sont synthétisés. `heads.js` = personnages, `items.js` = objets, `en
 `sfx.py` = son (numpy + scipy). Un épisode est un simple `projects/<nom>/episode.js` (liste des mâchoires, des objets et,
 pour chaque cran, l'image de début et celle de la morsure). Rendu : `director/bite/make.sh projects/morsure en` (ou `fr`) ;
 images de contrôle : `node director/bite/render.js projects/morsure <dossier> --stills 18,205,268`.
+
+### Format « Claw Test » (`director/claw/`)
+Même principe avec des griffes : `beasts.js` (bêtes), `items.js` (objets découpés en tranches), `engine.js` (gestes ; la
+chronologie est calculée à partir de `stop`, l'objet qui casse les griffes de chaque bête). Réutilise `draw.js`, `parts.js`,
+`render.js` et `synth.py` de `director/bite/`. Rendu : `director/claw/make.sh projects/claws en`.

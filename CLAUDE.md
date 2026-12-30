@@ -32,3 +32,4 @@ foulards rouge/bleu, têtes chauves : réservés aux anciens projets `adulte` et
 - Textes dans la vidéo, titres et légendes toujours **en anglais** (réponses au propriétaire en français).
 - À la fin de **chaque** vidéo générée, donner aussi : titre YouTube, légende TikTok et hashtags.
 - Recette de titre : question simple + « Wait for … » (duel final) + un emoji.
+- Moteurs : `director/bite/` (mâchoires), `director/claw/` (griffes) ; vérifier des images fixes puis `make.sh`. Chaque épisode se termine par une surprise (ex. : le petit chat caché dans le coffre).

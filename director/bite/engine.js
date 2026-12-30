@@ -1,6 +1,6 @@
 /* Mise en scène : tout est fonction du numéro d'image (30 i/s). EP (episode.js) = { lang, end, loop, champs:[{ id, name, rungs:[[début, morsure]...], fail }] } */
 'use strict';
-const TIP = 338, AX = 483, FPS = 30;
+const TIP = 338, AX = 483;
 let DUR, N, FLAT = [], ECG = [], JAR0 = [];
 const LG = () => EP.lang || 'en';
 function build() {
@@ -31,42 +31,11 @@ function pose(R, f) { const a = jaw(R, f), w = wob(f), s = strain(R, f); let x =
 /* point tête → écran */
 function scr(H, po, part, x, y) { const r = (part === 'u' ? po.a + po.tilt - H.su : -po.a * 1.15 - H.sl) * D2R, dx = x - H.h[0], dy = y - H.h[1], X = H.h[0] + dx * Math.cos(r) - dy * Math.sin(r), Y = H.h[1] + dx * Math.sin(r) + dy * Math.cos(r); const q = .54 * (H.z || 1); return [100 + po.x + (H.ox || 0) + X * q, 200 + po.y + (H.oy || 0) + Y * q]; }
 
-/* ---------- dents ---------- */
-function tooth(w, h, type, i) {
-  const t = h, e = w / 2, g = G(0, t, '#fff', '#fffdf4', '#efe6cc');
-  if (type === 'sq') return P(rr(-e, -4, w, t + 2, 7), G(0, t, '#fff', '#fff', '#ece8dc'), 6);
-  if (type === 'mo') return P(`M${-e} -4L${-e - 1} ${t * .6}Q${-e + 2} ${t} ${-e * .3} ${t * .92}Q0 ${t * .84} ${e * .3} ${t * .95}Q${e} ${t} ${e} ${t * .55}L${e} -4Z`, g, 6);
-  if (type === 'ser') { let d = `M${-e} -4`; for (let k = 1; k < 7; k++) d += `L${-e + e * k / 6.5 - (k % 2 ? 3.5 : 0)} ${t * k / 7}`; d += `L0 ${t}`; for (let k = 6; k > 0; k--) d += `L${e - e * k / 6.5 + (k % 2 ? 3.5 : 0)} ${t * k / 7}`; return P(d + `L${e} -4Z`, g, 5.5); }
-  if (type === 'stub') return P(`M${-e} -4L${-e} ${t * .38}L${-e * .5} ${t * .2}L${-e * .1} ${t * .5}L${e * .3} ${t * .22}L${e * .6} ${t * .42}L${e} ${t * .18}L${e} -4Z`, '#c9b98a', 5);
-  P(`M${-e} -4C${-e} ${t * .45} ${-e * .5} ${t * .8} ${-e * .1} ${t}C${e * .5} ${t * .75} ${e} ${t * .4} ${e} -4Z`, g, 5.5); L(`M${-e * .4} ${t * .12}Q${-e * .4} ${t * .4} ${-e * .1} ${t * .62}`, 3, '#d9cda6', .7);
-}
-function row(H, up, o) {
-  const [[x0, y0], [x1, y1]] = up ? H.u : H.l, a = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0), list = up ? H.tu : H.tl, d = up ? 1 : -1;
-  at(x0, y0, () => {
-    const lost = o.lost ? (up ? 3 : 2) : 0;
-    c.fillStyle = '#e9707e'; c.beginPath(); c.moveTo(6, 0); list.forEach(([u, w]) => { c.lineTo(u * len - w / 2, d * 5); c.lineTo(u * len, d * 4); c.lineTo(u * len + w / 2, d * 15); }); c.lineTo(len, 0); c.fill();
-    list.forEach(([u, w, h, ty], i) => { if (o.drop && up && i === 2) return; const st = i < lost; at(u * len, d * 2, () => { up || c.scale(1, -1); if (st && (h > 70 || i !== 1)) tooth(w * .9, Math.min(h, 60), 'stub', i); else if (!st) { tooth(w, h, ty, i); if (o.crack > .55 && i < 4) L(`M${-w * .1} 2l${w * .2} ${h * .2}l${-w * .25} ${h * .15}l${w * .2} ${h * .2}`, 3, '#2a0f12', ramp(o.crack, .55, .8)); } }); if (st) L(`M${u * len - w * .3} 0v${d * (10 + 16 * rnd(i, 3))}M${u * len + w * .2} 0v${d * (8 + 20 * rnd(i, 4))}`, 7, BLOOD); });
-    if (o.drop && up) { const [u, w] = list[2]; L(`M${u * len - 8} 2v16M${u * len + 7} 2v24`, 7, BLOOD); }
-    L(`M-2 ${-d * 3}L${len + 4} ${-d * 3}`, 11, H.lip);
-  }, a);
-}
-
-/* ---------- particules ---------- */
-const fly = (vx, vy, t, g = 520) => [vx * (1 - Math.exp(-3.2 * t)) / 3.2, vy * (1 - Math.exp(-3.2 * t)) / 3.2 + g * t * t / 2];
-const drop = (x, y, s, r, col = BLOOD) => at(x, y, () => P('M0 -13C4 -5 7 0 7 5C7 11 3 13 0 13C-3 13 -7 11 -7 5C-7 0 -4 -5 0 -13Z', col, 3), r, s);
-const chip = (x, y, s, r, col) => at(x, y, () => P(new Path2D(`M${-s} ${-s * .8}L${s * .9} ${-s}L${s} ${s * .7}L${-s * .7} ${s}Z`), col, 2.6), r);
-const miniTooth = (x, y, s, r, i) => at(x, y, () => { P(i % 3 ? 'M-6 -8H6V8H-6Z' : 'M-6 -7H6L1 12Z', '#fff', 3); P(i % 3 ? 'M-6 -8H6V-3L2 -5L-2 -2L-6 -4Z' : 'M-6 -7H6L5 -2L1 -4L-4 -1Z', BLOOD, 0); P(i % 3 ? 'M-6 -8H6V8H-6Z' : 'M-6 -7H6L1 12Z', null, 3); }, r, s);
-function burst(f, t0, x, y, n, o) { const t = (f - t0) / FPS; if (t < 0 || t > 1.5) return; for (let i = 0; i < n; i++) { const a = rnd(i, t0) * 6.3, v = (o.v || 230) * (.25 + rnd(i, t0 + 1)), vx = Math.cos(a) * v * (o.sx || 1), vy = Math.sin(a) * v - (o.up || 60), [dx, dy] = fly(vx, vy, t), X = x + dx + (rnd(i, 9) - .5) * 40, Y = y + dy + (rnd(i, 10) - .5) * 30; if (Y > 820) continue; o.draw(X, Y, i, t, Math.atan2(vx, -(vy + 520 * t)) + Math.PI); } }
-
 /* ---------- décor et tableau de bord (fixes) ---------- */
 function backdrop(H, z) {
   c.fillStyle = RG(235, 470, 620, H.bg[0], H.bg[1], H.bg[2]); c.fillRect(0, 0, W, 770); const zz = 1 + (z - 1) * .3;
   c.save(); c.translate(240, 483); c.scale(zz, zz); c.translate(-240, -483); for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#ffffff0a' : '#0000100a'; c.fillRect(Math.floor(rnd(i, 1) * 10) * 64 - 1, Math.floor(rnd(i, 2) * 13) * 64 - 25, 64, 64); }
   for (let i = -1; i < 11; i++) L(`M${i * 64 - 1} -60V800`, 2, '#fff', .15); for (let i = -1; i < 14; i++) L(`M-60 ${i * 64 - 25}H640`, 2, '#fff', .15); c.restore();
-}
-function burstStar(f, F, x, y, win) {
-  const k = (f - F) / 6; if (k < 0 || k > 1) return; const pts = (R, r, n = 13) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + .15, q = i % 2 ? r : R * (.78 + .32 * rnd(i, 3)); d += (i ? 'L' : 'M') + Math.cos(a) * q + ' ' + Math.sin(a) * q; } return new Path2D(d + 'Z'); };
-  at(x, y, () => { c.globalAlpha = k < .2 ? 1 : .75 * (1 - k); P(pts(80 + 75 * k, 38 + 14 * k), k < .5 ? '#ffd52e' : '#b9b4c8', 6); if (k < .75) E(0, 0, 32 - 12 * k, 32 - 12 * k, '#fffdf0', 0); c.globalAlpha = 1; }, 0, 1);
 }
 function hud(R, f) {
   const H = HEADS[R.ch.id], n = f - R.s, failed = R.fail && f >= R.C, done = !R.fail && f >= R.C, pop = 1 + .16 * (1 - outk(ramp(n, 0, 5)));
