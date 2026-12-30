@@ -134,3 +134,11 @@ Second moteur, indépendant de la 3D : `director/doodle/` (canvas 2D, 1080×1920
 python3 director/doodle/captions.py whisper.json projects/<nom>/input/script.txt projects/<nom>/words.json
 director/doodle/make.sh projects/<nom>      # → output/<nom>/final_tiktok_video.mp4
 ```
+
+## Format « Bite Test » (`director/bite/`)
+
+Épisodes sans voix off : des mâchoires mordent des objets de plus en plus durs. Tout est dessiné en code et les
+bruitages sont synthétisés. `heads.js` = personnages, `items.js` = objets, `engine.js` = gestes, dégâts et tableau de bord,
+`sfx.py` = son (numpy + scipy). Un épisode est un simple `projects/<nom>/episode.js` (liste des mâchoires, des objets et,
+pour chaque cran, l'image de début et celle de la morsure). Rendu : `director/bite/make.sh projects/morsure en` (ou `fr`) ;
+images de contrôle : `node director/bite/render.js projects/morsure <dossier> --stills 18,205,268`.
