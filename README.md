@@ -143,8 +143,8 @@ jaunes avec mots clés en pastille verte. Nino, Lila et Pixel y sont repris. Pas
 
 * `lib.js` : personnages (`who`, `walk`, poses `POSE`, expressions), accessoires, habillage (`tag`, `stamp`, `panel`, `bubble`)
 * `audio.py` : bruitages très bas sous la voix (environ 20 dB d'écart), jamais de musique
-* `decors.js` : 18 décors (`commissariat`, `route`, `palier`, `ecole`, `cour`, `mairie`, `enfant`, `riviera`, `magasin`, `nuit`, `chambre`, `bureau`, `cuisine`, `salon`, `rue`, `immeuble`, `guichet`, `laverie`)
-* `projects/<nom>/` : `scenes.js` (modèles : `adulte_facile`, `policier`), `words.json`, `input/script.txt`, `input/voiceover.mp3`
+* `decors.js` : 22 décors (`caserne`, `brasier`, `ecolesp`, `coursp`, `commissariat`, `route`, `palier`, `ecole`, `cour`, `mairie`, `enfant`, `riviera`, `magasin`, `nuit`, `chambre`, `bureau`, `cuisine`, `salon`, `rue`, `immeuble`, `guichet`, `laverie`)
+* `projects/<nom>/` : `scenes.js` (modèles : `adulte_facile`, `policier`, `pompier` ; `base.txt` : reprendre les scènes d'un projet avec une nouvelle voix), `words.json`, `input/script.txt`, `input/voiceover.mp3`
 
 ```
 director/facile/make.sh projects/<nom>          # images + son ; sans voix off : apercu_sans_voix.mp4

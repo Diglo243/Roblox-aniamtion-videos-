@@ -31,3 +31,5 @@ projects/policier/input/*.mp3
 output/policier/
 projects/policier_hugo/input/*.mp3
 output/policier_hugo/
+projects/pompier/input/*.mp3
+output/pompier/
