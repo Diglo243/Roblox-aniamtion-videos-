@@ -1,13 +1,15 @@
 /* Dents, éclats, étoile d'impact : communs aux formats « Bite » et « Claw ». */
 'use strict';
 const FPS = 30;
+let TOOTHFX = null; // (hauteur) => dégradé : dents spéciales (lave, pierre…), sans sang
+const TG = (t, ...cols) => TOOTHFX ? TOOTHFX(t) : G(0, t, ...cols);
 /* ---------- dents ---------- */
 function tooth(w, h, type, i) {
-  const t = h, e = w / 2, g = G(0, t, '#fff', '#fffdf4', '#efe6cc');
-  if (type === 'sq') return P(rr(-e, -4, w, t + 2, 7), G(0, t, '#fff', '#fff', '#ece8dc'), 6);
+  const t = h, e = w / 2, g = TG(t, '#fff', '#fffdf4', '#efe6cc');
+  if (type === 'sq') return P(rr(-e, -4, w, t + 2, 7), TG(t, '#fff', '#fff', '#ece8dc'), 6);
   if (type === 'mo') return P(`M${-e} -4L${-e - 1} ${t * .6}Q${-e + 2} ${t} ${-e * .3} ${t * .92}Q0 ${t * .84} ${e * .3} ${t * .95}Q${e} ${t} ${e} ${t * .55}L${e} -4Z`, g, 6);
   if (type === 'ser') { let d = `M${-e} -4`; for (let k = 1; k < 7; k++) d += `L${-e + e * k / 6.5 - (k % 2 ? 3.5 : 0)} ${t * k / 7}`; d += `L0 ${t}`; for (let k = 6; k > 0; k--) d += `L${e - e * k / 6.5 + (k % 2 ? 3.5 : 0)} ${t * k / 7}`; return P(d + `L${e} -4Z`, g, 5.5); }
-  if (type === 'stub') return P(`M${-e} -4L${-e} ${t * .38}L${-e * .5} ${t * .2}L${-e * .1} ${t * .5}L${e * .3} ${t * .22}L${e * .6} ${t * .42}L${e} ${t * .18}L${e} -4Z`, '#c9b98a', 5);
+  if (type === 'stub') return P(`M${-e} -4L${-e} ${t * .38}L${-e * .5} ${t * .2}L${-e * .1} ${t * .5}L${e * .3} ${t * .22}L${e * .6} ${t * .42}L${e} ${t * .18}L${e} -4Z`, TOOTHFX ? TOOTHFX(t) : '#c9b98a', 5);
   P(`M${-e} -4C${-e} ${t * .45} ${-e * .5} ${t * .8} ${-e * .1} ${t}C${e * .5} ${t * .75} ${e} ${t * .4} ${e} -4Z`, g, 5.5); L(`M${-e * .4} ${t * .12}Q${-e * .4} ${t * .4} ${-e * .1} ${t * .62}`, 3, '#d9cda6', .7);
 }
 function row(H, up, o) {
@@ -15,7 +17,7 @@ function row(H, up, o) {
   at(x0, y0, () => {
     const lost = o.lost ? (up ? 3 : 2) : 0;
     c.fillStyle = '#e9707e'; c.beginPath(); c.moveTo(6, 0); list.forEach(([u, w]) => { c.lineTo(u * len - w / 2, d * 5); c.lineTo(u * len, d * 4); c.lineTo(u * len + w / 2, d * 15); }); c.lineTo(len, 0); c.fill();
-    list.forEach(([u, w, h, ty], i) => { if (o.drop && up && i === 2) return; const st = i < lost; at(u * len, d * 2, () => { up || c.scale(1, -1); if (st && (h > 70 || i !== 1)) tooth(w * .9, Math.min(h, 60), 'stub', i); else if (!st) { tooth(w, h, ty, i); if (o.crack > .55 && i < 4) L(`M${-w * .1} 2l${w * .2} ${h * .2}l${-w * .25} ${h * .15}l${w * .2} ${h * .2}`, 3, '#2a0f12', ramp(o.crack, .55, .8)); } }); if (st) L(`M${u * len - w * .3} 0v${d * (10 + 16 * rnd(i, 3))}M${u * len + w * .2} 0v${d * (8 + 20 * rnd(i, 4))}`, 7, BLOOD); });
+    list.forEach(([u, w, h, ty], i) => { if (o.drop && up && i === 2) return; const st = i < lost; at(u * len, d * 2, () => { up || c.scale(1, -1); if (st && (h > 70 || i !== 1)) tooth(w * .9, Math.min(h, 60), 'stub', i); else if (!st) { tooth(w, h, ty, i); if (o.crack > .55 && i < 4) L(`M${-w * .1} 2l${w * .2} ${h * .2}l${-w * .25} ${h * .15}l${w * .2} ${h * .2}`, 3, '#2a0f12', ramp(o.crack, .55, .8)); } }); if (st && !TOOTHFX) L(`M${u * len - w * .3} 0v${d * (10 + 16 * rnd(i, 3))}M${u * len + w * .2} 0v${d * (8 + 20 * rnd(i, 4))}`, 7, BLOOD); });
     if (o.drop && up) { const [u, w] = list[2]; L(`M${u * len - 8} 2v16M${u * len + 7} 2v24`, 7, BLOOD); }
     L(`M-2 ${-d * 3}L${len + 4} ${-d * 3}`, 11, H.lip);
   }, a);

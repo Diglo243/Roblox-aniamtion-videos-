@@ -151,3 +151,7 @@ chronologie est calculée à partir de `stop`, l'objet qui casse les griffes de 
 ### Format « Headbutt Test » (`director/ram/`)
 Coups de tête : `beasts.js` (têtes, point d'impact `k`, angle de charge `r`), `items.js` (point d'impact `rx`/`iy`), `engine.js`
 (charges, fissures et morceaux partageant la même géométrie, finale du poussin). Rendu : `director/ram/make.sh projects/headbutt en`.
+
+### Format « Lava Teeth » (`director/lava/`)
+Dents de lave : l'objet fond (`melt`), les dents refroidissent (`heat`) puis s'effritent. `TOOTHFX` (dans `bite/parts.js`) change la
+matière des dents. Objets dans `items.js` (`drip` = couleur fondue). Rendu : `director/lava/make.sh projects/lava en`.
