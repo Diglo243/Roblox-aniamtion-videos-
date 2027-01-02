@@ -34,9 +34,7 @@ foulards rouge/bleu, têtes chauves : réservés aux anciens projets `adulte` et
 - Recette de titre : question simple + « Wait for … » (duel final) + un emoji.
 - Moteurs : `director/bite/` (mâchoires), `director/claw/` (griffes), `director/ram/` (coups de tête), `director/lava/` (dents de lave), `director/tail/` (coups de queue), `director/acid/` (estomacs), `director/tongue/` (langues) ; vérifier des images fixes puis `make.sh`. Chaque épisode se termine par une surprise (ex. : le petit chat caché dans le coffre).
 
-# Format prioritaire : vidéos muettes qui EXPLIQUENT (`director/explain/`)
-Demande du propriétaire : plus de duels « X VS objet » sans but ; chaque vidéo doit **expliquer une vraie chose sans parler**, comprise du premier coup d'œil.
-- Une question que tout le monde se pose → la cause, étape par étape (chaque image montre cause puis effet) → une solution utile → bilan en image (croix / coche).
-- Aucune voix, presque aucun texte (« ? », une durée au plus). Accroche visuelle dans les 2 premières secondes. 30 à 50 s. Faits vérifiés et exacts.
-- Un seul fil : même personnage, même couleur pour un même élément du début à la fin ; gros plans en loupe (`IRIS`) ; expressions simples sur les acteurs (gaz, organes…).
-- Modèle : `projects/onion/episode.js` ; rendu `director/explain/make.sh projects/onion`. Titres et légendes en anglais, blocs YouTube Shorts et TikTok prêts à copier.
+# Ce qui marche (à suivre pour les prochains sujets)
+- Vidéo la plus vue du compte : **les griffes** (24 K vues au 2 janv. 2027, contre 5 188 pour la suivante). Le propriétaire veut **plus de sujets comme celui-là, sans changer de style**.
+- Recette : animal mignon dès la première image, geste clair et satisfaisant (couper, trancher), objets connus de tous, difficulté qui monte, surprise finale.
+- Format « explain » (`director/explain/`, explications muettes) : essayé puis refusé ; seulement sur demande.

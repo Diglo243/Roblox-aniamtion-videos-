@@ -171,3 +171,7 @@ où le caméléon lèche l'écran et aspire la caméra (boucle). Rendu : `direct
 ### Format « Explain » (`director/explain/`)
 Explications sans paroles : `core.js` (scènes, caméra `cam`, passages en loupe `IRIS`, petits visages), un `episode.js` par sujet
 (`SCENES`, `IRIS`, `SND`, `END`), `sfx.py` (bibliothèque de bruitages par nom). Rendu : `director/explain/make.sh projects/onion`.
+
+### « Claw Test », épisode 2 (`director/claw2/`)
+Suite de la vidéo la plus vue : même moteur (`claw/engine.js`), nouvelles bêtes et nouveaux objets. Un épisode peut définir `FIN` (finale
+propre : durée, patte, titre, dessins). Rendu : `director/claw2/make.sh projects/claws2 en`.

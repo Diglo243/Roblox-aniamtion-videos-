@@ -2,6 +2,7 @@
    EP (episode.js) = { items:[…], champs:[{ id, stop }] } : stop = rang de l'objet qui casse les griffes (absent = gagne tout). La chronologie est calculée ici. */
 'use strict';
 let DUR, N, LOOP, FLAT = [], WAVE = [];
+const FI = typeof FIN === 'undefined' ? {} : FIN; // finale propre à l'épisode : { len, hand(g, f), draw(f, g), over(f, g), title(g), head(g), mouth(g) }
 const OX = 188, OY = 737, ANG = 17 * D2R, M = [Math.cos(ANG), Math.sin(ANG)], NV = [-M[1], M[0]], A0 = [44, 566], RUN = 300;
 const SH = [566, 612], HEADAT = [462, 428];
 function build() {
@@ -10,7 +11,7 @@ function build() {
     const last = ch.stop ?? EP.items.length - 1;
     for (let i = 0; i <= last; i++) {
       const fail = ch.stop === i, near = last - i, final = i === last && !fail, first = i === 0;
-      const lag = first ? (ci ? 20 : 0) : 0, H = f + lag + (ci === 0 ? 15 : Math.max(11, 14 - ci)), D = fail ? 66 : final ? 84 : near === 1 ? 26 : near === 2 ? 15 : near === 3 ? 9 : 4, C = H + D, E = C + (fail ? 46 : final ? 78 : ci === 0 ? 17 : 15);
+      const lag = first ? (ci ? 20 : 0) : 0, H = f + lag + (ci === 0 ? 15 : Math.max(11, 14 - ci)), D = fail ? 66 : final ? 84 : near === 1 ? 26 : near === 2 ? 15 : near === 3 ? 9 : 4, C = H + D, E = C + (fail ? 46 : final ? FI.len || 78 : ci === 0 ? 17 : 15);
       FLAT.push({ ci, ch, B: BEASTS[ch.id], i, s: f, n0: lag, H, C, E, D, fail, final, last: i === last, it: ITEMS[EP.items[i]], jar }); f = E;
     }
     if (ch.stop !== undefined) jar += 3;
@@ -34,7 +35,7 @@ function hand(R, f) {
   const big = p.s > .9 ? 1 : 0, rest = { x: 372 + 8 * big, y: 560 + 42 * big + sw * 1.4, r: .5 }, mixp = (a, b, k) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), r: lerp(a.r, b.r, k) }); let P0;
   if (f < R.H) { const a = R.H - 11, b = R.H - 4; if (f < b) { P0 = mixp(rest, up, smooth(ramp(f, a, b - 1))); P0.y -= 14 * ramp(f, b - 3, b); P0.r += .22 * ramp(f, b - 3, b); } else { const k = ramp(f, b, R.H) ** 1.5; P0 = mixp(up, on(0), k); P0.x -= 34 * Math.sin(Math.PI * k); } }
   else if (f < R.C) { P0 = on(c0); const e = effort(R, f); P0.x += (rnd(f, 1) - .5) * 9 * e; P0.y += (rnd(f, 2) - .5) * 7 * e; P0.r += (rnd(f, 3) - .5) * .05 * e; }
-  else { const g = f - R.C; if (R.fail) { P0 = mixp(on(.4), { x: 318 - 52 * big, y: 418 + 34 * big, r: .75 }, outk(ramp(g, 0, 6))); P0.x += Math.sin(g * 1.7) * 9 * Math.exp(-g / 13); P0.y += Math.sin(g * .3) * 3; } else P0 = mixp(on(1.08), R.final ? { x: 500, y: 640, r: .75 } : rest, smooth(ramp(g, 3, 9))); }
+  else { const g = f - R.C; if (R.fail) { P0 = mixp(on(.4), { x: 318 - 52 * big, y: 418 + 34 * big, r: .75 }, outk(ramp(g, 0, 6))); P0.x += Math.sin(g * 1.7) * 9 * Math.exp(-g / 13); P0.y += Math.sin(g * .3) * 3; } else if (R.final && FI.hand && g > 9) P0 = FI.hand(g, f); else P0 = mixp(on(1.08), R.final ? { x: 500, y: 640, r: .75 } : rest, smooth(ramp(g, 3, 9))); }
   return P0;
 }
 /* ---------- patte et bras ---------- */
@@ -96,7 +97,7 @@ const CLAWI = 'M-7 -15C3 -17 10 -8 9 2C8 10 2 16 -7 17C-2 10 -1 4 -4 -2C-7 -7 -1
 const shard = (x, y, s, r, col) => at(x, y, () => { P('M-6 -9L-1 -5L3 -10L7 -6C8 2 4 10 -4 14C-1 6 -3 0 -6 -9Z', col, 3 / s); L('M-5 -8L0 -5L3 -9', 4 / s, BLOOD); }, r, s);
 function hud(R, f) {
   const B = R.B, failed = R.fail && f >= R.C, done = !R.fail && f >= R.C, pop = 1 + .16 * (1 - outk(ramp(f - R.s, 0, 5)));
-  T((B.name + ' VS').toUpperCase(), 288, 111, 27, '#ffe23d', { w: 9, max: 420 }); T(R.it.en, 288, 158, 64, failed ? '#ff4b5e' : '#fff', { s: pop * (failed ? 1 + .12 * (1 - ramp(f, R.C, R.C + 6)) : 1), r: -.02, max: 484, w: 18, shadow: 4 });
+  T((B.name + ' VS').toUpperCase(), 288, 111, 27, '#ffe23d', { w: 9, max: 420 }); const ft = R.final && done && FI.title ? FI.title(f - R.C) : null; T(ft || R.it.en, 288, 158, 64, failed || ft ? '#ff4b5e' : '#fff', { s: pop * (failed ? 1 + .12 * (1 - ramp(f, R.C, R.C + 6)) : 1), r: -.02, max: 484, w: 18, shadow: 4 });
   for (let i = 0; i < 10; i++) { const cur = i === R.i, ok = i < R.i || cur && done; let s = 1; if (cur && !done) s = 1.25; if (cur && done) s = 1 + .85 * (1 - ramp(f, R.C, R.C + 8)); at(139 + i * 33.1, 218, () => { P(CLAWI, ok ? '#fff' : cur ? failed ? '#f0344b' : '#ffe13a' : '#14143a99', 3.6); if (cur && failed) L('M-6 -4L2 0L-1 5L7 8', 3); }, 0, s); }
   // table + bandes de chantier + écran de profondeur
   c.fillStyle = G(735, 1024, '#4a4f86', '#2b2d5c', '#1a1a3c'); c.fillRect(0, 737, W, 290); c.save(); c.beginPath(); c.rect(0, 739, W, 20); c.clip(); c.fillStyle = '#ffd23f'; c.fillRect(0, 737, W, 24); for (let i = -1; i < 16; i++) P(`M${i * 42} 762L${i * 42 + 22} 736H${i * 42 + 43}L${i * 42 + 21} 762Z`, NAVY, 0); c.restore(); L('M-5 737H600M-5 760H600', 4);
@@ -127,12 +128,12 @@ function frame(f) {
   const w = { x: Math.sin(f * .07) * 2, y: Math.sin(f * .105) * 2.2 }; let hx = w.x, hy = w.y; if (hit > -4 && hit < 8) hx -= 12 * Math.sin(Math.PI * ramp(hit, -4, 8)); if (e > .2 && f < R.C) { hx += (rnd(f, 5) - .5) * 6 * e; hy += (rnd(f, 6) - .5) * 5 * e; } if (failed) hx += 16 * outk(ramp(g, 0, 4));
   const [t1, t2, belly] = B.torso; c.save(); c.translate(hx * .5, hy * .4); P('M470 430C420 500 396 600 392 800H680V360L560 380Z', GX(400, 480, 640, 760, t1, t2), 5); if (belly) { P('M452 520C420 590 408 680 408 800H470C480 690 484 590 484 520Z', belly, 0); L('M470 430C420 500 396 600 392 800', 5); } if (B.collar) L('M440 482Q500 530 600 500', 17, B.collar); c.restore();
   let a; if (failed) a = lerp(5, 17, outk(ramp(g, 0, 4))) + Math.sin(g * .9) * 2 * Math.exp(-g / 14); else if (R.final && done) a = lerp(1, 15, smooth(ramp(g, 22, 27))) * (1 - .7 * smooth(ramp(g, 58, 66))); else if (hit > -6 && f < R.C + 5) a = R.D < 12 ? 13 * Math.sin(Math.PI * clamp((hit + 6) / (R.D + 11))) : hit < 6 ? 13 * ramp(hit, -6, 0) * (1 - .8 * ramp(hit, 0, 6)) : 2.6 + (rnd(f, 9) - .5) * 1.5 * e; else a = 2 + 1.6 * Math.sin(f * .12); if (!R.i && f < R.s + R.n0 && R.ci) a = 16 * Math.sin(Math.PI * ramp(f, R.s + 2, R.s + R.n0)) + 1;
-  const k = B.z, po = { a }, S = { mode: failed ? 'pain' : done && g > 6 && g < 10 && R.i % 3 === 1 ? 'blink' : 'open', strain: failed ? .3 : R.final && done && g > 20 ? .33 : e }, hs = (rot, fn) => { c.save(); c.translate(HEADAT[0] + (B.hx || 0) + hx - B.h[0] * k, HEADAT[1] + hy - B.h[1] * k); c.scale(k, k); c.translate(...B.h); c.rotate(rot * D2R); c.translate(-B.h[0], -B.h[1]); fn(); c.restore(); };
+  if (R.final && done && FI.mouth && g > 30) a = FI.mouth(g); const k = B.z, po = { a }, S = { mode: failed ? 'pain' : done && g > 6 && g < 10 && R.i % 3 === 1 ? 'blink' : 'open', strain: failed ? .3 : R.final && done && g > 20 ? .33 : e }, hs = (rot, fn) => { c.save(); c.translate(HEADAT[0] + (B.hx || 0) + hx - B.h[0] * k, HEADAT[1] + hy - B.h[1] * k); c.scale(k, k); c.translate(...B.h); c.rotate(rot * D2R); c.translate(-B.h[0], -B.h[1]); fn(); c.restore(); };
   hs(0, () => headRig(B, a, S, () => { const sw = sweatDrop(B, f); if (failed) sw(-70, 66, 1); else if (R.final && done && g > 24) sw(0, 0, 1); else { sw(0, 0, ramp(e, .3, .38)); sw(24, 52, ramp(e, .6, .68), .9); sw(52, 4, ramp(e, .85, .92), .85); } const vs = failed ? .8 : ramp(e, .6, .75); if (vs > 0) L(`M${B.vein[0] - 26} ${B.vein[1] - 10}l22 8l14 -26M${B.vein[0] - 4} ${B.vein[1] - 2}l8 30M${B.vein[0] + 4} ${B.vein[1] - 12}l26 -4`, 7, '#d8334c', vs); }));
   // objet
   const ent = f - R.s - R.n0, slide = ent < 0 ? -420 : -340 * .6 ** ent, behind = f < R.H - 5 || g > (R.fail ? 999 : 999); p0off = 0;
   if (behind) arm(B, h, hx * .5);
-  if (R.final && g >= 0) surprise(f, g);
+  if (R.final && g >= 0) (FI.draw || surprise)(f, g);
   if (done) { if (it.stand) stand(); if (g < 40 || R.final) sliced(R, g); }
   else if (ent > -1) { const jx = f >= R.H && !failed ? (rnd(f, 8) - .5) * 5 * e : failed ? Math.sin(g * 2) * 7 * Math.exp(-g / 6) : 0; c.save(); c.translate(slide, 0); if (it.stand) stand(); c.translate(OX + jx, OY); const sq = ent < 9 ? 1 + .05 * Math.sin(ent * 1.1) * (1 - ent / 9) : 1; c.scale(1 / sq, sq); it.draw(it.sil); if (pr > 0) gouge(it, it.sil, B, pr, 7); P(it.sil, null, 6); c.restore(); }
   if (!behind) arm(B, h, hx * .5); pawDraw(B, h, { snap: failed, crack: R.fail && f < R.C ? e : 0 });
@@ -142,8 +143,8 @@ function frame(f) {
   if (f >= R.H && f < R.C && R.D > 8) lines(B).forEach((o, i) => { const metal = it.snd === 'metal' || it.snd === 'stone'; for (let q = 0; q < 5; q++) { const t0 = f - q, k0 = cut(R, t0); if (t0 < R.H) continue; const p1 = onLine(o, RUN * k0), t = q / FPS, vx = -120 - 260 * rnd(t0, i), vy = -220 * rnd(t0, i + 7); if (rnd(t0, i + 20) > .3 + .5 * e) continue; const X = p1[0] + vx * t, Y = p1[1] + vy * t + 700 * t * t; metal ? L(`M${X} ${Y}l${vx * .04} ${vy * .04 + 4}`, 4, q % 2 ? '#fff6b0' : '#ffb52e') : chip(X, Y, 3 + 4 * rnd(t0, i + 3), f + i, it.chip[(t0 + i) % 3]); } });
   if (done) { [110, 190, 270].forEach((bx, q) => burst(f, R.C - q / 1e3, bx, 572 + q * 26, it.feather ? 10 : 8, { v: 420, up: 110, draw: (x, y, i, t, r) => it.feather ? at(x, y - 120 * t * t, () => P('M0 -13C8 -8 8 6 0 14C-8 6 -8 -8 0 -13Z', '#fff', 2.6), i + t * 4) : it.juice && i % 2 ? drop(x, y, .6 + rnd(i, 5) * .7, r, it.juice) : chip(x, y, 4 + rnd(i, 5) * 6, i + t * 6, it.chip[i % 3]) })); if (hard(R) > .3) burstStar(f, R.C, 250, 610); }
   if (failed) { const [bx, by] = onLine(0, RUN * .4); burst(f, R.C, bx, by, 12, { v: 420, up: 120, draw: (x, y, i, t) => shard(x, y, 1.1 + rnd(i, 4) * .5, i + t * 9, B.paw.claw[0]) }); burst(f, R.C, bx, by, 9, { v: 380, up: 90, draw: (x, y, i, t, r) => drop(x, y, .6 + rnd(i, 5) * .5, r) }); burstStar(f, R.C, bx, by); lines(B).slice(0, 3).forEach((o, i) => { const p1 = onLine(o, RUN * .4); shard(p1[0], p1[1], 1.25, .9 + i * .3, B.paw.claw[0]); }); }
-  c.restore(); hud(R, f); wipe(f);
+  if (R.final && done && FI.over) FI.over(f, g); c.restore(); hud(R, f); wipe(f);
 }
 async function init(ov) { Object.assign(EP, ov || {}); const cv = document.getElementById('c'); cv.width = 1080; cv.height = 1920; c = cv.getContext('2d'); await document.fonts.load('900 semi-expanded 40px Archivo', 'AÉ'); build(); return N; }
 const grab = (f, q = .93) => { frame(f); return document.getElementById('c').toDataURL('image/jpeg', q).split(',')[1]; };
-const events = () => ({ dur: DUR, rungs: FLAT.map(R => ({ s: R.s / FPS, n0: R.n0 / FPS, H: R.H / FPS, C: R.C / FPS, i: R.i, ci: R.ci, first: !R.i, fail: R.fail, final: R.final, snd: R.it.snd, juice: !!R.it.juice, hard: hard(R), voice: R.B.voice })), wipes: [...FLAT.filter(r => !r.i && r.ci).map(r => r.s), LOOP].map(x => x / FPS) });
+const events = () => ({ dur: DUR, rungs: FLAT.map(R => ({ s: R.s / FPS, n0: R.n0 / FPS, H: R.H / FPS, C: R.C / FPS, i: R.i, ci: R.ci, first: !R.i, fail: R.fail, final: R.final, snd: R.it.snd, juice: !!R.it.juice, hard: hard(R), voice: R.B.voice })), laser: !!FI.laser, hits: FI.hits || [], wipes: [...FLAT.filter(r => !r.i && r.ci).map(r => r.s), LOOP].map(x => x / FPS) });

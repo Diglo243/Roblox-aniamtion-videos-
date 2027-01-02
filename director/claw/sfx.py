@@ -34,8 +34,13 @@ for r in ev['rungs']:
     if r['final']:
         add(C, noise(.4) * np.exp(-t_(.4) * 10), .25)
         for i, f in enumerate((523, 659, 784, 1047)): add(C + .12 + i * .09, tone(f, .6, 6, (1, .4, .2)), .12)
-        for i in range(9): add(C + .55 + i * .05 + .03 * rng.random(), mix(tone(3300 + 1500 * rng.random(), .2, 22), .5 * tone(6100, .1, 40)), .1)
-        d = .62; t = t_(d); f = curve(d, (0, 620), (.35, 980), (1, 560)); add(C + 34 / 30, voice(f, d, np.minimum(1, t / .06) * np.clip((d - t) / .25, 0, 1), .04, ((1000, 350), (2100, 450), (3500, 500))), .5)  # miaou
+        if ev.get('laser'):  # finale du point laser : bips, coups de patte dans le vide
+            for q in range(5): add(C + 1.2 + q * .11, tone(1900 + 260 * (q % 2), .07, 40), .14)
+            for h in ev['hits']: add(C + h / 30 - .1, whoosh(.14), .5); add(C + h / 30, thump(190, 50, .16, 20), .7); add(C + h / 30 + .06, tone(2300, .09, 34), .14)
+            add(C + ev['hits'][-1] / 30 + .35, growl(r['voice'], .7), .4)
+        else:
+            for i in range(9): add(C + .55 + i * .05 + .03 * rng.random(), mix(tone(3300 + 1500 * rng.random(), .2, 22), .5 * tone(6100, .1, 40)), .1)
+            d = .62; t = t_(d); f = curve(d, (0, 620), (.35, 980), (1, 560)); add(C + 34 / 30, voice(f, d, np.minimum(1, t / .06) * np.clip((d - t) / .25, 0, 1), .04, ((1000, 350), (2100, 450), (3500, 500))), .5)  # miaou
 for w in ev['wipes']:
     for i in range(4): add(w - .3 + i * .045, rip(.16, 1200, 10000), .4); add(w - .3 + i * .045, shing(.2, 2500 + 350 * i), .13)
     add(w - .05, thump(150, 40, .2, 14), .5)
