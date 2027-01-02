@@ -167,3 +167,7 @@ d'or. Objets : `c0` (centre), `size`, `goo`. Rendu : `director/acid/make.sh proj
 ### Format « Tongue Test » (`director/tongue/`)
 Langues-élastiques (`drawTongue`, tension), objets avalés (`rx`/`iy` = point de collage), claque en retour si c'est trop lourd, finale
 où le caméléon lèche l'écran et aspire la caméra (boucle). Rendu : `director/tongue/make.sh projects/tongues en`.
+
+### Format « Explain » (`director/explain/`)
+Explications sans paroles : `core.js` (scènes, caméra `cam`, passages en loupe `IRIS`, petits visages), un `episode.js` par sujet
+(`SCENES`, `IRIS`, `SND`, `END`), `sfx.py` (bibliothèque de bruitages par nom). Rendu : `director/explain/make.sh projects/onion`.

@@ -1,0 +1,116 @@
+/* Pourquoi l'oignon fait pleurer (et comment l'éviter), sans un mot. Chaîne : couteau → cellules cassées → 2 liquides se mélangent → gaz → œil → alerte au cerveau → larmes → solution : le froid. */
+'use strict';
+const END = 1310;
+const CHOPS = [18, 30, 42, 54, 66], CUT = [38, 118, 138];            // coups de couteau : cuisine, puis dans les cellules
+/* ---------- décor et personnage ---------- */
+function kitchen() {
+  c.fillStyle = G(0, 760, '#ffe9c4', '#ffcf94'); c.fillRect(-400, -400, 1400, 1700); for (let y = 0; y < 7; y++) for (let x = -3; x < 9; x++) P(rr(x * 84 + (y % 2 ? 42 : 0), 250 + y * 62, 78, 56, 7), (x * 3 + y) % 7 === 0 ? '#ffc27a' : '#ffdcae', 0);
+  P(rr(44, 90, 150, 170, 12), '#bfeaff', 7); E(146, 138, 24, 24, '#ffe13a', 0); L('M119 90V260M44 176H194', 6); L('M330 120H540', 12, '#b5763c'); L('M330 120H540', 4); [[360, '#f0344b', 34], [416, '#3a9be0', 46], [470, '#2fbf71', 38], [516, '#ffb52e', 30]].forEach(([x, k, h]) => P(rr(x - 18, 114 - h, 36, h, 6), k, 5));
+}
+const counter = () => { P('M-400 742H1000V1500H-400Z', G(742, 1024, '#c98a4a', '#9a5f2c'), 7); L('M-400 764H1000', 6, '#e8b078'); P('M70 778L40 850H536L506 778Z', '#f3d9a8', 7); P('M40 850H536V872H40Z', '#d9b377', 7); L('M110 800H300M330 822H470M90 832H210', 4, '#d9b377'); };
+/* o : eyes (0 fermé…1), red (0..1), tears (0..1), mouth, look [x,y], brow, hop */
+function person(o = {}) {
+  const r = o.red || 0, look = o.look || [0, .7]; at(288, 0 + (o.y || 0), () => {
+    P('M-190 760C-190 600 -130 540 -60 524H60C130 540 190 600 190 760Z', '#3a9be0', 7); P('M-86 760C-92 640 -74 590 -60 540L-40 530C-30 580 30 580 40 530L60 540C74 590 92 640 86 760Z', '#fff', 7); P('M-36 440H36V540Q0 572 -36 540Z', '#d98f63', 7);
+    E(-122, 352, 24, 32, '#e8a678', 7); E(122, 352, 24, 32, '#e8a678', 7); P('M-120 330C-126 200 -70 176 0 176C70 176 126 200 120 330C118 430 62 486 0 486C-62 486 -118 430 -120 330Z', G(180, 480, '#f6bd92', '#e8a06c'), 7);
+    for (const q of [-1, 1]) { c.globalAlpha = .35 + .5 * r; E(q * 76, 392, 27, 17, '#ff6f61', 0); c.globalAlpha = 1; }
+    P('M-132 318C-164 214 -110 128 0 122C110 128 164 214 132 318C124 282 106 262 92 246C50 262 -40 256 -74 226C-88 254 -122 274 -132 318Z', '#4a2a1c', 7); P('M-40 128C-50 70 50 70 40 128C20 140 -20 140 -40 128Z', '#4a2a1c', 7); L('M-20 88Q0 80 20 92M-86 196Q-40 158 20 160', 5, '#7a4a34');
+    const op = o.eyes ?? 1; for (const q of [-1, 1]) at(q * 50, 336, () => { if (op < .18) { L(`M-25 ${q * 0}Q0 13 25 0`, 8); } else { const e = new Path2D(); e.ellipse(0, 0, 31, 35 * op, 0, 0, 7); P(e, mixRed(r), 6); inside(e, () => { if (r > .2) for (let i = 0; i < 7; i++) { const a = i * .9; L(`M${Math.cos(a) * 31} ${Math.sin(a) * 34}L${Math.cos(a + .2) * 18} ${Math.sin(a + .2) * 20}`, 3, '#f0344b', r); } E(look[0] * 11, look[1] * 12, 16, 17, '#5a3416', 0); E(look[0] * 12, look[1] * 13, 8.5, 9, NAVY, 0); E(look[0] * 11 + 6, look[1] * 12 - 6, 4.5, 4.5, '#fff', 0); if (o.tears) { c.fillStyle = '#8fd8ffbb'; c.fillRect(-40, 35 - 30 * o.tears, 80, 60); } }); P(e, null, 6); } L(`M-28 ${-56 + (o.brow || 0) * q * 0}Q0 ${-70} 28 ${-56}`, 9, '#4a2a1c'); });
+    if (o.brow) { for (const q of [-1, 1]) { P(rr(q * 50 - 40, 262, 80, 30, 2), '#f2b486', 0); L(`M${q * 50 - q * 30} ${268 - 8}L${q * 50 + q * 26} ${288}`, 9, '#4a2a1c'); } }
+    L('M-8 366Q0 394 15 380', 6, '#b5683c'); const m = o.mouth || 'smile'; if (m === 'smile') L('M-34 420Q0 448 34 420', 8); if (m === 'big') { P('M-44 412Q0 424 44 412Q38 462 0 462Q-38 462 -44 412Z', '#5c0a20', 7); P('M-34 417Q0 426 34 417L32 428Q0 436 -32 428Z', '#fff', 0); } if (m === 'sad') { P('M-38 446Q0 404 38 446Q0 436 -38 446Z', '#5c0a20', 7); } if (m === 'flat') L('M-22 428Q-8 420 4 428T26 426', 7); if (m === 'o') E(0, 432, 13, 17, '#5c0a20', 6);
+  });
+}
+const mixRed = r => `rgb(255,${Math.round(255 - 95 * r)},${Math.round(255 - 90 * r)})`;
+/* larmes qui jaillissent du visage */
+function tears(f, n, k = 1) { for (const q of [-1, 1]) { L(`M${288 + q * 50} 372V${372 + 96 * k}`, 15 * k, '#6fcaf7', .9); L(`M${288 + q * 46} 376V${372 + 84 * k}`, 4, '#fff', .8 * k); for (let i = 0; i < n; i++) { const t = ((f * 1.3 + i * 11 + (q > 0 ? 5 : 0)) % 30) / 30; drop(288 + q * (56 + 92 * t), 352 - 62 * Math.sin(Math.PI * t) + 170 * t * t, 1.5 * k, q * -1.1 * (1 - t), '#6fcaf7'); } } }
+const COLD = ['#dff3ff', '#a5d4f5', '#5b9bd8'], WARM = ['#ffd9f0', '#c95fa8', '#8a2f78'];
+/* oignon posé : cut = nombre de tranches (0..1) */
+function onion(x, y, s, cut = 0, cold = 0) {
+  const C1 = cold ? COLD : WARM; at(x, y, () => { const body = 'M0 -74C-20 -62 -84 -56 -88 4C-88 52 -40 66 0 66C40 66 88 52 88 4C84 -56 20 -62 0 -74Z', w = 176 * (1 - cut * .8); c.save(); const p = new Path2D(); p.rect(-96, -130, 8 + w, 220); c.clip(p); L('M-4 -66Q-16 -92 -8 -112M2 -66Q8 -90 20 -104', 9); L('M-4 -66Q-16 -92 -8 -112M2 -66Q8 -90 20 -104', 4, '#c9a25c'); P(body, GX(-88, 0, 88, 0, C1[0], C1[1], C1[2]), 7); inside(body, () => L('M-6 -74C-60 -40 -66 40 -20 66M4 -74C50 -40 60 40 22 66M0 -74V66', 5, C1[2], .7)); L('M-62 -22Q-58 -38 -42 -44', 8, '#fff', .8); c.restore();
+    if (cut > 0) { const ex = -88 + w; const q = new Path2D(); const h = 62 * Math.sqrt(Math.max(.1, 1 - ((ex) / 92) ** 2)); q.ellipse(ex, 0, 15, h, 0, 0, 7); P(q, '#fff6fb', 6); for (const k of [.72, .46, .2]) { const z = new Path2D(); z.ellipse(ex, 0, 15 * k, h * k, 0, 0, 7); P(z, null, 4, C1[1]); } const n = Math.floor(cut * 5 + .01); for (let i = 0; i < n; i++) at(ex + 44 + i * 27, 44 - (i % 2) * 5, () => { E(0, 0, 32, 20, '#fff6fb', 5.5); E(0, 0, 21, 12, null, 3.6, 0, C1[1]); E(0, 0, 9, 5, null, 3.6, 0, C1[1]); }, -.1 + .08 * i); }
+    if (cold) { for (const [a, b] of [[-54, 8], [-20, -36], [-34, 40]]) flake(a, b, .32); }
+  }, 0, s);
+}
+const flake = (x, y, s, r = 0, col = '#fff') => at(x, y, () => { for (let i = 0; i < 3; i++) at(0, 0, () => L('M-34 0H34M-24 -10L-34 0L-24 10M24 -10L34 0L24 10', 8, col), i * 1.047); }, r, s);
+const knife = (x, y, r = 0, s = 1) => at(x, y, () => { P('M-170 0L60 -4V-50H-120Q-166 -36 -170 0Z', G(-50, 0, '#ffffff', '#b9c6da'), 7); L('M-150 -8L50 -11', 4, '#fff'); P(rr(56, -54, 128, 42, 14), '#3a2f5c', 7); E(88, -33, 5, 5, '#c9d3e2', 0); E(150, -33, 5, 5, '#c9d3e2', 0); }, r, s);
+const hand = (x, y, r = 0) => at(x, y, () => { P('M-30 -26C-44 -10 -44 22 -24 34C4 44 40 34 44 6C46 -18 30 -34 8 -34Z', '#f2b486', 7); L('M-26 -10Q-12 -4 -4 -12M-34 8Q-18 14 -8 6M-26 24Q-12 28 -4 20', 5); }, r);
+/* table de cuisine complète : f = image locale, chops = coups, face = options du personnage */
+function cooking(f, chops, faceOpt, o = {}) {
+  kitchen(); person(faceOpt); if (o.tears) tears(f, 5, o.tears); counter(); const n = chops.filter(q => f >= q).length, cut = Math.min(.96, n / 5), last = chops.reduce((m, q) => Math.max(m, pulse(f, q - 6, 12)), 0), ex = 250 - 88 * 1.1 + 176 * 1.1 * (1 - cut * .8);
+  onion(250, 776, 1.1, cut, o.cold); const nx = chops.find(q => q > f - 3), up = nx === undefined ? 1 : 1 - Math.sin(Math.PI * clamp((f - nx + 9) / 12)); limbArm([470, 690], [ex + 196, 812 - 74 * up]); knife(ex + 20, 846 - 78 * up, .03 + .2 * up); hand(ex + 150, 812 - 76 * up); limbArm([106, 690], [150, 760]); hand(168, 752, .5);
+}
+const limbArm = (a, b) => { limb(a, b, 36, 28, '#3a9be0'); };
+/* ---------- le gaz ---------- */
+const gas = (x, y, s, m = 'evil', r = 0, cold = 0) => at(x, y, () => { const d = 'M-44 20C-70 16 -68 -20 -42 -22C-42 -54 -2 -60 10 -38C34 -52 62 -30 50 -6C70 6 58 34 34 30C20 46 -18 46 -44 20Z'; P(d, cold ? '#bfe3f5' : '#c6ec3a', 6.5); inside(d, () => { c.fillStyle = '#ffffff55'; c.beginPath(); c.arc(-16, -24, 24, 0, 7); c.fill(); }); face(0, 2, 1.05, m, -.4); }, r, s);
+/* ---------- cellules ---------- */
+const blobA = (x, y, s, m) => at(x, y, () => { E(0, 0, 33, 33, '#ffc93a', 6); E(-11, -14, 8, 6, '#fff', 0); face(0, 4, .82, m); }, 0, s), blobB = (x, y, s, m) => at(x, y, () => { E(0, 0, 33, 33, '#4fb4ff', 6); E(-11, -14, 8, 6, '#fff', 0); face(0, 4, .82, m); }, 0, s);
+function cells(f, cold) {
+  c.fillStyle = cold ? G(0, 1024, '#bfe0f7', '#7fb2e0') : G(0, 1024, '#f7c9ea', '#c97fc0'); c.fillRect(0, 0, W, H);
+  const CW = 268, CH = 236; for (let r = 0; r < 5; r++) for (let q = -1; q < 3; q++) {
+    const x = q * CW + (r % 2 ? CW / 2 : 0) + 14, y = r * CH - 60, cx = x + CW / 2 - 6, cy = y + CH / 2 - 6, hitAt = cold ? 1e9 : CUT.reduce((m, t, i) => Math.abs(cx - KX[i]) < CW * .5 ? Math.min(m, t + 3 + r * 2.2) : m, 1e9), g = f - hitAt, broken = g >= 0, j = broken ? Math.exp(-g / 6) * 7 * Math.sin(g * 2) : 0;
+    P(rr(x + j, y, CW - 14, CH - 14, 46), cold ? '#eaf6ff' : '#ffeaf8', 8, cold ? '#4f86c0' : '#a8479a'); if (!broken) { L(`M${cx} ${y + 20}V${y + CH - 34}`, 9, cold ? '#4f86c0' : '#a8479a'); blobA(cx - 62, cy, 1.22, 'sleep'); blobB(cx + 62, cy, 1.22, 'sleep'); if (cold) { L(`M${cx - 98} ${cy + 44}q9 20 18 0q9 20 18 0M${cx + 62} ${cy + 44}q9 20 18 0q9 20 18 0`, 5, '#8fc3ea'); } }
+    else { L(`M${cx - 4} ${y + 20}L${cx + 10} ${y + 66}M${cx + 6} ${y + CH - 34}L${cx - 12} ${y + CH - 74}`, 9, '#a8479a'); const k = io(ramp(g, 7, 24)), d = 62 * (1 - k); if (k < 1) { blobA(cx - d, cy, 1.22, 'shock'); blobB(cx + d, cy, 1.22, 'shock'); } if (g >= 22) { const q2 = pop(g, 22, 10), up = io(ramp(g, 40, 92)), bx = cx + Math.sin(g * .12 + r) * 16 * up; if (g < 31) { const a = (g - 22) / 9; for (let i = 0; i < 9; i++) L(`M${cx + Math.cos(i * .7) * (40 + 40 * a)} ${cy + Math.sin(i * .7) * (40 + 40 * a)}L${cx + Math.cos(i * .7) * (60 + 56 * a)} ${cy + Math.sin(i * .7) * (60 + 56 * a)}`, 8, '#fff'); } gas(bx, cy - 760 * up ** 1.6, 1.55 * q2 + .0, 'evil', .08 * Math.sin(g * .2)); } }
+  }
+  if (!cold) CUT.forEach((t, i) => { const k = ramp(f, t - 5, t + 12), out = ramp(f, t + 15, t + 24); if (k <= 0 || out >= 1) return; const y = lerp(-1150, 0, k ** .8) - 1200 * out; P(`M${KX[i] - 17} ${y - 60}L${KX[i] + 17} ${y - 60}L${KX[i] + 12} ${y + 1010}L${KX[i]} ${y + 1060}L${KX[i] - 12} ${y + 1010}Z`, GX(KX[i] - 17, 0, KX[i] + 17, 0, '#ffffff', '#aebdd2', '#e6ecf5'), 7); });
+}
+const KX = [288, 420, 130];
+/* ---------- œil, nerf, cerveau, robinet à larmes ---------- */
+const EYE = [214, 610], BRAIN = [410, 236];
+function brain(x, y, s, m, f) { at(x, y, () => { const B = [[-62, 8, 42], [-34, -34, 44], [14, -46, 44], [56, -20, 42], [66, 24, 36], [16, 30, 46], [-28, 36, 38]]; B.forEach(([a, b, r]) => E(a, b, r, r * .9, '#ff9ec4', 7)); B.concat([[0, 0, 50]]).forEach(([a, b, r]) => E(a, b, r - 2, r * .9 - 2, '#ff9ec4', 0)); L('M-74 -6q16 -18 32 0t32 -4M-10 -66q12 14 30 2M34 -52q20 4 22 24M-50 46q20 -14 36 2M40 46q20 -4 30 -18', 5, '#d9568f'); face(0, 6, 1.5, m); }, 0, s); }
+function organs(t) {
+  c.fillStyle = G(0, 1024, '#ffd9bd', '#f2a878'); c.fillRect(0, 0, W, H); for (let i = 0; i < 24; i++) E(rnd(i, 1) * 576, rnd(i, 2) * 1024, 7 + 9 * rnd(i, 3), 7 + 9 * rnd(i, 3), '#e8956433', 0);
+  const red = io(ramp(t, 62, 96)) * (1 - io(ramp(t, 250, 300))), alarm = t > 118 && t < 262, flow = ramp(t, 196, 214) * (1 - ramp(t, 300, 318)), [ex, ey] = EYE;
+  // nerf œil → cerveau, puis cerveau → robinet
+  const N1 = 'M394 556C450 500 456 410 436 320', N2 = 'M336 236C310 240 296 270 290 330'; for (const d of [N1, N2]) { L(d, 30); L(d, 18, '#ffe08a'); }
+  const P1 = q => bez([394, 556], [450, 500], [456, 410], [436, 320], q), P2 = q => bez([336, 236], [310, 240], [296, 270], [290, 330], q); for (let i = 0; i < 4; i++) { const q = (t - 92 - i * 11) / 24; if (q > 0 && q < 1) bolt(...P1(q), 1.15); } for (let i = 0; i < 3; i++) { const q = (t - 162 - i * 10) / 22; if (q > 0 && q < 1) bolt(...P2(q), 1.15, '#8fe3ff'); }
+  // œil (groupe décalé pour laisser voir le gaz arriver)
+  c.save(); c.translate(76, 36);
+  E(ex, ey, 176, 172, mixRed(red), 9); inside(circ0(ex, ey, 170), () => { for (let i = 0; i < 16; i++) { const a = i * .393 + .1; L(`M${ex + Math.cos(a) * 176} ${ey + Math.sin(a) * 172}L${ex + Math.cos(a + .1) * 140} ${ey + Math.sin(a + .1) * 138}L${ex + Math.cos(a - .05) * 112} ${ey + Math.sin(a - .05) * 110}`, 5, '#f0344b', red); } const lx = t < 60 ? -26 : 0, ly = t < 60 ? -20 : 4; E(ex + lx, ey + ly, 78, 78, '#7a4a20', 7); E(ex + lx, ey + ly, 42, 42, NAVY, 0); E(ex + lx + 26, ey + ly - 28, 17, 17, '#fff', 0); });
+  // film d'eau sur l'œil
+  L(`M${ex - 128} ${ey - 142}A190 186 0 0 0 ${ex - 128} ${ey + 142}`, 19, '#8fd8ff', .85); L(`M${ex - 140} ${ey - 120}A190 186 0 0 0 ${ex - 176} ${ey - 30}`, 6, '#fff', .9);
+  // gaz qui arrivent, touchent l'eau et deviennent des gouttes acides
+  [[0, -10, -76], [16, 30, 6], [30, 70, 84], [44, 104, -30]].forEach(([t0, , dy], i) => { const q = ramp(t, t0, t0 + 38), hx = ex - Math.sqrt(Math.max(0, 1 - (dy / 180) ** 2)) * 188, hy = ey + dy; if (q < 1) gas(lerp(-170, hx - 30, io(q)), hy - 130 * (1 - q) + 12 * Math.sin(t * .2 + i), 1, 'evil', 0); else { const g = t - t0 - 38, wash = ramp(t, 222 + i * 12, 262 + i * 12), s = pop(g, 0, 10); if (g < 9) for (let j = 0; j < 8; j++) { const a = j * .785; L(`M${hx + Math.cos(a) * (26 + 5 * g)} ${hy + Math.sin(a) * (26 + 5 * g)}L${hx + Math.cos(a) * (40 + 7 * g)} ${hy + Math.sin(a) * (40 + 7 * g)}`, 6, '#fff'); } if (wash < 1) acid(hx + 12 - 46 * wash, hy + 520 * wash * wash + 2 * Math.sin(t + i), s * (1 - .4 * wash), wash > .02 ? 'shock' : 'evil'); } });
+  c.restore();
+  // cerveau + gyrophare
+  const ba = alarm ? .05 * Math.sin(t * 1.3) : 0; at(0, 0, () => { brain(BRAIN[0], BRAIN[1], 1.16, alarm ? 'shock' : t > 262 ? 'happy' : 'sleep', t); }); if (alarm) { const a = t * .35; c.globalAlpha = .28; for (const q of [0, Math.PI]) P(`M410 112L${410 + Math.cos(a + q - .35) * 260} ${112 + Math.sin(a + q - .35) * 170}L${410 + Math.cos(a + q + .35) * 260} ${112 + Math.sin(a + q + .35) * 170}Z`, '#ff2f3f', 0); c.globalAlpha = 1; P('M382 124C382 78 438 78 438 124Z', t % 10 < 5 ? '#ff6b7c' : '#d3182f', 6); P(rr(372, 122, 76, 14, 5), '#3a2f5c', 5); }
+  c.save(); c.translate(76, 36); // robinet à larmes au-dessus de l'œil
+  at(212, 342, () => { P('M-70 -34H30V-58H62V-34H92V8H26V38H-14V8H-70Z', G(-58, 38, '#eef4fb', '#9fb2cc'), 7); const a = flow > .02 || t > 184 ? Math.min(1, ramp(t, 184, 200)) * 6.28 * 1.25 : 0; at(6, -66, () => { P(rr(-44, -11, 88, 22, 11), '#f0344b', 6); P(rr(-11, -32, 22, 64, 11), '#f0344b', 6); E(0, 0, 11, 11, '#fff', 5); }, a); });
+  if (flow > 0) { const sway = 4 * Math.sin(t * .5); P(`M${196} 382H${230}C${232} 420 ${ex + 30} 440 ${ex - 20} 452C${ex - 168} 470 ${ex - 224} 560 ${ex - 206 + sway} 700C${ex - 196} 820 ${ex - 190} 900 ${ex - 200} 1060H${ex - 262}C${ex - 250} 900 ${ex - 262} 780 ${ex - 250 + sway} 660C${ex - 240} 520 ${ex - 160} 430 196 420Z`, '#6fcaf7', 6, NAVY); L(`M206 392C206 430 ${ex - 60} 440 ${ex - 120} 482C${ex - 200} 540 ${ex - 226} 640 ${ex - 224} 760`, 8, '#fff', .8); for (let i = 0; i < 9; i++) { const q = ((t * 2.2 + i * 13) % 110) / 110, y = lerp(470, 1040, q); E(ex - 214 + 20 * Math.sin(i * 2 + t * .1) - 10, y, 8, 10, '#dff5ff', 3); } }
+  c.restore();
+}
+const circ0 = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, 7); return p; }, bez = (a, b, d, e, t) => [0, 1].map(i => (1 - t) ** 3 * a[i] + 3 * t * (1 - t) ** 2 * b[i] + 3 * t * t * (1 - t) * d[i] + t ** 3 * e[i]);
+const bolt = (x, y, s, col = '#ffe13a') => at(x, y, () => P('M6 -26L-15 4L-2 4L-7 26L16 -8L2 -8Z', col, 5), .2, s), acid = (x, y, s, m) => at(x, y, () => { let d = ''; for (let i = 0; i < 20; i++) { const a = i * .31416, r = i % 2 ? 32 : 45; d += (i ? 'L' : 'M') + Math.cos(a) * r + ' ' + Math.sin(a) * r; } P(new Path2D(d + 'Z'), '#ff4b3a', 6); face(0, 0, .9, m); }, 0, s);
+/* ---------- frigo ---------- */
+function fridge(t) {
+  kitchen(); P('M-400 850H1000V1500H-400Z', '#c98a4a', 7); const open = io(ramp(t, 4, 18)) * (1 - io(ramp(t, 58, 70))) + io(ramp(t, 128, 142)), inn = io(ramp(t, 24, 50)), took = io(ramp(t, 146, 166));
+  P(rr(120, 214, 340, 660, 26), G(214, 874, '#eef6fb', '#b5cfe0'), 8); P(rr(142, 236, 296, 616, 16), '#dff3ff', 6); for (const y of [430, 620]) { P(rr(142, y, 296, 12, 3), '#9fc3dc', 5); } at(206, 396, () => { P(rr(-22, -60, 44, 92, 8), '#fff', 6); P(rr(-22, -26, 44, 30, 2), '#3a9be0', 4); }); at(360, 404, () => { E(0, 0, 30, 24, '#ffc93a', 6); E(40, 6, 22, 18, '#f0344b', 6); }); at(360, 800, () => { P('M-50 40C-56 -10 50 -10 46 40Z', '#2fbf71', 6); });
+  const cold = ramp(t, 84, 120); if (t < 66 || t > 126) { const x = t < 66 ? lerp(740, 262, inn) : lerp(262, 262, took), y = 562; if (t > 126) { at(0, 0, () => onion(lerp(262, 288, took), lerp(y, 560, took), lerp(.72, 1.7, took), 0, 1)); } else { onion(x, y, .72); hand(x + 66 + (t > 50 ? 420 * io(ramp(t, 50, 62)) : 0), y + 14, -.4); } }
+  // porte
+  const w = lerp(340, 46, open); if (open < .97) { P(`M120 214H${120 + w}V874H120Z`, GX(120, 0, 120 + w, 0, '#ffffff', '#cfe3ef'), 8); if (w > 120) { P(rr(120 + w - 46, 430, 20, 150, 10), '#8fa9bd', 6); } } else P('M120 214L74 190V898L120 874Z', '#cfe3ef', 8);
+  // porte fermée : froid + 30 minutes qui passent
+  const on = io(ramp(t, 70, 80)) * (1 - io(ramp(t, 124, 130))); if (on > 0) { flake(270, 380, 2 * on, t * .02, '#3a9be0'); at(270, 650, () => { E(0, 0, 78, 78, '#fff', 8); for (let i = 0; i < 12; i++) { const a = i * .5236; L(`M${Math.cos(a) * 62} ${Math.sin(a) * 62}L${Math.cos(a) * 52} ${Math.sin(a) * 52}`, 6); } const a = -1.5708 + Math.PI * io(ramp(t, 80, 122)); P(new Path2D(`M0 0L0 -50A50 50 0 0 1 ${Math.cos(a) * 50} ${Math.sin(a) * 50}Z`), '#8fd0ff', 0); L('M0 0V-30', 9); L(`M0 0L${Math.cos(a) * 52} ${Math.sin(a) * 52}`, 7, '#f0344b'); E(0, 0, 7, 7, NAVY, 0); }, 0, on); T("30 min", 270, 772, 46, '#fff', { s: on, w: 13 }); }
+  if (t > 60) for (let i = 0; i < 16; i++) { const q = ((t * 1.4 + i * 19) % 160) / 160; if (t > 76) flake(rnd(i, 1) * 576, lerp(140, 980, q), .24 + .2 * rnd(i, 2), t * .03 + i, '#ffffffdd'); }
+}
+/* ---------- bilan : chaud → pleure, froid → sourit ---------- */
+function recap(t) {
+  c.fillStyle = '#ffb59a'; c.fillRect(0, 0, W, 512); c.fillStyle = '#a5dcff'; c.fillRect(0, 512, W, 512); for (let i = 0; i < 9; i++) flake(40 + i * 66, 560 + (i * 97) % 420, .3, t * .02 + i, '#ffffff99'); for (let i = 0; i < 6; i++) L(`M${60 + i * 96} ${120 + (i * 71) % 300}q14 -16 0 -32t0 -32`, 7, '#ff8a6a', .6);
+  const row = (y, cold, k) => { const s = pop(t, k, 10); onion(128, y, 1.02 * s, 0, cold); fleche(286, y, 0, .95 * pop(t, k + 8, 9)); const q = pop(t, k + 16, 10); if (q > 0) at(446, y + 4, () => { c.scale(.62 * q, .62 * q); c.translate(-288, -330); const p = new Path2D(); p.rect(100, 40, 376, 470); c.save(); c.clip(p); person(cold ? { mouth: 'big', eyes: t % 70 > 64 ? .1 : 1, look: [0, 0] } : { mouth: 'sad', eyes: .55, red: 1, tears: .8, brow: 1, look: [0, .3] }); c.restore(); cold || tears(t, 4, .9); }); }; row(286, 0, 2); L('M-10 512H590', 10, '#fff'); row(770, 1, 26); const a = pop(t, 24, 9), b = pop(t, 50, 9); a && croix(498, 420, a); b && coche(498, 906, b);
+}
+/* ---------- montage ---------- */
+const warmFace = f => { const k = ramp(f, 50, 84); return { mouth: f < 52 ? 'smile' : f < 78 ? 'flat' : 'sad', eyes: f < 50 ? (f % 40 > 36 ? .1 : 1) : lerp(1, .5, k), red: k, tears: ramp(f, 66, 90), brow: f > 62 ? 1 : 0, look: f > 104 ? [0, 0] : [-.3, .8] }; };
+const SCENES = [
+  { a: 0, b: 168, draw(t0) { const t = t0 + 14; const [x, y, s] = kf(t, [0, 288, 512, 1], [56, 288, 470, 1.06], [90, 288, 400, 1.3], [126, 288, 400, 1.3], [167, 236, 776, 2.3]); cam(x, y, s, () => cooking(t, CHOPS, warmFace(t), { tears: ramp(t, 78, 92) })); const q = pop(t, 94, 10) * (1 - io(ramp(t, 126, 136))); if (q > 0) at(452, 196, () => { E(0, 0, 76, 76, '#fff', 9); T('?', 0, 6, 120, '#7b3fe4', { w: 1 }); }, .12 * Math.sin(t * .2), q); } },
+  { a: 168, b: 372, draw(t) { const [x, y, z] = kf(t, [0, 288, 512, 1], [10, 288, 512, 1], [32, 276, 300, 2], [88, 276, 284, 2], [112, 288, 512, 1]); cam(x, y, z, () => cells(t, 0)); } },
+  { a: 372, b: 482, draw(t) { const [x, y, s] = kf(t, [0, 262, 740, 2], [26, 262, 720, 1.9], [72, 300, 380, 1.9], [109, 318, 340, 2.7]); cam(x, y, s, () => { cooking(t + 200, [1, 2, 3], { mouth: t > 66 ? 'o' : 'smile', eyes: 1, look: [-.1, t > 50 ? .2 : .8] }); for (let i = 0; i < 7; i++) { const q = io(ramp(t, i * 5, 62 + i * 6)), [gx, gy] = [lerp(300 + i * 12, [338, 236, 330, 250, 350, 228, 342][i], q) + 24 * Math.sin(q * 7 + i * 1.7) * (1 - q), lerp(770, 348 + (i % 3) * 12, q)]; gas(gx, gy, .42 + .1 * (i % 2), 'evil', .15 * Math.sin(t * .2 + i)); } }); } },
+  { a: 482, b: 828, draw(t) { organs(t); } },
+  { a: 828, b: 892, draw(t) { cam(288, 400, 1.3, () => cooking(t + 200, [1, 2, 3], { mouth: t < 30 ? 'sad' : 'big', eyes: t < 30 ? .5 : 1, red: 1 - .7 * ramp(t, 24, 50), tears: 1 - ramp(t, 20, 34), brow: t < 28 ? 1 : 0, look: t < 30 ? [0, .2] : [.5, -.9] }, { tears: 1 - ramp(t, 16, 30) })); const q = pop(t, 30, 10); if (q > 0) at(458, 170, () => { for (let i = 0; i < 9; i++) { const a = i * .7 + t * .03; L(`M${Math.cos(a) * 84} ${Math.sin(a) * 84 - 8}L${Math.cos(a) * 104} ${Math.sin(a) * 104 - 8}`, 9, '#ffd23f'); } P('M-26 42C-24 16 -52 4 -52 -28C-52 -84 52 -84 52 -28C52 4 24 16 26 42Z', '#ffe66b', 8); P(rr(-24, 42, 48, 26, 6), '#b9c6da', 7); flake(0, -24, .74, 0, '#3a9be0'); }, .06 * Math.sin(t * .25), q); } },
+  { a: 892, b: 1066, draw(t) { fridge(t); } },
+  { a: 1066, b: 1188, draw(t) { const ch = [20, 32, 44, 56, 68]; cooking(t, ch, { mouth: t > 74 ? 'big' : 'smile', eyes: t % 44 > 40 ? .1 : 1, look: t > 78 ? [0, 0] : [-.3, .8] }, { cold: 1 }); const q = pop(t, 30, 11); if (q > 0) { L('M262 742L330 560', 9, '#fff'); at(420, 596, () => { const p = circ0(0, 0, 122); P(p, '#fff', 16, '#fff'); inside(p, () => { c.save(); c.translate(-150, -330); cells(0, 1); c.restore(); gas(-44, 62, .95, 'sleep', .1, 1); gas(56, 40, .82, 'sleep', -.15, 1); for (let i = 0; i < 3; i++) { const z = ((t * .8 + i * 14) % 42) / 42; T('z', 30 + 26 * z + i * 4, 4 - 74 * z, 24 + 12 * z, '#3a6fb0', { w: 1 }); } }); P(p, null, 8); }, 0, q); } if (t > 78) coche(132, 176, 1.45 * pop(t, 78, 10)); } },
+  { a: 1188, b: END, draw(t) { recap(t); } }
+];
+const IRIS = [{ f: 168, x: 330, y: 512, d: 16 }, { f: 372, x: 288, y: 120, d: 15 }, { f: 482, x: 330, y: 520, d: 16 }, { f: 828, x: 290, y: 646, d: 15 }, { f: 892, x: 458, y: 170, d: 15 }, { f: 1066, x: 288, y: 560, d: 15 }, { f: 1188, x: 288, y: 512, d: 13 }];
+const SND = [...CHOPS.map(f => [f - 14, 'chop', .8]), [46, 'wobble', .3], [64, 'cry', .55], [80, 'ask', .5], ...IRIS.map(q => [q.f - q.d, 'whoosh', .5]),
+  [172, 'snore', .25], ...CUT.flatMap(t => [[168 + t, 'slice', .7], [168 + t + 24, 'mix', .5], [168 + t + 30, 'puff', .6]]), [168 + 70, 'giggle', .35], [168 + 168, 'giggle', .3], [376, 'rise', .3], [418, 'giggle', .35], [454, 'gasp', .3],
+  ...[38, 54, 68, 82].map(t => [482 + t, 'sting', .6]), [482 + 62, 'tension', .25, 50], [482 + 92, 'zap', .45], [482 + 104, 'zap', .4], [482 + 118, 'siren', .4, 140], [482 + 162, 'zap', .4], [482 + 184, 'squeak', .5], [482 + 200, 'water', .6, 112], [482 + 300, 'relief', .4],
+  [832, 'cry', .3], [858, 'idea', .6], [876, 'door', .4], [892 + 46, 'thunk', .5], [892 + 68, 'thunk', .7], [892 + 74, 'freeze', .4], ...[82, 90, 98, 106, 114].map(t => [892 + t, 'tick', .4]), [892 + 122, 'bell', .5], [892 + 130, 'door', .4], [892 + 160, 'sparkle', .4],
+  ...[20, 32, 44, 56, 68].map(t => [1066 + t, 'chop', .8]), [1066 + 32, 'pop', .4], [1066 + 44, 'snore', .25], [1066 + 78, 'ok', .6], [1190, 'pop', .4], [1204, 'cry', .3], [1212, 'no', .4], [1214, 'pop', .4], [1230, 'pop', .3], [1238, 'ok', .6]];
