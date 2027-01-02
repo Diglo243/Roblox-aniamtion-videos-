@@ -50,23 +50,11 @@ function body(R, f, p) {
   else for (let i = 0; i < 9; i++) { const x = S[0] - 60 + (i % 3) * 60, y = S[1] - 60 + Math.floor(i / 3) * 44; L(`M${x} ${y}q6 12 16 14`, 5, shade(c2, .85), .7); }
   leg(-34, sw, .95);
 }
-/* ---------- destruction : fissures et morceaux partagent la même géométrie ---------- */
-const SEC = 9, RAD = [0, 74, 158, 420];
-const fx = (it, j, k) => { const a = 1.35 + (j % (SEC + 1)) * (3.6 / SEC) + (j && j < SEC ? (rnd(j, it.rx) - .5) * .26 : 0) + (k ? (rnd(j, k * 7 + it.rx) - .5) * .2 : 0), r = RAD[k] * (k && k < 3 ? .82 + .36 * rnd(j, k + it.rx) : 1); return [it.rx - 8 + Math.cos(a) * r, it.iy + Math.sin(a) * r]; };
-function cracks(it, p) { if (p <= 0) return; inside(it.sil, () => { for (let j = 0; j <= SEC; j++) { const L1 = p * 1.25 - rnd(j, 3) * .28; if (L1 <= 0) continue; const a = fx(it, j, 0), b = fx(it, j, 1), e = fx(it, j, 2), z = fx(it, j, 3), k1 = ramp(L1, 0, .35), k2 = ramp(L1, .35, .7), k3 = ramp(L1, .7, 1.2); let d = `M${a}`; const seg = (u, v, k, s) => { const m = [lerp(u[0], v[0], .5 * k) + (rnd(j, s) - .5) * 16 * k, lerp(u[1], v[1], .5 * k) + (rnd(j, s + 1) - .5) * 16 * k]; d += `L${m}L${lerp(u[0], v[0], k)} ${lerp(u[1], v[1], k)}`; }; seg(a, b, k1, 1); if (k2) seg(b, e, k2, 4); if (k3) seg(e, z, k3 * .45, 7); L(d, 8, it.in[0], .75); L(d, 4.5, '#1a0f22'); } if (p > .4) for (let j = 0; j < SEC; j++) if (rnd(j, 12) < p * .8) L(`M${fx(it, j, 1)}L${fx(it, j + 1, 1)}`, 4.5, '#1a0f22'); if (p > .55) for (let j = 0; j < SEC; j++) if (rnd(j, 13) < p * .55) L(`M${fx(it, j, 2)}L${fx(it, j + 1, 2)}`, 4.5, '#1a0f22'); E(it.rx, it.iy, 14 + 18 * p, 20 + 22 * p, '#1a0f22', 0); }); }
-function pieces(R, g) {
-  const it = R.it, ox = IX - it.rx; if (g > 34) return;
-  const one = (pts, id) => { const cx = pts.reduce((s, q) => s + clamp(q[0], -125, 125), 0) / pts.length, cy = pts.reduce((s, q) => s + clamp(q[1], -240, 0), 0) / pts.length, d = Math.hypot(cx - it.rx, cy - it.iy), t = g / FPS, v = 620 * Math.exp(-d / 330), ux = (cx - it.rx - 60) / (d + 70), uy = (cy - it.iy) / (d + 50), [dx, dy] = fly(ux * v - 90, uy * v - 190 - 170 * rnd(id, 3), t * 1.15, 1500), pth = new Path2D(`M${pts.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L')}Z`);
-    if (cy + dy > 330) return; c.save(); c.translate(ox + cx + dx, GY + cy + dy); c.rotate((rnd(id, 5) - .6) * t * 9); c.translate(-cx, -cy); c.save(); c.clip(pth); it.draw(it.sil); inside(it.sil, () => { L(new Path2D(pth), 20, it.in[1]); L(new Path2D(pth), 9, it.in[0]); }); P(it.sil, null, 6); c.restore(); inside(it.sil, () => L(new Path2D(pth), 4.5)); c.restore(); };
-  for (let k = 2; k >= 0; k--) for (let j = 0; j < SEC; j++) one(k ? [fx(it, j, k), fx(it, j + 1, k), fx(it, j + 1, k + 1), fx(it, j, k + 1)] : [fx(it, j, 0), fx(it, j, 1), fx(it, j + 1, 1)], j + k * 20);
-}
 /* ---------- décor, étoiles, tableau de bord ---------- */
-const STAR = 'M0 -14L4.2 -4.6L14 -4.2L6.4 2.2L9 12L0 6.4L-9 12L-6.4 2.2L-14 -4.2L-4.2 -4.6Z';
 function backdrop(B, z) {
   c.fillStyle = RG(250, 520, 640, ...B.bg); c.fillRect(0, 0, W, 780); const zz = 1 + (z - 1) * .3; c.save(); c.translate(240, 600); c.scale(zz, zz); c.translate(-240, -600);
   for (let r = -1; r < 11; r++) for (let q = -1; q < 8; q++) { const x = q * 88 + (r % 2 ? 44 : 0), y = r * 78; c.globalAlpha = .08 + .07 * rnd(r, q); P(`M${x + 30} ${y}L${x} ${y + 30}L${x + 30} ${y + 60}L${x + 48} ${y + 60}L${x + 18} ${y + 30}L${x + 48} ${y}Z`, '#fff', 0); c.globalAlpha = 1; } c.restore();
 }
-function dizzy(x, y, f, k, s = 1) { if (k <= 0) return; for (let i = 0; i < 5; i++) { const a = f * .16 + i * 1.257; at(x + Math.cos(a) * 82 * s, y + Math.sin(a) * 20 * s, () => P(STAR, i % 2 ? '#ffe13a' : '#fff', 3), a, (1.15 + .3 * Math.sin(a)) * s * k); } }
 function hud(R, f) {
   const B = R.B, g = f - R.C, failed = R.fail && g >= 0, beaten = R.final && g >= KOPECK, done = !R.fail && g >= 0, pop = 1 + .16 * (1 - outk(ramp(f - R.s, 0, 5))), big = beaten ? 'TINY CHICK' : R.it.en;
   T((B.name + ' VS').toUpperCase(), 288, 111, 27, '#ffe23d', { w: 9, max: 420 }); T(big, 288, 158, 64, failed || beaten ? '#ff4b5e' : '#fff', { s: (beaten ? 1 + .3 * (1 - outk(ramp(g, KOPECK, KOPECK + 6))) : pop) * (failed ? 1 + .12 * (1 - ramp(g, 0, 6)) : 1), r: -.02, max: 484, w: 18, shadow: 4 });
@@ -120,7 +108,7 @@ function frame(f) {
   if (chg && f >= R.hits.find(h => h > f) - 4) for (let i = 0; i < 7; i++) L(`M${430 + rnd(i, f) * 80} ${330 + i * 52}h${90 + 90 * rnd(i, f + 1)}`, 5, '#fff', .55);
   // éclats
   if (!done && n) R.hits.slice(0, n).forEach((h, j) => burst(f, h, IX - 14, iy, 9, { v: 330, up: 90, draw: (x, y, i, t) => chip(x, y, 3 + rnd(i, 5) * 5, i + t * 7, it.chip[i % 3]) }));
-  if (done) { pieces(R, g); burst(f, R.C, IX - 60, iy, 34, { v: 760, up: 170, draw: (x, y, i, t, r) => it.juice && i % 2 ? drop(x, y, .7 + rnd(i, 5) * .8, r, it.juice) : chip(x, y, 4 + rnd(i, 5) * 7, i + t * 7, it.chip[i % it.chip.length]) }); }
+  if (done) { pieces(it, g, IX - it.rx, GY); burst(f, R.C, IX - 60, iy, 34, { v: 760, up: 170, draw: (x, y, i, t, r) => it.juice && i % 2 ? drop(x, y, .7 + rnd(i, 5) * .8, r, it.juice) : chip(x, y, 4 + rnd(i, 5) * 7, i + t * 7, it.chip[i % it.chip.length]) }); }
   if (failed) { burst(f, R.C, IX, iy, 9, { v: 520, up: 160, draw: (x, y, i, t) => at(x, y, () => P(STAR, '#ffe13a', 3), t * 8, .7 + rnd(i, 4) * .6) }); if (!B.human && g < 30) { const [dx, dy] = fly(-150, -640, g / FPS, 1300); at(IX + 10 + dx, iy - 30 + dy, () => P('M-18 34C-26 -4 -10 -40 24 -56C14 -20 20 6 26 30L10 20L0 34L-8 22Z', '#f3e6cc', 5), g * .4, .9); } }
   n && burstStar(f, last, IX, iy); if (beaten) burstStar(f, R.C + KOPECK, 296, GY - 156);
   if (since < 3 && n) { c.globalAlpha = .5 - since * .16; c.fillStyle = '#fff'; c.fillRect(-200, -200, 1000, 1400); c.globalAlpha = 1; }

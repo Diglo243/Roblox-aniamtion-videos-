@@ -155,3 +155,7 @@ Coups de tête : `beasts.js` (têtes, point d'impact `k`, angle de charge `r`), 
 ### Format « Lava Teeth » (`director/lava/`)
 Dents de lave : l'objet fond (`melt`), les dents refroidissent (`heat`) puis s'effritent. `TOOTHFX` (dans `bite/parts.js`) change la
 matière des dents. Objets dans `items.js` (`drip` = couleur fondue). Rendu : `director/lava/make.sh projects/lava en`.
+
+### Format « Tail Test » (`director/tail/`)
+Coups de queue : queue articulée (`spine`, `tail`), objets envoyés au loin ou brisés (`brk` dans `items.js`), finale du bus qui
+retombe. Rendu : `director/tail/make.sh projects/tails en`.
