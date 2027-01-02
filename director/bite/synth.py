@@ -41,7 +41,7 @@ def voice(f, d, amp, breath=.05, form=((700, 160), (1200, 220), (2700, 400))):
     ph = np.cumsum(f) / SR; src = 2 * (ph % 1) - 1 + breath * noise(d + .01)[:len(f)]; y = sum(bp(src, a - b, a + b) * g for (a, b), g in zip(form, (1, .75, .35))); return y / (np.abs(y).max() + 1e-9) * amp
 def curve(d, *pts): t = t_(d); return np.interp(t / d, [p[0] for p in pts], [p[1] for p in pts])
 def cry(kind):
-    d = {'man': 1.1, 'dog': .95, 'hyena': 1.2, 'beast': 1.0, 'low': 1.15, 'cat': 1.0, 'eagle': 1.05, 'raptor': 1.1, 'goat': .95, 'ram': 1.05, 'cow': 1.2, 'whale': 1.4, 'snake': .9}[kind]; t = t_(d); env = np.minimum(1, t / .03) * np.clip((d - t) / .35, 0, 1)
+    d = {'man': 1.1, 'dog': .95, 'hyena': 1.2, 'beast': 1.0, 'low': 1.15, 'cat': 1.0, 'eagle': 1.05, 'raptor': 1.1, 'goat': .95, 'ram': 1.05, 'cow': 1.2, 'whale': 1.4, 'snake': .9, 'frog': .8}[kind]; t = t_(d); env = np.minimum(1, t / .03) * np.clip((d - t) / .35, 0, 1)
     if kind == 'man': f = curve(d, (0, 300), (.18, 470), (.5, 440), (1, 210)) * (1 + .025 * np.sin(2 * np.pi * 6.5 * t)); return voice(f, d, env)
     if kind == 'dog': k = t % .3; f = 620 + 620 * np.exp(-((k - .07) / .06) ** 2) - 150 * t; return voice(f, d, env * np.exp(-k * 5), .03, ((1000, 350), (1900, 400), (3200, 500)))
     if kind == 'hyena': k = t % .14; f = 520 + 420 * np.sin(np.pi * k / .14) + 160 * np.sin(2 * np.pi * t / d); return voice(f, d, env * (.25 + .75 * np.sin(np.pi * k / .14)), .08, ((900, 300), (1700, 350), (2900, 450)))
@@ -49,6 +49,7 @@ def cry(kind):
     if kind == 'eagle': k = t % .35; f = 2500 - 1500 * k / .35 * (1 - .4 * t) + 60 * np.sin(2 * np.pi * 34 * t); return voice(f, d, env * np.exp(-k * 3), .25, ((2100, 700), (3300, 800), (5200, 900)))
     if kind == 'raptor': f = curve(d, (0, 520), (.2, 1150), (.55, 980), (1, 380)) * (1 + .1 * np.sin(2 * np.pi * 38 * t)); return voice(f, d, env * (.75 + .25 * np.sin(2 * np.pi * 31 * t)), .35, ((800, 350), (1800, 500), (3400, 700)))
     if kind in ('goat', 'ram'): b = 430 if kind == 'goat' else 235; f = curve(d, (0, b), (.15, b * 1.25), (1, b * .85)) * (1 + .05 * np.sin(2 * np.pi * 8.5 * t)); return voice(f, d, env * (.55 + .45 * np.sin(2 * np.pi * 8.5 * t)), .08, ((750, 260), (1500, 350), (2700, 450)))
+    if kind == 'frog': k = t % .27; f = 150 + 90 * k / .27; return voice(f, d, env * np.sin(np.pi * np.clip(k / .2, 0, 1)) * (.5 + .5 * np.sin(2 * np.pi * 46 * t)), .2, ((520, 200), (1300, 300), (2500, 400)))
     if kind == 'snake': return bp(noise(d + .01)[:len(t)], 3500, 11000) * env * (.6 + .4 * np.sin(2 * np.pi * 19 * t)) * .9
     if kind == 'cow': f = curve(d, (0, 120), (.2, 185), (.6, 170), (1, 125)) * (1 + .02 * np.sin(2 * np.pi * 5 * t)); return voice(f, d, env, .1, ((330, 130), (780, 200), (2300, 400)))
     if kind == 'whale': f = curve(d, (0, 260), (.3, 620), (.55, 480), (1, 190)) * (1 + .03 * np.sin(2 * np.pi * 4 * t)); return (np.sin(2 * np.pi * np.cumsum(f) / SR) + .35 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * env * .75

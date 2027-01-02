@@ -163,3 +163,7 @@ retombe. Rendu : `director/tail/make.sh projects/tails en`.
 ### Format « Stomach Test » (`director/acid/`)
 Estomacs vus en coupe : lancer, œsophage (`GUL`), dissolution par trous d'acide (`eaten`), rot si c'est trop dur, finale en statue
 d'or. Objets : `c0` (centre), `size`, `goo`. Rendu : `director/acid/make.sh projects/stomach en`.
+
+### Format « Tongue Test » (`director/tongue/`)
+Langues-élastiques (`drawTongue`, tension), objets avalés (`rx`/`iy` = point de collage), claque en retour si c'est trop lourd, finale
+où le caméléon lèche l'écran et aspire la caméra (boucle). Rendu : `director/tongue/make.sh projects/tongues en`.

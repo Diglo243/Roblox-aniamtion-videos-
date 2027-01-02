@@ -32,4 +32,4 @@ foulards rouge/bleu, têtes chauves : réservés aux anciens projets `adulte` et
 - Textes dans la vidéo, titres et légendes toujours **en anglais** (réponses au propriétaire en français).
 - À la fin de **chaque** vidéo générée, donner aussi un bloc YouTube Shorts (titre + hashtags ensemble, prêt à copier) et un bloc TikTok (légende + hashtags ensemble).
 - Recette de titre : question simple + « Wait for … » (duel final) + un emoji.
-- Moteurs : `director/bite/` (mâchoires), `director/claw/` (griffes), `director/ram/` (coups de tête), `director/lava/` (dents de lave), `director/tail/` (coups de queue), `director/acid/` (estomacs) ; vérifier des images fixes puis `make.sh`. Chaque épisode se termine par une surprise (ex. : le petit chat caché dans le coffre).
+- Moteurs : `director/bite/` (mâchoires), `director/claw/` (griffes), `director/ram/` (coups de tête), `director/lava/` (dents de lave), `director/tail/` (coups de queue), `director/acid/` (estomacs), `director/tongue/` (langues) ; vérifier des images fixes puis `make.sh`. Chaque épisode se termine par une surprise (ex. : le petit chat caché dans le coffre).
