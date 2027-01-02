@@ -206,6 +206,7 @@ function fig(o) {
     else if (o.legs === 'kneel') { P(`M0 ${-hh}Q-20 -30 -34 -2`); P(`M0 ${-hh}Q30 -40 28 -2`); }
     else { P(`M0 ${f1(-hh + bob)}L-36 0`); P(`M0 ${f1(-hh + bob)}L36 0`); }
     P(`M0 ${f1(-hh + bob)}Q${f1(nx * .3)} ${f1(-hh - 55)} ${f1(nx)} ${f1(neck - 4)}`);
+    if (o.body) o.body(nx, neck, -hh + bob); // vêtement (sous les bras)
     // bras
     const arms = o.arms || ['down', 'down'];
     const arm = i => {
