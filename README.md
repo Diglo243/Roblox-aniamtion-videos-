@@ -159,3 +159,7 @@ matière des dents. Objets dans `items.js` (`drip` = couleur fondue). Rendu : `d
 ### Format « Tail Test » (`director/tail/`)
 Coups de queue : queue articulée (`spine`, `tail`), objets envoyés au loin ou brisés (`brk` dans `items.js`), finale du bus qui
 retombe. Rendu : `director/tail/make.sh projects/tails en`.
+
+### Format « Stomach Test » (`director/acid/`)
+Estomacs vus en coupe : lancer, œsophage (`GUL`), dissolution par trous d'acide (`eaten`), rot si c'est trop dur, finale en statue
+d'or. Objets : `c0` (centre), `size`, `goo`. Rendu : `director/acid/make.sh projects/stomach en`.
